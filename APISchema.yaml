@@ -91,6 +91,73 @@ paths:
         '204':
           description: Station deleted
 
+  /stations/list:
+    post:
+      summary: Get a paginated list of stations
+      tags:
+        - Station
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pageCount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of stations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Station'
+
+  /stations/report:
+    post:
+      summary: Get a report of stations
+      tags:
+        - Station
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of stations
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /shows:
     get:
       summary: Get all shows
@@ -176,6 +243,74 @@ paths:
       responses:
         '204':
           description: Show deleted
+
+  /shows/list:
+    post:
+      summary: Get a paginated list of shows
+      tags:
+        - Show
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of shows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Show'
+
+  /shows/report:
+    post:
+      summary: Get a report of shows
+      tags:
+        - Show
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of shows
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /customers:
     get:
       summary: Get all customers
@@ -312,10 +447,31 @@ paths:
         '200':
           description: Token refreshed
   /customers/user-list:
-    get:
+    post:
       summary: Get user list
       tags:
         - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                search_text:
+                  type: string
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
       responses:
         '200':
           description: A list of users
@@ -380,6 +536,40 @@ paths:
       responses:
         '200':
           description: Password set
+  /customers/report:
+    post:
+      summary: Get a report of customers
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                search_text:
+                  type: string
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of customers
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
   /subscriptions:
     get:
       summary: Get all subscriptions
@@ -457,6 +647,74 @@ paths:
       responses:
         '204':
           description: Subscription deleted
+
+  /subscriptions/list:
+    post:
+      summary: Get a paginated list of subscriptions
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of subscriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subscription'
+
+  /subscriptions/report:
+    post:
+      summary: Get a report of subscriptions
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of subscriptions
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /feedback_forms:
     get:
       summary: Get all feedback forms
@@ -534,6 +792,74 @@ paths:
       responses:
         '204':
           description: Feedback form deleted
+
+  /feedback_forms/list:
+    post:
+      summary: Get a paginated list of feedback forms
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of feedback forms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeedbackForm'
+
+  /feedback_forms/report:
+    post:
+      summary: Get a report of feedback forms
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of feedback forms
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /feedback_responses:
     get:
       summary: Get all feedback responses
@@ -611,6 +937,74 @@ paths:
       responses:
         '204':
           description: Feedback response deleted
+
+  /feedback_responses/list:
+    post:
+      summary: Get a paginated list of feedback responses
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of feedback responses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeedbackResponse'
+
+  /feedback_responses/report:
+    post:
+      summary: Get a report of feedback responses
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of feedback responses
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /requests:
     get:
       summary: Get all requests
@@ -688,6 +1082,74 @@ paths:
       responses:
         '204':
           description: Request deleted
+
+  /requests/list:
+    post:
+      summary: Get a paginated list of requests
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Request'
+
+  /requests/report:
+    post:
+      summary: Get a report of requests
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of requests
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /cms_user:
     get:
       summary: Get all CMS users
@@ -765,6 +1227,74 @@ paths:
       responses:
         '204':
           description: CMS user deleted
+
+  /cms_user/list:
+    post:
+      summary: Get a paginated list of CMS users
+      tags:
+        - CMSUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of CMS users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CMSUser'
+
+  /cms_user/report:
+    post:
+      summary: Get a report of CMS users
+      tags:
+        - CMSUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of CMS users
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /role:
     get:
       summary: Get all roles
@@ -842,6 +1372,74 @@ paths:
       responses:
         '204':
           description: Role deleted
+
+  /role/list:
+    post:
+      summary: Get a paginated list of roles
+      tags:
+        - CMSUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                search_text:
+                  type: string
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+
+  /role/report:
+    post:
+      summary: Get a report of roles
+      tags:
+        - CMSUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                search_text:
+                  type: string
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of roles
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /banners:
     get:
       summary: Get all banners
@@ -933,6 +1531,74 @@ paths:
           description: Banner deleted
         '404':
           description: Banner not found
+
+  /banners/list:
+    post:
+      summary: Get a paginated list of banners
+      tags:
+        - Master
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of banners
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Banner'
+
+  /banners/report:
+    post:
+      summary: Get a report of banners
+      tags:
+        - Master
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of banners
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /artist_profiles:
     get:
       summary: Get all artist profiles
@@ -1024,6 +1690,74 @@ paths:
           description: Artist profile deleted
         '404':
           description: Artist profile not found
+
+  /artist_profiles/list:
+    post:
+      summary: Get a paginated list of artist profiles
+      tags:
+        - ArtistProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                search_text:
+                  type: string
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of artist profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArtistProfile'
+
+  /artist_profiles/report:
+    post:
+      summary: Get a report of artist profiles
+      tags:
+        - ArtistProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                search_text:
+                  type: string
+                start_date:
+                  type: string
+                  format: date
+                end_date:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of artist profiles
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /artist_profiles/{id}/status:
     put:
       summary: Update profile status as active or inactive
@@ -1135,6 +1869,74 @@ paths:
       responses:
         '204':
           description: Event deleted
+
+  /events/list:
+    post:
+      summary: Get a paginated list of events
+      tags:
+        - Event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+
+  /events/report:
+    post:
+      summary: Get a report of events
+      tags:
+        - Event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of events
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
+
   /polls:
     get:
       summary: Get all polls
@@ -1305,6 +2107,71 @@ paths:
       responses:
         '204':
           description: Engagement deleted
+  /engagements/list:
+    post:
+      summary: Get a paginated list of engagements
+      tags:
+        - Engagement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of engagements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Engagement'
+  /engagements/report:
+    post:
+      summary: Get a report of engagements
+      tags:
+        - Engagement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of engagements
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
   /media:
     get:
       summary: Get all media
@@ -1390,6 +2257,70 @@ paths:
       responses:
         '204':
           description: Media deleted
+  /media/list:
+    post:
+      summary: Get a paginated list of media
+      tags:
+        - Media
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of media
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Media'
+  /media/report:
+    post:
+      summary: Get a report of media
+      tags:
+        - Media
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+      responses:
+        '200':
+          description: A report of media
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
   /web_story:
     get:
       summary: Get all web stories
@@ -1467,6 +2398,71 @@ paths:
       responses:
         '204':
           description: Web story deleted
+  /web_story/list:
+    post:
+      summary: Get a paginated list of web stories
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of web stories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WebStory'
+  /web_story/report:
+    post:
+      summary: Get a report of web stories
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of web stories
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
   /article:
     get:
       summary: Get all articles
@@ -1544,6 +2540,71 @@ paths:
       responses:
         '204':
           description: Article deleted
+  /article/list:
+    post:
+      summary: Get a paginated list of articles
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A paginated list of articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Article'
+  /article/report:
+    post:
+      summary: Get a report of articles
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of articles
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
   /news:
     get:
       summary: Get all news
@@ -1621,6 +2682,71 @@ paths:
       responses:
         '204':
           description: News deleted
+  /news/list:
+    post:
+      summary: Get a paginated list of news
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of news
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/News'
+  /news/report:
+    post:
+      summary: Get a report of news
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of news
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
   /competitions:
     get:
       summary: Get all competitions
@@ -1706,6 +2832,71 @@ paths:
       responses:
         '204':
           description: Competition deleted
+  /competitions/list:
+    post:
+      summary: Get a paginated list of competitions
+      tags:
+        - Competition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                page:
+                  type: integer
+                pagecount:
+                  type: integer
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A list of competitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Competition'
+  /competitions/report:
+    post:
+      summary: Get a report of competitions
+      tags:
+        - Competition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isAll:
+                  type: boolean
+                searchText:
+                  type: string
+                startDate:
+                  type: string
+                  format: date
+                endDate:
+                  type: string
+                  format: date
+      responses:
+        '200':
+          description: A report of competitions
+          content:
+            application/xlsx:
+              schema:
+                type: string
+                format: binary
 
 components:
   schemas:
