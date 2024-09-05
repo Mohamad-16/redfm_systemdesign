@@ -1,0 +1,106 @@
+Table country {
+  id int [pk, increment]
+  country_code varchar(5) [pk]
+  country_name varchar(100) [not null]
+  mobile_number_prefix varchar(5)
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table region {
+  id int [pk, increment]
+  region_name varchar(250) [not null]
+  country_id int [ref: > country.id]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table state {
+  id int [pk, increment]
+  state_name varchar(250) [not null]
+  region_id int [ref: > region.id]
+  country_id int [ref: > country.id]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table city {
+  id int [pk, increment]
+  city_name varchar(250) [not null]
+  state_id int [ref: > state.id]
+  region_id int [ref: > region.id]
+  country_id int [ref: > country.id]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table language {
+  id int [pk, increment]
+  language_name varchar(250) [not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table platform {
+  id int [pk, increment]
+  platform_name varchar(500) [not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table banner {
+  id int [pk, increment]
+  banner_name varchar(255) [not null]
+  banner_image_url text [not null]
+  banner_video_url text
+  banner_call_to_action_url text
+  start_date datetime [not null]
+  end_date datetime [not null]
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}

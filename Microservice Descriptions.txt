@@ -1,0 +1,40 @@
+Station Microservice:
+Manages station-related operations, including retrieving, creating, updating, and deleting station information. It handles station details such as contact information, gallery images, and associated shows and artists. It includes endpoints for managing stations and their audits.
+
+Show Microservice:
+Handles show-related operations, including retrieving, creating, updating, and deleting show information. It manages show details such as descriptions, dates, times, and associated artists. It includes endpoints for managing shows and their audits.
+
+Customer Microservice:
+Manages customer-related operations, including retrieving, creating, updating, and deleting customer information. It handles customer details such as contact information, subscription status, and verification details. It includes endpoints for managing customers. 
+Handles subscription-related operations, including retrieving, creating, updating, and deleting subscription information. It manages subscription details such as types, user details, and reminder settings. It includes endpoints for managing subscriptions.
+Manages feedback form-related operations, including retrieving, creating, updating, and deleting feedback forms. It handles feedback details such as type, title, description, and associated content. It includes endpoints for managing feedback forms.
+Handles feedback response-related operations, including retrieving, creating, updating, and deleting feedback responses. It manages response details such as user information and feedback content. It includes endpoints for managing feedback responses.
+Manages request-related operations, including retrieving, creating, updating, and deleting requests. It handles request details such as type, user information, and status. It includes endpoints for managing requests.
+
+CMSUser Microservice:
+Manages CMS user-related operations, including retrieving, creating, updating, and deleting CMS user information. It handles user details such as contact information, roles, and login history. It includes endpoints for managing CMS users.
+Handles role-related operations, including retrieving, creating, updating, and deleting roles. It manages role details such as name, description, and access permissions. It includes endpoints for managing roles.
+
+Master Microservice:
+Manages master data-related operations, including retrieving, creating, updating, and deleting master data entities. It handles data such as countries, regions, states, cities, languages, and platforms. It includes endpoints for managing master data.
+
+ArtistProfile Microservice:
+Manages artist profile-related operations, including retrieving, creating, updating, and deleting artist profiles. It handles profile details such as contact information, social media links, and associated shows. It includes endpoints for managing artist profiles.
+
+Event Microservice:
+Handles event-related operations, including retrieving, creating, updating, and deleting events. It manages event details such as type, date, location, and associated participants. It includes endpoints for managing events.
+
+Poll Microservice:
+Manages poll-related operations, including retrieving, creating, updating, and deleting polls. It handles poll details such as options, responses, and quiz answers. It includes endpoints for managing polls and poll responses.
+
+Engagement Microservice:
+Handles engagement-related operations, including retrieving, creating, updating, and deleting engagements. It manages engagement details such as type, content, and user interactions. It includes endpoints for managing engagements, likes, comments, and shares.
+
+Media Microservice:
+Manages media-related operations, including retrieving, creating, updating, and deleting media content. It handles media details such as type, title, artist information, and tags. It includes endpoints for managing media.
+
+Content Microservice:
+Handles content-related operations, including retrieving, creating, updating, and deleting web stories, articles, and news. It manages content details such as body, media associations, and author information. It includes endpoints for managing web stories, articles, and news.
+
+Competition Microservice:
+Manages competition-related operations, including retrieving, creating, updating, and deleting competitions. It handles competition details such as name, rules, location, and participants. It includes endpoints for managing competitions, participants, results, and categories.

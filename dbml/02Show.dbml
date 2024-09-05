@@ -1,0 +1,49 @@
+Table show {
+  id int [pk, increment]
+  show_name varchar(1000) [not null]
+  show_desc text
+  show_date_and_time datetime
+  show_thumbnail_image_url text
+  gallery_image JSON // Array of { uid, url }
+  artist_details JSON // Array of { uid, artist_id, artist_name, artist_thumbnail_image_url }
+  show_type_details JSON // Array of { uid, show_type_id, show_type_name, show_type_desc }
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table show_audit {
+  id int [pk, increment]
+  show_id int [ref: > show.id]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime [default: `GETDATE()`]
+  column_name varchar(250)
+  old_value text
+  new_value text
+}
+
+Table show_type {
+  id int [pk, increment]
+  show_type_name varchar(1000) [not null]
+  show_type_desc text
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}

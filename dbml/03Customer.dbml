@@ -1,0 +1,136 @@
+Table customer {
+  id int [pk, increment]
+  customer_name varchar(500) [not null]
+  contact_number varchar(500) // Encryption
+  email varchar(500) [unique, not null] // Encryption
+  password_hash varchar(500) // Hashed password bycrypt (optional if SSO is used)
+  sso_provider varchar(100) // SSO provider name (e.g., Google, Facebook)
+  sso_user_id varchar(500) // User ID from the SSO provider
+  last_login_device text
+  last_login_at datetime
+  last_login_ip varchar(100)
+  password_reset_url text
+  password_reset_token varchar(1000) // Encryption
+  password_reset_expiration datetime // Configurable
+  profile_picture_url text
+  is_contact_number_verified bit [not null, default: 0]
+  contact_verification_otp varchar(20) // Encryption
+  contact_verified_at datetime
+  is_email_verified bit [not null, default: 0]
+  email_verification_url text
+  email_verified_at datetime
+  is_subscription_active bit [not null, default: 0]
+  subscription_expiry_date datetime
+  subscription_details JSON // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table customer_audit {
+  id int [pk, increment]
+  customer_id int
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime [default: `GETDATE()`]
+  column_name varchar(250)
+  old_value text
+  new_value text
+}
+
+Table refresh_token {
+  id int [pk, increment]
+  customer_id int
+  refresh_token nvarchar(1000) [not null] // Encryption
+  expires_at datetime [not null]
+  created_at datetime [default: `GETDATE()`]
+  revoked_on datetime
+  is_revoked bit [not null, default: 0]
+}
+
+// Using Firebase Cloud Messaging
+Table subscription {
+  id int [pk, increment]
+  subscription_type varchar(100) // For specifying "reminder", "newsletter"
+  user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
+  user_subscription_details JSON // { endpoint, p256dh, auth }
+  reminder_date_and_time datetime
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_at datetime [default: `GETDATE()`]
+  deleted_at datetime
+}
+
+Table feedback_form {
+  id int [pk, increment]
+  feedback_type varchar(1000) // For specifying "site", "event", "feedback"
+  feedback_title varchar(1000)
+  feedback_desc text
+  feedback_content text
+  feedback_content_url text // For Attaching it to any other URLs (ex. Event, Contest)
+  feedback_form_content_structure JSON // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
+  feedback_image_url text
+  feedback_video_url text
+  feedback_url text // For Sharing
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table feedback_response {
+  id int [pk, increment]
+  feedback_id int [ref: > feedback_form.id]
+  user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
+  feedback_form_response JSON // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
+  created_at datetime [default: `GETDATE()`]
+}
+
+Table request {
+  id int [pk, increment]
+  request_type varchar(100) // For specifying "Studio_Visit" or "Song_Request"
+  user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
+  created_at datetime [default: `GETDATE()`]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table favourite {
+  id int [pk, increment]
+  user_id int
+  user_name varchar(500)
+  content_type varchar(100) // For specifying "audio", "video", "playlist"
+  content_id JSON
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_at datetime [default: `GETDATE()`]
+  deleted_at datetime
+}
+
+Table watch_history {
+  guid varchar(50) [pk]
+  ip_address varchar(50)
+  geo_coordinates JSON // obj of { lat, long}
+  content_type varchar(100) // For specifying "audio", "video", "playlist"
+  content_id JSON
+  watch_time int // duration in seconds
+  created_at datetime [default: `GETDATE()`]
+}

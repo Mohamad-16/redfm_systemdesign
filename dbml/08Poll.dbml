@@ -1,0 +1,50 @@
+Table poll {
+  id int [pk, increment]
+  topic_type varchar(100) // Can be one of the following "Question_Vote", "Image_Vote", "URL_Vote", "Question_Quiz", "Image_Quiz"
+  topic_title varchar(1000)
+  topic_type JSON // Obj of { uid, poll_type_id, poll_type_name }
+  topic_desc text
+  topic_image_url text
+  topic_url text // For Attaching it to any other URLs (ex. Event, Contest)
+  topic_option_details JSON // Array of { uid, poll_option_id, poll_option_value, current_vote }
+  topic_start_date datetime [not null]
+  topic_end_date datetime [not null]
+  quiz_answer int // poll_option_id
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table poll_response {
+  id int [pk, increment]
+  topic_id int [ref: > poll.id]
+  topic_option_id int
+  user_id int
+  user_name varchar(500)
+  response_date datetime [not null, default: `GETDATE()`]
+}
+
+Table topic_type {
+  id int [pk, increment]
+  topic_type_id int [ref: > poll.id]
+  topic_type_desc varchar(1000)
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}

@@ -1,0 +1,75 @@
+Table web_story {
+  id int [pk, increment]
+  title varchar(1000) [not null]
+  content_body text // For the main content
+  media_url text // Optional, link to associated media (e.g., image, video)
+  author_name varchar(250) // Author's name
+  published_at datetime // When the content was published
+  web_story_tags JSON // Store tags in JSON format
+  is_featured bit [not null, default: 0]
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table article {
+  id int [pk, increment]
+  title varchar(1000) [not null]
+  content_body text // For the main content
+  media_url text // Optional, link to associated media (e.g., image, video)
+  author_name varchar(250) // Author's name
+  published_at datetime // When the content was published
+  article_tags JSON // Store tags in JSON format
+  is_featured bit [not null, default: 0]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table news {
+  id int [pk, increment]
+  title varchar(1000) [not null]
+  content_body text // For the main content
+  media_url text // Optional, link to associated media (e.g., image, video)
+  author_name varchar(250) // Author's name
+  published_at datetime // When the content was published
+  news_tags JSON // Store tags in JSON format
+  is_featured bit [not null, default: 0]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table tag {
+  id int [pk, increment]
+  content_type varchar(100) // "audio" or "video"
+  content_id int
+  tag_type varchar(100) // "genre" or "additional"
+  tag_name varchar(100)
+  tag_count int
+  tag_like_count int
+}

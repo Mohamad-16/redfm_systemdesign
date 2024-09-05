@@ -1,0 +1,211 @@
+openapi: 3.0.0
+info:
+  title: Show API
+  version: 1.0.0
+paths:
+  /shows:
+    get:
+      summary: Get all shows
+      responses:
+        '200':
+          description: A list of shows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Show'
+    post:
+      summary: Create a new show
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Show'
+      responses:
+        '201':
+          description: Show created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+  /shows/{id}:
+    get:
+      summary: Get a show by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: A single show
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+    put:
+      summary: Update a show by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Show'
+      responses:
+        '200':
+          description: Show updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+    delete:
+      summary: Delete a show by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '204':
+          description: Show deleted
+
+components:
+  schemas:
+    Show:
+      type: object
+      properties:
+        id:
+          type: integer
+        show_name:
+          type: string
+        show_desc:
+          type: string
+        show_date_and_time:
+          type: string
+          format: date-time
+        show_thumbnail_image_url:
+          type: string
+        gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        artist_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artist_id:
+                type: integer
+              artist_name:
+                type: string
+              artist_thumbnail_image_url:
+                type: string
+        show_type_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              show_type_id:
+                type: integer
+              show_type_name:
+                type: string
+              show_type_desc:
+                type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    ShowAudit:
+      type: object
+      properties:
+        id:
+          type: integer
+        show_id:
+          type: integer
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        column_name:
+          type: string
+        old_value:
+          type: string
+        new_value:
+          type: string
+    ShowType:
+      type: object
+      properties:
+        id:
+          type: integer
+        show_type_name:
+          type: string
+        show_type_desc:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time

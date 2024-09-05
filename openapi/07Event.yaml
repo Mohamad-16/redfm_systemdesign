@@ -1,0 +1,363 @@
+openapi: 3.0.0
+info:
+  title: Event Management API
+  version: 1.0.0
+paths:
+  /events:
+    get:
+      summary: Get all events
+      responses:
+        '200':
+          description: A list of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+    post:
+      summary: Create a new event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+      responses:
+        '201':
+          description: Event created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+  /events/{id}:
+    get:
+      summary: Get an event by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: An event
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+    put:
+      summary: Update an event by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+      responses:
+        '200':
+          description: Event updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+    delete:
+      summary: Delete an event by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Event deleted
+components:
+  schemas:
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        event_name:
+          type: string
+        event_type_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            event_type_id:
+              type: integer
+            event_type_name:
+              type: string
+            event_rating:
+              type: string
+        language_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              language_id:
+                type: integer
+              language_name:
+                type: string
+        event_contact_number:
+          type: string
+        event_contact_email:
+          type: string
+        event_url:
+          type: string
+        max_participants:
+          type: integer
+        event_language:
+          type: string
+        event_desc:
+          type: string
+        registration_deadline:
+          type: string
+          format: date-time
+        event_date_and_time:
+          type: string
+          format: date-time
+        city_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            city_id:
+              type: integer
+            city_name:
+              type: string
+        region_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            region_id:
+              type: integer
+            region_name:
+              type: string
+        country_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            country_id:
+              type: integer
+            country_name:
+              type: string
+        location_other:
+          type: string
+        event_address:
+          type: string
+        event_address_landmark:
+          type: string
+        event_venue_gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        geo_coordinates:
+          type: object
+          properties:
+            lat:
+              type: number
+            long:
+              type: number
+        booking_price:
+          type: number
+          format: float
+        booking_url:
+          type: string
+        banner_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              banner_id:
+                type: integer
+              banner_name:
+                type: string
+              banner_image_url:
+                type: string
+        stars_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              user_type_details:
+                type: string
+              user_name:
+                type: string
+              user_thumbnail_image_url:
+                type: string
+              user_image_url:
+                type: string
+              bio:
+                type: string
+              gallery_image:
+                type: string
+        promoter_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              promoter_type:
+                type: string
+              promoter_name:
+                type: string
+              promoter_logo_thumbnail_image_url:
+                type: string
+              promoter_logo_image_url:
+                type: string
+              bio:
+                type: string
+              gallery_image:
+                type: string
+        faq_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              faq_question:
+                type: string
+              faq_answer:
+                type: string
+        health_and_safety_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              health_and_safety_question:
+                type: string
+              health_and_safety_answer:
+                type: string
+        event_flashback_gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        is_live:
+          type: boolean
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    EventType:
+      type: object
+      properties:
+        id:
+          type: integer
+        event_type_name:
+          type: string
+        description:
+          type: string
+        event_rating:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Promoter:
+      type: object
+      properties:
+        id:
+          type: integer
+        promoter_type:
+          type: string
+        promoter_name:
+          type: string
+        promoter_logo_thumbnail_image_url:
+          type: string
+        promoter_logo_url:
+          type: string
+        bio:
+          type: string
+        gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+    FAQ:
+      type: object
+      properties:
+        id:
+          type: integer
+        faq_question:
+          type: string
+        faq_answer:
+          type: string
+    HealthAndSafety:
+      type: object
+      properties:
+        id:
+          type: integer
+        health_and_safety_question:
+          type: string
+        health_and_safety_answer:
+          type: string

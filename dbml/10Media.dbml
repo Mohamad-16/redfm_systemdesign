@@ -1,0 +1,59 @@
+Table media {
+  id int [pk, increment]
+  media_type varchar(100) // For Specifying "Audio", "Video"
+  media_title varchar(1000) [not null]
+  playlist_details JSON // Obj of { uid, playlist_id, playlist_name, playlist_thumbnail_image_url }
+  media_artist_details JSON [not null] // Array of { uid, artist_id, author_name, artist_thumbnail_image_url, artist_image_url, bio, gallery_image }
+  published_at datetime // When the content was published
+  media_url text [not null]
+  thumbnail_url text // Optional, if you want to store a thumbnail image for the media
+  duration int // Duration in seconds
+  description text
+  genre_tags JSON // Array of { uid, tag_id, tag_name }
+  additional_tags JSON // Array of { uid, tag_id, tag_name }
+  is_featured bit [not null, default: 0]
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  primary_region_id int
+  primary_region_name varchar(250)
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table artist {
+  id int [pk, increment]
+  artist_name varchar(1000) [not null]
+  artist_thumbnail_image_url text
+  artist_image_url text
+  bio text
+  social_media_link JSON // Array of { uid, platform_id, platform_name, url }
+  gallery_image JSON // Array of { uid, url }
+  is_active bit [not null, default: 0]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table tag {
+  id int [pk, increment]
+  content_type varchar(100) // "audio" or "video"
+  content_id int
+  tag_type varchar(100) // "genre" or "additional"
+  tag_name varchar(100)
+  tag_count int
+  tag_like_count int
+}

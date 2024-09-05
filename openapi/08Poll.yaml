@@ -1,0 +1,183 @@
+openapi: 3.0.0
+info:
+  title: Poll API
+  version: 1.0.0
+paths:
+  /polls:
+    get:
+      summary: Get all polls
+      responses:
+        '200':
+          description: A list of polls
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Poll'
+    post:
+      summary: Create a new poll
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Poll'
+      responses:
+        '201':
+          description: Poll created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Poll'
+  /polls/{id}:
+    get:
+      summary: Get a poll by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A poll object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Poll'
+    put:
+      summary: Update a poll by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Poll'
+      responses:
+        '200':
+          description: Poll updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Poll'
+    delete:
+      summary: Delete a poll by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Poll deleted
+
+components:
+  schemas:
+    Poll:
+      type: object
+      properties:
+        id:
+          type: integer
+        topic_type:
+          type: string
+        topic_title:
+          type: string
+        topic_desc:
+          type: string
+        topic_image_url:
+          type: string
+        topic_url:
+          type: string
+        topic_option_details:
+          type: string
+        topic_start_date:
+          type: string
+          format: date-time
+        topic_end_date:
+          type: string
+          format: date-time
+        quiz_answer:
+          type: integer
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    PollResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        topic_id:
+          type: integer
+        topic_option_id:
+          type: integer
+        user_id:
+          type: integer
+        user_name:
+          type: string
+        response_date:
+          type: string
+          format: date-time
+    TopicType:
+      type: object
+      properties:
+        id:
+          type: integer
+        topic_type_id:
+          type: integer
+        topic_type_desc:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time

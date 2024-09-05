@@ -1,0 +1,3358 @@
+openapi: 3.0.0
+info:
+  title: API Schema
+  version: 1.0.0
+
+paths:
+  /stations:
+    get:
+      summary: Get all stations
+      tags:
+        - Station
+      responses:
+        '200':
+          description: A list of stations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Station'
+    post:
+      summary: Create a new station
+      tags:
+        - Station
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Station'
+      responses:
+        '201':
+          description: Station created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Station'
+
+  /stations/{id}:
+    get:
+      summary: Get a station by ID
+      tags:
+        - Station
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single station
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Station'
+    put:
+      summary: Update a station by ID
+      tags:
+        - Station
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Station'
+      responses:
+        '200':
+          description: Station updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Station'
+    delete:
+      summary: Delete a station by ID
+      tags:
+        - Station
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Station deleted
+
+  /shows:
+    get:
+      summary: Get all shows
+      tags:
+        - Show
+      responses:
+        '200':
+          description: A list of shows
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Show'
+    post:
+      summary: Create a new show
+      tags:
+        - Show
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Show'
+      responses:
+        '201':
+          description: Show created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+  /shows/{id}:
+    get:
+      summary: Get a show by ID
+      tags:
+        - Show
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: A single show
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+    put:
+      summary: Update a show by ID
+      tags:
+        - Show
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Show'
+      responses:
+        '200':
+          description: Show updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+    delete:
+      summary: Delete a show by ID
+      tags:
+        - Show
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '204':
+          description: Show deleted
+  /customers:
+    get:
+      summary: Get all customers
+      tags:
+        - Customer
+      responses:
+        '200':
+          description: A list of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Customer'
+    post:
+      summary: Create a new customer
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+      responses:
+        '201':
+          description: Customer created
+  /customers/{id}:
+    get:
+      summary: Get a customer by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single customer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+    put:
+      summary: Update a customer by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+      responses:
+        '200':
+          description: Customer updated
+    delete:
+      summary: Delete a customer by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Customer deleted
+  /subscriptions:
+    get:
+      summary: Get all subscriptions
+      tags:
+        - Customer
+      responses:
+        '200':
+          description: A list of subscriptions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subscription'
+    post:
+      summary: Create a new subscription
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subscription'
+      responses:
+        '201':
+          description: Subscription created
+  /subscriptions/{id}:
+    get:
+      summary: Get a subscription by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single subscription
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+    put:
+      summary: Update a subscription by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subscription'
+      responses:
+        '200':
+          description: Subscription updated
+    delete:
+      summary: Delete a subscription by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Subscription deleted
+  /feedback_forms:
+    get:
+      summary: Get all feedback forms
+      tags:
+        - Customer
+      responses:
+        '200':
+          description: A list of feedback forms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeedbackForm'
+    post:
+      summary: Create a new feedback form
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackForm'
+      responses:
+        '201':
+          description: Feedback form created
+  /feedback_forms/{id}:
+    get:
+      summary: Get a feedback form by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single feedback form
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackForm'
+    put:
+      summary: Update a feedback form by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackForm'
+      responses:
+        '200':
+          description: Feedback form updated
+    delete:
+      summary: Delete a feedback form by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Feedback form deleted
+  /feedback_responses:
+    get:
+      summary: Get all feedback responses
+      tags:
+        - Customer
+      responses:
+        '200':
+          description: A list of feedback responses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FeedbackResponse'
+    post:
+      summary: Create a new feedback response
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackResponse'
+      responses:
+        '201':
+          description: Feedback response created
+  /feedback_responses/{id}:
+    get:
+      summary: Get a feedback response by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single feedback response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FeedbackResponse'
+    put:
+      summary: Update a feedback response by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedbackResponse'
+      responses:
+        '200':
+          description: Feedback response updated
+    delete:
+      summary: Delete a feedback response by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Feedback response deleted
+  /requests:
+    get:
+      summary: Get all requests
+      tags:
+        - Customer
+      responses:
+        '200':
+          description: A list of requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Request'
+    post:
+      summary: Create a new request
+      tags:
+        - Customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Request'
+      responses:
+        '201':
+          description: Request created
+  /requests/{id}:
+    get:
+      summary: Get a request by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+    put:
+      summary: Update a request by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Request'
+      responses:
+        '200':
+          description: Request updated
+    delete:
+      summary: Delete a request by ID
+      tags:
+        - Customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Request deleted
+  /cms_user:
+    get:
+      summary: Get all CMS users
+      tags:
+        - CMSUser
+      responses:
+        '200':
+          description: A list of CMS users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CMSUser'
+    post:
+      summary: Create a new CMS user
+      tags:
+        - CMSUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CMSUser'
+      responses:
+        '201':
+          description: CMS user created
+  /cms_user/{id}:
+    get:
+      summary: Get a CMS user by ID
+      tags:
+        - CMSUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A CMS user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CMSUser'
+    put:
+      summary: Update a CMS user by ID
+      tags:
+        - CMSUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CMSUser'
+      responses:
+        '200':
+          description: CMS user updated
+    delete:
+      summary: Delete a CMS user by ID
+      tags:
+        - CMSUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: CMS user deleted
+  /role:
+    get:
+      summary: Get all roles
+      tags:
+        - CMSUser
+      responses:
+        '200':
+          description: A list of roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+    post:
+      summary: Create a new role
+      tags:
+        - CMSUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+      responses:
+        '201':
+          description: Role created
+  /role/{id}:
+    get:
+      summary: Get a role by ID
+      tags:
+        - CMSUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A role
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+    put:
+      summary: Update a role by ID
+      tags:
+        - CMSUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+      responses:
+        '200':
+          description: Role updated
+    delete:
+      summary: Delete a role by ID
+      tags:
+        - CMSUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Role deleted
+  /banners:
+    get:
+      summary: Get all banners
+      tags:
+        - Master
+      responses:
+        '200':
+          description: A list of banners
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Banner'
+    post:
+      summary: Create a new banner
+      tags:
+        - Master
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Banner'
+      responses:
+        '201':
+          description: Banner created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Banner'
+  /banners/{id}:
+    get:
+      summary: Get a banner by ID
+      tags:
+        - Master
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single banner
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Banner'
+        '404':
+          description: Banner not found
+    put:
+      summary: Update a banner by ID
+      tags:
+        - Master
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Banner'
+      responses:
+        '200':
+          description: Banner updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Banner'
+        '404':
+          description: Banner not found
+    delete:
+      summary: Delete a banner by ID
+      tags:
+        - Master
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Banner deleted
+        '404':
+          description: Banner not found
+  /artist_profiles:
+    get:
+      summary: Get all artist profiles
+      tags:
+        - ArtistProfile
+      responses:
+        '200':
+          description: A list of artist profiles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArtistProfile'
+    post:
+      summary: Create a new artist profile
+      tags:
+        - ArtistProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArtistProfile'
+      responses:
+        '201':
+          description: Artist profile created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtistProfile'
+  /artist_profiles/{id}:
+    get:
+      summary: Get an artist profile by ID
+      tags:
+        - ArtistProfile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: An artist profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtistProfile'
+        '404':
+          description: Artist profile not found
+    put:
+      summary: Update an artist profile by ID
+      tags:
+        - ArtistProfile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArtistProfile'
+      responses:
+        '200':
+          description: Artist profile updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtistProfile'
+        '404':
+          description: Artist profile not found
+    delete:
+      summary: Delete an artist profile by ID
+      tags:
+        - ArtistProfile
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Artist profile deleted
+        '404':
+          description: Artist profile not found
+  /events:
+    get:
+      summary: Get all events
+      tags:
+        - Event
+      responses:
+        '200':
+          description: A list of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Event'
+    post:
+      summary: Create a new event
+      tags:
+        - Event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+      responses:
+        '201':
+          description: Event created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+  /events/{id}:
+    get:
+      summary: Get an event by ID
+      tags:
+        - Event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: An event
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+    put:
+      summary: Update an event by ID
+      tags:
+        - Event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+      responses:
+        '200':
+          description: Event updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+    delete:
+      summary: Delete an event by ID
+      tags:
+        - Event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Event deleted
+  /polls:
+    get:
+      summary: Get all polls
+      tags:
+        - Poll
+      responses:
+        '200':
+          description: A list of polls
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Poll'
+    post:
+      summary: Create a new poll
+      tags:
+        - Poll
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Poll'
+      responses:
+        '201':
+          description: Poll created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Poll'
+  /polls/{id}:
+    get:
+      summary: Get a poll by ID
+      tags:
+        - Poll
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A poll object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Poll'
+    put:
+      summary: Update a poll by ID
+      tags:
+        - Poll
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Poll'
+      responses:
+        '200':
+          description: Poll updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Poll'
+    delete:
+      summary: Delete a poll by ID
+      tags:
+        - Poll
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Poll deleted
+  /engagements:
+    get:
+      summary: Get all engagements
+      tags:
+        - Engagement
+      responses:
+        '200':
+          description: A list of engagements
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Engagement'
+    post:
+      summary: Create a new engagement
+      tags:
+        - Engagement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Engagement'
+      responses:
+        '201':
+          description: Engagement created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Engagement'
+  /engagements/{id}:
+    get:
+      summary: Get an engagement by ID
+      tags:
+        - Engagement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Engagement details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Engagement'
+    put:
+      summary: Update an engagement by ID
+      tags:
+        - Engagement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Engagement'
+      responses:
+        '200':
+          description: Engagement updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Engagement'
+    delete:
+      summary: Delete an engagement by ID
+      tags:
+        - Engagement
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Engagement deleted
+  /media:
+    get:
+      summary: Get all media
+      tags:
+        - Media
+      responses:
+        '200':
+          description: A list of media
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Media'
+    post:
+      summary: Create a new media
+      tags:
+        - Media
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Media'
+      responses:
+        '201':
+          description: Media created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Media'
+  /media/{id}:
+    get:
+      summary: Get a media by ID
+      tags:
+        - Media
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A media object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Media'
+    put:
+      summary: Update a media by ID
+      tags:
+        - Media
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Media'
+      responses:
+        '200':
+          description: Media updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Media'
+    delete:
+      summary: Delete a media by ID
+      tags:
+        - Media
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Media deleted
+  /web_story:
+    get:
+      summary: Get all web stories
+      tags:
+        - Content
+      responses:
+        '200':
+          description: A list of web stories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WebStory'
+    post:
+      summary: Create a new web story
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebStory'
+      responses:
+        '201':
+          description: Web story created
+  /web_story/{id}:
+    get:
+      summary: Get a web story by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A web story
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebStory'
+    put:
+      summary: Update a web story by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebStory'
+      responses:
+        '200':
+          description: Web story updated
+    delete:
+      summary: Delete a web story by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Web story deleted
+  /article:
+    get:
+      summary: Get all articles
+      tags:
+        - Content
+      responses:
+        '200':
+          description: A list of articles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Article'
+    post:
+      summary: Create a new article
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Article'
+      responses:
+        '201':
+          description: Article created
+  /article/{id}:
+    get:
+      summary: Get an article by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: An article
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Article'
+    put:
+      summary: Update an article by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Article'
+      responses:
+        '200':
+          description: Article updated
+    delete:
+      summary: Delete an article by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Article deleted
+  /news:
+    get:
+      summary: Get all news
+      tags:
+        - Content
+      responses:
+        '200':
+          description: A list of news
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/News'
+    post:
+      summary: Create a new news
+      tags:
+        - Content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/News'
+      responses:
+        '201':
+          description: News created
+  /news/{id}:
+    get:
+      summary: Get news by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: News
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/News'
+    put:
+      summary: Update news by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/News'
+      responses:
+        '200':
+          description: News updated
+    delete:
+      summary: Delete news by ID
+      tags:
+        - Content
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: News deleted
+  /competitions:
+    get:
+      summary: Get all competitions
+      tags:
+        - Competition
+      responses:
+        '200':
+          description: A list of competitions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Competition'
+    post:
+      summary: Create a new competition
+      tags:
+        - Competition
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Competition'
+      responses:
+        '201':
+          description: Competition created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competition'
+  /competitions/{id}:
+    get:
+      summary: Get a competition by ID
+      tags:
+        - Competition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A single competition
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competition'
+    put:
+      summary: Update a competition by ID
+      tags:
+        - Competition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Competition'
+      responses:
+        '200':
+          description: Competition updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Competition'
+    delete:
+      summary: Delete a competition by ID
+      tags:
+        - Competition
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Competition deleted
+
+components:
+  schemas:
+    Station:
+      type: object
+      properties:
+        id:
+          type: integer
+        station_name:
+          type: string
+        station_desc:
+          type: string
+        station_mission:
+          type: string
+        station_vision:
+          type: string
+        station_thumbnail_image_url:
+          type: string
+        gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        station_contact_number_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              contact_type:
+                type: string
+              contact_number:
+                type: string
+        station_contact_email:
+          type: string
+        artist_profile_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artist_profile_id:
+                type: integer
+              artist_profile_name:
+                type: string
+              artist_profile_thumbnail_image_url:
+                type: string
+        show_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              show_id:
+                type: integer
+              show_name:
+                type: string
+              show_thumbnail_image_url:
+                type: string
+        country_details:
+          type: object
+        region_details:
+          type: object
+        state_details:
+          type: object
+        city_details:
+          type: object
+        station_address:
+          type: string
+        station_address_landmark:
+          type: string
+        station_pin:
+          type: string
+        geo_coordinates:
+          type: object
+          properties:
+            lat:
+              type: number
+            long:
+              type: number
+        social_media_link:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platform_id:
+                type: integer
+              platform_name:
+                type: string
+              url:
+                type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+
+    StationAudit:
+      type: object
+      properties:
+        id:
+          type: integer
+        station_id:
+          type: integer
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        column_name:
+          type: string
+        old_value:
+          type: string
+        new_value:
+          type: string
+
+    Show:
+      type: object
+      properties:
+        id:
+          type: integer
+        show_name:
+          type: string
+        show_desc:
+          type: string
+        show_date_and_time:
+          type: string
+          format: date-time
+        show_thumbnail_image_url:
+          type: string
+        gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        artist_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artist_id:
+                type: integer
+              artist_name:
+                type: string
+              artist_thumbnail_image_url:
+                type: string
+        show_type_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              show_type_id:
+                type: integer
+              show_type_name:
+                type: string
+              show_type_desc:
+                type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+
+    ShowAudit:
+      type: object
+      properties:
+        id:
+          type: integer
+        show_id:
+          type: integer
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        column_name:
+          type: string
+        old_value:
+          type: string
+        new_value:
+          type: string
+
+    ShowType:
+      type: object
+      properties:
+        id:
+          type: integer
+        show_type_name:
+          type: string
+        show_type_desc:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+        customer_name:
+          type: string
+        contact_number:
+          type: string
+        email:
+          type: string
+        password_hash:
+          type: string
+        sso_provider:
+          type: string
+        sso_user_id:
+          type: string
+        last_login_device:
+          type: string
+        last_login_at:
+          type: string
+          format: date-time
+        last_login_ip:
+          type: string
+        password_reset_url:
+          type: string
+        password_reset_token:
+          type: string
+        password_reset_expiration:
+          type: string
+          format: date-time
+        profile_picture_url:
+          type: string
+        is_contact_number_verified:
+          type: boolean
+        contact_verification_otp:
+          type: string
+        contact_verified_at:
+          type: string
+          format: date-time
+        is_email_verified:
+          type: boolean
+        email_verification_url:
+          type: string
+        email_verified_at:
+          type: string
+          format: date-time
+        is_subscription_active:
+          type: boolean
+        subscription_expiry_date:
+          type: string
+          format: date-time
+        subscription_details:
+          type: object
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: integer
+        subscription_type:
+          type: string
+        user_details:
+          type: object
+        user_subscription_details:
+          type: object
+        reminder_date_and_time:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        deleted_at:
+          type: string
+          format: date-time
+    FeedbackForm:
+      type: object
+      properties:
+        id:
+          type: integer
+        feedback_type:
+          type: string
+        feedback_title:
+          type: string
+        feedback_desc:
+          type: string
+        feedback_content:
+          type: string
+        feedback_content_url:
+          type: string
+        feedback_form_content_structure:
+          type: object
+        feedback_image_url:
+          type: string
+        feedback_video_url:
+          type: string
+        feedback_url:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    FeedbackResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        feedback_id:
+          type: integer
+        user_details:
+          type: object
+        feedback_form_response:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+    Request:
+      type: object
+      properties:
+        id:
+          type: integer
+        request_type:
+          type: string
+        user_details:
+          type: object
+        created_at:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    CMSUser:
+      type: object
+      properties:
+        id:
+          type: integer
+        cms_user_name:
+          type: string
+        contact_number:
+          type: string
+        email:
+          type: string
+        password_hash:
+          type: string
+        role_details:
+          type: object
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        last_login_device:
+          type: string
+        last_login_at:
+          type: string
+          format: date-time
+        last_login_ip:
+          type: string
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+        role_name:
+          type: string
+        description:
+          type: string
+        access:
+          type: object
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Country:
+      type: object
+      properties:
+        id:
+          type: integer
+        country_code:
+          type: string
+        country_name:
+          type: string
+        mobile_number_prefix:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Region:
+      type: object
+      properties:
+        id:
+          type: integer
+        region_name:
+          type: string
+        country_id:
+          type: integer
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    State:
+      type: object
+      properties:
+        id:
+          type: integer
+        state_name:
+          type: string
+        region_id:
+          type: integer
+        country_id:
+          type: integer
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    City:
+      type: object
+      properties:
+        id:
+          type: integer
+        city_name:
+          type: string
+        state_id:
+          type: integer
+        region_id:
+          type: integer
+        country_id:
+          type: integer
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Language:
+      type: object
+      properties:
+        id:
+          type: integer
+        language_name:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Platform:
+      type: object
+      properties:
+        id:
+          type: integer
+        platform_name:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Banner:
+      type: object
+      properties:
+        id:
+          type: integer
+        banner_name:
+          type: string
+        banner_image_url:
+          type: string
+        banner_video_url:
+          type: string
+        banner_call_to_action_url:
+          type: string
+        start_date:
+          type: string
+          format: date-time
+        end_date:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    ArtistProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        artist_profile_image_url:
+          type: string
+        artist_profile_thumbnail_image_url:
+          type: string
+        user_type_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            user_type_id:
+              type: integer
+            user_type_name:
+              type: string
+        name:
+          type: string
+        city_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            city_id:
+              type: integer
+            city_name:
+              type: string
+        region_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            region_id:
+              type: integer
+            region_name:
+              type: string
+        country_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            country_id:
+              type: integer
+            country_name:
+              type: string
+        show_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              show_id:
+                type: integer
+              show_name:
+                type: string
+        contact_number:
+          type: string
+        email_address:
+          type: string
+        bio:
+          type: string
+        social_media_link:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platform_id:
+                type: integer
+              platform_name:
+                type: string
+              url:
+                type: string
+        gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        is_draft:
+          type: boolean
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+      required:
+        - name
+        - is_draft
+        - is_active
+        - is_deleted
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        event_name:
+          type: string
+        event_type_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            event_type_id:
+              type: integer
+            event_type_name:
+              type: string
+            event_rating:
+              type: string
+        language_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              language_id:
+                type: integer
+              language_name:
+                type: string
+        event_contact_number:
+          type: string
+        event_contact_email:
+          type: string
+        event_url:
+          type: string
+        max_participants:
+          type: integer
+        event_language:
+          type: string
+        event_desc:
+          type: string
+        registration_deadline:
+          type: string
+          format: date-time
+        event_date_and_time:
+          type: string
+          format: date-time
+        city_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            city_id:
+              type: integer
+            city_name:
+              type: string
+        region_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            region_id:
+              type: integer
+            region_name:
+              type: string
+        country_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            country_id:
+              type: integer
+            country_name:
+              type: string
+        location_other:
+          type: string
+        event_address:
+          type: string
+        event_address_landmark:
+          type: string
+        event_venue_gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        geo_coordinates:
+          type: object
+          properties:
+            lat:
+              type: number
+            long:
+              type: number
+        booking_price:
+          type: number
+          format: float
+        booking_url:
+          type: string
+        banner_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              banner_id:
+                type: integer
+              banner_name:
+                type: string
+              banner_image_url:
+                type: string
+        stars_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              user_type_details:
+                type: string
+              user_name:
+                type: string
+              user_thumbnail_image_url:
+                type: string
+              user_image_url:
+                type: string
+              bio:
+                type: string
+              gallery_image:
+                type: string
+        promoter_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              promoter_type:
+                type: string
+              promoter_name:
+                type: string
+              promoter_logo_thumbnail_image_url:
+                type: string
+              promoter_logo_image_url:
+                type: string
+              bio:
+                type: string
+              gallery_image:
+                type: string
+        faq_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              faq_question:
+                type: string
+              faq_answer:
+                type: string
+        health_and_safety_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              health_and_safety_question:
+                type: string
+              health_and_safety_answer:
+                type: string
+        event_flashback_gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        is_live:
+          type: boolean
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    EventType:
+      type: object
+      properties:
+        id:
+          type: integer
+        event_type_name:
+          type: string
+        description:
+          type: string
+        event_rating:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Promoter:
+      type: object
+      properties:
+        id:
+          type: integer
+        promoter_type:
+          type: string
+        promoter_name:
+          type: string
+        promoter_logo_thumbnail_image_url:
+          type: string
+        promoter_logo_url:
+          type: string
+        bio:
+          type: string
+        gallery_image:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+    FAQ:
+      type: object
+      properties:
+        id:
+          type: integer
+        faq_question:
+          type: string
+        faq_answer:
+          type: string
+    HealthAndSafety:
+      type: object
+      properties:
+        id:
+          type: integer
+        health_and_safety_question:
+          type: string
+        health_and_safety_answer:
+          type: string
+    Poll:
+      type: object
+      properties:
+        id:
+          type: integer
+        topic_type:
+          type: string
+        topic_title:
+          type: string
+        topic_desc:
+          type: string
+        topic_image_url:
+          type: string
+        topic_url:
+          type: string
+        topic_option_details:
+          type: string
+        topic_start_date:
+          type: string
+          format: date-time
+        topic_end_date:
+          type: string
+          format: date-time
+        quiz_answer:
+          type: integer
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    PollResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        topic_id:
+          type: integer
+        topic_option_id:
+          type: integer
+        user_id:
+          type: integer
+        user_name:
+          type: string
+        response_date:
+          type: string
+          format: date-time
+    TopicType:
+      type: object
+      properties:
+        id:
+          type: integer
+        topic_type_id:
+          type: integer
+        topic_type_desc:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Engagement:
+      type: object
+      properties:
+        id:
+          type: integer
+        engagement_type:
+          type: string
+        engagement_title:
+          type: string
+        engagement_desc:
+          type: string
+        engagement_content:
+          type: string
+        engagement_image_url:
+          type: string
+        engagement_video_url:
+          type: string
+        engagement_url:
+          type: string
+        engagement_current_like_count:
+          type: integer
+        engagement_current_comment_count:
+          type: integer
+        engagement_current_share_count:
+          type: integer
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    EngagementLike:
+      type: object
+      properties:
+        id:
+          type: integer
+        engagement_id:
+          type: integer
+        user_id:
+          type: integer
+        user_name:
+          type: string
+        like_date:
+          type: string
+          format: date-time
+    EngagementComment:
+      type: object
+      properties:
+        id:
+          type: integer
+        engagement_id:
+          type: integer
+        user_id:
+          type: integer
+        user_name:
+          type: string
+        parent_comment_id:
+          type: integer
+        comment_text:
+          type: string
+        comment_date:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    EngagementShare:
+      type: object
+      properties:
+        id:
+          type: integer
+        engagement_id:
+          type: integer
+        user_id:
+          type: integer
+        user_name:
+          type: string
+        share_date:
+          type: string
+          format: date-time
+        shared_to:
+          type: string
+    Media:
+      type: object
+      properties:
+        id:
+          type: integer
+        media_type:
+          type: string
+        media_title:
+          type: string
+        playlist_details:
+          type: object
+        media_artist_details:
+          type: array
+          items:
+            type: object
+        published_at:
+          type: string
+          format: date-time
+        media_url:
+          type: string
+        thumbnail_url:
+          type: string
+        duration:
+          type: integer
+        description:
+          type: string
+        genre_tags:
+          type: array
+          items:
+            type: object
+        additional_tags:
+          type: array
+          items:
+            type: object
+        is_featured:
+          type: boolean
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        primary_region_id:
+          type: integer
+        primary_region_name:
+          type: string
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Artist:
+      type: object
+      properties:
+        id:
+          type: integer
+        artist_name:
+          type: string
+        artist_thumbnail_image_url:
+          type: string
+        artist_image_url:
+          type: string
+        bio:
+          type: string
+        social_media_link:
+          type: array
+          items:
+            type: object
+        gallery_image:
+          type: array
+          items:
+            type: object
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Tag:
+      type: object
+      properties:
+        id:
+          type: integer
+        content_type:
+          type: string
+        content_id:
+          type: integer
+        tag_type:
+          type: string
+        tag_name:
+          type: string
+        tag_count:
+          type: integer
+        tag_like_count:
+          type: integer
+    WebStory:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content_body:
+          type: string
+        media_url:
+          type: string
+        author_name:
+          type: string
+        published_at:
+          type: string
+          format: date-time
+        web_story_tags:
+          type: object
+        is_featured:
+          type: boolean
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Article:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content_body:
+          type: string
+        media_url:
+          type: string
+        author_name:
+          type: string
+        published_at:
+          type: string
+          format: date-time
+        article_tags:
+          type: object
+        is_featured:
+          type: boolean
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    News:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content_body:
+          type: string
+        media_url:
+          type: string
+        author_name:
+          type: string
+        published_at:
+          type: string
+          format: date-time
+        news_tags:
+          type: object
+        is_featured:
+          type: boolean
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Competition:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        competition_name:
+          type: string
+        description:
+          type: string
+        competition_rules:
+          type: string
+        competition_location:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              uid:
+                type: string
+              location_name:
+                type: string
+        start_date:
+          type: string
+          format: date-time
+        end_date:
+          type: string
+          format: date-time
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Participant:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        competition_id:
+          type: integer
+        participant_details:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              uid:
+                type: string
+              participant_name:
+                type: string
+              participant_email:
+                type: string
+              participant_contact_number:
+                type: string
+        state_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            state_id:
+              type: integer
+            state_name:
+              type: string
+        city_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            city_id:
+              type: integer
+            city_name:
+              type: string
+        competition_category_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            competition_category_id:
+              type: integer
+            competition_category_name:
+              type: string
+        submission_url:
+          type: string
+        submission_comment:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+    CompetitionResult:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        competition_id:
+          type: integer
+        participant_details:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              uid:
+                type: string
+              participant_name:
+                type: string
+              participant_email:
+                type: string
+              participant_contact_number:
+                type: string
+        position:
+          type: integer
+        result_date:
+          type: string
+          format: date-time
+    CompetitionLocation:
+      type: object
+      properties:
+        location_name:
+          type: string
+    CompetitionCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        competition_category_name:
+          type: string
+        description:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time

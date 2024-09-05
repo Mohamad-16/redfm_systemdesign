@@ -1,0 +1,224 @@
+openapi: 3.0.0
+info:
+  title: CMS User Authentication API
+  version: 1.0.0
+paths:
+  /cms_user:
+    get:
+      summary: Get all CMS users
+      responses:
+        '200':
+          description: A list of CMS users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CMSUser'
+    post:
+      summary: Create a new CMS user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CMSUser'
+      responses:
+        '201':
+          description: CMS user created
+  /cms_user/{id}:
+    get:
+      summary: Get a CMS user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A CMS user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CMSUser'
+    put:
+      summary: Update a CMS user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CMSUser'
+      responses:
+        '200':
+          description: CMS user updated
+    delete:
+      summary: Delete a CMS user by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: CMS user deleted
+  /role:
+    get:
+      summary: Get all roles
+      responses:
+        '200':
+          description: A list of roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+    post:
+      summary: Create a new role
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+      responses:
+        '201':
+          description: Role created
+  /role/{id}:
+    get:
+      summary: Get a role by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A role
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+    put:
+      summary: Update a role by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Role'
+      responses:
+        '200':
+          description: Role updated
+    delete:
+      summary: Delete a role by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Role deleted
+components:
+  schemas:
+    CMSUser:
+      type: object
+      properties:
+        id:
+          type: integer
+        cms_user_name:
+          type: string
+        contact_number:
+          type: string
+        email:
+          type: string
+        password_hash:
+          type: string
+        role_details:
+          type: object
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        last_login_device:
+          type: string
+        last_login_at:
+          type: string
+          format: date-time
+        last_login_ip:
+          type: string
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+        role_name:
+          type: string
+        description:
+          type: string
+        access:
+          type: object
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
