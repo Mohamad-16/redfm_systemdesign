@@ -1,15 +1,14 @@
 Table poll {
   id int [pk, increment]
-  topic_type varchar(100) // Can be one of the following "Question_Vote", "Image_Vote", "URL_Vote", "Question_Quiz", "Image_Quiz"
   topic_title varchar(1000)
-  topic_type JSON // Obj of { uid, poll_type_id, poll_type_name }
+  topic_type_details JSON // Obj of { uid, topic_type_id, topic_type_name }
   topic_desc text
   topic_image_url text
   topic_url text // For Attaching it to any other URLs (ex. Event, Contest)
-  topic_option_details JSON // Array of { uid, poll_option_id, poll_option_value, current_vote }
+  topic_option_details JSON // Array of { uid, topic_option_id, topic_option_value, current_vote }
   topic_start_date datetime [not null]
   topic_end_date datetime [not null]
-  quiz_answer int // poll_option_id
+  quiz_answer int // topic_option_id
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by int
@@ -34,8 +33,8 @@ Table poll_response {
 
 Table topic_type {
   id int [pk, increment]
-  topic_type_id int [ref: > poll.id]
-  topic_type_desc varchar(1000)
+  topic_type_name varchar(1000)
+  topic_type_desc text
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by int

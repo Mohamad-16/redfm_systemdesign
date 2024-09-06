@@ -2,11 +2,12 @@ Table artist_profile {
   id int [pk, increment]
   artist_profile_image_url text
   artist_profile_thumbnail_image_url text
-  user_type_details JSON // Obj of { uid, user_type_id, user_type_name }
+  artist_type_details JSON // Obj of { uid, artist_type_id, artist_type_name }
   name varchar(500) [not null]
-  city_details JSON // Obj of { uid, city_id, city_name }
-  region_details JSON // Obj of { uid, region_id, region_name }
   country_details JSON // Obj of { uid, country_id, country_name}
+  region_details JSON // Obj of { uid, region_id, region_name }
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
   show_details JSON // Array of { uid, show_id, show_name }
   contact_number varchar(20) // Encryption
   email_address varchar(500) // Encryption
@@ -36,4 +37,21 @@ Table artist_profile_audit {
   column_name varchar(250)
   old_value text
   new_value text
+}
+
+Table artist_type {
+  id int [pk, increment]
+  artist_type_name varchar(500) [not null]
+  artist_type_desc text
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
 }

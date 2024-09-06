@@ -4,7 +4,7 @@ Table cms_user {
   contact_number varchar(500) // Encryption
   email varchar(500) [unique, not null] // Encryption
   password_hash varchar(500) // Hashed password bycrypt
-  role_details JSON // Obj of { uid, role_id, role_name, access}
+  role_details JSON // Obj of { uid, role_id, role_name}
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
   last_login_device text

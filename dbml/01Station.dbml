@@ -8,8 +8,8 @@ Table station {
   gallery_image JSON // Array of { uid, url }
   station_contact_number_details JSON // Array of { uid, contact_type, contact_number } contact_type: "Phone" or "Landline"
   station_contact_email varchar(500)
-  artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name, artist_profile_thumbnail_image_url }
-  show_details JSON // Array of { uid, show_id, show_name, show_thumbnail_image_url }
+  artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
+  show_details JSON // Array of { uid, show_id, show_name }
   country_details JSON
   region_details JSON
   state_details JSON

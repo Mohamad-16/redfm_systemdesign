@@ -22,7 +22,7 @@ Table event {
   booking_price decimal
   booking_url text
   banner_details JSON // Array of { uid, banner_id, banner_name, banner_image_url }
-  stars_details JSON // Array of { uid, user_type_details, user_name, user_thumbnail_image_url, user_image_url, bio, gallery_image }
+  artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   promoter_details JSON // Array of { uid, promoter_type // "Sponsor" or "Partner", promoter_name, promoter_logo_thumbnail_image_url, promoter_logo_image_url, bio, gallery_image }
   faq_details JSON // Array of { uid, faq_question, faq_answer }
   health_and_safety_details JSON // Array of { uid, health_and_safety_question, health_and_safety_answer }

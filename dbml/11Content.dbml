@@ -64,12 +64,16 @@ Table news {
   deleted_at datetime
 }
 
-Table tag {
+Table content_tag {
   id int [pk, increment]
-  content_type varchar(100) // "audio" or "video"
-  content_id int
-  tag_type varchar(100) // "genre" or "additional"
-  tag_name varchar(100)
-  tag_count int
-  tag_like_count int
+  tag_name varchar(1000)
+  tag_description text
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
 }

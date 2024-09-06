@@ -2,8 +2,11 @@ Table competition {
   id int [pk, increment]
   competition_name varchar(1000) [not null]
   description text
-  competition_rules text
-  competition_location JSON // Array of { uid, location_name }
+  competition_rules content_text
+  competition_image_url text
+  competition_video_url text
+  competition_url text // For Sharing
+  competition_location_details JSON // Array of { uid, location_id, location_name, location_type }
   start_date datetime [not null]
   end_date datetime [not null]
   is_active bit [not null, default: 0]
@@ -39,10 +42,21 @@ Table competition_result {
   participant_details JSON // Array of { uid, participant_name, participant_email, participant_contact_number }
   position int
   result_date datetime [default: `GETDATE()`]
+  created_at datetime [default: `GETDATE()`]
 }
 
 Table competition_location {
+  id int [pk, increment]
   location_name varchar(1000)
+  location_type varchar(100) // Can be one of the following "Country", "Region", "State", "City"
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
 }
 
 Table competition_category {

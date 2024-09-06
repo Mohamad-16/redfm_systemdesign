@@ -2948,8 +2948,6 @@ components:
                 type: integer
               artist_profile_name:
                 type: string
-              artist_profile_thumbnail_image_url:
-                type: string
         show_details:
           type: array
           items:
@@ -2960,8 +2958,6 @@ components:
               show_id:
                 type: integer
               show_name:
-                type: string
-              show_thumbnail_image_url:
                 type: string
         country_details:
           type: object
@@ -3078,8 +3074,6 @@ components:
                 type: integer
               artist_name:
                 type: string
-              artist_thumbnail_image_url:
-                type: string
         show_type_details:
           type: array
           items:
@@ -3090,8 +3084,6 @@ components:
               show_type_id:
                 type: integer
               show_type_name:
-                type: string
-              show_type_desc:
                 type: string
         is_active:
           type: boolean
@@ -3664,25 +3656,25 @@ components:
           type: string
         artist_profile_thumbnail_image_url:
           type: string
-        user_type_details:
+        artist_type_details:
           type: object
           properties:
             uid:
               type: string
-            user_type_id:
+            artist_type_id:
               type: integer
-            user_type_name:
+            artist_type_name:
               type: string
         name:
           type: string
-        city_details:
+        country_details:
           type: object
           properties:
             uid:
               type: string
-            city_id:
+            country_id:
               type: integer
-            city_name:
+            country_name:
               type: string
         region_details:
           type: object
@@ -3693,14 +3685,23 @@ components:
               type: integer
             region_name:
               type: string
-        country_details:
+        state_details:
           type: object
           properties:
             uid:
               type: string
-            country_id:
+            state_id:
               type: integer
-            country_name:
+            state_name:
+              type: string
+        city_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            city_id:
+              type: integer
+            city_name:
               type: string
         show_details:
           type: array
@@ -3773,6 +3774,40 @@ components:
         - is_draft
         - is_active
         - is_deleted
+    ArtistType:
+      type: object
+      properties:
+        id:
+          type: integer
+        artist_type_name:
+          type: string
+        artist_type_desc:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
     Event:
       type: object
       properties:
@@ -3887,24 +3922,16 @@ components:
                 type: string
               banner_image_url:
                 type: string
-        stars_details:
+        artist_profile_details:
           type: array
           items:
             type: object
             properties:
               uid:
                 type: string
-              user_type_details:
-                type: string
-              user_name:
-                type: string
-              user_thumbnail_image_url:
-                type: string
-              user_image_url:
-                type: string
-              bio:
-                type: string
-              gallery_image:
+              artist_profile_id:
+                type: integer
+              artist_profile_name:
                 type: string
         promoter_details:
           type: array
@@ -4059,10 +4086,17 @@ components:
       properties:
         id:
           type: integer
-        topic_type:
-          type: string
         topic_title:
           type: string
+        topic_type_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            topic_type_id:
+              type: integer
+            topic_type_name:
+              type: string
         topic_desc:
           type: string
         topic_image_url:
@@ -4070,7 +4104,16 @@ components:
         topic_url:
           type: string
         topic_option_details:
-          type: string
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              topic_option_id:
+                type: integer
+              topic_option_value:
+                type: string
         topic_start_date:
           type: string
           format: date-time
@@ -4125,8 +4168,8 @@ components:
       properties:
         id:
           type: integer
-        topic_type_id:
-          type: integer
+        topic_type_name:
+          type: string
         topic_type_desc:
           type: string
         is_active:
@@ -4274,14 +4317,41 @@ components:
           type: integer
         media_type:
           type: string
+        media_subtype:
+          type: string
         media_title:
           type: string
-        playlist_details:
+        media_genre:
           type: object
-        media_artist_details:
+          properties:
+            uid:
+              type: string
+            tag_id:
+              type: integer
+            tag_name:
+              type: string
+        media_subgenre:
           type: array
           items:
             type: object
+            properties:
+              uid:
+                type: string
+              tag_id:
+                type: integer
+              tag_name:
+                type: string
+        artist_profile_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artist_profile_id:
+                type: integer
+              artist_profile_name:
+                type: string
         published_at:
           type: string
           format: date-time
@@ -4293,14 +4363,47 @@ components:
           type: integer
         description:
           type: string
-        genre_tags:
+        production_company_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            company_name:
+              type: string
+        director_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            director_name:
+              type: string
+        producer_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            producer_name:
+              type: string
+        writer_details:
           type: array
           items:
             type: object
-        additional_tags:
+            properties:
+              uid:
+                type: string
+              writer_name:
+                type: string
+        cast_details:
           type: array
           items:
             type: object
+            properties:
+              uid:
+                type: string
+              cast_name:
+                type: string
+              role_name:
+                type: string
         is_featured:
           type: boolean
         is_active:
@@ -4332,27 +4435,37 @@ components:
         deleted_at:
           type: string
           format: date-time
-    Artist:
+    MediaAudit:
       type: object
       properties:
         id:
           type: integer
-        artist_name:
+        media_id:
+          type: integer
+        updated_by:
+          type: integer
+        updated_by_name:
           type: string
-        artist_thumbnail_image_url:
+        updated_at:
           type: string
-        artist_image_url:
+          format: date-time
+        column_name:
           type: string
-        bio:
+        old_value:
           type: string
-        social_media_link:
-          type: array
-          items:
-            type: object
-        gallery_image:
-          type: array
-          items:
-            type: object
+        new_value:
+          type: string
+    MediaTag:
+      type: object
+      properties:
+        id:
+          type: integer
+        tag_name:
+          type: string
+        tag_description:
+          type: string
+        tag_popularity:
+          type: integer
         is_active:
           type: boolean
         is_deleted:
@@ -4378,23 +4491,6 @@ components:
         deleted_at:
           type: string
           format: date-time
-    Tag:
-      type: object
-      properties:
-        id:
-          type: integer
-        content_type:
-          type: string
-        content_id:
-          type: integer
-        tag_type:
-          type: string
-        tag_name:
-          type: string
-        tag_count:
-          type: integer
-        tag_like_count:
-          type: integer
     WebStory:
       type: object
       properties:
@@ -4530,6 +4626,40 @@ components:
         deleted_at:
           type: string
           format: date-time
+    ContentTag:
+      type: object
+      properties:
+        id:
+          type: integer
+        tag_name:
+          type: string
+        tag_description:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
     Competition:
       type: object
       properties:
@@ -4542,14 +4672,24 @@ components:
           type: string
         competition_rules:
           type: string
-        competition_location:
-          type: object
-          additionalProperties:
+        competition_image_url:
+          type: string
+        competition_video_url:
+          type: string
+        competition_url:
+          type: string
+        competition_location_details:
+          type: array
+          items:
             type: object
             properties:
               uid:
                 type: string
+              location_id:
+                type: integer
               location_name:
+                type: string
+              location_type:
                 type: string
         start_date:
           type: string
@@ -4591,8 +4731,8 @@ components:
         competition_id:
           type: integer
         participant_details:
-          type: object
-          additionalProperties:
+          type: array
+          items:
             type: object
             properties:
               uid:
@@ -4650,8 +4790,8 @@ components:
         competition_id:
           type: integer
         participant_details:
-          type: object
-          additionalProperties:
+          type: array
+          items:
             type: object
             properties:
               uid:
@@ -4667,11 +4807,37 @@ components:
         result_date:
           type: string
           format: date-time
+        created_at:
+          type: string
+          format: date-time
     CompetitionLocation:
       type: object
       properties:
+        id:
+          type: integer
+          readOnly: true
         location_name:
           type: string
+        location_type:
+          type: string
+        is_active:
+          type: boolean
+        is_deleted:
+          type: boolean
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+        deleted_at:
+          type: string
+          format: date-time
     CompetitionCategory:
       type: object
       properties:
