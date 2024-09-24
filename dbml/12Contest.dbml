@@ -2,7 +2,7 @@ Table competition {
   id int [pk, increment]
   competition_name varchar(1000) [not null]
   description text
-  competition_rules content_text
+  competition_rules text
   competition_image_url text
   competition_video_url text
   competition_url text // For Sharing

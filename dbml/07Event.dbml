@@ -1,4 +1,4 @@
-Table event {
+Table live_event {
   id int [pk, increment]
   event_name varchar(1000) [not null]
   event_type_details JSON // Obj of { uid, event_type_id, event_type_name, event_rating }

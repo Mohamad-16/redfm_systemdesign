@@ -53,7 +53,7 @@ Table customer_audit {
 Table refresh_token {
   id int [pk, increment]
   customer_id int
-  refresh_token nvarchar(1000) [not null] // Encryption
+  token nvarchar(1000) [not null] // Encryption
   expires_at datetime [not null]
   created_at datetime [default: `GETDATE()`]
   revoked_on datetime
@@ -105,9 +105,9 @@ Table feedback_response {
   created_at datetime [default: `GETDATE()`]
 }
 
-Table request {
+Table customer_request {
   id int [pk, increment]
-  request_type varchar(100) // For specifying "Studio_Visit" or "Song_Request"
+  customer_request_type varchar(100) // For specifying "Studio_Visit" or "Song_Request"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   created_at datetime [default: `GETDATE()`]
   is_active bit [not null, default: 1]
@@ -130,7 +130,7 @@ Table favourite {
 }
 
 Table watch_history {
-  guid varchar(50) [pk]
+  id int [pk, increment]
   ip_address varchar(50)
   geo_coordinates JSON // obj of { lat, long}
   content_type varchar(100) // For specifying "audio", "video", "playlist"
