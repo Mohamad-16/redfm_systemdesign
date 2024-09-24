@@ -22,6 +22,10 @@ Table customer {
   is_subscription_active bit [not null, default: 0]
   subscription_expiry_date datetime
   subscription_details JSON // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
+  geo_coordinates JSON // obj of { lat, long}
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
   created_by int
@@ -133,4 +137,7 @@ Table watch_history {
   content_id JSON
   watch_time int // duration in seconds
   created_at datetime [default: `GETDATE()`]
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
 }

@@ -9,6 +9,9 @@ Table poll {
   topic_start_date datetime [not null]
   topic_end_date datetime [not null]
   quiz_answer int // topic_option_id
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by int

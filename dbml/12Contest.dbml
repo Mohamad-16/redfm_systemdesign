@@ -6,9 +6,10 @@ Table competition {
   competition_image_url text
   competition_video_url text
   competition_url text // For Sharing
-  competition_location_details JSON // Array of { uid, location_id, location_name, location_type }
+  competition_address_details JSON // Array of { uid, address_id }
   start_date datetime [not null]
   end_date datetime [not null]
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by int
@@ -26,6 +27,7 @@ Table participant {
   id int [pk, increment]
   competition_id int [ref: > competition.id]
   participant_details JSON // Array of { uid, participant_name, participant_email, participant_contact_number }
+  country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   competition_category_details JSON // Obj of { uid, competition_category_id, competition_category_name }
@@ -43,12 +45,20 @@ Table competition_result {
   position int
   result_date datetime [default: `GETDATE()`]
   created_at datetime [default: `GETDATE()`]
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
 }
 
-Table competition_location {
+Table competition_address {
   id int [pk, increment]
-  location_name varchar(1000)
-  location_type varchar(100) // Can be one of the following "Country", "Region", "State", "City"
+  address_name varchar(1000)
+  address_line_1 varchar(1000)
+  address_line_2 varchar(1000)
+  address_landmark varchar(1000)
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
   created_by int
@@ -71,4 +81,14 @@ Table competition_category {
   deleted_by int
   deleted_by_name varchar(500)
   deleted_at datetime
+}
+
+Table seo_keywords {
+  id int [pk, increment]
+  keyword varchar(1000) [unique, not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
 }

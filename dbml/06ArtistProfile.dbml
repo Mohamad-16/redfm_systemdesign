@@ -5,7 +5,6 @@ Table artist_profile {
   artist_type_details JSON // Obj of { uid, artist_type_id, artist_type_name }
   name varchar(500) [not null]
   country_details JSON // Obj of { uid, country_id, country_name}
-  region_details JSON // Obj of { uid, region_id, region_name }
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   show_details JSON // Array of { uid, show_id, show_name }

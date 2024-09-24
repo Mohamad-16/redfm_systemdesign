@@ -13,20 +13,6 @@ Table country {
   deleted_at datetime
 }
 
-Table region {
-  id int [pk, increment]
-  region_name varchar(250) [not null]
-  country_id int [ref: > country.id]
-  is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
-  created_by int
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  deleted_by int
-  deleted_by_name varchar(500)
-  deleted_at datetime
-}
-
 Table state {
   id int [pk, increment]
   state_name varchar(250) [not null]
@@ -48,11 +34,34 @@ Table city {
   state_id int [ref: > state.id]
   region_id int [ref: > region.id]
   country_id int [ref: > country.id]
+  mapped_regions_details JSON // Array of { uid, region_id, region_name }
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
   created_by int
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by int
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}
+
+Table region {
+  id int [pk, increment]
+  region_name varchar(250) [not null]
+  country_id int [ref: > country.id]
+  mapped_no_of_cities int
+  mapped_cities_details JSON // Array of { uid, city_id, city_name }
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by int
+  updated_by_name varchar(500)
+  updated_at datetime
   deleted_by int
   deleted_by_name varchar(500)
   deleted_at datetime
@@ -86,12 +95,20 @@ Table platform {
 
 Table banner {
   id int [pk, increment]
-  banner_name varchar(255) [not null]
+  banner_name varchar(1000) [not null]
   banner_image_url text [not null]
   banner_video_url text
+  banner_page_details JSON // Obj of { uid, page_id, page_name }
+  banner_section_details JSON // Obj of { uid, section_id, section_name }
+  banner_order int
   banner_call_to_action_url text
   start_date datetime [not null]
   end_date datetime [not null]
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword }
+  is_draft bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by int
@@ -103,4 +120,34 @@ Table banner {
   deleted_by int
   deleted_by_name varchar(500)
   deleted_at datetime
+}
+
+Table banner_page {
+  id int [pk, increment]
+  page_name varchar(1000) [not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+}
+
+Table banner_section {
+  id int [pk, increment]
+  section_name varchar(1000) [not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+}
+
+Table seo_keywords {
+  id int [pk, increment]
+  keyword varchar(1000) [unique, not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
 }

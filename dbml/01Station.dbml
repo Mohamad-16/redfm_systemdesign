@@ -4,21 +4,22 @@ Table station {
   station_desc text
   station_mission text
   station_vision text
-  station_thumbnail_image_url text
+  station_logo_url text
+  station_thumbnail_logo_url text
   gallery_image JSON // Array of { uid, url }
   station_contact_number_details JSON // Array of { uid, contact_type, contact_number } contact_type: "Phone" or "Landline"
   station_contact_email varchar(500)
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   show_details JSON // Array of { uid, show_id, show_name }
-  country_details JSON
-  region_details JSON
-  state_details JSON
-  city_details JSON
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
   station_address varchar(2000)
   station_address_landmark varchar(1000)
   station_pin varchar(20)
   geo_coordinates JSON // obj of { lat, long}
   social_media_link JSON // Array of { uid, platform_id, platform_name, url }
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by int
@@ -41,4 +42,14 @@ Table station_audit {
   column_name varchar(250)
   old_value text
   new_value text
+}
+
+Table seo_keywords {
+  id int [pk, increment]
+  keyword varchar(1000) [unique, not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
 }

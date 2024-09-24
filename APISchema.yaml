@@ -7,6 +7,7 @@ paths:
   /stations:
     get:
       summary: Get all stations
+      deprecated: true
       tags:
         - Station
       responses:
@@ -20,6 +21,7 @@ paths:
                   $ref: '#/components/schemas/Station'
     post:
       summary: Create a new station
+      deprecated: true
       tags:
         - Station
       requestBody:
@@ -39,6 +41,7 @@ paths:
   /stations/{id}:
     get:
       summary: Get a station by ID
+      deprecated: true
       tags:
         - Station
       parameters:
@@ -56,6 +59,7 @@ paths:
                 $ref: '#/components/schemas/Station'
     put:
       summary: Update a station by ID
+      deprecated: true
       tags:
         - Station
       parameters:
@@ -79,6 +83,7 @@ paths:
                 $ref: '#/components/schemas/Station'
     delete:
       summary: Delete a station by ID
+      deprecated: true
       tags:
         - Station
       parameters:
@@ -94,6 +99,7 @@ paths:
   /stations/list:
     post:
       summary: Get a paginated list of stations
+      deprecated: true
       tags:
         - Station
       requestBody:
@@ -130,6 +136,7 @@ paths:
   /stations/report:
     post:
       summary: Get a report of stations
+      deprecated: true
       tags:
         - Station
       requestBody:
@@ -161,6 +168,7 @@ paths:
   /shows:
     get:
       summary: Get all shows
+      deprecated: true
       tags:
         - Show
       responses:
@@ -174,6 +182,7 @@ paths:
                   $ref: '#/components/schemas/Show'
     post:
       summary: Create a new show
+      deprecated: true
       tags:
         - Show
       requestBody:
@@ -192,6 +201,7 @@ paths:
   /shows/{id}:
     get:
       summary: Get a show by ID
+      deprecated: true
       tags:
         - Show
       parameters:
@@ -209,6 +219,7 @@ paths:
                 $ref: '#/components/schemas/Show'
     put:
       summary: Update a show by ID
+      deprecated: true
       tags:
         - Show
       parameters:
@@ -232,6 +243,7 @@ paths:
                 $ref: '#/components/schemas/Show'
     delete:
       summary: Delete a show by ID
+      deprecated: true
       tags:
         - Show
       parameters:
@@ -247,6 +259,7 @@ paths:
   /shows/list:
     post:
       summary: Get a paginated list of shows
+      deprecated: true
       tags:
         - Show
       requestBody:
@@ -283,6 +296,7 @@ paths:
   /shows/report:
     post:
       summary: Get a report of shows
+      deprecated: true
       tags:
         - Show
       requestBody:
@@ -314,6 +328,7 @@ paths:
   /customers:
     get:
       summary: Get all customers
+      deprecated: true
       tags:
         - Customer
       responses:
@@ -327,6 +342,7 @@ paths:
                   $ref: '#/components/schemas/Customer'
     post:
       summary: Create a new customer
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -341,6 +357,7 @@ paths:
   /customers/{id}:
     get:
       summary: Get a customer by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -358,6 +375,7 @@ paths:
                 $ref: '#/components/schemas/Customer'
     put:
       summary: Update a customer by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -377,6 +395,7 @@ paths:
           description: Customer updated
     delete:
       summary: Delete a customer by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -391,6 +410,7 @@ paths:
   /customers/register:
     post:
       summary: Register a new customer
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -405,6 +425,7 @@ paths:
   /customers/login:
     post:
       summary: Login a customer
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -424,6 +445,7 @@ paths:
   /customers/logout:
     post:
       summary: Logout a customer
+      deprecated: true
       tags:
         - Customer
       responses:
@@ -432,6 +454,7 @@ paths:
   /customers/refresh-token:
     post:
       summary: Refresh token for a customer
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -449,6 +472,7 @@ paths:
   /customers/user-list:
     post:
       summary: Get user list
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -484,6 +508,7 @@ paths:
   /customers/send-otp:
     post:
       summary: Send OTP for verification
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -501,6 +526,7 @@ paths:
   /customers/validate-otp:
     post:
       summary: Validate OTP for verification
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -520,6 +546,7 @@ paths:
   /customers/set-new-password:
     post:
       summary: Set new password
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -539,6 +566,7 @@ paths:
   /customers/report:
     post:
       summary: Get a report of customers
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -573,6 +601,7 @@ paths:
   /subscriptions:
     get:
       summary: Get all subscriptions
+      deprecated: true
       tags:
         - Customer
       responses:
@@ -586,6 +615,7 @@ paths:
                   $ref: '#/components/schemas/Subscription'
     post:
       summary: Create a new subscription
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -600,6 +630,7 @@ paths:
   /subscriptions/{id}:
     get:
       summary: Get a subscription by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -617,6 +648,7 @@ paths:
                 $ref: '#/components/schemas/Subscription'
     put:
       summary: Update a subscription by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -636,6 +668,7 @@ paths:
           description: Subscription updated
     delete:
       summary: Delete a subscription by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -651,6 +684,7 @@ paths:
   /subscriptions/list:
     post:
       summary: Get a paginated list of subscriptions
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -687,6 +721,7 @@ paths:
   /subscriptions/report:
     post:
       summary: Get a report of subscriptions
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -718,6 +753,7 @@ paths:
   /feedback_forms:
     get:
       summary: Get all feedback forms
+      deprecated: true
       tags:
         - Customer
       responses:
@@ -731,6 +767,7 @@ paths:
                   $ref: '#/components/schemas/FeedbackForm'
     post:
       summary: Create a new feedback form
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -745,6 +782,7 @@ paths:
   /feedback_forms/{id}:
     get:
       summary: Get a feedback form by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -762,6 +800,7 @@ paths:
                 $ref: '#/components/schemas/FeedbackForm'
     put:
       summary: Update a feedback form by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -781,6 +820,7 @@ paths:
           description: Feedback form updated
     delete:
       summary: Delete a feedback form by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -796,6 +836,7 @@ paths:
   /feedback_forms/list:
     post:
       summary: Get a paginated list of feedback forms
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -832,6 +873,7 @@ paths:
   /feedback_forms/report:
     post:
       summary: Get a report of feedback forms
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -863,6 +905,7 @@ paths:
   /feedback_responses:
     get:
       summary: Get all feedback responses
+      deprecated: true
       tags:
         - Customer
       responses:
@@ -876,6 +919,7 @@ paths:
                   $ref: '#/components/schemas/FeedbackResponse'
     post:
       summary: Create a new feedback response
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -890,6 +934,7 @@ paths:
   /feedback_responses/{id}:
     get:
       summary: Get a feedback response by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -907,6 +952,7 @@ paths:
                 $ref: '#/components/schemas/FeedbackResponse'
     put:
       summary: Update a feedback response by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -926,6 +972,7 @@ paths:
           description: Feedback response updated
     delete:
       summary: Delete a feedback response by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -941,6 +988,7 @@ paths:
   /feedback_responses/list:
     post:
       summary: Get a paginated list of feedback responses
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -977,6 +1025,7 @@ paths:
   /feedback_responses/report:
     post:
       summary: Get a report of feedback responses
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -1008,6 +1057,7 @@ paths:
   /requests:
     get:
       summary: Get all requests
+      deprecated: true
       tags:
         - Customer
       responses:
@@ -1021,6 +1071,7 @@ paths:
                   $ref: '#/components/schemas/Request'
     post:
       summary: Create a new request
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -1035,6 +1086,7 @@ paths:
   /requests/{id}:
     get:
       summary: Get a request by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -1052,6 +1104,7 @@ paths:
                 $ref: '#/components/schemas/Request'
     put:
       summary: Update a request by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -1071,6 +1124,7 @@ paths:
           description: Request updated
     delete:
       summary: Delete a request by ID
+      deprecated: true
       tags:
         - Customer
       parameters:
@@ -1086,6 +1140,7 @@ paths:
   /requests/list:
     post:
       summary: Get a paginated list of requests
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -1122,6 +1177,7 @@ paths:
   /requests/report:
     post:
       summary: Get a report of requests
+      deprecated: true
       tags:
         - Customer
       requestBody:
@@ -1153,6 +1209,7 @@ paths:
   /cms_user:
     get:
       summary: Get all CMS users
+      deprecated: true
       tags:
         - CMSUser
       responses:
@@ -1166,6 +1223,7 @@ paths:
                   $ref: '#/components/schemas/CMSUser'
     post:
       summary: Create a new CMS user
+      deprecated: true
       tags:
         - CMSUser
       requestBody:
@@ -1180,6 +1238,7 @@ paths:
   /cms_user/{id}:
     get:
       summary: Get a CMS user by ID
+      deprecated: true
       tags:
         - CMSUser
       parameters:
@@ -1197,6 +1256,7 @@ paths:
                 $ref: '#/components/schemas/CMSUser'
     put:
       summary: Update a CMS user by ID
+      deprecated: true
       tags:
         - CMSUser
       parameters:
@@ -1216,6 +1276,7 @@ paths:
           description: CMS user updated
     delete:
       summary: Delete a CMS user by ID
+      deprecated: true
       tags:
         - CMSUser
       parameters:
@@ -1231,6 +1292,7 @@ paths:
   /cms_user/list:
     post:
       summary: Get a paginated list of CMS users
+      deprecated: true
       tags:
         - CMSUser
       requestBody:
@@ -1267,6 +1329,7 @@ paths:
   /cms_user/report:
     post:
       summary: Get a report of CMS users
+      deprecated: true
       tags:
         - CMSUser
       requestBody:
@@ -1298,6 +1361,7 @@ paths:
   /role:
     get:
       summary: Get all roles
+      deprecated: true
       tags:
         - CMSUser
       responses:
@@ -1311,6 +1375,7 @@ paths:
                   $ref: '#/components/schemas/Role'
     post:
       summary: Create a new role
+      deprecated: true
       tags:
         - CMSUser
       requestBody:
@@ -1325,6 +1390,7 @@ paths:
   /role/{id}:
     get:
       summary: Get a role by ID
+      deprecated: true
       tags:
         - CMSUser
       parameters:
@@ -1342,6 +1408,7 @@ paths:
                 $ref: '#/components/schemas/Role'
     put:
       summary: Update a role by ID
+      deprecated: true
       tags:
         - CMSUser
       parameters:
@@ -1361,6 +1428,7 @@ paths:
           description: Role updated
     delete:
       summary: Delete a role by ID
+      deprecated: true
       tags:
         - CMSUser
       parameters:
@@ -1376,6 +1444,7 @@ paths:
   /role/list:
     post:
       summary: Get a paginated list of roles
+      deprecated: true
       tags:
         - CMSUser
       requestBody:
@@ -1412,6 +1481,7 @@ paths:
   /role/report:
     post:
       summary: Get a report of roles
+      deprecated: true
       tags:
         - CMSUser
       requestBody:
@@ -1443,6 +1513,7 @@ paths:
   /banners:
     get:
       summary: Get all banners
+      deprecated: true
       tags:
         - Master
       responses:
@@ -1456,6 +1527,7 @@ paths:
                   $ref: '#/components/schemas/Banner'
     post:
       summary: Create a new banner
+      deprecated: true
       tags:
         - Master
       requestBody:
@@ -1474,6 +1546,7 @@ paths:
   /banners/{id}:
     get:
       summary: Get a banner by ID
+      deprecated: true
       tags:
         - Master
       parameters:
@@ -1493,6 +1566,7 @@ paths:
           description: Banner not found
     put:
       summary: Update a banner by ID
+      deprecated: true
       tags:
         - Master
       parameters:
@@ -1518,6 +1592,7 @@ paths:
           description: Banner not found
     delete:
       summary: Delete a banner by ID
+      deprecated: true
       tags:
         - Master
       parameters:
@@ -1535,6 +1610,7 @@ paths:
   /banners/list:
     post:
       summary: Get a paginated list of banners
+      deprecated: true
       tags:
         - Master
       requestBody:
@@ -1571,6 +1647,7 @@ paths:
   /banners/report:
     post:
       summary: Get a report of banners
+      deprecated: true
       tags:
         - Master
       requestBody:
@@ -1602,6 +1679,7 @@ paths:
   /artist_profiles:
     get:
       summary: Get all artist profiles
+      deprecated: true
       tags:
         - ArtistProfile
       responses:
@@ -1615,6 +1693,7 @@ paths:
                   $ref: '#/components/schemas/ArtistProfile'
     post:
       summary: Create a new artist profile
+      deprecated: true
       tags:
         - ArtistProfile
       requestBody:
@@ -1633,6 +1712,7 @@ paths:
   /artist_profiles/{id}:
     get:
       summary: Get an artist profile by ID
+      deprecated: true
       tags:
         - ArtistProfile
       parameters:
@@ -1652,6 +1732,7 @@ paths:
           description: Artist profile not found
     put:
       summary: Update an artist profile by ID
+      deprecated: true
       tags:
         - ArtistProfile
       parameters:
@@ -1677,6 +1758,7 @@ paths:
           description: Artist profile not found
     delete:
       summary: Delete an artist profile by ID
+      deprecated: true
       tags:
         - ArtistProfile
       parameters:
@@ -1694,6 +1776,7 @@ paths:
   /artist_profiles/list:
     post:
       summary: Get a paginated list of artist profiles
+      deprecated: true
       tags:
         - ArtistProfile
       requestBody:
@@ -1730,6 +1813,7 @@ paths:
   /artist_profiles/report:
     post:
       summary: Get a report of artist profiles
+      deprecated: true
       tags:
         - ArtistProfile
       requestBody:
@@ -1761,6 +1845,7 @@ paths:
   /artist_profiles/{id}/status:
     put:
       summary: Update profile status as active or inactive
+      deprecated: true
       tags:
         - ArtistProfile
       parameters:
@@ -1787,6 +1872,7 @@ paths:
   /events:
     get:
       summary: Get all events
+      deprecated: true
       tags:
         - Event
       responses:
@@ -1800,6 +1886,7 @@ paths:
                   $ref: '#/components/schemas/Event'
     post:
       summary: Create a new event
+      deprecated: true
       tags:
         - Event
       requestBody:
@@ -1818,6 +1905,7 @@ paths:
   /events/{id}:
     get:
       summary: Get an event by ID
+      deprecated: true
       tags:
         - Event
       parameters:
@@ -1835,6 +1923,7 @@ paths:
                 $ref: '#/components/schemas/Event'
     put:
       summary: Update an event by ID
+      deprecated: true
       tags:
         - Event
       parameters:
@@ -1858,6 +1947,7 @@ paths:
                 $ref: '#/components/schemas/Event'
     delete:
       summary: Delete an event by ID
+      deprecated: true
       tags:
         - Event
       parameters:
@@ -1873,6 +1963,7 @@ paths:
   /events/list:
     post:
       summary: Get a paginated list of events
+      deprecated: true
       tags:
         - Event
       requestBody:
@@ -1909,6 +2000,7 @@ paths:
   /events/report:
     post:
       summary: Get a report of events
+      deprecated: true
       tags:
         - Event
       requestBody:
@@ -1940,6 +2032,7 @@ paths:
   /polls:
     get:
       summary: Get all polls
+      deprecated: true
       tags:
         - Poll
       responses:
@@ -1953,6 +2046,7 @@ paths:
                   $ref: '#/components/schemas/Poll'
     post:
       summary: Create a new poll
+      deprecated: true
       tags:
         - Poll
       requestBody:
@@ -1971,6 +2065,7 @@ paths:
   /polls/{id}:
     get:
       summary: Get a poll by ID
+      deprecated: true
       tags:
         - Poll
       parameters:
@@ -1988,6 +2083,7 @@ paths:
                 $ref: '#/components/schemas/Poll'
     put:
       summary: Update a poll by ID
+      deprecated: true
       tags:
         - Poll
       parameters:
@@ -2011,6 +2107,7 @@ paths:
                 $ref: '#/components/schemas/Poll'
     delete:
       summary: Delete a poll by ID
+      deprecated: true
       tags:
         - Poll
       parameters:
@@ -2025,6 +2122,7 @@ paths:
   /engagements:
     get:
       summary: Get all engagements
+      deprecated: true
       tags:
         - Engagement
       responses:
@@ -2038,6 +2136,7 @@ paths:
                   $ref: '#/components/schemas/Engagement'
     post:
       summary: Create a new engagement
+      deprecated: true
       tags:
         - Engagement
       requestBody:
@@ -2056,6 +2155,7 @@ paths:
   /engagements/{id}:
     get:
       summary: Get an engagement by ID
+      deprecated: true
       tags:
         - Engagement
       parameters:
@@ -2073,6 +2173,7 @@ paths:
                 $ref: '#/components/schemas/Engagement'
     put:
       summary: Update an engagement by ID
+      deprecated: true
       tags:
         - Engagement
       parameters:
@@ -2096,6 +2197,7 @@ paths:
                 $ref: '#/components/schemas/Engagement'
     delete:
       summary: Delete an engagement by ID
+      deprecated: true
       tags:
         - Engagement
       parameters:
@@ -2110,6 +2212,7 @@ paths:
   /engagements/list:
     post:
       summary: Get a paginated list of engagements
+      deprecated: true
       tags:
         - Engagement
       requestBody:
@@ -2145,6 +2248,7 @@ paths:
   /engagements/report:
     post:
       summary: Get a report of engagements
+      deprecated: true
       tags:
         - Engagement
       requestBody:
@@ -2175,6 +2279,7 @@ paths:
   /media:
     get:
       summary: Get all media
+      deprecated: true
       tags:
         - Media
       responses:
@@ -2188,6 +2293,7 @@ paths:
                   $ref: '#/components/schemas/Media'
     post:
       summary: Create a new media
+      deprecated: true
       tags:
         - Media
       requestBody:
@@ -2206,6 +2312,7 @@ paths:
   /media/{id}:
     get:
       summary: Get a media by ID
+      deprecated: true
       tags:
         - Media
       parameters:
@@ -2223,6 +2330,7 @@ paths:
                 $ref: '#/components/schemas/Media'
     put:
       summary: Update a media by ID
+      deprecated: true
       tags:
         - Media
       parameters:
@@ -2246,6 +2354,7 @@ paths:
                 $ref: '#/components/schemas/Media'
     delete:
       summary: Delete a media by ID
+      deprecated: true
       tags:
         - Media
       parameters:
@@ -2260,6 +2369,7 @@ paths:
   /media/list:
     post:
       summary: Get a paginated list of media
+      deprecated: true
       tags:
         - Media
       requestBody:
@@ -2295,6 +2405,7 @@ paths:
   /media/report:
     post:
       summary: Get a report of media
+      deprecated: true
       tags:
         - Media
       requestBody:
@@ -2324,6 +2435,7 @@ paths:
   /web_story:
     get:
       summary: Get all web stories
+      deprecated: true
       tags:
         - Content
       responses:
@@ -2337,6 +2449,7 @@ paths:
                   $ref: '#/components/schemas/WebStory'
     post:
       summary: Create a new web story
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2351,6 +2464,7 @@ paths:
   /web_story/{id}:
     get:
       summary: Get a web story by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2368,6 +2482,7 @@ paths:
                 $ref: '#/components/schemas/WebStory'
     put:
       summary: Update a web story by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2387,6 +2502,7 @@ paths:
           description: Web story updated
     delete:
       summary: Delete a web story by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2401,6 +2517,7 @@ paths:
   /web_story/list:
     post:
       summary: Get a paginated list of web stories
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2436,6 +2553,7 @@ paths:
   /web_story/report:
     post:
       summary: Get a report of web stories
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2466,6 +2584,7 @@ paths:
   /article:
     get:
       summary: Get all articles
+      deprecated: true
       tags:
         - Content
       responses:
@@ -2479,6 +2598,7 @@ paths:
                   $ref: '#/components/schemas/Article'
     post:
       summary: Create a new article
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2493,6 +2613,7 @@ paths:
   /article/{id}:
     get:
       summary: Get an article by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2510,6 +2631,7 @@ paths:
                 $ref: '#/components/schemas/Article'
     put:
       summary: Update an article by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2529,6 +2651,7 @@ paths:
           description: Article updated
     delete:
       summary: Delete an article by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2543,6 +2666,7 @@ paths:
   /article/list:
     post:
       summary: Get a paginated list of articles
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2578,6 +2702,7 @@ paths:
   /article/report:
     post:
       summary: Get a report of articles
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2608,6 +2733,7 @@ paths:
   /news:
     get:
       summary: Get all news
+      deprecated: true
       tags:
         - Content
       responses:
@@ -2621,6 +2747,7 @@ paths:
                   $ref: '#/components/schemas/News'
     post:
       summary: Create a new news
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2635,6 +2762,7 @@ paths:
   /news/{id}:
     get:
       summary: Get news by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2652,6 +2780,7 @@ paths:
                 $ref: '#/components/schemas/News'
     put:
       summary: Update news by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2671,6 +2800,7 @@ paths:
           description: News updated
     delete:
       summary: Delete news by ID
+      deprecated: true
       tags:
         - Content
       parameters:
@@ -2685,6 +2815,7 @@ paths:
   /news/list:
     post:
       summary: Get a paginated list of news
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2720,6 +2851,7 @@ paths:
   /news/report:
     post:
       summary: Get a report of news
+      deprecated: true
       tags:
         - Content
       requestBody:
@@ -2750,6 +2882,7 @@ paths:
   /competitions:
     get:
       summary: Get all competitions
+      deprecated: true
       tags:
         - Competition
       responses:
@@ -2763,6 +2896,7 @@ paths:
                   $ref: '#/components/schemas/Competition'
     post:
       summary: Create a new competition
+      deprecated: true
       tags:
         - Competition
       requestBody:
@@ -2781,6 +2915,7 @@ paths:
   /competitions/{id}:
     get:
       summary: Get a competition by ID
+      deprecated: true
       tags:
         - Competition
       parameters:
@@ -2798,6 +2933,7 @@ paths:
                 $ref: '#/components/schemas/Competition'
     put:
       summary: Update a competition by ID
+      deprecated: true
       tags:
         - Competition
       parameters:
@@ -2821,6 +2957,7 @@ paths:
                 $ref: '#/components/schemas/Competition'
     delete:
       summary: Delete a competition by ID
+      deprecated: true
       tags:
         - Competition
       parameters:
@@ -2835,6 +2972,7 @@ paths:
   /competitions/list:
     post:
       summary: Get a paginated list of competitions
+      deprecated: true
       tags:
         - Competition
       requestBody:
@@ -2870,6 +3008,7 @@ paths:
   /competitions/report:
     post:
       summary: Get a report of competitions
+      deprecated: true
       tags:
         - Competition
       requestBody:

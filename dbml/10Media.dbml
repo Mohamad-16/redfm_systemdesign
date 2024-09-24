@@ -1,13 +1,14 @@
 Table media {
   id int [pk, increment]
+  media_title varchar(1000) [not null]
+  media_url text [not null]
   media_type varchar(100) // For Specifying "Audio", "Video"
   media_subtype varchar(100) // For specifying "Podcast", "Video Series", etc.
+  media_category JSON // Obj of { uid, category_id, category_name }
   media_genre JSON // Obj of { uid, tag_id, tag_name }
   media_subgenre JSON // Array of { uid, tag_id, tag_name }
-  media_title varchar(1000) [not null]
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   published_at datetime // When the content was published
-  media_url text [not null]
   thumbnail_url text // Optional, if you want to store a thumbnail image for the media
   duration int // Duration in seconds
   description text
@@ -16,6 +17,11 @@ Table media {
   producer_details JSON // Obj of { uid, producer_name }
   writer_details JSON // Array of { uid, writer_name }
   cast_details JSON // Array of { uid, cast_name, role_name }
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
+  social_media_link JSON // Array of { uid, platform_id, platform_name, url }
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
@@ -53,10 +59,25 @@ Table media_tag {
   created_by int
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
-  updated_by_name varchar(500)
-  updated_at datetime
-  deleted_by int
-  deleted_by_name varchar(500)
-  deleted_at datetime
+}
+
+Table media_category {
+  id int [pk, increment]
+  category_name varchar(1000) [unique, not null]
+  category_description text
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+}
+
+Table seo_keywords {
+  id int [pk, increment]
+  keyword_name varchar(1000) [unique, not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
 }

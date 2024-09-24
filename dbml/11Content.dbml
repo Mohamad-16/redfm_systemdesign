@@ -6,6 +6,10 @@ Table web_story {
   author_name varchar(250) // Author's name
   published_at datetime // When the content was published
   web_story_tags JSON // Store tags in JSON format
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
@@ -28,6 +32,10 @@ Table article {
   author_name varchar(250) // Author's name
   published_at datetime // When the content was published
   article_tags JSON // Store tags in JSON format
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
@@ -50,6 +58,10 @@ Table news {
   author_name varchar(250) // Author's name
   published_at datetime // When the content was published
   news_tags JSON // Store tags in JSON format
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
@@ -76,4 +88,14 @@ Table content_tag {
   updated_by int
   updated_by_name varchar(500)
   updated_at datetime
+}
+
+Table seo_keywords {
+  id int [pk, increment]
+  keyword varchar(1000) [unique, not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
 }

@@ -5,20 +5,19 @@ Table event {
   language_details JSON // Array of { uid, language_id, language_name }
   event_contact_number varchar(20)
   event_contact_email varchar(500)
-  event_url text // For Zoom Event Type
   max_participants int
   event_language varchar(100)
   event_desc text
   registration_deadline datetime
   event_date_and_time datetime [not null]
+  geo_coordinates JSON // obj of { lat, long}
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
-  region_details JSON // Obj of { uid, region_id, region_name }
-  country_details JSON // Obj of { uid, country_id, country_name }
   location_other varchar(250)
   event_address varchar(2000)
   event_address_landmark varchar(1000)
   event_venue_gallery_image JSON // Array of { uid, url }
-  geo_coordinates JSON // obj of { lat, long}
   booking_price decimal
   booking_url text
   banner_details JSON // Array of { uid, banner_id, banner_name, banner_image_url }
@@ -27,7 +26,7 @@ Table event {
   faq_details JSON // Array of { uid, faq_question, faq_answer }
   health_and_safety_details JSON // Array of { uid, health_and_safety_question, health_and_safety_answer }
   event_flashback_gallery_image JSON // Array of { uid, url }
-  is_live bit [not null, default: 0]
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by int
@@ -76,4 +75,14 @@ Table health_and_safety {
   id int [pk, increment]
   health_and_safety_question varchar(1000)
   health_and_safety_answer text
+}
+
+Table seo_keywords {
+  id int [pk, increment]
+  keyword varchar(1000) [unique, not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by int
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
 }
