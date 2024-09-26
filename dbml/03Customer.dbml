@@ -53,7 +53,7 @@ Table customer_audit {
 Table refresh_token {
   id int [pk, increment]
   customer_id int
-  token nvarchar(1000) [not null] // Encryption
+  token varchar(1000) [not null] // Encryption
   expires_at datetime [not null]
   created_at datetime [default: `GETDATE()`]
   revoked_on datetime
