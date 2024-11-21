@@ -1,5 +1,5 @@
 Table media {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   media_title varchar(1000) [not null]
   media_url text [not null]
   media_type varchar(100) // For Specifying "Audio", "Video"
@@ -25,59 +25,82 @@ Table media {
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  primary_region_id int
+  primary_region_id bigint
   primary_region_name varchar(250)
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
+  is_series bit [not null, default: 0] // Indicates if the media is a series
 }
 
 Table media_audit {
-  id int [pk, increment]
-  media_id int [ref: > media.id]
-  updated_by int
+  id bigserial [pk, increment]
+  audited_id bigint [ref: > media.id]
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  column_name varchar(250)
-  old_value text
-  new_value text
+  
+  changes JSONB 
 }
 
 Table media_tag {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   tag_name varchar(1000)
   tag_description text
   tag_popularity int
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }
 
 Table media_category {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   category_name varchar(1000) [unique, not null]
   category_description text
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }
 
 Table seo_keywords {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
+}
+
+Table episodes {
+  id bigserial [pk, increment]
+  media_id bigint [ref: > media.id] // Reference to the media series
+  episode_title varchar(1000) [not null]
+  episode_number int [not null] // To specify the order of episodes
+  duration int // Duration in seconds
+  published_at datetime // When the episode was published
+  description text
+  thumbnail_url text // Optional, if you want to store a thumbnail image for the episode
+  episode_media_url text // URL for the episode media
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+}
+Table episodes_audit {
+  id bigserial [pk, increment]
+  audited_id bigint [ref: > episodes.id]
+  updated_by bigint
+  updated_by_name varchar(500)
+  updated_at datetime [default: `GETDATE()`]
+  changes JSONB  
 }

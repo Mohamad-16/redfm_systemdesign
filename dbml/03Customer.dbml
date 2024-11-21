@@ -1,5 +1,5 @@
 Table customer {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   customer_name varchar(500) [not null]
   contact_number varchar(500) // Encryption
   email varchar(500) [unique, not null] // Encryption
@@ -28,31 +28,29 @@ Table customer {
   city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table customer_audit {
-  id int [pk, increment]
-  customer_id int
-  updated_by int
+  id bigserial [pk, increment]
+  audited_id bigint
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime [default: `GETDATE()`]
-  column_name varchar(250)
-  old_value text
-  new_value text
+  changes JSONB  
 }
 
 Table refresh_token {
-  id int [pk, increment]
-  customer_id int
+  id bigserial [pk, increment]
+  customer_id bigint
   token varchar(1000) [not null] // Encryption
   expires_at datetime [not null]
   created_at datetime [default: `GETDATE()`]
@@ -62,7 +60,7 @@ Table refresh_token {
 
 // Using Firebase Cloud Messaging
 Table subscription {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   subscription_type varchar(100) // For specifying "reminder", "newsletter"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   user_subscription_details JSON // { endpoint, p256dh, auth }
@@ -74,7 +72,7 @@ Table subscription {
 }
 
 Table feedback_form {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   feedback_type varchar(1000) // For specifying "site", "event", "feedback"
   feedback_title varchar(1000)
   feedback_desc text
@@ -86,40 +84,40 @@ Table feedback_form {
   feedback_url text // For Sharing
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table feedback_response {
-  id int [pk, increment]
-  feedback_id int [ref: > feedback_form.id]
+  id bigserial [pk, increment]
+  feedback_id bigint [ref: > feedback_form.id]
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   feedback_form_response JSON // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
   created_at datetime [default: `GETDATE()`]
 }
 
 Table customer_request {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   customer_request_type varchar(100) // For specifying "Studio_Visit" or "Song_Request"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   created_at datetime [default: `GETDATE()`]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table favourite {
-  id int [pk, increment]
-  user_id int
+  id bigserial [pk, increment]
+  user_id bigint
   user_name varchar(500)
   content_type varchar(100) // For specifying "audio", "video", "playlist"
   content_id JSON
@@ -130,7 +128,7 @@ Table favourite {
 }
 
 Table watch_history {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   ip_address varchar(50)
   geo_coordinates JSON // obj of { lat, long}
   content_type varchar(100) // For specifying "audio", "video", "playlist"

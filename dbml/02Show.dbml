@@ -1,7 +1,8 @@
 Table show {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   show_name varchar(1000) [not null]
   show_desc text
+  show_timings JSONB
   show_date datetime
   show_start_time datetime
   show_end_time datetime
@@ -11,58 +12,74 @@ Table show {
   gallery_image JSON // Array of { uid, url }
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   show_type_details JSON // Array of { uid, show_type_id, show_type_name }
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
+  is_station_wise bit [not null, default: 0]
   is_live bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table show_audit {
-  id int [pk, increment]
-  show_id int [ref: > show.id]
-  updated_by int
+  id bigserial [pk, increment]
+  audited_id bigint [ref: > show.id]
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime [default: `GETDATE()`]
-  column_name varchar(250)
-  old_value text
-  new_value text
+  changes JSONB  
 }
 
 Table show_type {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   show_type_name varchar(1000) [not null]
   show_type_desc text
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table seo_keywords {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
+}
+
+Table show_station_map {
+  id bigserial [pk, increment]
+  show_id bigint [ref: > show.id]
+  station_id bigint
+  show_url text
+  show_thumbnail_image_url text
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
+  description text
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by bigint
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by bigint
+  deleted_by_name varchar(500)
+  deleted_at datetime
 }

@@ -1,5 +1,5 @@
 Table engagement {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   engagement_type varchar(100) // Can be one of the following "Event_Engagement", "Image_Engagement", "URL_Engagement", "Content_Engagement"
   engagement_title varchar(1000)
   engagement_desc text
@@ -15,48 +15,48 @@ Table engagement {
   city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 // Logged In User can like or comment Same as Youtube
 Table engagement_like {
-  id int [pk, increment]
-  engagement_id int [ref: > engagement.id]
-  user_id int
+  id bigserial [pk, increment]
+  engagement_id bigint [ref: > engagement.id]
+  user_id bigint
   user_name varchar(500)
   like_date datetime [default: `GETDATE()`]
 }
 
 Table engagement_comment {
-  id int [pk, increment]
-  engagement_id int [ref: > engagement.id]
-  user_id int
+  id bigserial [pk, increment]
+  engagement_id bigint [ref: > engagement.id]
+  user_id bigint
   user_name varchar(500)
-  parent_comment_id int
+  parent_comment_id bigint
   comment_text text [not null]
   comment_date datetime [default: `GETDATE()`]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 // Optional User Details for Sharing
 Table engagement_share {
-  id int [pk, increment]
-  engagement_id int [ref: > engagement.id]
-  user_id int
+  id bigserial [pk, increment]
+  engagement_id bigint [ref: > engagement.id]
+  user_id bigint
   user_name varchar(500)
   share_date datetime [default: `GETDATE()`]
   shared_to varchar(500) // If Available

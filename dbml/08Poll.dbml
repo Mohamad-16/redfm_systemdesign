@@ -1,5 +1,5 @@
 Table poll {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   topic_title varchar(1000)
   topic_type_details JSON // Obj of { uid, topic_type_id, topic_type_name }
   topic_desc text
@@ -14,39 +14,39 @@ Table poll {
   city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table poll_response {
-  id int [pk, increment]
-  topic_id int [ref: > poll.id]
-  topic_option_id int
-  user_id int
+  id bigserial [pk, increment]
+  topic_id bigint [ref: > poll.id]
+  topic_option_id bigint
+  user_id bigint
   user_name varchar(500)
   response_date datetime [not null, default: `GETDATE()`]
 }
 
 Table topic_type {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   topic_type_name varchar(1000)
   topic_type_desc text
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }

@@ -1,100 +1,100 @@
 Table country {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   country_code varchar(5) [pk]
   country_name varchar(100) [not null]
   mobile_number_prefix varchar(5)
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table state {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   state_name varchar(250) [not null]
-  region_id int [ref: > region.id]
-  country_id int [ref: > country.id]
+  region_id bigint [ref: > region.id]
+  country_id bigint [ref: > country.id]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table city {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   city_name varchar(250) [not null]
-  state_id int [ref: > state.id]
-  region_id int [ref: > region.id]
-  country_id int [ref: > country.id]
+  state_id bigint [ref: > state.id]
+  region_id bigint [ref: > region.id]
+  country_id bigint [ref: > country.id]
   mapped_regions_details JSON // Array of { uid, region_id, region_name }
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table region {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   region_name varchar(250) [not null]
-  country_id int [ref: > country.id]
+  country_id bigint [ref: > country.id]
   mapped_no_of_cities int
   mapped_cities_details JSON // Array of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table language {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   language_name varchar(250) [not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table platform {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   platform_name varchar(500) [not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table banner {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   banner_name varchar(1000) [not null]
   banner_image_url text [not null]
   banner_video_url text
@@ -111,43 +111,54 @@ Table banner {
   is_draft bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table banner_page {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   page_name varchar(1000) [not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }
 
 Table banner_section {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   section_name varchar(1000) [not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }
 
 Table seo_keywords {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+}
+
+
+Table config {
+  default_station_id bigint 
+  international_default_station_id bigint 
+  meta_description text [not null]
+  meta_keywords text [not null]
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }

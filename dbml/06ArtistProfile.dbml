@@ -1,5 +1,5 @@
 Table artist_profile {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   artist_profile_image_url text
   artist_profile_thumbnail_image_url text
   artist_type_details JSON // Obj of { uid, artist_type_id, artist_type_name }
@@ -16,41 +16,39 @@ Table artist_profile {
   is_draft bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table artist_profile_audit {
-  id int [pk, increment]
-  artist_profile_id int [ref: > artist_profile.id]
-  updated_by int
+  id bigserial [pk, increment]
+  audited_id bigint [ref: > artist_profile.id]
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime [default: `GETDATE()`]
-  column_name varchar(250)
-  old_value text
-  new_value text
+  changes JSONB  
 }
 
 Table artist_type {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   artist_type_name varchar(500) [not null]
   artist_type_desc text
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }

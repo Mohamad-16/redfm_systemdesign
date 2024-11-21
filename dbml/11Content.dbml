@@ -1,5 +1,5 @@
 Table web_story {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   title varchar(1000) [not null]
   content_body text // For the main content
   media_url text // Optional, link to associated media (e.g., image, video)
@@ -13,19 +13,19 @@ Table web_story {
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table article {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   title varchar(1000) [not null]
   content_body text // For the main content
   media_url text // Optional, link to associated media (e.g., image, video)
@@ -39,19 +39,19 @@ Table article {
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table news {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   title varchar(1000) [not null]
   content_body text // For the main content
   media_url text // Optional, link to associated media (e.g., image, video)
@@ -65,37 +65,37 @@ Table news {
   is_featured bit [not null, default: 0]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table content_tag {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   tag_name varchar(1000)
   tag_description text
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
 }
 
 Table seo_keywords {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }

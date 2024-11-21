@@ -1,5 +1,5 @@
 Table competition {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   competition_name varchar(1000) [not null]
   description text
   competition_rules text
@@ -12,20 +12,20 @@ Table competition {
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  updated_by int
+  updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table participant {
-  id int [pk, increment]
-  competition_id int [ref: > competition.id]
+  id bigserial [pk, increment]
+  competition_id bigint [ref: > competition.id]
   participant_details JSON // Array of { uid, participant_name, participant_email, participant_contact_number }
   country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }
@@ -39,8 +39,8 @@ Table participant {
 }
 
 Table competition_result {
-  id int [pk, increment]
-  competition_id int [ref: > competition.id]
+  id bigserial [pk, increment]
+  competition_id bigint [ref: > competition.id]
   participant_details JSON // Array of { uid, participant_name, participant_email, participant_contact_number }
   position int
   result_date datetime [default: `GETDATE()`]
@@ -51,7 +51,7 @@ Table competition_result {
 }
 
 Table competition_address {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   address_name varchar(1000)
   address_line_1 varchar(1000)
   address_line_2 varchar(1000)
@@ -61,34 +61,34 @@ Table competition_address {
   city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table competition_category {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   competition_category_name varchar(100) [unique, not null]
   description varchar(1000)
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
-  deleted_by int
+  deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
 }
 
 Table seo_keywords {
-  id int [pk, increment]
+  id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
   is_deleted bit [not null, default: 0]
-  created_by int
+  created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }
