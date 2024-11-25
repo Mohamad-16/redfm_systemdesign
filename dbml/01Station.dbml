@@ -5,9 +5,11 @@ Table station {
   station_logo_footer_url text
   station_thumbnail_logo_url text
   station_address varchar(2000)
+  station_phone_number varchar(500)  
   station_contact_number_details JSON // Array of { uid, contact_type, contact_number } contact_type: "Phone" or "Landline"
   geo_coordinates JSON // obj of { lat, long}
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
+  language_details JSON // Array of { uid, language_id, language_name }
   show_details JSON // Array of { uid, show_id, show_name }
   country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }

@@ -4,15 +4,17 @@ Table artist_profile {
   artist_profile_thumbnail_image_url text
   artist_type_details JSON // Obj of { uid, artist_type_id, artist_type_name }
   name varchar(500) [not null]
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
+  station_details JSON // Obj of { uid, station_id, station_name }
+  region_details JSON // Obj of { uid, region_id, region_name }  
+  language_details JSON // Array of { uid, language_id, language_name }
   show_details JSON // Array of { uid, show_id, show_name }
   contact_number varchar(20) // Encryption
   email_address varchar(500) // Encryption
   bio text
   social_media_link JSON // Array of { uid, platform_id, platform_name, url }
-  gallery_image JSON // Array of { uid, url }
+  interests JSON // Array of { uid, interest_id, interest_name }
+  gallery JSON // Array of { uid, url, media_type }
+  videos JSON // Array of { uid, url }
   is_draft bit [not null, default: 0]
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
@@ -51,4 +53,14 @@ Table artist_type {
   deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
+}
+
+Table interests {
+  id bigserial [pk, increment]
+  keyword varchar(1000) [unique, not null]
+  is_active bit [not null, default: 1]
+  is_deleted bit [not null, default: 0]
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
 }

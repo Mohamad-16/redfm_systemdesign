@@ -1,17 +1,10 @@
-Table poll {
+// Common base table for both polls and quizzes
+Table question_base {
   id bigserial [pk, increment]
-  topic_title varchar(1000)
-  topic_type_details JSON // Obj of { uid, topic_type_id, topic_type_name }
-  topic_desc text
-  topic_image_url text
-  topic_url text // For Attaching it to any other URLs (ex. Event, Contest)
-  topic_option_details JSON // Array of { uid, topic_option_id, topic_option_value, current_vote }
-  topic_start_date datetime [not null]
-  topic_end_date datetime [not null]
-  quiz_answer int // topic_option_id
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
+  question_text varchar(1000)
+  question_desc text
+  question_image_url text
+  options_details JSON // Array of { uid, option_id, option_value, current_vote }
   is_active bit [not null, default: 0]
   is_deleted bit [not null, default: 0]
   created_by bigint
@@ -24,14 +17,83 @@ Table poll {
   deleted_by_name varchar(500)
   deleted_at datetime
 }
-
-Table poll_response {
+// Table for single polls
+Table poll {
   id bigserial [pk, increment]
-  topic_id bigint [ref: > poll.id]
-  topic_option_id bigint
+  question_id bigint [ref: > question_base.id]
+  topic_type_details JSON // Obj of { uid, topic_type_id, topic_type_name }
+  topic_url text // For Attaching it to any other URLs (ex. Event, Contest)
+  poll_start_date datetime [not null]
+  poll_end_date datetime [not null]
+  state_details JSON // Obj of { uid, state_id, state_name }
+  language_details JSON // Obj of { uid, language_id, language_name }
+  is_active bit [not null, default: 0]
+  created_at datetime [default: `GETDATE()`]
+  updated_at datetime
+  indexes {
+    (poll_start_date, poll_end_date) // Index for date filtering
+    is_active // Index for active polls
+  }
+}
+
+// Table for quiz groups
+Table quiz {
+  id bigserial [pk, increment]
+  title varchar(1000)
+  description text
+  thumbnail_image_url text
+  topic_type_details JSON // Obj of { uid, topic_type_id, topic_type_name }
+  topic_url text
+  quiz_start_date datetime [not null]
+  quiz_end_date datetime [not null]
+  state_details JSON // Obj of { uid, state_id, state_name }
+  language_details JSON // Obj of { uid, language_id, language_name }
+  is_active bit [not null, default: 0]
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by bigint
+  updated_by_name varchar(500)
+  updated_at datetime
+
+  indexes {
+    (quiz_start_date, quiz_end_date) // Index for date filtering
+    is_active // Index for active quizzes
+  }
+}
+
+// Table for quiz questions
+Table quiz_question {
+  id bigserial [pk, increment]
+  quiz_id bigint [ref: > quiz.id]
+  question_id bigint [ref: > question_base.id]
+  correct_option_id int // Stores the correct answer option_id
+  question_order int // For ordering questions in the quiz
+  points int // Points awarded for correct answer
+  created_at datetime [default: `GETDATE()`]
+  updated_at datetime
+
+  indexes {
+    (quiz_id, question_order) // Index for ordered question retrieval
+  }
+}
+
+// Table for user responses (both polls and quizzes)
+Table user_response {
+  id bigserial [pk, increment]
+  question_id bigint [ref: > question_base.id]
+  quiz_id bigint [ref: > quiz.id, note: 'Null for poll responses']
+  selected_option_id bigint
   user_id bigint
   user_name varchar(500)
+  is_correct bit // For quiz responses
+  points_earned int // For quiz responses
   response_date datetime [not null, default: `GETDATE()`]
+
+  indexes {
+    (user_id, response_date) // Index for user response history
+    (question_id, quiz_id) // Index for retrieving responses
+  }
 }
 
 Table topic_type {

@@ -9,7 +9,9 @@ Table live_event {
   event_language varchar(100)
   event_desc text
   registration_deadline datetime
-  event_date_and_time datetime [not null]
+  event_start_date datetime
+  event_end_date datetime
+  age_restriction varchar(50)
   geo_coordinates JSON // obj of { lat, long}
   country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }
@@ -20,6 +22,7 @@ Table live_event {
   event_venue_gallery_image JSON // Array of { uid, url }
   booking_price decimal
   booking_url text
+  booking_button_text varchar(500)
   banner_details JSON // Array of { uid, banner_id, banner_name, banner_image_url }
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   promoter_details JSON // Array of { uid, promoter_type // "Sponsor" or "Partner", promoter_name, promoter_logo_thumbnail_image_url, promoter_logo_image_url, bio, gallery_image }

@@ -2,14 +2,18 @@ Table show {
   id bigserial [pk, increment]
   show_name varchar(1000) [not null]
   show_desc text
-  show_timings JSONB
+  show_timings JSONB // Array of { days:[1,2,3], start_time, end_time } // recurring show : day is week day 1(Sun)-7(Sat) and time is in 24 hour format 
   show_date datetime
+  show_start_date datetime
+  show_end_date datetime
   show_start_time datetime
   show_end_time datetime
   show_url text // If Zoom show
+  media_url text
+  media_details JSON // Array of { uid, url, media_type }
   show_thumbnail_image_url text
   banner_details JSON // Array of { uid, banner_id, banner_name, banner_image_url }
-  gallery_image JSON // Array of { uid, url }
+  gallery JSON // Array of { uid, url, media_type }
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   show_type_details JSON // Array of { uid, show_type_id, show_type_name }
   city_details JSON // Obj of { uid, city_id, city_name }
