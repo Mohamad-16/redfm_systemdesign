@@ -45,7 +45,6 @@ Table media_audit {
   updated_by bigint
   updated_by_name varchar(500)
   updated_at datetime
-  
   changes JSONB 
 }
 
