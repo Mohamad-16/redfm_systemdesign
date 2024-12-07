@@ -1,0 +1,102 @@
+// Workflow Service Schema
+
+Table workflow_definition {
+  id bigint [pk, increment]
+  name varchar [not null, note: 'Name of the workflow (e.g., "Artist Approval", "Show Approval")']
+  object_type varchar [not null, note: 'Type of object this workflow applies to (e.g., "artist", "show", "media")']
+  station_id bigint [not null, note: 'Station this workflow belongs to']
+  steps jsonb [not null, note: 'Array of steps with roles and order [{step: 1, role_id: 1, name: "Manager Review"}, {step: 2, role_id: 2, name: "Admin Approval"}]']
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null, default: `now()`]
+  created_by bigint [not null]
+  created_by_name varchar [not null]
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [not null]
+  updated_by_name varchar [not null]
+  is_deleted boolean [not null, default: false]
+  indexes {
+    (station_id, object_type) [name: 'idx_workflow_station_object']
+    (object_type) [name: 'idx_workflow_object_type']
+  }
+}
+
+Table workflow_instance {
+  id bigint [pk, increment]
+  workflow_definition_id bigint [not null]
+  object_type varchar [not null]
+  object_id bigint [not null]
+  station_id bigint [not null]
+  current_step int [not null, default: 1]
+  status varchar [not null, note: 'PENDING, IN_PROGRESS, APPROVED, REJECTED, CANCELLED']
+  created_at timestamp [not null, default: `now()`]
+  created_by bigint [not null]
+  created_by_name varchar [not null]
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [not null]
+  updated_by_name varchar [not null]
+  completed_at timestamp
+  is_deleted boolean [not null, default: false]
+  indexes {
+    (workflow_definition_id, object_id, object_type) [name: 'idx_workflow_instance_object']
+    (station_id, status) [name: 'idx_workflow_instance_status']
+    (object_type, object_id) [name: 'idx_workflow_instance_object_ref']
+  }
+}
+
+Table workflow_step_history {
+  id bigint [pk, increment]
+  workflow_instance_id bigint [not null]
+  step_number int [not null]
+  step_name varchar [not null]
+  role_id bigint [not null]
+  status varchar [not null, note: 'PENDING, APPROVED, REJECTED, SKIPPED']
+  comments text
+  action_taken_at timestamp [not null, default: `now()`]
+  action_by bigint [not null]
+  action_by_name varchar [not null]
+  created_at timestamp [not null, default: `now()`]
+  is_deleted boolean [not null, default: false]
+  indexes {
+    (workflow_instance_id, step_number) [name: 'idx_workflow_step_history_instance']
+  }
+}
+
+// Audit tables for workflow tables
+Table workflow_definition_audit {
+  id bigint [pk, increment]
+  audited_id bigint [not null]
+  changes jsonb [not null]
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [not null]
+  updated_by_name varchar [not null]
+  indexes {
+    (audited_id) [name: 'idx_workflow_definition_audit_id']
+    (updated_at) [name: 'idx_workflow_definition_audit_time']
+  }
+}
+
+Table workflow_instance_audit {
+  id bigint [pk, increment]
+  audited_id bigint [not null]
+  changes jsonb [not null]
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [not null]
+  updated_by_name varchar [not null]
+  indexes {
+    (audited_id) [name: 'idx_workflow_instance_audit_id']
+    (updated_at) [name: 'idx_workflow_instance_audit_time']
+  }
+}
+
+Table workflow_step_history_audit {
+  id bigint [pk, increment]
+  audited_id bigint [not null]
+  changes jsonb [not null]
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [not null]
+  updated_by_name varchar [not null]
+  indexes {
+    (audited_id) [name: 'idx_workflow_step_history_audit_id']
+    (updated_at) [name: 'idx_workflow_step_history_audit_time']
+  }
+}

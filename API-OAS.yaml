@@ -1,0 +1,2446 @@
+openapi: 3.0.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com
+
+servers:
+  - url: http://localhost:5000/v1
+    description: Local development
+
+components:
+  securitySchemes:
+    cmsAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for CMS user authentication
+    
+    subscriberAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for subscriber authentication
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        details:
+          type: object
+    
+    ApiResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+        error:
+          $ref: '#/components/schemas/Error'
+
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+          minimum: 1
+        pageSize:
+          type: integer
+          minimum: 1
+          maximum: 100
+        totalItems:
+          type: integer
+        totalPages:
+          type: integer
+
+    CMSUser:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        contactNumber:
+          type: string
+        isAdmin:
+          type: boolean
+          description: Flag to indicate if user has admin privileges
+        isActive:
+          type: boolean
+        lastLogin:
+          type: object
+          properties:
+            device:
+              type: string
+            timestamp:
+              type: string
+              format: date-time
+            ip:
+              type: string
+            geoCoordinates:
+              type: object
+              properties:
+                lat:
+                  type: number
+                long:
+                  type: number
+        mappedCities:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              cityId:
+                type: string
+              cityName:
+                type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          enum: [manager, editor, analyst]
+        description:
+          type: string
+        access:
+          type: object
+        isActive:
+          type: boolean
+
+    Subscriber:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        phone:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          type: string
+          enum: [male, female, other]
+        city:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [active, inactive]
+
+    FavoriteContent:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        contentId:
+          type: string
+          format: uuid
+        contentType:
+          type: string
+          enum: [show, podcast, news, event]
+        title:
+          type: string
+        description:
+          type: string
+        thumbnailUrl:
+          type: string
+          format: uri
+        addedAt:
+          type: string
+          format: date-time
+
+    Station:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        logoUrl:
+          type: string
+          format: uri
+        logoFooterUrl:
+          type: string
+          format: uri
+        thumbnailLogoUrl:
+          type: string
+          format: uri
+        address:
+          type: string
+        phoneNumber:
+          type: string
+        contactNumbers:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              contactType:
+                type: string
+                enum: [Phone, Landline]
+              contactNumber:
+                type: string
+        geoCoordinates:
+          type: object
+          properties:
+            lat:
+              type: number
+            long:
+              type: number
+        languages:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              code:
+                type: string
+              name:
+                type: string
+              isPrimary:
+                type: boolean
+        regions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Region'
+        addressLandmark:
+          type: string
+        pin:
+          type: string
+        socialMediaLinks:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platformId:
+                type: string
+              platformName:
+                type: string
+              url:
+                type: string
+        seoKeywords:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    StationInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        logoUrl:
+          type: string
+          format: uri
+        logoFooterUrl:
+          type: string
+          format: uri
+        thumbnailLogoUrl:
+          type: string
+          format: uri
+        address:
+          type: string
+        phoneNumber:
+          type: string
+        contactNumbers:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              contactType:
+                type: string
+                enum: [Phone, Landline]
+              contactNumber:
+                type: string
+        geoCoordinates:
+          type: object
+          properties:
+            lat:
+              type: number
+            long:
+              type: number
+        languages:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+              code:
+                type: string
+              name:
+                type: string
+              isPrimary:
+                type: boolean
+        regions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Region'
+        addressLandmark:
+          type: string
+        pin:
+          type: string
+        socialMediaLinks:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platformId:
+                type: string
+              platformName:
+                type: string
+              url:
+                type: string
+        seoKeywords:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isActive:
+          type: boolean
+
+    Region:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        regionName:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    RegionInput:
+      type: object
+      required:
+        - regionName
+      properties:
+        regionName:
+          type: string
+        isActive:
+          type: boolean
+
+    Language:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        languageName:
+          type: string
+        nativeName:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Show:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        showName:
+          type: string
+        showDesc:
+          type: string
+        showTimings:
+          type: array
+          items:
+            type: object
+            properties:
+              days:
+                type: array
+                items:
+                  type: integer
+                  minimum: 1
+                  maximum: 7
+                description: Week days (1-Sunday to 7-Saturday)
+              startTime:
+                type: string
+                format: time
+              endTime:
+                type: string
+                format: time
+        showDate:
+          type: string
+          format: date-time
+        showStartDate:
+          type: string
+          format: date-time
+        showEndDate:
+          type: string
+          format: date-time
+        showStartTime:
+          type: string
+          format: time
+        showEndTime:
+          type: string
+          format: time
+        showUrl:
+          type: string
+          format: uri
+          description: URL for Zoom shows
+        mediaUrl:
+          type: string
+          format: uri
+        mediaDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+                format: uri
+              mediaType:
+                type: string
+        showThumbnailImageUrl:
+          type: string
+          format: uri
+        bannerDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              bannerId:
+                type: string
+              bannerName:
+                type: string
+              bannerImageUrl:
+                type: string
+                format: uri
+        gallery:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+                format: uri
+              mediaType:
+                type: string
+        artistProfiles:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artistProfileId:
+                type: string
+              artistProfileName:
+                type: string
+        showTypes:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              showTypeId:
+                type: string
+              showTypeName:
+                type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        seoKeywords:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isStationWise:
+          type: boolean
+        isLive:
+          type: boolean
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ShowType:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        showTypeName:
+          type: string
+        showTypeDesc:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Media:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        mediaTitle:
+          type: string
+        mediaUrl:
+          type: string
+          format: uri
+        mediaType:
+          type: string
+          enum: [Audio, Video]
+        mediaSubtype:
+          type: string
+          enum: [Podcast, VideoSeries]
+        mediaCategory:
+          type: object
+          properties:
+            uid:
+              type: string
+            categoryId:
+              type: string
+            categoryName:
+              type: string
+        mediaGenre:
+          type: object
+          properties:
+            uid:
+              type: string
+            tagId:
+              type: string
+            tagName:
+              type: string
+        mediaSubgenres:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              tagId:
+                type: string
+              tagName:
+                type: string
+        artistProfiles:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artistProfileId:
+                type: string
+              artistProfileName:
+                type: string
+        publishedAt:
+          type: string
+          format: date-time
+        thumbnailUrl:
+          type: string
+          format: uri
+        duration:
+          type: integer
+          description: Duration in seconds
+        description:
+          type: string
+        productionCompany:
+          type: object
+          properties:
+            uid:
+              type: string
+            companyName:
+              type: string
+        director:
+          type: object
+          properties:
+            uid:
+              type: string
+            directorName:
+              type: string
+        producer:
+          type: object
+          properties:
+            uid:
+              type: string
+            producerName:
+              type: string
+        writers:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              writerName:
+                type: string
+        cast:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              castName:
+                type: string
+              roleName:
+                type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        socialMediaLinks:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platformId:
+                type: string
+              platformName:
+                type: string
+              url:
+                type: string
+        seoKeywords:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isFeatured:
+          type: boolean
+        isActive:
+          type: boolean
+        isSeries:
+          type: boolean
+        primaryRegion:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Episode:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        mediaId:
+          type: string
+          format: uuid
+        episodeTitle:
+          type: string
+        episodeNumber:
+          type: integer
+        duration:
+          type: integer
+          description: Duration in seconds
+        publishedAt:
+          type: string
+          format: date-time
+        description:
+          type: string
+        thumbnailUrl:
+          type: string
+          format: uri
+        episodeMediaUrl:
+          type: string
+          format: uri
+        createdAt:
+          type: string
+          format: date-time
+
+    MediaTag:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        tagName:
+          type: string
+        tagDescription:
+          type: string
+        tagPopularity:
+          type: integer
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    MediaCategory:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        categoryName:
+          type: string
+        categoryDescription:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+tags:
+  # Group by microservices
+  - name: CMS Auth
+    description: CMS user authentication and authorization (cmssvc)
+  - name: Subscriber Auth
+    description: Subscriber authentication and management (subscribersvc)
+  - name: Station
+    description: Radio station management (stationsvc)
+  - name: Content
+    description: News and content management (contentsvc)
+  - name: Contest
+    description: Talent hunt and contest management (contestsvc)
+  - name: Event
+    description: Event management (eventsvc)
+  - name: Media
+    description: Media content management (mediasvc)
+  - name: Master
+    description: System configuration and master data (mstrsvc)
+  - name: Poll
+    description: Poll management (pollsvc)
+  - name: Profile
+    description: RJ and artist profile management (profilesvc)
+  - name: Quiz
+    description: Quiz management (quizsvc)
+  - name: Show
+    description: Radio show management (showsvc)
+
+x-tagGroups:
+  - name: Authentication
+    tags:
+      - CMS Auth
+      - Subscriber Auth
+  - name: Core Services
+    tags:
+      - Station
+      - Show
+      - Media
+      - Content
+  - name: User Engagement
+    tags:
+      - Contest
+      - Poll
+      - Quiz
+      - Event
+  - name: Management
+    tags:
+      - Profile
+      - Master
+
+paths:
+  /cms/auth/login:
+    post:
+      tags:
+        - CMS Auth
+      summary: Login for CMS users
+      description: Authenticate CMS users and get access token
+      operationId: cmsLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  example: "john.doe@redfm.com"
+                password:
+                  type: string
+                  format: password
+                  example: "********"
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                  refreshToken:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/CMSUser'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /cms/auth/register:
+    post:
+      tags:
+        - CMS Auth
+      summary: Register new CMS user
+      description: Create a new CMS user account (admin only)
+      operationId: cmsRegister
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+                - role
+                - name
+              properties:
+                username:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                role:
+                  type: string
+                  enum: [admin, manager, editor, analyst]
+                name:
+                  type: string
+                phone:
+                  type: string
+                department:
+                  type: string
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '403':
+          description: Insufficient permissions
+        '409':
+          description: Username already exists
+
+  /cms/auth/change-password:
+    post:
+      tags:
+        - CMS Auth
+      summary: Change password
+      description: Allow CMS users to change their password
+      operationId: cmsChangePassword
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - currentPassword
+                - newPassword
+              properties:
+                currentPassword:
+                  type: string
+                  format: password
+                newPassword:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Password changed successfully
+        '401':
+          description: Invalid current password
+
+  /cms/auth/validate-token:
+    post:
+      tags:
+        - CMS Auth
+      summary: Validate JWT token
+      description: Check if the current JWT token is valid
+      operationId: cmsValidateToken
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Token is valid
+        '401':
+          description: Token is invalid or expired
+
+  /cms/auth/refresh-token:
+    post:
+      tags:
+        - CMS Auth
+      summary: Refresh access token
+      description: Get new access token using refresh token
+      operationId: cmsRefreshToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - refreshToken
+              properties:
+                refreshToken:
+                  type: string
+      responses:
+        '200':
+          description: New access token generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+        '401':
+          description: Invalid or expired refresh token
+
+  /subscriber/auth/login:
+    post:
+      tags:
+        - Subscriber Auth
+      summary: Login for subscribers
+      description: Authenticate subscribers and get access token
+      operationId: subscriberLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - phone
+                - password
+              properties:
+                phone:
+                  type: string
+                  example: "+91XXXXXXXXXX"
+                password:
+                  type: string
+                  format: password
+                  example: "********"
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  accessToken:
+                    type: string
+                  refreshToken:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/Subscriber'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /subscriber/auth/signup:
+    post:
+      tags:
+        - Subscriber Auth
+      summary: Register new subscriber
+      description: Create a new subscriber account
+      operationId: subscriberSignup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - phone
+                - password
+                - name
+              properties:
+                phone:
+                  type: string
+                  example: "+91XXXXXXXXXX"
+                password:
+                  type: string
+                  format: password
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                dateOfBirth:
+                  type: string
+                  format: date
+                gender:
+                  type: string
+                  enum: [male, female, other]
+                city:
+                  type: string
+      responses:
+        '201':
+          description: User created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+        '409':
+          description: Phone number already exists
+
+  /subscriber/favorites:
+    get:
+      tags:
+        - Subscriber Auth
+      summary: List favorites
+      description: Get list of subscriber's favorite content
+      operationId: listFavorites
+      security:
+        - subscriberAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: List of favorites
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FavoriteContent'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+    post:
+      tags:
+        - Subscriber Auth
+      summary: Add to favorites
+      description: Add content to subscriber's favorites
+      operationId: addFavorite
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - contentId
+                - contentType
+              properties:
+                contentId:
+                  type: string
+                  format: uuid
+                contentType:
+                  type: string
+                  enum: [show, podcast, news, event]
+      responses:
+        '201':
+          description: Added to favorites
+        '409':
+          description: Already in favorites
+
+    delete:
+      tags:
+        - Subscriber Auth
+      summary: Remove from favorites
+      description: Remove content from subscriber's favorites
+      operationId: removeFavorite
+      security:
+        - subscriberAuth: []
+      parameters:
+        - name: contentId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: contentType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [show, podcast, news, event]
+      responses:
+        '200':
+          description: Removed from favorites
+        '404':
+          description: Not found in favorites
+
+  /station:
+    get:
+      tags:
+        - Station
+      summary: List all stations
+      description: Get a list of all radio stations
+      operationId: listStations
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: region
+          in: query
+          schema:
+            type: string
+        - name: language
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of stations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Station'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+    post:
+      tags:
+        - Station
+      summary: Create station
+      description: Create a new radio station (admin only)
+      operationId: createStation
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StationInput'
+      responses:
+        '201':
+          description: Station created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Station'
+        '403':
+          description: Insufficient permissions
+
+  /station/{stationId}:
+    get:
+      tags:
+        - Station
+      summary: Get station details
+      description: Get detailed information about a specific station
+      operationId: getStation
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Station details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Station'
+        '404':
+          description: Station not found
+
+    put:
+      tags:
+        - Station
+      summary: Update station
+      description: Update station details (admin only)
+      operationId: updateStation
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StationInput'
+      responses:
+        '200':
+          description: Station updated successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Station not found
+
+  /region:
+    get:
+      tags:
+        - Station
+      summary: List regions
+      description: Get list of all regions
+      operationId: listRegions
+      responses:
+        '200':
+          description: List of regions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Region'
+
+    post:
+      tags:
+        - Station
+      summary: Create region
+      description: Create a new region (admin only)
+      operationId: createRegion
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegionInput'
+      responses:
+        '201':
+          description: Region created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Region'
+        '403':
+          description: Insufficient permissions
+
+  /region/{regionId}:
+    put:
+      tags:
+        - Station
+      summary: Update region
+      description: Update region details (admin only)
+      operationId: updateRegion
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: regionId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegionInput'
+      responses:
+        '200':
+          description: Region updated successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Region not found
+
+  /station/{stationId}/users:
+    get:
+      tags:
+        - Station
+      summary: List users mapped to station
+      description: Get list of users and their roles for a station (admin only)
+      operationId: listStationUsers
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of users and their roles
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    userId:
+                      type: string
+                      format: uuid
+                    email:
+                      type: string
+                      format: email
+                    role:
+                      $ref: '#/components/schemas/Role'
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Station not found
+
+  /station/{stationId}/user-roles:
+    post:
+      tags:
+        - Station
+      summary: Map user role to station
+      description: Assign a role to a user for a specific station (admin only)
+      operationId: mapUserStationRole
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - userId
+                - roleId
+              properties:
+                userId:
+                  type: string
+                  format: uuid
+                roleId:
+                  type: string
+                  format: uuid
+      responses:
+        '201':
+          description: Role mapped successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: User, role, or station not found
+        '409':
+          description: User already has a role for this station
+
+    delete:
+      tags:
+        - Station
+      summary: Unmap user role from station
+      description: Remove a user's role from a specific station (admin only)
+      operationId: unmapUserStationRole
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Role unmapped successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: User-role mapping not found
+
+  /station/{stationId}/regions:
+    post:
+      tags:
+        - Station
+      summary: Map station to regions
+      description: Associate a station with multiple regions (admin only)
+      operationId: mapStationRegions
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - regionIds
+              properties:
+                regionIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Station mapped to regions successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Station or region not found
+
+    delete:
+      tags:
+        - Station
+      summary: Unmap station from regions
+      description: Remove association between station and regions (admin only)
+      operationId: unmapStationRegions
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - regionIds
+              properties:
+                regionIds:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+      responses:
+        '200':
+          description: Station unmapped from regions successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Station or region not found
+
+  /language:
+    get:
+      tags:
+        - Station
+      summary: List languages
+      description: Get list of all supported languages
+      operationId: listLanguages
+      responses:
+        '200':
+          description: List of languages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Language'
+
+    post:
+      tags:
+        - Station
+      summary: Create language
+      description: Add a new supported language (admin only)
+      operationId: createLanguage
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - code
+                - languageName
+              properties:
+                code:
+                  type: string
+                languageName:
+                  type: string
+                nativeName:
+                  type: string
+                isActive:
+                  type: boolean
+      responses:
+        '201':
+          description: Language created successfully
+        '403':
+          description: Insufficient permissions
+        '409':
+          description: Language code already exists
+
+  /station/{stationId}/languages:
+    post:
+      tags:
+        - Station
+      summary: Map languages to station
+      description: Associate languages with a station and set primary language
+      operationId: mapStationLanguages
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required:
+                  - languageId
+                properties:
+                  languageId:
+                    type: string
+                    format: uuid
+                  isPrimary:
+                    type: boolean
+                    default: false
+      responses:
+        '200':
+          description: Languages mapped successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Station or language not found
+        '409':
+          description: Multiple primary languages specified
+
+    get:
+      tags:
+        - Station
+      summary: Get station languages
+      description: Get list of languages supported by a station
+      operationId: getStationLanguages
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of station languages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/Language'
+                    - type: object
+                      properties:
+                        isPrimary:
+                          type: boolean
+        '404':
+          description: Station not found
+
+    delete:
+      tags:
+        - Station
+      summary: Remove language from station
+      description: Remove a language mapping from a station
+      operationId: unmapStationLanguage
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: languageId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Language removed from station
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Station or language mapping not found
+        '409':
+          description: Cannot remove primary language
+
+  /show:
+    get:
+      tags:
+        - Show
+      summary: List shows
+      description: Get list of all shows with optional filters
+      operationId: listShows
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: stationId
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: showType
+          in: query
+          schema:
+            type: string
+        - name: isLive
+          in: query
+          schema:
+            type: boolean
+        - name: fromDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: toDate
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: List of shows
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Show'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+    post:
+      tags:
+        - Show
+      summary: Create show
+      description: Create a new show (CMS users only)
+      operationId: createShow
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Show'
+      responses:
+        '201':
+          description: Show created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+        '403':
+          description: Insufficient permissions
+
+  /show/{showId}:
+    get:
+      tags:
+        - Show
+      summary: Get show details
+      description: Get detailed information about a specific show
+      operationId: getShow
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Show details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Show'
+        '404':
+          description: Show not found
+
+    put:
+      tags:
+        - Show
+      summary: Update show
+      description: Update show details (CMS users only)
+      operationId: updateShow
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Show'
+      responses:
+        '200':
+          description: Show updated successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Show not found
+
+  /show/type:
+    get:
+      tags:
+        - Show
+      summary: List show types
+      description: Get list of all show types
+      operationId: listShowTypes
+      responses:
+        '200':
+          description: List of show types
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ShowType'
+
+    post:
+      tags:
+        - Show
+      summary: Create show type
+      description: Create a new show type (admin only)
+      operationId: createShowType
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - showTypeName
+              properties:
+                showTypeName:
+                  type: string
+                showTypeDesc:
+                  type: string
+                isActive:
+                  type: boolean
+      responses:
+        '201':
+          description: Show type created successfully
+        '403':
+          description: Insufficient permissions
+        '409':
+          description: Show type already exists
+
+  /show/{showId}/stations:
+    post:
+      tags:
+        - Show
+      summary: Map show to stations
+      description: Associate a show with multiple stations (CMS users only)
+      operationId: mapShowStations
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required:
+                  - stationId
+                properties:
+                  stationId:
+                    type: string
+                    format: uuid
+                  showUrl:
+                    type: string
+                    format: uri
+                  showThumbnailImageUrl:
+                    type: string
+                    format: uri
+                  description:
+                    type: string
+                  seoKeywords:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        uid:
+                          type: string
+                        keywordId:
+                          type: string
+                        keywordName:
+                          type: string
+      responses:
+        '200':
+          description: Show mapped to stations successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Show or station not found
+
+    get:
+      tags:
+        - Show
+      summary: Get show stations
+      description: Get list of stations where the show is broadcast
+      operationId: getShowStations
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of stations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  allOf:
+                    - $ref: '#/components/schemas/Station'
+                    - type: object
+                      properties:
+                        showUrl:
+                          type: string
+                          format: uri
+                        showThumbnailImageUrl:
+                          type: string
+                          format: uri
+                        description:
+                          type: string
+        '404':
+          description: Show not found
+
+    delete:
+      tags:
+        - Show
+      summary: Unmap show from station
+      description: Remove show from a station (CMS users only)
+      operationId: unmapShowStation
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: stationId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Show unmapped from station successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Show-station mapping not found
+
+  /media:
+    get:
+      tags:
+        - Media
+      summary: List media
+      description: Get list of all media with optional filters
+      operationId: listMedia
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: mediaType
+          in: query
+          schema:
+            type: string
+            enum: [Audio, Video]
+        - name: mediaSubtype
+          in: query
+          schema:
+            type: string
+        - name: categoryId
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: genreId
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: isFeatured
+          in: query
+          schema:
+            type: boolean
+        - name: isSeries
+          in: query
+          schema:
+            type: boolean
+        - name: regionId
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of media
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Media'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+
+    post:
+      tags:
+        - Media
+      summary: Create media
+      description: Create a new media (CMS users only)
+      operationId: createMedia
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Media'
+      responses:
+        '201':
+          description: Media created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Media'
+        '403':
+          description: Insufficient permissions
+
+  /media/{mediaId}:
+    get:
+      tags:
+        - Media
+      summary: Get media details
+      description: Get detailed information about specific media
+      operationId: getMedia
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Media details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Media'
+        '404':
+          description: Media not found
+
+    put:
+      tags:
+        - Media
+      summary: Update media
+      description: Update media details (CMS users only)
+      operationId: updateMedia
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Media'
+      responses:
+        '200':
+          description: Media updated successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Media not found
+
+  /media/category:
+    get:
+      tags:
+        - Media
+      summary: List media categories
+      description: Get list of all media categories
+      operationId: listMediaCategories
+      responses:
+        '200':
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MediaCategory'
+
+    post:
+      tags:
+        - Media
+      summary: Create media category
+      description: Create a new media category (admin only)
+      operationId: createMediaCategory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - categoryName
+              properties:
+                categoryName:
+                  type: string
+                categoryDescription:
+                  type: string
+                isActive:
+                  type: boolean
+      responses:
+        '201':
+          description: Category created successfully
+        '403':
+          description: Insufficient permissions
+        '409':
+          description: Category already exists
+
+  /media/tag:
+    get:
+      tags:
+        - Media
+      summary: List media tags
+      description: Get list of all media tags (genres and subgenres)
+      operationId: listMediaTags
+      responses:
+        '200':
+          description: List of tags
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MediaTag'
+
+    post:
+      tags:
+        - Media
+      summary: Create media tag
+      description: Create a new media tag (admin only)
+      operationId: createMediaTag
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - tagName
+              properties:
+                tagName:
+                  type: string
+                tagDescription:
+                  type: string
+                tagPopularity:
+                  type: integer
+                isActive:
+                  type: boolean
+      responses:
+        '201':
+          description: Tag created successfully
+        '403':
+          description: Insufficient permissions
+        '409':
+          description: Tag already exists
+
+  /media/{mediaId}/episodes:
+    get:
+      tags:
+        - Media
+      summary: List episodes
+      description: Get list of episodes for a series
+      operationId: listEpisodes
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: List of episodes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Episode'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '404':
+          description: Media not found
+
+    post:
+      tags:
+        - Media
+      summary: Add episode
+      description: Add a new episode to a series (CMS users only)
+      operationId: addEpisode
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - episodeTitle
+                - episodeNumber
+                - episodeMediaUrl
+              properties:
+                episodeTitle:
+                  type: string
+                episodeNumber:
+                  type: integer
+                duration:
+                  type: integer
+                publishedAt:
+                  type: string
+                  format: date-time
+                description:
+                  type: string
+                thumbnailUrl:
+                  type: string
+                  format: uri
+                episodeMediaUrl:
+                  type: string
+                  format: uri
+      responses:
+        '201':
+          description: Episode added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Episode'
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Media not found or not a series
+        '409':
+          description: Episode number already exists
+
+  /media/{mediaId}/episodes/{episodeId}:
+    get:
+      tags:
+        - Media
+      summary: Get episode details
+      description: Get detailed information about a specific episode
+      operationId: getEpisode
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: episodeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Episode details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Episode'
+        '404':
+          description: Media or episode not found
+
+    put:
+      tags:
+        - Media
+      summary: Update episode
+      description: Update episode details (CMS users only)
+      operationId: updateEpisode
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: episodeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Episode'
+      responses:
+        '200':
+          description: Episode updated successfully
+        '403':
+          description: Insufficient permissions
+        '404':
+          description: Media or episode not found
