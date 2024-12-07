@@ -1,13 +1,13 @@
 # Media endpoints
-/:
+/v1/media:
   $ref: './media.yaml'
-/{mediaId}:
+/v1/media/{mediaId}:
   $ref: './media-id.yaml'
-/category:
+/v1/media/category:
   $ref: './category.yaml'
-/tag:
+/v1/media/tag:
   $ref: './tag.yaml'
-/{mediaId}/episodes:
+/v1/media/{mediaId}/episodes:
   $ref: './episodes.yaml'
-/{mediaId}/episodes/{episodeId}:
+/v1/media/{mediaId}/episodes/{episodeId}:
   $ref: './episode-id.yaml'

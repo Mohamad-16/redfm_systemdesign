@@ -1,0 +1,19 @@
+type: object
+properties:
+  total:
+    type: integer
+    description: Total number of items
+  page:
+    type: integer
+    description: Current page number
+  size:
+    type: integer
+    description: Number of items per page
+  pages:
+    type: integer
+    description: Total number of pages
+required:
+  - total
+  - page
+  - size
+  - pages

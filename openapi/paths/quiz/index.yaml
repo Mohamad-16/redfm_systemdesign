@@ -1,8 +1,9 @@
-quiz:
+# Quiz endpoints
+/v1/quiz:
   $ref: './quiz.yaml'
-quiz-id:
+/v1/quiz/{quizId}:
   $ref: './quiz-id.yaml'
-attempt:
+/v1/quiz/attempt:
   $ref: './attempt.yaml'
-attempt-id:
+/v1/quiz/attempt/{attemptId}:
   $ref: './attempt-id.yaml'

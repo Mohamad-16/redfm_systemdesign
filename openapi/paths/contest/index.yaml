@@ -1,8 +1,9 @@
-/contest:
+# Contest endpoints
+/v1/contest:
   $ref: './contest.yaml'
-/contest/{contestId}:
+/v1/contest/{contestId}:
   $ref: './contest-id.yaml'
-/contest/participant:
+/v1/contest/participant:
   $ref: './participant.yaml'
-/contest/winner:
+/v1/contest/winner:
   $ref: './winner.yaml'

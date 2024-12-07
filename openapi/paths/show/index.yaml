@@ -1,6 +1,7 @@
-/show:
+# Show endpoints
+/v1/show:
   $ref: './show.yaml'
-/show/{showId}:
+/v1/show/{showId}:
   $ref: './show-id.yaml'
-/show/type:
+/v1/show/type:
   $ref: './type.yaml'

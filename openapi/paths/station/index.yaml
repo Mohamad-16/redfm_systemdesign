@@ -1,9 +1,9 @@
 # Station endpoints
-/:
+/v1/station:
   $ref: './station.yaml'
-/{stationId}:
+/v1/station/{stationId}:
   $ref: './station-id.yaml'
-/user-roles:
+/v1/station/user-roles:
   $ref: './user-roles.yaml'
-/language:
+/v1/station/language:
   $ref: './language.yaml'

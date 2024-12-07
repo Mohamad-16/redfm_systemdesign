@@ -1,0 +1,4105 @@
+openapi: 3.0.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com
+tags:
+  - name: CMS Auth
+    description: CMS user authentication and authorization (cmssvc)
+  - name: Subscriber Auth
+    description: Subscriber authentication and authorization
+  - name: Station
+    description: Station management
+  - name: Show
+    description: Show management
+  - name: Media
+    description: Media management
+  - name: Event
+    description: Event management
+  - name: Contest
+    description: Contest management
+  - name: Poll
+    description: Poll management
+  - name: Quiz
+    description: Quiz management
+  - name: Content
+    description: Content management
+paths:
+  /v1/auth/cms/login:
+    post:
+      tags:
+        - CMS Auth
+      summary: Login for CMS users
+      description: Authenticate CMS users with email and password
+      operationId: cmsLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/cms-login-request'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/cms-login-response'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/auth/cms/verify:
+    get:
+      tags:
+        - CMS Auth
+      summary: Verify CMS token
+      description: Verify if the CMS user's JWT token is valid
+      operationId: verifyCmsToken
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Token is valid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+                    example: true
+        '401':
+          $ref: '#/components/responses/unauthorized'
+  /v1/auth/subscriber/login:
+    post:
+      tags:
+        - Subscriber Auth
+      summary: Login for subscribers
+      description: Authenticate subscribers with phone number and OTP
+      operationId: subscriberLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/subscriber-login-request'
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/subscriber-login-response'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/auth/subscriber/verify:
+    get:
+      tags:
+        - Subscriber Auth
+      summary: Verify subscriber token
+      description: Verify if the subscriber's JWT token is valid
+      operationId: verifySubscriberToken
+      security:
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: Token is valid
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  valid:
+                    type: boolean
+                    example: true
+        '401':
+          $ref: '#/components/responses/unauthorized'
+  /v1/station:
+    get:
+      tags:
+        - Station
+      summary: List stations
+      description: Get a list of radio stations with optional filtering
+      operationId: listStations
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+        - name: languageId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of stations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/station'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Station
+      summary: Create station
+      description: Create a new radio station (admin only)
+      operationId: createStation
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/station'
+      responses:
+        '201':
+          description: Station created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/station'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/station/{stationId}:
+    parameters:
+      - name: stationId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the station
+    get:
+      tags:
+        - Station
+      summary: Get station details
+      description: Get details of a specific station
+      operationId: getStation
+      responses:
+        '200':
+          description: Station details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/station'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Station
+      summary: Update station
+      description: Update a station's details (admin only)
+      operationId: updateStation
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/station'
+      responses:
+        '200':
+          description: Station updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/station'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Station
+      summary: Delete station
+      description: Delete a station (admin only)
+      operationId: deleteStation
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Station deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/station/user-roles:
+    post:
+      tags:
+        - Station
+      summary: Map user role to station
+      description: Map a user role to a station (admin only)
+      operationId: mapUserRole
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/user-role'
+      responses:
+        '201':
+          description: User role mapped successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/user-role'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          $ref: '#/components/responses/conflict'
+    get:
+      tags:
+        - Station
+      summary: List user roles
+      description: Get a list of user roles mapped to stations
+      operationId: listUserRoles
+      security:
+        - cmsAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: userId
+          in: query
+          schema:
+            type: string
+        - name: stationId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of user roles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/user-role'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/station/language:
+    get:
+      tags:
+        - Station
+      summary: List languages
+      description: Get a list of supported languages
+      operationId: listLanguages
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of languages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/language'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Station
+      summary: Create language
+      description: Create a new language (admin only)
+      operationId: createLanguage
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/language'
+      responses:
+        '201':
+          description: Language created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/language'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          $ref: '#/components/responses/conflict'
+  /v1/show:
+    get:
+      tags:
+        - Show
+      summary: List shows
+      description: Get a list of shows with optional filtering
+      operationId: listShows
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: showType
+          in: query
+          schema:
+            type: string
+            enum:
+              - LIVE
+              - RECORDED
+              - INTERACTIVE
+        - name: stationId
+          in: query
+          schema:
+            type: string
+        - name: rjId
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: dayOfWeek
+          in: query
+          schema:
+            type: string
+            enum:
+              - MONDAY
+              - TUESDAY
+              - WEDNESDAY
+              - THURSDAY
+              - FRIDAY
+              - SATURDAY
+              - SUNDAY
+        - name: languageId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of shows
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/show'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Show
+      summary: Create show
+      description: Create a new show (admin only)
+      operationId: createShow
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/show'
+      responses:
+        '201':
+          description: Show created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/show'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/show/{showId}:
+    parameters:
+      - name: showId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the show
+    get:
+      tags:
+        - Show
+      summary: Get show details
+      description: Get details of a specific show
+      operationId: getShow
+      responses:
+        '200':
+          description: Show details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/show'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Show
+      summary: Update show
+      description: Update show details (admin only)
+      operationId: updateShow
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/show'
+      responses:
+        '200':
+          description: Show updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/show'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Show
+      summary: Delete show
+      description: Delete a show (admin only)
+      operationId: deleteShow
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Show deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/show/type:
+    get:
+      tags:
+        - Show
+      summary: List show types
+      description: Get a list of show types
+      operationId: listShowTypes
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of show types
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/show-type'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Show
+      summary: Create show type
+      description: Create a new show type (admin only)
+      operationId: createShowType
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/show-type'
+      responses:
+        '201':
+          description: Show type created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/show-type'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          $ref: '#/components/responses/conflict'
+  /v1/media:
+    get:
+      tags:
+        - Media
+      summary: List media
+      description: Get a list of media content with optional filtering
+      operationId: listMedia
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: mediaType
+          in: query
+          schema:
+            type: string
+            enum:
+              - PODCAST
+              - AUDIO_STORY
+              - MUSIC
+        - name: categoryId
+          in: query
+          schema:
+            type: string
+        - name: tagId
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+        - name: languageId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of media content
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/media'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Media
+      summary: Create media
+      description: Create new media content (admin only)
+      operationId: createMedia
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/media'
+      responses:
+        '201':
+          description: Media created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/media/{mediaId}:
+    parameters:
+      - name: mediaId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the media content
+    get:
+      tags:
+        - Media
+      summary: Get media details
+      description: Get details of specific media content
+      operationId: getMedia
+      responses:
+        '200':
+          description: Media details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Media
+      summary: Update media
+      description: Update media content details (admin only)
+      operationId: updateMedia
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/media'
+      responses:
+        '200':
+          description: Media updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Media
+      summary: Delete media
+      description: Delete media content (admin only)
+      operationId: deleteMedia
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Media deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/media/category:
+    get:
+      tags:
+        - Media
+      summary: List media categories
+      description: Get a list of media categories
+      operationId: listMediaCategories
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: parentCategoryId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of media categories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/category'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Media
+      summary: Create media category
+      description: Create a new media category (admin only)
+      operationId: createMediaCategory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/category'
+      responses:
+        '201':
+          description: Category created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/category'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          $ref: '#/components/responses/conflict'
+  /v1/media/tag:
+    get:
+      tags:
+        - Media
+      summary: List media tags
+      description: Get a list of media tags
+      operationId: listMediaTags
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of media tags
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/tag'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Media
+      summary: Create media tag
+      description: Create a new media tag (admin only)
+      operationId: createMediaTag
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/tag'
+      responses:
+        '201':
+          description: Tag created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/tag'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          $ref: '#/components/responses/conflict'
+  /v1/media/{mediaId}/episodes:
+    parameters:
+      - name: mediaId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the media content
+    get:
+      tags:
+        - Media
+      summary: List episodes
+      description: Get a list of episodes for a media content
+      operationId: listEpisodes
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of episodes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/episode'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    post:
+      tags:
+        - Media
+      summary: Create episode
+      description: Create a new episode for media content (admin only)
+      operationId: createEpisode
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/episode'
+      responses:
+        '201':
+          description: Episode created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/episode'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/episodes/{episodeId}:
+    parameters:
+      - name: mediaId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the media content
+      - name: episodeId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the episode
+    get:
+      tags:
+        - Media
+      summary: Get episode details
+      description: Get details of a specific episode
+      operationId: getEpisode
+      responses:
+        '200':
+          description: Episode details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/episode'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Media
+      summary: Update episode
+      description: Update episode details (admin only)
+      operationId: updateEpisode
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/episode'
+      responses:
+        '200':
+          description: Episode updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/episode'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Media
+      summary: Delete episode
+      description: Delete an episode (admin only)
+      operationId: deleteEpisode
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Episode deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/event:
+    get:
+      tags:
+        - Event
+      summary: List events
+      description: Get a list of events with optional filtering
+      operationId: listEvents
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - DRAFT
+              - SCHEDULED
+              - ACTIVE
+              - COMPLETED
+              - CANCELLED
+        - name: eventType
+          in: query
+          schema:
+            type: string
+            enum:
+              - CONCERT
+              - MEET_AND_GREET
+              - LIVE_SHOW
+              - CHARITY
+              - AWARD_CEREMONY
+              - OTHER
+        - name: stationId
+          in: query
+          schema:
+            type: string
+        - name: showId
+          in: query
+          schema:
+            type: string
+        - name: rjId
+          in: query
+          schema:
+            type: string
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+        - name: fromDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: toDate
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: List of events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/event'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Event
+      summary: Create event
+      description: Create a new event (admin only)
+      operationId: createEvent
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/event'
+      responses:
+        '201':
+          description: Event created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/event'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/event/{eventId}:
+    parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the event
+    get:
+      tags:
+        - Event
+      summary: Get event details
+      description: Get details of a specific event
+      operationId: getEvent
+      responses:
+        '200':
+          description: Event details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/event'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Event
+      summary: Update event
+      description: Update event details (admin only)
+      operationId: updateEvent
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/event'
+      responses:
+        '200':
+          description: Event updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/event'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Event
+      summary: Delete event
+      description: Delete an event (admin only)
+      operationId: deleteEvent
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Event deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/event/registration:
+    get:
+      tags:
+        - Event
+      summary: List event registrations
+      description: Get a list of registrations for all events with optional filtering
+      operationId: listRegistrations
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: eventId
+          in: query
+          schema:
+            type: string
+        - name: userId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - REGISTERED
+              - CONFIRMED
+              - CANCELLED
+              - ATTENDED
+        - name: paymentStatus
+          in: query
+          schema:
+            type: string
+            enum:
+              - PENDING
+              - COMPLETED
+              - FAILED
+              - REFUNDED
+      responses:
+        '200':
+          description: List of registrations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/registration'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Event
+      summary: Register for event
+      description: Submit a new registration for an event
+      operationId: registerForEvent
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/registration'
+      responses:
+        '201':
+          description: Registration submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/registration'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          description: Event is full or user has already registered
+          $ref: '#/components/responses/conflict'
+  /v1/contest:
+    get:
+      tags:
+        - Contest
+      summary: List contests
+      description: Get a list of contests with optional filtering
+      operationId: listContests
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - DRAFT
+              - SCHEDULED
+              - ACTIVE
+              - COMPLETED
+              - CANCELLED
+        - name: contestType
+          in: query
+          schema:
+            type: string
+            enum:
+              - QUIZ
+              - POLL
+              - SOCIAL_MEDIA
+              - CALL_IN
+              - OTHER
+        - name: stationId
+          in: query
+          schema:
+            type: string
+        - name: showId
+          in: query
+          schema:
+            type: string
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of contests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/contest'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Contest
+      summary: Create contest
+      description: Create a new contest (admin only)
+      operationId: createContest
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/contest'
+      responses:
+        '201':
+          description: Contest created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/contest'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/contest/{contestId}:
+    parameters:
+      - name: contestId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the contest
+    get:
+      tags:
+        - Contest
+      summary: Get contest details
+      description: Get details of a specific contest
+      operationId: getContest
+      responses:
+        '200':
+          description: Contest details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/contest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Contest
+      summary: Update contest
+      description: Update contest details (admin only)
+      operationId: updateContest
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/contest'
+      responses:
+        '200':
+          description: Contest updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/contest'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Contest
+      summary: Delete contest
+      description: Delete a contest (admin only)
+      operationId: deleteContest
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Contest deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/contest/participant:
+    get:
+      tags:
+        - Contest
+      summary: List contest participants
+      description: Get a list of participants for all contests with optional filtering
+      operationId: listParticipants
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: contestId
+          in: query
+          schema:
+            type: string
+        - name: userId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - SUBMITTED
+              - APPROVED
+              - REJECTED
+              - DISQUALIFIED
+        - name: isWinner
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of participants
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/participant'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Contest
+      summary: Submit contest participation
+      description: Submit a new participation entry for a contest
+      operationId: submitParticipation
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/participant'
+      responses:
+        '201':
+          description: Participation submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/participant'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          description: User has already participated in this contest
+          $ref: '#/components/responses/conflict'
+  /v1/contest/winner:
+    get:
+      tags:
+        - Contest
+      summary: List contest winners
+      description: Get a list of winners for all contests with optional filtering
+      operationId: listWinners
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: contestId
+          in: query
+          schema:
+            type: string
+        - name: participantId
+          in: query
+          schema:
+            type: string
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - PENDING
+              - CONTACTED
+              - CONFIRMED
+              - PRIZE_DELIVERED
+              - DECLINED
+      responses:
+        '200':
+          description: List of winners
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/winner'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Contest
+      summary: Declare contest winner
+      description: Declare a participant as winner (admin only)
+      operationId: declareWinner
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/winner'
+      responses:
+        '201':
+          description: Winner declared successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/winner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          description: Winner already declared for this rank
+          $ref: '#/components/responses/conflict'
+  /v1/poll:
+    get:
+      tags:
+        - Poll
+      summary: List polls
+      description: Get a list of polls with optional filtering
+      operationId: listPolls
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - DRAFT
+              - SCHEDULED
+              - ACTIVE
+              - COMPLETED
+              - CANCELLED
+        - name: stationId
+          in: query
+          schema:
+            type: string
+        - name: showId
+          in: query
+          schema:
+            type: string
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+        - name: fromDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: toDate
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: List of polls
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/poll'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Poll
+      summary: Create poll
+      description: Create a new poll (admin only)
+      operationId: createPoll
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/poll'
+      responses:
+        '201':
+          description: Poll created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/poll'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/poll/{pollId}:
+    parameters:
+      - name: pollId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the poll
+    get:
+      tags:
+        - Poll
+      summary: Get poll details
+      description: Get details of a specific poll
+      operationId: getPoll
+      responses:
+        '200':
+          description: Poll details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/poll'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Poll
+      summary: Update poll
+      description: Update poll details (admin only)
+      operationId: updatePoll
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/poll'
+      responses:
+        '200':
+          description: Poll updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/poll'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Poll
+      summary: Delete poll
+      description: Delete a poll (admin only)
+      operationId: deletePoll
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Poll deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/poll/vote:
+    get:
+      tags:
+        - Poll
+      summary: List poll votes
+      description: Get a list of votes for all polls with optional filtering (admin only)
+      operationId: listVotes
+      security:
+        - cmsAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: pollId
+          in: query
+          schema:
+            type: string
+        - name: userId
+          in: query
+          schema:
+            type: string
+        - name: optionId
+          in: query
+          schema:
+            type: string
+        - name: isValid
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of votes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/vote'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+    post:
+      tags:
+        - Poll
+      summary: Submit vote
+      description: Submit a vote for a poll option
+      operationId: submitVote
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/vote'
+      responses:
+        '201':
+          description: Vote submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/vote'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          description: Poll is not active or user has exceeded vote limit
+          $ref: '#/components/responses/forbidden'
+        '409':
+          description: User has already voted for this poll
+          $ref: '#/components/responses/conflict'
+  /v1/quiz:
+    get:
+      tags:
+        - Quiz
+      summary: List quizzes
+      description: Get a paginated list of quizzes with optional filters
+      parameters:
+        - $ref: '#/components/parameters/page-number'
+        - $ref: '#/components/parameters/page-size'
+        - name: stationId
+          in: query
+          description: Filter by station ID
+          required: false
+          schema:
+            type: string
+        - name: showId
+          in: query
+          description: Filter by show ID
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Filter by quiz status
+          required: false
+          schema:
+            type: string
+            enum:
+              - DRAFT
+              - SCHEDULED
+              - ACTIVE
+              - COMPLETED
+              - CANCELLED
+        - name: startDateFrom
+          in: query
+          description: Filter by start date (from)
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: startDateTo
+          in: query
+          description: Filter by start date (to)
+          required: false
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Successfully retrieved quizzes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/quiz'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Quiz
+      summary: Create a quiz
+      description: Create a new quiz
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/quiz'
+      responses:
+        '201':
+          description: Quiz created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/quiz'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/quiz/{quizId}:
+    parameters:
+      - name: quizId
+        in: path
+        description: ID of the quiz
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Quiz
+      summary: Get quiz details
+      description: Get detailed information about a specific quiz
+      responses:
+        '200':
+          description: Successfully retrieved quiz details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/quiz'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      tags:
+        - Quiz
+      summary: Update quiz
+      description: Update an existing quiz
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/quiz'
+      responses:
+        '200':
+          description: Quiz updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/quiz'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      tags:
+        - Quiz
+      summary: Delete quiz
+      description: Delete a specific quiz
+      responses:
+        '204':
+          description: Quiz deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/quiz/attempt:
+    get:
+      tags:
+        - Quiz
+      summary: List quiz attempts
+      description: Get a paginated list of quiz attempts with optional filters
+      parameters:
+        - $ref: '#/components/parameters/page-number'
+        - $ref: '#/components/parameters/page-size'
+        - name: quizId
+          in: query
+          description: Filter by quiz ID
+          required: false
+          schema:
+            type: string
+        - name: userId
+          in: query
+          description: Filter by user ID
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Filter by attempt status
+          required: false
+          schema:
+            type: string
+            enum:
+              - IN_PROGRESS
+              - SUBMITTED
+              - TIMED_OUT
+              - CANCELLED
+      responses:
+        '200':
+          description: Successfully retrieved quiz attempts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/attempt'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Quiz
+      summary: Start quiz attempt
+      description: Start a new quiz attempt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quizId:
+                  type: string
+                  description: ID of the quiz to attempt
+              required:
+                - quizId
+      responses:
+        '201':
+          description: Quiz attempt started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/attempt'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/quiz/attempt/{attemptId}:
+    parameters:
+      - name: attemptId
+        in: path
+        description: ID of the quiz attempt
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Quiz
+      summary: Get attempt details
+      description: Get detailed information about a specific quiz attempt
+      responses:
+        '200':
+          description: Successfully retrieved attempt details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/attempt'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      tags:
+        - Quiz
+      summary: Submit quiz attempt
+      description: Submit answers for a quiz attempt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      questionId:
+                        type: string
+                        description: ID of the question
+                      selectedOptionIds:
+                        type: array
+                        items:
+                          type: string
+                        description: IDs of selected options for multiple choice questions
+                      textAnswer:
+                        type: string
+                        description: Answer text for fill-in-blank questions
+                    required:
+                      - questionId
+              required:
+                - answers
+      responses:
+        '200':
+          description: Quiz attempt submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/attempt'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/content/article:
+    get:
+      tags:
+        - Content
+      summary: List articles
+      description: Get a list of articles with optional filtering
+      operationId: listArticles
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: authorName
+          in: query
+          schema:
+            type: string
+        - name: tag
+          in: query
+          schema:
+            type: string
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of articles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/article'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Content
+      summary: Create article
+      description: Create a new article (admin only)
+      operationId: createArticle
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/article'
+      responses:
+        '201':
+          description: Article created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/article'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/content/article/{articleId}:
+    parameters:
+      - name: articleId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the article
+    get:
+      tags:
+        - Content
+      summary: Get article details
+      description: Get details of a specific article
+      operationId: getArticle
+      responses:
+        '200':
+          description: Article details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/article'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Content
+      summary: Update article
+      description: Update article details (admin only)
+      operationId: updateArticle
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/article'
+      responses:
+        '200':
+          description: Article updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/article'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Content
+      summary: Delete article
+      description: Delete an article (admin only)
+      operationId: deleteArticle
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Article deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/content/web-story:
+    get:
+      tags:
+        - Content
+      summary: List web stories
+      description: Get a list of web stories with optional filtering
+      operationId: listWebStories
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of web stories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/web-story'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Content
+      summary: Create web story
+      description: Create a new web story (admin only)
+      operationId: createWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/web-story'
+      responses:
+        '201':
+          description: Web story created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/content/web-story/{webStoryId}:
+    parameters:
+      - name: webStoryId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the web story
+    get:
+      tags:
+        - Content
+      summary: Get web story details
+      description: Get details of a specific web story
+      operationId: getWebStory
+      responses:
+        '200':
+          description: Web story details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Content
+      summary: Update web story
+      description: Update web story details (admin only)
+      operationId: updateWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/web-story'
+      responses:
+        '200':
+          description: Web story updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Content
+      summary: Delete web story
+      description: Delete a web story (admin only)
+      operationId: deleteWebStory
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Web story deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+components:
+  schemas:
+    cms-login-request:
+      type: object
+      description: CMS user login request
+      properties:
+        email:
+          type: string
+          format: email
+          description: User's email address
+        password:
+          type: string
+          format: password
+          description: User's password
+      required:
+        - email
+        - password
+    cms-login-response:
+      type: object
+      description: CMS user login response
+      properties:
+        token:
+          type: string
+          description: JWT token for authentication
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+              description: User's unique identifier
+            email:
+              type: string
+              format: email
+              description: User's email address
+            name:
+              type: string
+              description: User's full name
+            roles:
+              type: array
+              items:
+                type: string
+              description: List of user roles
+      required:
+        - token
+        - user
+    subscriber-login-request:
+      type: object
+      description: Subscriber login request
+      properties:
+        phoneNumber:
+          type: string
+          description: Subscriber's phone number
+          pattern: ^[0-9]{10}$
+        otp:
+          type: string
+          description: One-time password sent to the phone number
+          pattern: ^[0-9]{6}$
+      required:
+        - phoneNumber
+        - otp
+    subscriber-login-response:
+      type: object
+      description: Subscriber login response
+      properties:
+        token:
+          type: string
+          description: JWT token for authentication
+        subscriber:
+          type: object
+          properties:
+            id:
+              type: string
+              description: Subscriber's unique identifier
+            phoneNumber:
+              type: string
+              description: Subscriber's phone number
+            name:
+              type: string
+              description: Subscriber's full name
+            isActive:
+              type: boolean
+              description: Whether the subscriber account is active
+      required:
+        - token
+        - subscriber
+    location-details:
+      type: object
+      description: Represents location information
+      properties:
+        uid:
+          type: string
+          description: Unique identifier for the location
+        id:
+          type: string
+          description: Legacy identifier for the location
+        name:
+          type: string
+          description: Name of the location
+      required:
+        - uid
+        - name
+    language:
+      type: object
+      description: Language information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the language
+        name:
+          type: string
+          description: Name of the language
+        code:
+          type: string
+          description: ISO language code
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the language is active
+      required:
+        - name
+        - code
+    station:
+      type: object
+      description: Radio station details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the station
+        name:
+          type: string
+          description: Name of the station
+        description:
+          type: string
+          description: Description of the station
+        frequency:
+          type: string
+          description: Broadcasting frequency of the station
+        streamUrl:
+          type: string
+          format: uri
+          description: URL for live streaming
+        logoUrl:
+          type: string
+          format: uri
+          description: URL for station logo
+        bannerUrl:
+          type: string
+          format: uri
+          description: URL for station banner
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        languageDetails:
+          $ref: '#/components/schemas/language'
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the station is active
+      required:
+        - name
+        - frequency
+        - countryDetails
+        - stateDetails
+        - cityDetails
+        - languageDetails
+    user-role:
+      type: object
+      description: User role mapping for a station
+      properties:
+        userId:
+          type: string
+          description: ID of the user
+        stationId:
+          type: string
+          description: ID of the station
+        role:
+          type: string
+          enum:
+            - ADMIN
+            - EDITOR
+            - VIEWER
+          description: Role of the user for this station
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the role mapping is active
+      required:
+        - userId
+        - stationId
+        - role
+    rj:
+      type: object
+      description: Radio Jockey (RJ) information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the RJ
+        name:
+          type: string
+          description: Name of the RJ
+        bio:
+          type: string
+          description: Biography of the RJ
+        profileImageUrl:
+          type: string
+          format: uri
+          description: URL for RJ's profile image
+        socialMediaLinks:
+          type: object
+          properties:
+            facebook:
+              type: string
+              format: uri
+            twitter:
+              type: string
+              format: uri
+            instagram:
+              type: string
+              format: uri
+          description: Social media links for the RJ
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the RJ is active
+      required:
+        - name
+    show:
+      type: object
+      description: Radio show details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the show
+        title:
+          type: string
+          description: Title of the show
+        description:
+          type: string
+          description: Description of the show
+        showType:
+          type: string
+          enum:
+            - LIVE
+            - RECORDED
+            - INTERACTIVE
+          description: Type of the show
+        thumbnailUrl:
+          type: string
+          format: uri
+          description: URL for show thumbnail
+        bannerUrl:
+          type: string
+          format: uri
+          description: URL for show banner
+        startTime:
+          type: string
+          format: time
+          description: Daily start time of the show (HH:mm:ss)
+        duration:
+          type: integer
+          description: Duration in minutes
+        daysOfWeek:
+          type: array
+          items:
+            type: string
+            enum:
+              - MONDAY
+              - TUESDAY
+              - WEDNESDAY
+              - THURSDAY
+              - FRIDAY
+              - SATURDAY
+              - SUNDAY
+          description: Days of the week when the show airs
+        rjDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/rj'
+          description: List of RJs associated with the show
+        stations:
+          type: array
+          items:
+            $ref: '#/components/schemas/station'
+          description: List of stations where the show airs
+        languageDetails:
+          $ref: '#/components/schemas/language'
+        isFeatured:
+          type: boolean
+          default: false
+          description: Whether the show is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the show is active
+      required:
+        - title
+        - showType
+        - startTime
+        - duration
+        - daysOfWeek
+        - languageDetails
+    show-type:
+      type: object
+      description: Show type information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the show type
+        name:
+          type: string
+          description: Name of the show type
+        description:
+          type: string
+          description: Description of the show type
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the show type is active
+      required:
+        - name
+    category:
+      type: object
+      description: Media category information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the category
+        name:
+          type: string
+          description: Name of the category
+        description:
+          type: string
+          description: Description of the category
+        iconUrl:
+          type: string
+          format: uri
+          description: URL for category icon
+        parentCategoryId:
+          type: string
+          description: ID of the parent category (if any)
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the category is active
+      required:
+        - name
+    tag:
+      type: object
+      description: Media tag information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the tag
+        name:
+          type: string
+          description: Name of the tag
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the tag is active
+      required:
+        - name
+    media:
+      type: object
+      description: Media content details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the media
+        title:
+          type: string
+          description: Title of the media content
+        description:
+          type: string
+          description: Description of the media content
+        mediaType:
+          type: string
+          enum:
+            - PODCAST
+            - AUDIO_STORY
+            - MUSIC
+          description: Type of media content
+        thumbnailUrl:
+          type: string
+          format: uri
+          description: URL for media thumbnail
+        bannerUrl:
+          type: string
+          format: uri
+          description: URL for media banner
+        categoryDetails:
+          $ref: '#/components/schemas/category'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/tag'
+          description: List of tags associated with the media
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        languageDetails:
+          $ref: '#/components/schemas/language'
+        isFeatured:
+          type: boolean
+          default: false
+          description: Whether the media is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the media is active
+      required:
+        - title
+        - mediaType
+        - categoryDetails
+        - languageDetails
+    episode:
+      type: object
+      description: Media episode details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the episode
+        mediaId:
+          type: string
+          description: ID of the parent media
+        title:
+          type: string
+          description: Title of the episode
+        description:
+          type: string
+          description: Description of the episode
+        episodeNumber:
+          type: integer
+          description: Episode number in the series
+        duration:
+          type: integer
+          description: Duration in seconds
+        audioUrl:
+          type: string
+          format: uri
+          description: URL to the audio file
+        thumbnailUrl:
+          type: string
+          format: uri
+          description: URL for episode thumbnail
+        publishedAt:
+          type: string
+          format: date-time
+          description: Publication date and time
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the episode is active
+      required:
+        - mediaId
+        - title
+        - episodeNumber
+        - audioUrl
+    event:
+      type: object
+      description: Represents a radio station event
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the event
+        title:
+          type: string
+          description: Title of the event
+        description:
+          type: string
+          description: Detailed description of the event
+        startDateTime:
+          type: string
+          format: date-time
+          description: Start date and time of the event
+        endDateTime:
+          type: string
+          format: date-time
+          description: End date and time of the event
+        venue:
+          type: object
+          properties:
+            name:
+              type: string
+              description: Name of the venue
+            address:
+              type: string
+              description: Address of the venue
+            latitude:
+              type: number
+              format: double
+              description: Latitude coordinate of the venue
+            longitude:
+              type: number
+              format: double
+              description: Longitude coordinate of the venue
+          required:
+            - name
+            - address
+        eventType:
+          type: string
+          enum:
+            - CONCERT
+            - MEET_AND_GREET
+            - LIVE_SHOW
+            - CHARITY
+            - AWARD_CEREMONY
+            - OTHER
+          description: Type of the event
+        coverImageUrl:
+          type: string
+          format: uri
+          description: URL to the event cover image
+        galleryUrls:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: URLs to event gallery images
+        stationId:
+          type: string
+          description: ID of the station organizing this event
+        showId:
+          type: string
+          description: ID of the show associated with this event (optional)
+        rjIds:
+          type: array
+          items:
+            type: string
+          description: IDs of RJs participating in the event
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        capacity:
+          type: integer
+          minimum: 1
+          description: Maximum number of attendees allowed
+        registeredCount:
+          type: integer
+          description: Current number of registered attendees
+          readOnly: true
+        ticketPrice:
+          type: number
+          format: float
+          minimum: 0
+          description: Price of the ticket (0 for free events)
+        status:
+          type: string
+          enum:
+            - DRAFT
+            - SCHEDULED
+            - ACTIVE
+            - COMPLETED
+            - CANCELLED
+          default: DRAFT
+          description: Current status of the event
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the event is active
+      required:
+        - title
+        - description
+        - startDateTime
+        - endDateTime
+        - venue
+        - eventType
+        - stationId
+        - capacity
+    registration:
+      type: object
+      description: Represents an event registration
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the registration
+        eventId:
+          type: string
+          description: ID of the event
+        userId:
+          type: string
+          description: ID of the registered user
+        registrationDate:
+          type: string
+          format: date-time
+          description: Date and time of registration
+        ticketNumber:
+          type: string
+          description: Unique ticket number for the registration
+        numberOfTickets:
+          type: integer
+          minimum: 1
+          maximum: 10
+          default: 1
+          description: Number of tickets requested
+        totalAmount:
+          type: number
+          format: float
+          minimum: 0
+          description: Total amount paid for the tickets
+        paymentStatus:
+          type: string
+          enum:
+            - PENDING
+            - COMPLETED
+            - FAILED
+            - REFUNDED
+          default: PENDING
+          description: Status of the payment
+        paymentId:
+          type: string
+          description: ID of the payment transaction
+        attendeeDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              email:
+                type: string
+                format: email
+              phone:
+                type: string
+              age:
+                type: integer
+                minimum: 0
+            required:
+              - name
+              - email
+              - phone
+          description: Details of all attendees
+        status:
+          type: string
+          enum:
+            - REGISTERED
+            - CONFIRMED
+            - CANCELLED
+            - ATTENDED
+          default: REGISTERED
+          description: Status of the registration
+        qrCodeUrl:
+          type: string
+          format: uri
+          description: URL to the QR code for entry validation
+      required:
+        - eventId
+        - userId
+        - registrationDate
+        - numberOfTickets
+        - attendeeDetails
+    contest:
+      type: object
+      description: Represents a contest
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the contest
+        title:
+          type: string
+          description: Title of the contest
+        description:
+          type: string
+          description: Detailed description of the contest
+        rules:
+          type: string
+          description: Contest rules and guidelines
+        startDate:
+          type: string
+          format: date-time
+          description: Start date and time of the contest
+        endDate:
+          type: string
+          format: date-time
+          description: End date and time of the contest
+        prizeDescription:
+          type: string
+          description: Description of the contest prizes
+        coverImageUrl:
+          type: string
+          format: uri
+          description: URL to the contest cover image
+        termsAndConditionsUrl:
+          type: string
+          format: uri
+          description: URL to terms and conditions document
+        maxParticipants:
+          type: integer
+          minimum: 1
+          description: Maximum number of participants allowed
+        participantCount:
+          type: integer
+          description: Current number of participants
+          readOnly: true
+        winnerCount:
+          type: integer
+          minimum: 1
+          description: Number of winners to be selected
+        contestType:
+          type: string
+          enum:
+            - QUIZ
+            - POLL
+            - SOCIAL_MEDIA
+            - CALL_IN
+            - OTHER
+          description: Type of the contest
+        stationId:
+          type: string
+          description: ID of the station running this contest
+        showId:
+          type: string
+          description: ID of the show associated with this contest (optional)
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        status:
+          type: string
+          enum:
+            - DRAFT
+            - SCHEDULED
+            - ACTIVE
+            - COMPLETED
+            - CANCELLED
+          default: DRAFT
+          description: Current status of the contest
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the contest is active
+      required:
+        - title
+        - description
+        - rules
+        - startDate
+        - endDate
+        - prizeDescription
+        - contestType
+        - stationId
+        - winnerCount
+    participant:
+      type: object
+      description: Represents a contest participant
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the participant entry
+        contestId:
+          type: string
+          description: ID of the contest
+        userId:
+          type: string
+          description: ID of the participating user
+        submissionDate:
+          type: string
+          format: date-time
+          description: Date and time of participation submission
+        answer:
+          type: string
+          description: Participant's answer or submission content
+        attachmentUrl:
+          type: string
+          format: uri
+          description: URL to any attached media (if applicable)
+        score:
+          type: number
+          format: float
+          minimum: 0
+          description: Participant's score (if applicable)
+        rank:
+          type: integer
+          minimum: 1
+          description: Participant's rank (if applicable)
+        isWinner:
+          type: boolean
+          default: false
+          description: Whether this participant is a winner
+        status:
+          type: string
+          enum:
+            - SUBMITTED
+            - APPROVED
+            - REJECTED
+            - DISQUALIFIED
+          default: SUBMITTED
+          description: Status of the participation
+        rejectionReason:
+          type: string
+          description: Reason for rejection if status is REJECTED
+      required:
+        - contestId
+        - userId
+        - submissionDate
+        - answer
+    winner:
+      type: object
+      description: Represents a contest winner
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the winner entry
+        contestId:
+          type: string
+          description: ID of the contest
+        participantId:
+          type: string
+          description: ID of the winning participant
+        rank:
+          type: integer
+          minimum: 1
+          description: Winner's rank (1st, 2nd, 3rd, etc.)
+        prizeAwarded:
+          type: string
+          description: Description of the prize awarded
+        awardedAt:
+          type: string
+          format: date-time
+          description: Date and time when the winner was declared
+        status:
+          type: string
+          enum:
+            - PENDING
+            - CONTACTED
+            - CONFIRMED
+            - PRIZE_DELIVERED
+            - DECLINED
+          default: PENDING
+          description: Current status of the winner
+        contactDetails:
+          type: object
+          properties:
+            phone:
+              type: string
+            email:
+              type: string
+            address:
+              type: string
+          description: Contact details for prize delivery
+      required:
+        - contestId
+        - participantId
+        - rank
+        - prizeAwarded
+        - awardedAt
+    poll:
+      type: object
+      description: Represents a poll
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the poll
+        title:
+          type: string
+          description: Title or question of the poll
+        description:
+          type: string
+          description: Additional description or context for the poll
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the option
+              text:
+                type: string
+                description: Text of the option
+              imageUrl:
+                type: string
+                format: uri
+                description: Optional image URL for the option
+              voteCount:
+                type: integer
+                minimum: 0
+                default: 0
+                description: Number of votes for this option
+                readOnly: true
+            required:
+              - id
+              - text
+          minItems: 2
+          description: List of poll options
+        startDateTime:
+          type: string
+          format: date-time
+          description: Start date and time of the poll
+        endDateTime:
+          type: string
+          format: date-time
+          description: End date and time of the poll
+        allowMultipleVotes:
+          type: boolean
+          default: false
+          description: Whether users can vote for multiple options
+        maxVotesPerUser:
+          type: integer
+          minimum: 1
+          default: 1
+          description: Maximum number of votes allowed per user
+        stationId:
+          type: string
+          description: ID of the station running this poll
+        showId:
+          type: string
+          description: ID of the show associated with this poll (optional)
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        totalVotes:
+          type: integer
+          minimum: 0
+          default: 0
+          description: Total number of votes cast
+          readOnly: true
+        status:
+          type: string
+          enum:
+            - DRAFT
+            - SCHEDULED
+            - ACTIVE
+            - COMPLETED
+            - CANCELLED
+          default: DRAFT
+          description: Current status of the poll
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the poll is active
+      required:
+        - title
+        - options
+        - startDateTime
+        - endDateTime
+        - stationId
+    vote:
+      type: object
+      description: Represents a poll vote
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the vote
+        pollId:
+          type: string
+          description: ID of the poll
+        userId:
+          type: string
+          description: ID of the voting user
+        optionId:
+          type: string
+          description: ID of the selected option
+        votedAt:
+          type: string
+          format: date-time
+          description: Date and time when the vote was cast
+        ipAddress:
+          type: string
+          description: IP address of the voter
+          readOnly: true
+        userAgent:
+          type: string
+          description: User agent of the voter's device
+          readOnly: true
+        isValid:
+          type: boolean
+          default: true
+          description: Whether the vote is valid (for fraud detection)
+      required:
+        - pollId
+        - userId
+        - optionId
+        - votedAt
+    quiz:
+      type: object
+      description: Represents a quiz
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the quiz
+        title:
+          type: string
+          description: Title of the quiz
+        description:
+          type: string
+          description: Description or instructions for the quiz
+        questions:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the question
+              text:
+                type: string
+                description: Question text
+              type:
+                type: string
+                enum:
+                  - MULTIPLE_CHOICE
+                  - TRUE_FALSE
+                  - FILL_IN_BLANK
+                description: Type of question
+              options:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      description: Unique identifier for the option
+                    text:
+                      type: string
+                      description: Option text
+                    isCorrect:
+                      type: boolean
+                      description: Whether this option is correct
+                  required:
+                    - id
+                    - text
+                    - isCorrect
+                minItems: 1
+                description: List of answer options
+              points:
+                type: integer
+                minimum: 1
+                default: 1
+                description: Points awarded for correct answer
+              explanation:
+                type: string
+                description: Explanation of the correct answer
+            required:
+              - id
+              - text
+              - type
+              - options
+              - points
+          minItems: 1
+          description: List of quiz questions
+        startDateTime:
+          type: string
+          format: date-time
+          description: Start date and time of the quiz
+        endDateTime:
+          type: string
+          format: date-time
+          description: End date and time of the quiz
+        timeLimit:
+          type: integer
+          minimum: 1
+          description: Time limit in minutes for completing the quiz
+        passingScore:
+          type: integer
+          minimum: 0
+          description: Minimum score required to pass the quiz
+        maxAttempts:
+          type: integer
+          minimum: 1
+          default: 1
+          description: Maximum number of attempts allowed per user
+        shuffleQuestions:
+          type: boolean
+          default: false
+          description: Whether to randomize question order
+        shuffleOptions:
+          type: boolean
+          default: false
+          description: Whether to randomize option order
+        showAnswers:
+          type: boolean
+          default: true
+          description: Whether to show correct answers after submission
+        stationId:
+          type: string
+          description: ID of the station running this quiz
+        showId:
+          type: string
+          description: ID of the show associated with this quiz (optional)
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        totalParticipants:
+          type: integer
+          minimum: 0
+          default: 0
+          description: Total number of participants
+          readOnly: true
+        averageScore:
+          type: number
+          format: float
+          minimum: 0
+          description: Average score of all participants
+          readOnly: true
+        status:
+          type: string
+          enum:
+            - DRAFT
+            - SCHEDULED
+            - ACTIVE
+            - COMPLETED
+            - CANCELLED
+          default: DRAFT
+          description: Current status of the quiz
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the quiz is active
+      required:
+        - title
+        - description
+        - questions
+        - startDateTime
+        - endDateTime
+        - timeLimit
+        - passingScore
+        - stationId
+    pagination:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of items
+        page:
+          type: integer
+          description: Current page number
+        size:
+          type: integer
+          description: Number of items per page
+        pages:
+          type: integer
+          description: Total number of pages
+      required:
+        - total
+        - page
+        - size
+        - pages
+    attempt:
+      type: object
+      description: Represents a quiz attempt by a user
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the attempt
+        quizId:
+          type: string
+          description: ID of the quiz
+        userId:
+          type: string
+          description: ID of the user taking the quiz
+        startTime:
+          type: string
+          format: date-time
+          description: When the attempt was started
+        endTime:
+          type: string
+          format: date-time
+          description: When the attempt was submitted
+        answers:
+          type: array
+          items:
+            type: object
+            properties:
+              questionId:
+                type: string
+                description: ID of the question
+              selectedOptionIds:
+                type: array
+                items:
+                  type: string
+                description: IDs of selected options
+              textAnswer:
+                type: string
+                description: Text answer for fill-in-blank questions
+              isCorrect:
+                type: boolean
+                description: Whether the answer is correct
+              pointsEarned:
+                type: integer
+                minimum: 0
+                description: Points earned for this answer
+            required:
+              - questionId
+              - isCorrect
+              - pointsEarned
+          description: List of answers for each question
+        totalScore:
+          type: integer
+          minimum: 0
+          description: Total score earned in this attempt
+        percentageScore:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100
+          description: Score as a percentage
+        timeTaken:
+          type: integer
+          minimum: 0
+          description: Time taken in seconds
+        isPassed:
+          type: boolean
+          description: Whether the quiz was passed
+        status:
+          type: string
+          enum:
+            - IN_PROGRESS
+            - SUBMITTED
+            - TIMED_OUT
+            - CANCELLED
+          default: IN_PROGRESS
+          description: Status of the attempt
+      required:
+        - quizId
+        - userId
+        - startTime
+        - answers
+        - totalScore
+        - percentageScore
+        - timeTaken
+        - isPassed
+        - status
+    seo-keyword:
+      type: object
+      description: Represents SEO keyword information
+      properties:
+        uid:
+          type: string
+          description: Unique identifier for the keyword
+        keywordId:
+          type: string
+          description: Legacy identifier for the keyword
+        keywordName:
+          type: string
+          description: The actual keyword text
+      required:
+        - uid
+        - keywordName
+    article:
+      type: object
+      description: Represents an article content type
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the article
+        title:
+          type: string
+          description: Title of the article
+        subtitle:
+          type: string
+          description: Subtitle or brief description of the article
+        contentBody:
+          type: string
+          description: Main content of the article in HTML format
+        coverImageUrl:
+          type: string
+          format: uri
+          description: URL to the cover image
+        authorName:
+          type: string
+          description: Name of the author
+        publishedAt:
+          type: string
+          format: date-time
+          description: Publication date and time
+        articleTags:
+          type: array
+          description: List of tags associated with the article
+          items:
+            type: string
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        seoKeywordsDetails:
+          type: array
+          description: List of SEO keywords
+          items:
+            $ref: '#/components/schemas/seo-keyword'
+        readTimeMinutes:
+          type: integer
+          description: Estimated reading time in minutes
+        isFeatured:
+          type: boolean
+          default: false
+          description: Whether the article is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the article is active
+      required:
+        - title
+        - contentBody
+        - authorName
+    web-story:
+      type: object
+      description: Represents a web story content type
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the web story
+        title:
+          type: string
+          description: Title of the web story
+        contentBody:
+          type: string
+          description: Main content of the web story
+        mediaUrl:
+          type: string
+          format: uri
+          description: URL to the media associated with the web story
+        authorName:
+          type: string
+          description: Name of the author
+        publishedAt:
+          type: string
+          format: date-time
+          description: Publication date and time
+        webStoryTags:
+          type: array
+          description: List of tags associated with the web story
+          items:
+            type: string
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        seoKeywordsDetails:
+          type: array
+          description: List of SEO keywords
+          items:
+            $ref: '#/components/schemas/seo-keyword'
+        isFeatured:
+          type: boolean
+          default: false
+          description: Whether the story is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the story is active
+      required:
+        - title
+        - contentBody
+        - authorName
+    station-mapping:
+      type: object
+      description: Show to station mapping
+      properties:
+        showId:
+          type: string
+          description: ID of the show
+        stationId:
+          type: string
+          description: ID of the station
+        startTime:
+          type: string
+          format: time
+          description: Show start time for this station (HH:mm:ss)
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the mapping is active
+      required:
+        - showId
+        - stationId
+        - startTime
+  responses:
+    bad-request:
+      description: The request was invalid or malformed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: BAD_REQUEST
+              message:
+                type: string
+                example: The request was invalid or malformed
+            required:
+              - code
+              - message
+    unauthorized:
+      description: Authentication information is missing or invalid
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: UNAUTHORIZED
+              message:
+                type: string
+                example: Authentication information is missing or invalid
+            required:
+              - code
+              - message
+    forbidden:
+      description: User does not have permission to access the resource
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: FORBIDDEN
+              message:
+                type: string
+                example: You do not have permission to access this resource
+            required:
+              - code
+              - message
+    not-found:
+      description: The requested resource was not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: NOT_FOUND
+              message:
+                type: string
+                example: The requested resource was not found
+            required:
+              - code
+              - message
+    conflict:
+      description: The request conflicts with existing data
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: CONFLICT
+              message:
+                type: string
+                example: The request conflicts with existing data
+            required:
+              - code
+              - message
+    internal-server-error:
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: INTERNAL_SERVER_ERROR
+              message:
+                type: string
+                example: An unexpected error occurred
+            required:
+              - code
+              - message
+    validation:
+      description: The request failed validation
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: VALIDATION_ERROR
+              message:
+                type: string
+                example: The request failed validation
+              errors:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    field:
+                      type: string
+                      example: email
+                    message:
+                      type: string
+                      example: Must be a valid email address
+            required:
+              - code
+              - message
+              - errors
+    server:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: SERVER_ERROR
+              message:
+                type: string
+                example: An unexpected error occurred
+            required:
+              - code
+              - message
+  parameters:
+    PageNumber:
+      name: pageNumber
+      in: query
+      description: Page number for pagination (1-based)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+      required: false
+    PageSize:
+      name: pageSize
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      required: false
+    page-number:
+      name: page
+      in: query
+      description: Page number for pagination
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    page-size:
+      name: size
+      in: query
+      description: Number of items per page
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+  securitySchemes:
+    cmsAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for CMS user authentication
+    subscriberAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for subscriber authentication

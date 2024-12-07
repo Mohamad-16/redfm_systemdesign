@@ -1,6 +1,7 @@
-/event:
+# Event endpoints
+/v1/event:
   $ref: './event.yaml'
-/event/{eventId}:
+/v1/event/{eventId}:
   $ref: './event-id.yaml'
-/event/registration:
+/v1/event/registration:
   $ref: './registration.yaml'

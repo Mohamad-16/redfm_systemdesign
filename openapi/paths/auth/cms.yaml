@@ -1,4 +1,4 @@
-/login:
+/v1/auth/cms/login:
   post:
     tags:
       - CMS Auth
@@ -25,7 +25,7 @@
       '403':
         $ref: '../../components/responses/forbidden.yaml'
 
-/verify:
+/v1/auth/cms/verify:
   get:
     tags:
       - CMS Auth

@@ -1,37 +1,87 @@
 # Auth paths
-/cms/auth:
-  $ref: './auth/cms.yaml'
-/subscriber/auth:
-  $ref: './auth/subscriber.yaml'
+/v1/auth/cms/login:
+  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1login'
+/v1/auth/cms/verify:
+  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1verify'
+/v1/auth/subscriber/login:
+  $ref: './auth/subscriber.yaml#/~1v1~1auth~1subscriber~1login'
+/v1/auth/subscriber/verify:
+  $ref: './auth/subscriber.yaml#/~1v1~1auth~1subscriber~1verify'
 
 # Station paths
-/station:
-  $ref: './station/index.yaml'
+/v1/station:
+  $ref: './station/index.yaml#/~1v1~1station'
+/v1/station/{stationId}:
+  $ref: './station/index.yaml#/~1v1~1station~1{stationId}'
+/v1/station/user-roles:
+  $ref: './station/index.yaml#/~1v1~1station~1user-roles'
+/v1/station/language:
+  $ref: './station/index.yaml#/~1v1~1station~1language'
 
 # Show paths
-/show:
-  $ref: './show/index.yaml'
+/v1/show:
+  $ref: './show/index.yaml#/~1v1~1show'
+/v1/show/{showId}:
+  $ref: './show/index.yaml#/~1v1~1show~1{showId}'
+/v1/show/type:
+  $ref: './show/index.yaml#/~1v1~1show~1type'
 
 # Media paths
-/media:
-  $ref: './media/index.yaml'
+/v1/media:
+  $ref: './media/index.yaml#/~1v1~1media'
+/v1/media/{mediaId}:
+  $ref: './media/index.yaml#/~1v1~1media~1{mediaId}'
+/v1/media/category:
+  $ref: './media/index.yaml#/~1v1~1media~1category'
+/v1/media/tag:
+  $ref: './media/index.yaml#/~1v1~1media~1tag'
+/v1/media/{mediaId}/episodes:
+  $ref: './media/index.yaml#/~1v1~1media~1{mediaId}~1episodes'
+/v1/media/{mediaId}/episodes/{episodeId}:
+  $ref: './media/index.yaml#/~1v1~1media~1{mediaId}~1episodes~1{episodeId}'
 
 # Event paths
-/event:
-  $ref: './event/index.yaml'
+/v1/event:
+  $ref: './event/index.yaml#/~1v1~1event'
+/v1/event/{eventId}:
+  $ref: './event/index.yaml#/~1v1~1event~1{eventId}'
+/v1/event/registration:
+  $ref: './event/index.yaml#/~1v1~1event~1registration'
 
 # Contest paths
-/contest:
-  $ref: './contest/index.yaml'
+/v1/contest:
+  $ref: './contest/index.yaml#/~1v1~1contest'
+/v1/contest/{contestId}:
+  $ref: './contest/index.yaml#/~1v1~1contest~1{contestId}'
+/v1/contest/participant:
+  $ref: './contest/index.yaml#/~1v1~1contest~1participant'
+/v1/contest/winner:
+  $ref: './contest/index.yaml#/~1v1~1contest~1winner'
 
 # Poll paths
-/poll:
-  $ref: './poll/index.yaml'
+/v1/poll:
+  $ref: './poll/index.yaml#/~1v1~1poll'
+/v1/poll/{pollId}:
+  $ref: './poll/index.yaml#/~1v1~1poll~1{pollId}'
+/v1/poll/vote:
+  $ref: './poll/index.yaml#/~1v1~1poll~1vote'
 
 # Quiz paths
-/quiz:
-  $ref: './quiz/index.yaml'
+/v1/quiz:
+  $ref: './quiz/index.yaml#/~1v1~1quiz'
+/v1/quiz/{quizId}:
+  $ref: './quiz/index.yaml#/~1v1~1quiz~1{quizId}'
+/v1/quiz/attempt:
+  $ref: './quiz/index.yaml#/~1v1~1quiz~1attempt'
+/v1/quiz/attempt/{attemptId}:
+  $ref: './quiz/index.yaml#/~1v1~1quiz~1attempt~1{attemptId}'
 
 # Content paths
-/content:
-  $ref: './content/index.yaml'
+/v1/content/article:
+  $ref: './content/index.yaml#/~1v1~1content~1article'
+/v1/content/article/{articleId}:
+  $ref: './content/index.yaml#/~1v1~1content~1article~1{articleId}'
+/v1/content/web-story:
+  $ref: './content/index.yaml#/~1v1~1content~1web-story'
+/v1/content/web-story/{webStoryId}:
+  $ref: './content/index.yaml#/~1v1~1content~1web-story~1{webStoryId}'

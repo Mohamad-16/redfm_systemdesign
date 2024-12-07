@@ -1,6 +1,7 @@
-/poll:
+# Poll endpoints
+/v1/poll:
   $ref: './poll.yaml'
-/poll/{pollId}:
+/v1/poll/{pollId}:
   $ref: './poll-id.yaml'
-/poll/vote:
+/v1/poll/vote:
   $ref: './vote.yaml'
