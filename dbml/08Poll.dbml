@@ -14,7 +14,7 @@ Table poll {
   topic_type_details JSON // Obj of { topicTypeId, topicTypeName }
   topic_url text
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -53,7 +53,7 @@ Table topic_type {
   topic_type_name varchar(100) [not null]
   description text
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]

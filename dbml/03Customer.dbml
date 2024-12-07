@@ -13,13 +13,13 @@ Table customer {
   password_reset_token varchar(1000) // Encryption
   password_reset_expiration datetime // Configurable
   profile_picture_url text
-  is_contact_number_verified bit [not null, default: 0]
+  is_contact_number_verified boolean [default:false]
   contact_verification_otp varchar(20) // Encryption
   contact_verified_at datetime
-  is_email_verified bit [not null, default: 0]
+  is_email_verified boolean [default:false]
   email_verification_url text
   email_verified_at datetime
-  is_subscription_active bit [not null, default: 0]
+  is_subscription_active boolean [default:false]
   subscription_expiry_date datetime
   subscription_details JSON // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
   geo_coordinates JSON // obj of { lat, long}
@@ -27,7 +27,7 @@ Table customer {
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -55,7 +55,7 @@ Table refresh_token {
   expires_at datetime [not null]
   created_at datetime [default: `GETDATE()`]
   revoked_on datetime
-  is_revoked bit [not null, default: 0]
+  is_revoked boolean [default:false]
 }
 
 // Using Firebase Cloud Messaging
@@ -66,7 +66,7 @@ Table subscription {
   user_subscription_details JSON // { endpoint, p256dh, auth }
   reminder_date_and_time datetime
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_at datetime [default: `GETDATE()`]
   deleted_at datetime
 }
@@ -82,8 +82,8 @@ Table feedback_form {
   feedback_image_url text
   feedback_video_url text
   feedback_url text // For Sharing
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -109,7 +109,7 @@ Table customer_request {
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   created_at datetime [default: `GETDATE()`]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
@@ -122,7 +122,7 @@ Table favourite {
   content_type varchar(100) // For specifying "audio", "video", "playlist"
   content_id JSON
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_at datetime [default: `GETDATE()`]
   deleted_at datetime
 }

@@ -15,9 +15,9 @@ Table artist_profile {
   interests JSON // Array of { uid, interest_id, interest_name }
   gallery JSON // Array of { uid, url, media_type }
   videos JSON // Array of { uid, url }
-  is_draft bit [not null, default: 0]
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_draft boolean [default:false]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -43,7 +43,7 @@ Table artist_type {
   artist_type_name varchar(500) [not null]
   artist_type_desc text
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -59,7 +59,7 @@ Table interests {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]

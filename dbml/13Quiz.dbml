@@ -12,7 +12,7 @@ Table quiz {
   station_details JSON // Obj of { stationId, stationName }
   language_details JSON // Obj of { languageId, languageName }
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -40,7 +40,7 @@ Table quiz_question {
   correct_option_id int [not null]
   points int [not null, default: 10]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -86,7 +86,7 @@ Table quiz_attempt {
   total_questions int [not null]
   start_time datetime [not null]
   end_time datetime
-  is_completed bit [not null, default: 0]
+  is_completed boolean [default:false]
   created_at datetime [default: `GETDATE()`]
 
   indexes {

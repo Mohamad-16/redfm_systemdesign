@@ -1,11 +1,10 @@
 Table cms_user {
   id bigserial [pk, increment]
-  cms_user_name varchar(500) [not null]
   contact_number varchar(500) // Encryption
   email varchar(500) [unique, not null] // Encryption
   password varchar(500) // Encryption
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   last_login_device text
   last_login_at datetime
   last_login_ip varchar(100)

@@ -10,8 +10,8 @@ Table competition {
   start_date datetime [not null]
   end_date datetime [not null]
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -33,8 +33,8 @@ Table participant {
   competition_category_details JSON // Obj of { uid, competition_category_id, competition_category_name }
   submission_url text // Link to the participant's submission (video, image)
   submission_comment text
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_at datetime [default: `GETDATE()`]
 }
 
@@ -60,7 +60,7 @@ Table competition_address {
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -74,7 +74,7 @@ Table competition_category {
   competition_category_name varchar(100) [unique, not null]
   description varchar(1000)
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -87,7 +87,7 @@ Table seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]

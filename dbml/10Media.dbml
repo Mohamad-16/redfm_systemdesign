@@ -22,9 +22,9 @@ Table media {
   city_details JSON // Obj of { uid, city_id, city_name }
   social_media_link JSON // Array of { uid, platform_id, platform_name, url }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  is_featured bit [not null, default: 0]
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_featured boolean [default:false]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   primary_region_id bigint
   primary_region_name varchar(250)
   created_by bigint
@@ -36,7 +36,7 @@ Table media {
   deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at datetime
-  is_series bit [not null, default: 0] // Indicates if the media is a series
+  is_series boolean [default:false] // Indicates if the media is a series
 }
 
 Table media_audit {
@@ -54,7 +54,7 @@ Table media_tag {
   tag_description text
   tag_popularity int
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -65,7 +65,7 @@ Table media_category {
   category_name varchar(1000) [unique, not null]
   category_description text
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -75,7 +75,7 @@ Table seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]

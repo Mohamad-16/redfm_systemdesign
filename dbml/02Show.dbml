@@ -18,10 +18,10 @@ Table show {
   show_type_details JSON // Array of { uid, show_type_id, show_type_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  is_station_wise bit [not null, default: 0]
-  is_live bit [not null, default: 0]
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_station_wise boolean [default:false]
+  is_live boolean [default:false]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -46,8 +46,8 @@ Table show_type {
   id bigserial [pk, increment]
   show_type_name varchar(1000) [not null]
   show_type_desc text
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -63,7 +63,7 @@ Table seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]

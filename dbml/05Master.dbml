@@ -4,7 +4,7 @@ Table country {
   country_name varchar(100) [not null]
   mobile_number_prefix varchar(5)
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -19,7 +19,7 @@ Table state {
   region_id bigint [ref: > region.id]
   country_id bigint [ref: > country.id]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -36,7 +36,7 @@ Table city {
   country_id bigint [ref: > country.id]
   mapped_regions_details JSON // Array of { uid, region_id, region_name }
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -55,7 +55,7 @@ Table region {
   mapped_no_of_cities int
   mapped_cities_details JSON // Array of { uid, city_id, city_name }
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -71,7 +71,7 @@ Table language {
   id bigserial [pk, increment]
   language_name varchar(250) [not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -84,7 +84,7 @@ Table platform {
   id bigserial [pk, increment]
   platform_name varchar(500) [not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -108,9 +108,9 @@ Table banner {
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword }
-  is_draft bit [not null, default: 0]
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_draft boolean [default:false]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -126,7 +126,7 @@ Table banner_page {
   id bigserial [pk, increment]
   page_name varchar(1000) [not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -136,7 +136,7 @@ Table banner_section {
   id bigserial [pk, increment]
   section_name varchar(1000) [not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -146,7 +146,7 @@ Table seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -158,7 +158,5 @@ Table config {
   international_default_station_id bigint 
   meta_description text [not null]
   meta_keywords text [not null]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  updated_at datetime
 }

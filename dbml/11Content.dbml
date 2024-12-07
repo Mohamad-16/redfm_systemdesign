@@ -10,9 +10,9 @@ Table web_story {
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  is_featured bit [not null, default: 0]
-  is_active bit [not null, default: 0]
-  is_deleted bit [not null, default: 0]
+  is_featured boolean [default:false]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -36,9 +36,9 @@ Table article {
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  is_featured bit [not null, default: 0]
+  is_featured boolean [default:false]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -62,9 +62,9 @@ Table news {
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  is_featured bit [not null, default: 0]
+  is_featured boolean [default:false]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -81,7 +81,7 @@ Table content_tag {
   tag_name varchar(1000)
   tag_description text
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -94,7 +94,7 @@ Table seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active bit [not null, default: 1]
-  is_deleted bit [not null, default: 0]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
