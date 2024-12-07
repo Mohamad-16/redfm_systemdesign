@@ -1,0 +1,4 @@
+quiz:
+  $ref: './quiz.yaml'
+attempt:
+  $ref: './attempt.yaml'

@@ -1,0 +1,52 @@
+type: object
+description: Media content details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the media
+  title:
+    type: string
+    description: Title of the media content
+  description:
+    type: string
+    description: Description of the media content
+  mediaType:
+    type: string
+    enum: [PODCAST, AUDIO_STORY, MUSIC]
+    description: Type of media content
+  thumbnailUrl:
+    type: string
+    format: uri
+    description: URL for media thumbnail
+  bannerUrl:
+    type: string
+    format: uri
+    description: URL for media banner
+  categoryDetails:
+    $ref: './category.yaml'
+  tags:
+    type: array
+    items:
+      $ref: './tag.yaml'
+    description: List of tags associated with the media
+  countryDetails:
+    $ref: '../common/location-details.yaml'
+  stateDetails:
+    $ref: '../common/location-details.yaml'
+  cityDetails:
+    $ref: '../common/location-details.yaml'
+  languageDetails:
+    $ref: '../station/language.yaml'
+  isFeatured:
+    type: boolean
+    default: false
+    description: Whether the media is featured
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the media is active
+required:
+  - title
+  - mediaType
+  - categoryDetails
+  - languageDetails

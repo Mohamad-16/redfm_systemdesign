@@ -1,0 +1,59 @@
+get:
+  tags:
+    - Media
+  summary: List media tags
+  description: Get a list of media tags
+  operationId: listMediaTags
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+  responses:
+    '200':
+      description: List of media tags
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/media/tag.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Media
+  summary: Create media tag
+  description: Create a new media tag (admin only)
+  operationId: createMediaTag
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/media/tag.yaml'
+  responses:
+    '201':
+      description: Tag created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/media/tag.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      $ref: '../../components/responses/conflict.yaml'

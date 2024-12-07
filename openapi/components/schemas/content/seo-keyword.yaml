@@ -1,0 +1,15 @@
+type: object
+description: Represents SEO keyword information
+properties:
+  uid:
+    type: string
+    description: Unique identifier for the keyword
+  keywordId:
+    type: string
+    description: Legacy identifier for the keyword
+  keywordName:
+    type: string
+    description: The actual keyword text
+required:
+  - uid
+  - keywordName

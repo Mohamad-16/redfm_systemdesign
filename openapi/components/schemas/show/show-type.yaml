@@ -1,0 +1,18 @@
+type: object
+description: Show type information
+properties:
+  id:
+    type: string
+    description: Unique identifier for the show type
+  name:
+    type: string
+    description: Name of the show type
+  description:
+    type: string
+    description: Description of the show type
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the show type is active
+required:
+  - name

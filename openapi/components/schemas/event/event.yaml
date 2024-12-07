@@ -1,0 +1,102 @@
+type: object
+description: Represents a radio station event
+properties:
+  id:
+    type: string
+    description: Unique identifier for the event
+  title:
+    type: string
+    description: Title of the event
+  description:
+    type: string
+    description: Detailed description of the event
+  startDateTime:
+    type: string
+    format: date-time
+    description: Start date and time of the event
+  endDateTime:
+    type: string
+    format: date-time
+    description: End date and time of the event
+  venue:
+    type: object
+    properties:
+      name:
+        type: string
+        description: Name of the venue
+      address:
+        type: string
+        description: Address of the venue
+      latitude:
+        type: number
+        format: double
+        description: Latitude coordinate of the venue
+      longitude:
+        type: number
+        format: double
+        description: Longitude coordinate of the venue
+    required:
+      - name
+      - address
+  eventType:
+    type: string
+    enum: [CONCERT, MEET_AND_GREET, LIVE_SHOW, CHARITY, AWARD_CEREMONY, OTHER]
+    description: Type of the event
+  coverImageUrl:
+    type: string
+    format: uri
+    description: URL to the event cover image
+  galleryUrls:
+    type: array
+    items:
+      type: string
+      format: uri
+    description: URLs to event gallery images
+  stationId:
+    type: string
+    description: ID of the station organizing this event
+  showId:
+    type: string
+    description: ID of the show associated with this event (optional)
+  rjIds:
+    type: array
+    items:
+      type: string
+    description: IDs of RJs participating in the event
+  countryDetails:
+    $ref: '../common/location-details.yaml'
+  stateDetails:
+    $ref: '../common/location-details.yaml'
+  cityDetails:
+    $ref: '../common/location-details.yaml'
+  capacity:
+    type: integer
+    minimum: 1
+    description: Maximum number of attendees allowed
+  registeredCount:
+    type: integer
+    description: Current number of registered attendees
+    readOnly: true
+  ticketPrice:
+    type: number
+    format: float
+    minimum: 0
+    description: Price of the ticket (0 for free events)
+  status:
+    type: string
+    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+    default: DRAFT
+    description: Current status of the event
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the event is active
+required:
+  - title
+  - description
+  - startDateTime
+  - endDateTime
+  - venue
+  - eventType
+  - stationId
+  - capacity

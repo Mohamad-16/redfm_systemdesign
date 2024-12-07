@@ -1,0 +1,77 @@
+get:
+  tags:
+    - Contest
+  summary: List contest participants
+  description: Get a list of participants for all contests with optional filtering
+  operationId: listParticipants
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: contestId
+      in: query
+      schema:
+        type: string
+    - name: userId
+      in: query
+      schema:
+        type: string
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [SUBMITTED, APPROVED, REJECTED, DISQUALIFIED]
+    - name: isWinner
+      in: query
+      schema:
+        type: boolean
+  responses:
+    '200':
+      description: List of participants
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/contest/participant.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Contest
+  summary: Submit contest participation
+  description: Submit a new participation entry for a contest
+  operationId: submitParticipation
+  security:
+    - subscriberAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/contest/participant.yaml'
+  responses:
+    '201':
+      description: Participation submitted successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/contest/participant.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      description: User has already participated in this contest
+      $ref: '../../components/responses/conflict.yaml'

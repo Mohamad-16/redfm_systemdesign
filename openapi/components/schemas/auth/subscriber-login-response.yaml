@@ -1,0 +1,24 @@
+type: object
+description: Subscriber login response
+properties:
+  token:
+    type: string
+    description: JWT token for authentication
+  subscriber:
+    type: object
+    properties:
+      id:
+        type: string
+        description: Subscriber's unique identifier
+      phoneNumber:
+        type: string
+        description: Subscriber's phone number
+      name:
+        type: string
+        description: Subscriber's full name
+      isActive:
+        type: boolean
+        description: Whether the subscriber account is active
+required:
+  - token
+  - subscriber

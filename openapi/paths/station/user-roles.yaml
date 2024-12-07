@@ -1,0 +1,71 @@
+post:
+  tags:
+    - Station
+  summary: Map user role to station
+  description: Map a user role to a station (admin only)
+  operationId: mapUserRole
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/station/user-role.yaml'
+  responses:
+    '201':
+      description: User role mapped successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/user-role.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      $ref: '../../components/responses/conflict.yaml'
+
+get:
+  tags:
+    - Station
+  summary: List user roles
+  description: Get a list of user roles mapped to stations
+  operationId: listUserRoles
+  security:
+    - cmsAuth: []
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: userId
+      in: query
+      schema:
+        type: string
+    - name: stationId
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: List of user roles
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/station/user-role.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

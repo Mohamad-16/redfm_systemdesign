@@ -1,0 +1,8 @@
+/content/article:
+  $ref: './article.yaml'
+/content/article/{articleId}:
+  $ref: './article-id.yaml'
+/content/web-story:
+  $ref: './web-story.yaml'
+/content/web-story/{webStoryId}:
+  $ref: './web-story-id.yaml'

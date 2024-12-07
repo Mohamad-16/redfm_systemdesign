@@ -1,0 +1,83 @@
+get:
+  tags:
+    - Show
+  summary: List shows
+  description: Get a list of shows with optional filtering
+  operationId: listShows
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: showType
+      in: query
+      schema:
+        type: string
+        enum: [LIVE, RECORDED, INTERACTIVE]
+    - name: stationId
+      in: query
+      schema:
+        type: string
+    - name: rjId
+      in: query
+      schema:
+        type: string
+    - name: featured
+      in: query
+      schema:
+        type: boolean
+    - name: dayOfWeek
+      in: query
+      schema:
+        type: string
+        enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
+    - name: languageId
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: List of shows
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/show/show.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Show
+  summary: Create show
+  description: Create a new show (admin only)
+  operationId: createShow
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/show/show.yaml'
+  responses:
+    '201':
+      description: Show created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/show/show.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

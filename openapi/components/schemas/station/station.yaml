@@ -1,0 +1,46 @@
+type: object
+description: Radio station details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the station
+  name:
+    type: string
+    description: Name of the station
+  description:
+    type: string
+    description: Description of the station
+  frequency:
+    type: string
+    description: Broadcasting frequency of the station
+  streamUrl:
+    type: string
+    format: uri
+    description: URL for live streaming
+  logoUrl:
+    type: string
+    format: uri
+    description: URL for station logo
+  bannerUrl:
+    type: string
+    format: uri
+    description: URL for station banner
+  countryDetails:
+    $ref: '../common/location-details.yaml'
+  stateDetails:
+    $ref: '../common/location-details.yaml'
+  cityDetails:
+    $ref: '../common/location-details.yaml'
+  languageDetails:
+    $ref: './language.yaml'
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the station is active
+required:
+  - name
+  - frequency
+  - countryDetails
+  - stateDetails
+  - cityDetails
+  - languageDetails

@@ -1,0 +1,6 @@
+/show:
+  $ref: './show.yaml'
+/show/{showId}:
+  $ref: './show-id.yaml'
+/show/type:
+  $ref: './type.yaml'

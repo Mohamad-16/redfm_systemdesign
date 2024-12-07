@@ -1,0 +1,74 @@
+parameters:
+  - name: quizId
+    in: path
+    description: ID of the quiz
+    required: true
+    schema:
+      type: string
+
+get:
+  tags:
+    - Quiz
+  summary: Get quiz details
+  description: Get detailed information about a specific quiz
+  responses:
+    '200':
+      description: Successfully retrieved quiz details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/quiz/quiz.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+put:
+  tags:
+    - Quiz
+  summary: Update quiz
+  description: Update an existing quiz
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/quiz/quiz.yaml'
+  responses:
+    '200':
+      description: Quiz updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/quiz/quiz.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  tags:
+    - Quiz
+  summary: Delete quiz
+  description: Delete a specific quiz
+  responses:
+    '204':
+      description: Quiz deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

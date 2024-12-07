@@ -1,0 +1,64 @@
+type: object
+description: Radio show details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the show
+  title:
+    type: string
+    description: Title of the show
+  description:
+    type: string
+    description: Description of the show
+  showType:
+    type: string
+    enum: [LIVE, RECORDED, INTERACTIVE]
+    description: Type of the show
+  thumbnailUrl:
+    type: string
+    format: uri
+    description: URL for show thumbnail
+  bannerUrl:
+    type: string
+    format: uri
+    description: URL for show banner
+  startTime:
+    type: string
+    format: time
+    description: Daily start time of the show (HH:mm:ss)
+  duration:
+    type: integer
+    description: Duration in minutes
+  daysOfWeek:
+    type: array
+    items:
+      type: string
+      enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
+    description: Days of the week when the show airs
+  rjDetails:
+    type: array
+    items:
+      $ref: './rj.yaml'
+    description: List of RJs associated with the show
+  stations:
+    type: array
+    items:
+      $ref: '../station/station.yaml'
+    description: List of stations where the show airs
+  languageDetails:
+    $ref: '../station/language.yaml'
+  isFeatured:
+    type: boolean
+    default: false
+    description: Whether the show is featured
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the show is active
+required:
+  - title
+  - showType
+  - startTime
+  - duration
+  - daysOfWeek
+  - languageDetails

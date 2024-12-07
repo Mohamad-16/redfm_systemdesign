@@ -1,0 +1,73 @@
+parameters:
+  - name: stationId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the station
+
+get:
+  tags:
+    - Station
+  summary: Get station details
+  description: Get details of a specific station
+  operationId: getStation
+  responses:
+    '200':
+      description: Station details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/station.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Station
+  summary: Update station
+  description: Update a station's details (admin only)
+  operationId: updateStation
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/station/station.yaml'
+  responses:
+    '200':
+      description: Station updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/station.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Station
+  summary: Delete station
+  description: Delete a station (admin only)
+  operationId: deleteStation
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Station deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

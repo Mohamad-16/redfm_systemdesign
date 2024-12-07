@@ -1,0 +1,21 @@
+type: object
+description: Show to station mapping
+properties:
+  showId:
+    type: string
+    description: ID of the show
+  stationId:
+    type: string
+    description: ID of the station
+  startTime:
+    type: string
+    format: time
+    description: Show start time for this station (HH:mm:ss)
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the mapping is active
+required:
+  - showId
+  - stationId
+  - startTime

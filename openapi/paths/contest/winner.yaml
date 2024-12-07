@@ -1,0 +1,73 @@
+get:
+  tags:
+    - Contest
+  summary: List contest winners
+  description: Get a list of winners for all contests with optional filtering
+  operationId: listWinners
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: contestId
+      in: query
+      schema:
+        type: string
+    - name: participantId
+      in: query
+      schema:
+        type: string
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [PENDING, CONTACTED, CONFIRMED, PRIZE_DELIVERED, DECLINED]
+  responses:
+    '200':
+      description: List of winners
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/contest/winner.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Contest
+  summary: Declare contest winner
+  description: Declare a participant as winner (admin only)
+  operationId: declareWinner
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/contest/winner.yaml'
+  responses:
+    '201':
+      description: Winner declared successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/contest/winner.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      description: Winner already declared for this rank
+      $ref: '../../components/responses/conflict.yaml'

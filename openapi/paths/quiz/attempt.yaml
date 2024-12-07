@@ -1,0 +1,84 @@
+get:
+  tags:
+    - Quiz
+  summary: List quiz attempts
+  description: Get a paginated list of quiz attempts with optional filters
+  parameters:
+    - $ref: '../../components/parameters/page-number.yaml'
+    - $ref: '../../components/parameters/page-size.yaml'
+    - name: quizId
+      in: query
+      description: Filter by quiz ID
+      required: false
+      schema:
+        type: string
+    - name: userId
+      in: query
+      description: Filter by user ID
+      required: false
+      schema:
+        type: string
+    - name: status
+      in: query
+      description: Filter by attempt status
+      required: false
+      schema:
+        type: string
+        enum: [IN_PROGRESS, SUBMITTED, TIMED_OUT, CANCELLED]
+  responses:
+    '200':
+      description: Successfully retrieved quiz attempts
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/quiz/attempt.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+post:
+  tags:
+    - Quiz
+  summary: Start quiz attempt
+  description: Start a new quiz attempt
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            quizId:
+              type: string
+              description: ID of the quiz to attempt
+          required:
+            - quizId
+  responses:
+    '201':
+      description: Quiz attempt started successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/quiz/attempt.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

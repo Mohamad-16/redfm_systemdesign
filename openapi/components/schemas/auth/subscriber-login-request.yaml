@@ -1,0 +1,14 @@
+type: object
+description: Subscriber login request
+properties:
+  phoneNumber:
+    type: string
+    description: Subscriber's phone number
+    pattern: '^[0-9]{10}$'
+  otp:
+    type: string
+    description: One-time password sent to the phone number
+    pattern: '^[0-9]{6}$'
+required:
+  - phoneNumber
+  - otp

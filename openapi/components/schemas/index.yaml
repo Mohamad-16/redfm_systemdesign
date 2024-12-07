@@ -1,0 +1,35 @@
+# Auth schemas
+Auth:
+  $ref: './auth/index.yaml'
+
+# Station schemas
+Station:
+  $ref: './station/index.yaml'
+
+# Show schemas
+Show:
+  $ref: './show/index.yaml'
+
+# Media schemas
+Media:
+  $ref: './media/index.yaml'
+
+# Event schemas
+Event:
+  $ref: './event/index.yaml'
+
+# Contest schemas
+Contest:
+  $ref: './contest/index.yaml'
+
+# Poll schemas
+Poll:
+  $ref: './poll/index.yaml'
+
+# Quiz schemas
+Quiz:
+  $ref: './quiz/index.yaml'
+
+# Content schemas
+Content:
+  $ref: './content/index.yaml'

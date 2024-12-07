@@ -1,0 +1,73 @@
+parameters:
+  - name: webStoryId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the web story
+
+get:
+  tags:
+    - Content
+  summary: Get web story details
+  description: Get details of a specific web story
+  operationId: getWebStory
+  responses:
+    '200':
+      description: Web story details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/content/web-story.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Content
+  summary: Update web story
+  description: Update web story details (admin only)
+  operationId: updateWebStory
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/content/web-story.yaml'
+  responses:
+    '200':
+      description: Web story updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/content/web-story.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Content
+  summary: Delete web story
+  description: Delete a web story (admin only)
+  operationId: deleteWebStory
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Web story deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

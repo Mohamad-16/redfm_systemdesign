@@ -1,0 +1,59 @@
+get:
+  tags:
+    - Station
+  summary: List languages
+  description: Get a list of supported languages
+  operationId: listLanguages
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+  responses:
+    '200':
+      description: List of languages
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/station/language.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Station
+  summary: Create language
+  description: Create a new language (admin only)
+  operationId: createLanguage
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/station/language.yaml'
+  responses:
+    '201':
+      description: Language created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/language.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      $ref: '../../components/responses/conflict.yaml'

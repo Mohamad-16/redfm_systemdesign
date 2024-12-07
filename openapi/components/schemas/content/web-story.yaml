@@ -1,0 +1,51 @@
+type: object
+description: Represents a web story content type
+properties:
+  id:
+    type: string
+    description: Unique identifier for the web story
+  title:
+    type: string
+    description: Title of the web story
+  contentBody:
+    type: string
+    description: Main content of the web story
+  mediaUrl:
+    type: string
+    format: uri
+    description: URL to the media associated with the web story
+  authorName:
+    type: string
+    description: Name of the author
+  publishedAt:
+    type: string
+    format: date-time
+    description: Publication date and time
+  webStoryTags:
+    type: array
+    description: List of tags associated with the web story
+    items:
+      type: string
+  countryDetails:
+    $ref: '../common/location-details.yaml'
+  stateDetails:
+    $ref: '../common/location-details.yaml'
+  cityDetails:
+    $ref: '../common/location-details.yaml'
+  seoKeywordsDetails:
+    type: array
+    description: List of SEO keywords
+    items:
+      $ref: './seo-keyword.yaml'
+  isFeatured:
+    type: boolean
+    default: false
+    description: Whether the story is featured
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the story is active
+required:
+  - title
+  - contentBody
+  - authorName

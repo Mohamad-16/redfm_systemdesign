@@ -1,0 +1,88 @@
+type: object
+description: Represents a poll
+properties:
+  id:
+    type: string
+    description: Unique identifier for the poll
+  title:
+    type: string
+    description: Title or question of the poll
+  description:
+    type: string
+    description: Additional description or context for the poll
+  options:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the option
+        text:
+          type: string
+          description: Text of the option
+        imageUrl:
+          type: string
+          format: uri
+          description: Optional image URL for the option
+        voteCount:
+          type: integer
+          minimum: 0
+          default: 0
+          description: Number of votes for this option
+          readOnly: true
+      required:
+        - id
+        - text
+    minItems: 2
+    description: List of poll options
+  startDateTime:
+    type: string
+    format: date-time
+    description: Start date and time of the poll
+  endDateTime:
+    type: string
+    format: date-time
+    description: End date and time of the poll
+  allowMultipleVotes:
+    type: boolean
+    default: false
+    description: Whether users can vote for multiple options
+  maxVotesPerUser:
+    type: integer
+    minimum: 1
+    default: 1
+    description: Maximum number of votes allowed per user
+  stationId:
+    type: string
+    description: ID of the station running this poll
+  showId:
+    type: string
+    description: ID of the show associated with this poll (optional)
+  countryDetails:
+    $ref: '../common/location-details.yaml'
+  stateDetails:
+    $ref: '../common/location-details.yaml'
+  cityDetails:
+    $ref: '../common/location-details.yaml'
+  totalVotes:
+    type: integer
+    minimum: 0
+    default: 0
+    description: Total number of votes cast
+    readOnly: true
+  status:
+    type: string
+    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+    default: DRAFT
+    description: Current status of the poll
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the poll is active
+required:
+  - title
+  - options
+  - startDateTime
+  - endDateTime
+  - stationId

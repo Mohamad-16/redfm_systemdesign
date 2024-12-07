@@ -1,0 +1,8 @@
+/contest:
+  $ref: './contest.yaml'
+/contest/{contestId}:
+  $ref: './contest-id.yaml'
+/contest/participant:
+  $ref: './participant.yaml'
+/contest/winner:
+  $ref: './winner.yaml'

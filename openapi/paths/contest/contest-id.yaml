@@ -1,0 +1,73 @@
+parameters:
+  - name: contestId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the contest
+
+get:
+  tags:
+    - Contest
+  summary: Get contest details
+  description: Get details of a specific contest
+  operationId: getContest
+  responses:
+    '200':
+      description: Contest details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/contest/contest.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Contest
+  summary: Update contest
+  description: Update contest details (admin only)
+  operationId: updateContest
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/contest/contest.yaml'
+  responses:
+    '200':
+      description: Contest updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/contest/contest.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Contest
+  summary: Delete contest
+  description: Delete a contest (admin only)
+  operationId: deleteContest
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Contest deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

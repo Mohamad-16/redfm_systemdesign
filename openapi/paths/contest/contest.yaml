@@ -1,0 +1,87 @@
+get:
+  tags:
+    - Contest
+  summary: List contests
+  description: Get a list of contests with optional filtering
+  operationId: listContests
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+    - name: contestType
+      in: query
+      schema:
+        type: string
+        enum: [QUIZ, POLL, SOCIAL_MEDIA, CALL_IN, OTHER]
+    - name: stationId
+      in: query
+      schema:
+        type: string
+    - name: showId
+      in: query
+      schema:
+        type: string
+    - name: countryId
+      in: query
+      schema:
+        type: string
+    - name: stateId
+      in: query
+      schema:
+        type: string
+    - name: cityId
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: List of contests
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/contest/contest.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Contest
+  summary: Create contest
+  description: Create a new contest (admin only)
+  operationId: createContest
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/contest/contest.yaml'
+  responses:
+    '201':
+      description: Contest created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/contest/contest.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

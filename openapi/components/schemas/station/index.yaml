@@ -1,0 +1,6 @@
+Station:
+  $ref: './station.yaml'
+Language:
+  $ref: './language.yaml'
+UserRole:
+  $ref: './user-role.yaml'

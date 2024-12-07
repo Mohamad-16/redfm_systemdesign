@@ -1,0 +1,11 @@
+cmsAuth:
+  type: http
+  scheme: bearer
+  bearerFormat: JWT
+  description: JWT token for CMS user authentication
+
+subscriberAuth:
+  type: http
+  scheme: bearer
+  bearerFormat: JWT
+  description: JWT token for subscriber authentication

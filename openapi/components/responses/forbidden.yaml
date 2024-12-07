@@ -1,0 +1,15 @@
+description: User does not have permission to access the resource
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        code:
+          type: string
+          example: FORBIDDEN
+        message:
+          type: string
+          example: You do not have permission to access this resource
+      required:
+        - code
+        - message

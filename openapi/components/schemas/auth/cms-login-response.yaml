@@ -1,0 +1,27 @@
+type: object
+description: CMS user login response
+properties:
+  token:
+    type: string
+    description: JWT token for authentication
+  user:
+    type: object
+    properties:
+      id:
+        type: string
+        description: User's unique identifier
+      email:
+        type: string
+        format: email
+        description: User's email address
+      name:
+        type: string
+        description: User's full name
+      roles:
+        type: array
+        items:
+          type: string
+        description: List of user roles
+required:
+  - token
+  - user

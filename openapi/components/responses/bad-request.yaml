@@ -1,0 +1,15 @@
+description: The request was invalid or malformed
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        code:
+          type: string
+          example: BAD_REQUEST
+        message:
+          type: string
+          example: The request was invalid or malformed
+      required:
+        - code
+        - message

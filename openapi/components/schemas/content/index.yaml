@@ -1,0 +1,6 @@
+Article:
+  $ref: './article.yaml'
+WebStory:
+  $ref: './web-story.yaml'
+SEOKeyword:
+  $ref: './seo-keyword.yaml'

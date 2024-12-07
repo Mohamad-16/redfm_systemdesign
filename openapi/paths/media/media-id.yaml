@@ -1,0 +1,73 @@
+parameters:
+  - name: mediaId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the media content
+
+get:
+  tags:
+    - Media
+  summary: Get media details
+  description: Get details of specific media content
+  operationId: getMedia
+  responses:
+    '200':
+      description: Media details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/media/media.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Media
+  summary: Update media
+  description: Update media content details (admin only)
+  operationId: updateMedia
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/media/media.yaml'
+  responses:
+    '200':
+      description: Media updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/media/media.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Media
+  summary: Delete media
+  description: Delete media content (admin only)
+  operationId: deleteMedia
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Media deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

@@ -1,0 +1,78 @@
+parameters:
+  - name: attemptId
+    in: path
+    description: ID of the quiz attempt
+    required: true
+    schema:
+      type: string
+
+get:
+  tags:
+    - Quiz
+  summary: Get attempt details
+  description: Get detailed information about a specific quiz attempt
+  responses:
+    '200':
+      description: Successfully retrieved attempt details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/quiz/attempt.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+put:
+  tags:
+    - Quiz
+  summary: Submit quiz attempt
+  description: Submit answers for a quiz attempt
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            answers:
+              type: array
+              items:
+                type: object
+                properties:
+                  questionId:
+                    type: string
+                    description: ID of the question
+                  selectedOptionIds:
+                    type: array
+                    items:
+                      type: string
+                    description: IDs of selected options for multiple choice questions
+                  textAnswer:
+                    type: string
+                    description: Answer text for fill-in-blank questions
+                required:
+                  - questionId
+          required:
+            - answers
+  responses:
+    '200':
+      description: Quiz attempt submitted successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/quiz/attempt.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

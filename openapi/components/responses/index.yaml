@@ -1,0 +1,14 @@
+unauthorized:
+  $ref: './unauthorized.yaml'
+forbidden:
+  $ref: './forbidden.yaml'
+notFound:
+  $ref: './not-found.yaml'
+badRequest:
+  $ref: './bad-request.yaml'
+validation:
+  $ref: './validation.yaml'
+conflict:
+  $ref: './conflict.yaml'
+server:
+  $ref: './server.yaml'

@@ -1,0 +1,101 @@
+get:
+  tags:
+    - Event
+  summary: List events
+  description: Get a list of events with optional filtering
+  operationId: listEvents
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+    - name: eventType
+      in: query
+      schema:
+        type: string
+        enum: [CONCERT, MEET_AND_GREET, LIVE_SHOW, CHARITY, AWARD_CEREMONY, OTHER]
+    - name: stationId
+      in: query
+      schema:
+        type: string
+    - name: showId
+      in: query
+      schema:
+        type: string
+    - name: rjId
+      in: query
+      schema:
+        type: string
+    - name: countryId
+      in: query
+      schema:
+        type: string
+    - name: stateId
+      in: query
+      schema:
+        type: string
+    - name: cityId
+      in: query
+      schema:
+        type: string
+    - name: fromDate
+      in: query
+      schema:
+        type: string
+        format: date
+    - name: toDate
+      in: query
+      schema:
+        type: string
+        format: date
+  responses:
+    '200':
+      description: List of events
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/event/event.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Event
+  summary: Create event
+  description: Create a new event (admin only)
+  operationId: createEvent
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/event/event.yaml'
+  responses:
+    '201':
+      description: Event created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/event/event.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

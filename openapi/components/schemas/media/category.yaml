@@ -1,0 +1,25 @@
+type: object
+description: Media category information
+properties:
+  id:
+    type: string
+    description: Unique identifier for the category
+  name:
+    type: string
+    description: Name of the category
+  description:
+    type: string
+    description: Description of the category
+  iconUrl:
+    type: string
+    format: uri
+    description: URL for category icon
+  parentCategoryId:
+    type: string
+    description: ID of the parent category (if any)
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the category is active
+required:
+  - name

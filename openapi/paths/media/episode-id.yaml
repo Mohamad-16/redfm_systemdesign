@@ -1,0 +1,79 @@
+parameters:
+  - name: mediaId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the media content
+  - name: episodeId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the episode
+
+get:
+  tags:
+    - Media
+  summary: Get episode details
+  description: Get details of a specific episode
+  operationId: getEpisode
+  responses:
+    '200':
+      description: Episode details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/media/episode.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Media
+  summary: Update episode
+  description: Update episode details (admin only)
+  operationId: updateEpisode
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/media/episode.yaml'
+  responses:
+    '200':
+      description: Episode updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/media/episode.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Media
+  summary: Delete episode
+  description: Delete an episode (admin only)
+  operationId: deleteEpisode
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Episode deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

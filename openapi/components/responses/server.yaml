@@ -1,0 +1,15 @@
+description: Internal server error
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        code:
+          type: string
+          example: SERVER_ERROR
+        message:
+          type: string
+          example: An unexpected error occurred
+      required:
+        - code
+        - message

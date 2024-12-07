@@ -1,0 +1,41 @@
+openapi: 3.0.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com
+
+# Reference to components
+components:
+  $ref: './components/index.yaml'
+
+# Reference to paths
+paths:
+  $ref: './paths/index.yaml'
+
+# Tags for service grouping
+tags:
+  - name: CMS Auth
+    description: CMS user authentication and authorization (cmssvc)
+  - name: Subscriber Auth
+    description: Subscriber authentication and authorization
+  - name: Station
+    description: Station management
+  - name: Show
+    description: Show management
+  - name: Media
+    description: Media management
+  - name: Event
+    description: Event management
+  - name: Contest
+    description: Contest management
+  - name: Poll
+    description: Poll management
+  - name: Quiz
+    description: Quiz management
+  - name: Content
+    description: Content management

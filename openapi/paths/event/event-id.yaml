@@ -1,0 +1,73 @@
+parameters:
+  - name: eventId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the event
+
+get:
+  tags:
+    - Event
+  summary: Get event details
+  description: Get details of a specific event
+  operationId: getEvent
+  responses:
+    '200':
+      description: Event details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/event/event.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Event
+  summary: Update event
+  description: Update event details (admin only)
+  operationId: updateEvent
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/event/event.yaml'
+  responses:
+    '200':
+      description: Event updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/event/event.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Event
+  summary: Delete event
+  description: Delete an event (admin only)
+  operationId: deleteEvent
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Event deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

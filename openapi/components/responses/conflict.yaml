@@ -1,0 +1,15 @@
+description: The request conflicts with existing data
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        code:
+          type: string
+          example: CONFLICT
+        message:
+          type: string
+          example: The request conflicts with existing data
+      required:
+        - code
+        - message

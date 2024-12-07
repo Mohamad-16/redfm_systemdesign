@@ -1,0 +1,36 @@
+type: object
+description: Represents a poll vote
+properties:
+  id:
+    type: string
+    description: Unique identifier for the vote
+  pollId:
+    type: string
+    description: ID of the poll
+  userId:
+    type: string
+    description: ID of the voting user
+  optionId:
+    type: string
+    description: ID of the selected option
+  votedAt:
+    type: string
+    format: date-time
+    description: Date and time when the vote was cast
+  ipAddress:
+    type: string
+    description: IP address of the voter
+    readOnly: true
+  userAgent:
+    type: string
+    description: User agent of the voter's device
+    readOnly: true
+  isValid:
+    type: boolean
+    default: true
+    description: Whether the vote is valid (for fraud detection)
+required:
+  - pollId
+  - userId
+  - optionId
+  - votedAt

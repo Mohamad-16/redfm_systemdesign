@@ -1,0 +1,78 @@
+get:
+  tags:
+    - Event
+  summary: List event registrations
+  description: Get a list of registrations for all events with optional filtering
+  operationId: listRegistrations
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: eventId
+      in: query
+      schema:
+        type: string
+    - name: userId
+      in: query
+      schema:
+        type: string
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [REGISTERED, CONFIRMED, CANCELLED, ATTENDED]
+    - name: paymentStatus
+      in: query
+      schema:
+        type: string
+        enum: [PENDING, COMPLETED, FAILED, REFUNDED]
+  responses:
+    '200':
+      description: List of registrations
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/event/registration.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Event
+  summary: Register for event
+  description: Submit a new registration for an event
+  operationId: registerForEvent
+  security:
+    - subscriberAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/event/registration.yaml'
+  responses:
+    '201':
+      description: Registration submitted successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/event/registration.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      description: Event is full or user has already registered
+      $ref: '../../components/responses/conflict.yaml'

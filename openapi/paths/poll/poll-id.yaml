@@ -1,0 +1,73 @@
+parameters:
+  - name: pollId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the poll
+
+get:
+  tags:
+    - Poll
+  summary: Get poll details
+  description: Get details of a specific poll
+  operationId: getPoll
+  responses:
+    '200':
+      description: Poll details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/poll/poll.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Poll
+  summary: Update poll
+  description: Update poll details (admin only)
+  operationId: updatePoll
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/poll/poll.yaml'
+  responses:
+    '200':
+      description: Poll updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/poll/poll.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Poll
+  summary: Delete poll
+  description: Delete a poll (admin only)
+  operationId: deletePoll
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Poll deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

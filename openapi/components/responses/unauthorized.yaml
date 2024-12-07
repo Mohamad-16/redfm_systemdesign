@@ -1,0 +1,15 @@
+description: Authentication information is missing or invalid
+content:
+  application/json:
+    schema:
+      type: object
+      properties:
+        code:
+          type: string
+          example: UNAUTHORIZED
+        message:
+          type: string
+          example: Authentication information is missing or invalid
+      required:
+        - code
+        - message

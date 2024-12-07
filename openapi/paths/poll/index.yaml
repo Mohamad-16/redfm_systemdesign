@@ -1,0 +1,6 @@
+/poll:
+  $ref: './poll.yaml'
+/poll/{pollId}:
+  $ref: './poll-id.yaml'
+/poll/vote:
+  $ref: './vote.yaml'

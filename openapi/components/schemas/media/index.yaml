@@ -1,0 +1,8 @@
+Media:
+  $ref: './media.yaml'
+MediaCategory:
+  $ref: './category.yaml'
+MediaTag:
+  $ref: './tag.yaml'
+Episode:
+  $ref: './episode.yaml'

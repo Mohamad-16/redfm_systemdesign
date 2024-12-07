@@ -1,0 +1,15 @@
+type: object
+description: Media tag information
+properties:
+  id:
+    type: string
+    description: Unique identifier for the tag
+  name:
+    type: string
+    description: Name of the tag
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the tag is active
+required:
+  - name

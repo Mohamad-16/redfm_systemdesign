@@ -1,0 +1,37 @@
+# Auth paths
+/cms/auth:
+  $ref: './auth/cms.yaml'
+/subscriber/auth:
+  $ref: './auth/subscriber.yaml'
+
+# Station paths
+/station:
+  $ref: './station/index.yaml'
+
+# Show paths
+/show:
+  $ref: './show/index.yaml'
+
+# Media paths
+/media:
+  $ref: './media/index.yaml'
+
+# Event paths
+/event:
+  $ref: './event/index.yaml'
+
+# Contest paths
+/contest:
+  $ref: './contest/index.yaml'
+
+# Poll paths
+/poll:
+  $ref: './poll/index.yaml'
+
+# Quiz paths
+/quiz:
+  $ref: './quiz/index.yaml'
+
+# Content paths
+/content:
+  $ref: './content/index.yaml'

@@ -1,0 +1,44 @@
+type: object
+description: Represents a contest winner
+properties:
+  id:
+    type: string
+    description: Unique identifier for the winner entry
+  contestId:
+    type: string
+    description: ID of the contest
+  participantId:
+    type: string
+    description: ID of the winning participant
+  rank:
+    type: integer
+    minimum: 1
+    description: Winner's rank (1st, 2nd, 3rd, etc.)
+  prizeAwarded:
+    type: string
+    description: Description of the prize awarded
+  awardedAt:
+    type: string
+    format: date-time
+    description: Date and time when the winner was declared
+  status:
+    type: string
+    enum: [PENDING, CONTACTED, CONFIRMED, PRIZE_DELIVERED, DECLINED]
+    default: PENDING
+    description: Current status of the winner
+  contactDetails:
+    type: object
+    properties:
+      phone:
+        type: string
+      email:
+        type: string
+      address:
+        type: string
+    description: Contact details for prize delivery
+required:
+  - contestId
+  - participantId
+  - rank
+  - prizeAwarded
+  - awardedAt

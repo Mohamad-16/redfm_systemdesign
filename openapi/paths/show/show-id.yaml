@@ -1,0 +1,73 @@
+parameters:
+  - name: showId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the show
+
+get:
+  tags:
+    - Show
+  summary: Get show details
+  description: Get details of a specific show
+  operationId: getShow
+  responses:
+    '200':
+      description: Show details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/show/show.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Show
+  summary: Update show
+  description: Update show details (admin only)
+  operationId: updateShow
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/show/show.yaml'
+  responses:
+    '200':
+      description: Show updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/show/show.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Show
+  summary: Delete show
+  description: Delete a show (admin only)
+  operationId: deleteShow
+  security:
+    - cmsAuth: []
+  responses:
+    '204':
+      description: Show deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

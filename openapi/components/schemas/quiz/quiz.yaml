@@ -1,0 +1,138 @@
+type: object
+description: Represents a quiz
+properties:
+  id:
+    type: string
+    description: Unique identifier for the quiz
+  title:
+    type: string
+    description: Title of the quiz
+  description:
+    type: string
+    description: Description or instructions for the quiz
+  questions:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the question
+        text:
+          type: string
+          description: Question text
+        type:
+          type: string
+          enum: [MULTIPLE_CHOICE, TRUE_FALSE, FILL_IN_BLANK]
+          description: Type of question
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the option
+              text:
+                type: string
+                description: Option text
+              isCorrect:
+                type: boolean
+                description: Whether this option is correct
+            required:
+              - id
+              - text
+              - isCorrect
+          minItems: 1
+          description: List of answer options
+        points:
+          type: integer
+          minimum: 1
+          default: 1
+          description: Points awarded for correct answer
+        explanation:
+          type: string
+          description: Explanation of the correct answer
+      required:
+        - id
+        - text
+        - type
+        - options
+        - points
+    minItems: 1
+    description: List of quiz questions
+  startDateTime:
+    type: string
+    format: date-time
+    description: Start date and time of the quiz
+  endDateTime:
+    type: string
+    format: date-time
+    description: End date and time of the quiz
+  timeLimit:
+    type: integer
+    minimum: 1
+    description: Time limit in minutes for completing the quiz
+  passingScore:
+    type: integer
+    minimum: 0
+    description: Minimum score required to pass the quiz
+  maxAttempts:
+    type: integer
+    minimum: 1
+    default: 1
+    description: Maximum number of attempts allowed per user
+  shuffleQuestions:
+    type: boolean
+    default: false
+    description: Whether to randomize question order
+  shuffleOptions:
+    type: boolean
+    default: false
+    description: Whether to randomize option order
+  showAnswers:
+    type: boolean
+    default: true
+    description: Whether to show correct answers after submission
+  stationId:
+    type: string
+    description: ID of the station running this quiz
+  showId:
+    type: string
+    description: ID of the show associated with this quiz (optional)
+  countryDetails:
+    $ref: '../common/location-details.yaml'
+  stateDetails:
+    $ref: '../common/location-details.yaml'
+  cityDetails:
+    $ref: '../common/location-details.yaml'
+  totalParticipants:
+    type: integer
+    minimum: 0
+    default: 0
+    description: Total number of participants
+    readOnly: true
+  averageScore:
+    type: number
+    format: float
+    minimum: 0
+    description: Average score of all participants
+    readOnly: true
+  status:
+    type: string
+    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+    default: DRAFT
+    description: Current status of the quiz
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the quiz is active
+required:
+  - title
+  - description
+  - questions
+  - startDateTime
+  - endDateTime
+  - timeLimit
+  - passingScore
+  - stationId

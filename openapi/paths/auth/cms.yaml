@@ -1,0 +1,49 @@
+/login:
+  post:
+    tags:
+      - CMS Auth
+    summary: Login for CMS users
+    description: Authenticate CMS users with email and password
+    operationId: cmsLogin
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/auth/cms-login-request.yaml'
+    responses:
+      '200':
+        description: Login successful
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/auth/cms-login-response.yaml'
+      '400':
+        $ref: '../../components/responses/bad-request.yaml'
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'
+      '403':
+        $ref: '../../components/responses/forbidden.yaml'
+
+/verify:
+  get:
+    tags:
+      - CMS Auth
+    summary: Verify CMS token
+    description: Verify if the CMS user's JWT token is valid
+    operationId: verifyCmsToken
+    security:
+      - cmsAuth: []
+    responses:
+      '200':
+        description: Token is valid
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                valid:
+                  type: boolean
+                  example: true
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'

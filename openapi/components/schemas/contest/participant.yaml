@@ -1,0 +1,49 @@
+type: object
+description: Represents a contest participant
+properties:
+  id:
+    type: string
+    description: Unique identifier for the participant entry
+  contestId:
+    type: string
+    description: ID of the contest
+  userId:
+    type: string
+    description: ID of the participating user
+  submissionDate:
+    type: string
+    format: date-time
+    description: Date and time of participation submission
+  answer:
+    type: string
+    description: Participant's answer or submission content
+  attachmentUrl:
+    type: string
+    format: uri
+    description: URL to any attached media (if applicable)
+  score:
+    type: number
+    format: float
+    minimum: 0
+    description: Participant's score (if applicable)
+  rank:
+    type: integer
+    minimum: 1
+    description: Participant's rank (if applicable)
+  isWinner:
+    type: boolean
+    default: false
+    description: Whether this participant is a winner
+  status:
+    type: string
+    enum: [SUBMITTED, APPROVED, REJECTED, DISQUALIFIED]
+    default: SUBMITTED
+    description: Status of the participation
+  rejectionReason:
+    type: string
+    description: Reason for rejection if status is REJECTED
+required:
+  - contestId
+  - userId
+  - submissionDate
+  - answer

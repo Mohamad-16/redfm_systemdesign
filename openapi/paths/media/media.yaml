@@ -1,0 +1,90 @@
+get:
+  tags:
+    - Media
+  summary: List media
+  description: Get a list of media content with optional filtering
+  operationId: listMedia
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: mediaType
+      in: query
+      schema:
+        type: string
+        enum: [PODCAST, AUDIO_STORY, MUSIC]
+    - name: categoryId
+      in: query
+      schema:
+        type: string
+    - name: tagId
+      in: query
+      schema:
+        type: string
+    - name: featured
+      in: query
+      schema:
+        type: boolean
+    - name: countryId
+      in: query
+      schema:
+        type: string
+    - name: stateId
+      in: query
+      schema:
+        type: string
+    - name: cityId
+      in: query
+      schema:
+        type: string
+    - name: languageId
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: List of media content
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/media/media.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Media
+  summary: Create media
+  description: Create new media content (admin only)
+  operationId: createMedia
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/media/media.yaml'
+  responses:
+    '201':
+      description: Media created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/media/media.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

@@ -1,0 +1,8 @@
+Show:
+  $ref: './show.yaml'
+RJ:
+  $ref: './rj.yaml'
+ShowType:
+  $ref: './show-type.yaml'
+StationMapping:
+  $ref: './station-mapping.yaml'

@@ -1,0 +1,42 @@
+type: object
+description: Media episode details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the episode
+  mediaId:
+    type: string
+    description: ID of the parent media
+  title:
+    type: string
+    description: Title of the episode
+  description:
+    type: string
+    description: Description of the episode
+  episodeNumber:
+    type: integer
+    description: Episode number in the series
+  duration:
+    type: integer
+    description: Duration in seconds
+  audioUrl:
+    type: string
+    format: uri
+    description: URL to the audio file
+  thumbnailUrl:
+    type: string
+    format: uri
+    description: URL for episode thumbnail
+  publishedAt:
+    type: string
+    format: date-time
+    description: Publication date and time
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the episode is active
+required:
+  - mediaId
+  - title
+  - episodeNumber
+  - audioUrl

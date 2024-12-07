@@ -1,0 +1,81 @@
+type: object
+description: Represents a contest
+properties:
+  id:
+    type: string
+    description: Unique identifier for the contest
+  title:
+    type: string
+    description: Title of the contest
+  description:
+    type: string
+    description: Detailed description of the contest
+  rules:
+    type: string
+    description: Contest rules and guidelines
+  startDate:
+    type: string
+    format: date-time
+    description: Start date and time of the contest
+  endDate:
+    type: string
+    format: date-time
+    description: End date and time of the contest
+  prizeDescription:
+    type: string
+    description: Description of the contest prizes
+  coverImageUrl:
+    type: string
+    format: uri
+    description: URL to the contest cover image
+  termsAndConditionsUrl:
+    type: string
+    format: uri
+    description: URL to terms and conditions document
+  maxParticipants:
+    type: integer
+    minimum: 1
+    description: Maximum number of participants allowed
+  participantCount:
+    type: integer
+    description: Current number of participants
+    readOnly: true
+  winnerCount:
+    type: integer
+    minimum: 1
+    description: Number of winners to be selected
+  contestType:
+    type: string
+    enum: [QUIZ, POLL, SOCIAL_MEDIA, CALL_IN, OTHER]
+    description: Type of the contest
+  stationId:
+    type: string
+    description: ID of the station running this contest
+  showId:
+    type: string
+    description: ID of the show associated with this contest (optional)
+  countryDetails:
+    $ref: '../common/location-details.yaml'
+  stateDetails:
+    $ref: '../common/location-details.yaml'
+  cityDetails:
+    $ref: '../common/location-details.yaml'
+  status:
+    type: string
+    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+    default: DRAFT
+    description: Current status of the contest
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the contest is active
+required:
+  - title
+  - description
+  - rules
+  - startDate
+  - endDate
+  - prizeDescription
+  - contestType
+  - stationId
+  - winnerCount

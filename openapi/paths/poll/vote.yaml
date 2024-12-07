@@ -1,0 +1,81 @@
+get:
+  tags:
+    - Poll
+  summary: List poll votes
+  description: Get a list of votes for all polls with optional filtering (admin only)
+  operationId: listVotes
+  security:
+    - cmsAuth: []
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: pollId
+      in: query
+      schema:
+        type: string
+    - name: userId
+      in: query
+      schema:
+        type: string
+    - name: optionId
+      in: query
+      schema:
+        type: string
+    - name: isValid
+      in: query
+      schema:
+        type: boolean
+  responses:
+    '200':
+      description: List of votes
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/poll/vote.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+
+post:
+  tags:
+    - Poll
+  summary: Submit vote
+  description: Submit a vote for a poll option
+  operationId: submitVote
+  security:
+    - subscriberAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/poll/vote.yaml'
+  responses:
+    '201':
+      description: Vote submitted successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/poll/vote.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      description: Poll is not active or user has exceeded vote limit
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      description: User has already voted for this poll
+      $ref: '../../components/responses/conflict.yaml'

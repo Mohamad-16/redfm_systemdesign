@@ -1,0 +1,4 @@
+Event:
+  $ref: './event.yaml'
+Registration:
+  $ref: './registration.yaml'

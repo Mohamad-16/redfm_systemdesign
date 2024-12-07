@@ -1,0 +1,35 @@
+type: object
+description: Radio Jockey (RJ) information
+properties:
+  id:
+    type: string
+    description: Unique identifier for the RJ
+  name:
+    type: string
+    description: Name of the RJ
+  bio:
+    type: string
+    description: Biography of the RJ
+  profileImageUrl:
+    type: string
+    format: uri
+    description: URL for RJ's profile image
+  socialMediaLinks:
+    type: object
+    properties:
+      facebook:
+        type: string
+        format: uri
+      twitter:
+        type: string
+        format: uri
+      instagram:
+        type: string
+        format: uri
+    description: Social media links for the RJ
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the RJ is active
+required:
+  - name

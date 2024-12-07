@@ -1,0 +1,73 @@
+type: object
+description: Represents an event registration
+properties:
+  id:
+    type: string
+    description: Unique identifier for the registration
+  eventId:
+    type: string
+    description: ID of the event
+  userId:
+    type: string
+    description: ID of the registered user
+  registrationDate:
+    type: string
+    format: date-time
+    description: Date and time of registration
+  ticketNumber:
+    type: string
+    description: Unique ticket number for the registration
+  numberOfTickets:
+    type: integer
+    minimum: 1
+    maximum: 10
+    default: 1
+    description: Number of tickets requested
+  totalAmount:
+    type: number
+    format: float
+    minimum: 0
+    description: Total amount paid for the tickets
+  paymentStatus:
+    type: string
+    enum: [PENDING, COMPLETED, FAILED, REFUNDED]
+    default: PENDING
+    description: Status of the payment
+  paymentId:
+    type: string
+    description: ID of the payment transaction
+  attendeeDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        age:
+          type: integer
+          minimum: 0
+      required:
+        - name
+        - email
+        - phone
+    description: Details of all attendees
+  status:
+    type: string
+    enum: [REGISTERED, CONFIRMED, CANCELLED, ATTENDED]
+    default: REGISTERED
+    description: Status of the registration
+  qrCodeUrl:
+    type: string
+    format: uri
+    description: URL to the QR code for entry validation
+required:
+  - eventId
+  - userId
+  - registrationDate
+  - numberOfTickets
+  - attendeeDetails

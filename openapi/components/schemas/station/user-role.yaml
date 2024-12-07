@@ -1,0 +1,21 @@
+type: object
+description: User role mapping for a station
+properties:
+  userId:
+    type: string
+    description: ID of the user
+  stationId:
+    type: string
+    description: ID of the station
+  role:
+    type: string
+    enum: [ADMIN, EDITOR, VIEWER]
+    description: Role of the user for this station
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the role mapping is active
+required:
+  - userId
+  - stationId
+  - role

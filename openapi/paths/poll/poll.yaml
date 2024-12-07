@@ -1,0 +1,92 @@
+get:
+  tags:
+    - Poll
+  summary: List polls
+  description: Get a list of polls with optional filtering
+  operationId: listPolls
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+    - name: stationId
+      in: query
+      schema:
+        type: string
+    - name: showId
+      in: query
+      schema:
+        type: string
+    - name: countryId
+      in: query
+      schema:
+        type: string
+    - name: stateId
+      in: query
+      schema:
+        type: string
+    - name: cityId
+      in: query
+      schema:
+        type: string
+    - name: fromDate
+      in: query
+      schema:
+        type: string
+        format: date
+    - name: toDate
+      in: query
+      schema:
+        type: string
+        format: date
+  responses:
+    '200':
+      description: List of polls
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/poll/poll.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Poll
+  summary: Create poll
+  description: Create a new poll (admin only)
+  operationId: createPoll
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/poll/poll.yaml'
+  responses:
+    '201':
+      description: Poll created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/poll/poll.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

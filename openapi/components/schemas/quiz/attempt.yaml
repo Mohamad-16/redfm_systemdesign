@@ -1,0 +1,80 @@
+type: object
+description: Represents a quiz attempt by a user
+properties:
+  id:
+    type: string
+    description: Unique identifier for the attempt
+  quizId:
+    type: string
+    description: ID of the quiz
+  userId:
+    type: string
+    description: ID of the user taking the quiz
+  startTime:
+    type: string
+    format: date-time
+    description: When the attempt was started
+  endTime:
+    type: string
+    format: date-time
+    description: When the attempt was submitted
+  answers:
+    type: array
+    items:
+      type: object
+      properties:
+        questionId:
+          type: string
+          description: ID of the question
+        selectedOptionIds:
+          type: array
+          items:
+            type: string
+          description: IDs of selected options
+        textAnswer:
+          type: string
+          description: Text answer for fill-in-blank questions
+        isCorrect:
+          type: boolean
+          description: Whether the answer is correct
+        pointsEarned:
+          type: integer
+          minimum: 0
+          description: Points earned for this answer
+      required:
+        - questionId
+        - isCorrect
+        - pointsEarned
+    description: List of answers for each question
+  totalScore:
+    type: integer
+    minimum: 0
+    description: Total score earned in this attempt
+  percentageScore:
+    type: number
+    format: float
+    minimum: 0
+    maximum: 100
+    description: Score as a percentage
+  timeTaken:
+    type: integer
+    minimum: 0
+    description: Time taken in seconds
+  isPassed:
+    type: boolean
+    description: Whether the quiz was passed
+  status:
+    type: string
+    enum: [IN_PROGRESS, SUBMITTED, TIMED_OUT, CANCELLED]
+    default: IN_PROGRESS
+    description: Status of the attempt
+required:
+  - quizId
+  - userId
+  - startTime
+  - answers
+  - totalScore
+  - percentageScore
+  - timeTaken
+  - isPassed
+  - status

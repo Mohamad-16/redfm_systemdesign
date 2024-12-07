@@ -1,0 +1,6 @@
+/event:
+  $ref: './event.yaml'
+/event/{eventId}:
+  $ref: './event-id.yaml'
+/event/registration:
+  $ref: './registration.yaml'

@@ -1,0 +1,73 @@
+get:
+  tags:
+    - Station
+  summary: List stations
+  description: Get a list of radio stations with optional filtering
+  operationId: listStations
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: countryId
+      in: query
+      schema:
+        type: string
+    - name: stateId
+      in: query
+      schema:
+        type: string
+    - name: cityId
+      in: query
+      schema:
+        type: string
+    - name: languageId
+      in: query
+      schema:
+        type: string
+  responses:
+    '200':
+      description: List of stations
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/station/station.yaml'
+              pageNumber:
+                type: integer
+              pageSize:
+                type: integer
+              totalCount:
+                type: integer
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+
+post:
+  tags:
+    - Station
+  summary: Create station
+  description: Create a new radio station (admin only)
+  operationId: createStation
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/station/station.yaml'
+  responses:
+    '201':
+      description: Station created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/station.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
