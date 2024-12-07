@@ -24,49 +24,56 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - ✅ CMS User Authentication (04CMSUserAuthentication.dbml)
 - ✅ Subscriber Authentication
 
+### 5. Event Service (07Event.dbml)
+- ✅ Event management endpoints
+- ✅ Event type management
+- ✅ Event registration and details
+- ✅ Location and venue management
+- ✅ Promoter and artist integration
+- ✅ Health and safety information
+
+### 6. Contest Service (12Contest.dbml)
+- ✅ Contest management endpoints
+- ✅ Contest category management
+- ✅ Participant registration
+- ✅ Result declaration and winner management
+- ✅ Location and address handling
+
+### 7. Poll Service (08Poll.dbml)
+- ✅ Poll management endpoints
+- ✅ Poll response handling
+- ✅ Station and language filtering
+- ✅ Results tracking
+- ✅ Aligned with existing microservice
+
+### 8. Quiz Service (13Quiz.dbml)
+- ✅ Quiz management
+- ✅ Question banks
+- ✅ Participant responses and scoring
+
+### 9. Content Service (11Content.dbml)
+- ✅ Content management
+- ✅ Content categorization
+- ✅ Content scheduling
+
 ## Pending Services
 
-### 1. Event Service (07Event.dbml)
-- ⏳ Event management endpoints
-- ⏳ Event registration
-- ⏳ Event categories and types
-
-### 2. Contest Service (12Contest.dbml)
-- ⏳ Contest management
-- ⏳ Participant registration
-- ⏳ Winner and prize management
-
-### 3. Poll Service (08Poll.dbml)
-- ⏳ Poll management
-- ⏳ Vote submission
-- ⏳ Results and analytics
-
-### 4. Quiz Service (13Quiz.dbml)
-- ⏳ Quiz management
-- ⏳ Question banks
-- ⏳ Participant responses and scoring
-
-### 5. Content Service (11Content.dbml)
-- ⏳ Content management
-- ⏳ Content categorization
-- ⏳ Content scheduling
-
-### 6. Engagement Service (09Engagement.dbml)
+### 1. Engagement Service (09Engagement.dbml)
 - ⏳ User interaction tracking
 - ⏳ Engagement metrics
 - ⏳ Social media integration
 
-### 7. Artist Profile Service (06ArtistProfile.dbml)
+### 2. Artist Profile Service (06ArtistProfile.dbml)
 - ⏳ Profile management
 - ⏳ Content and media
 - ⏳ Scheduling
 
-### 8. Master Data Service (05Master.dbml)
+### 3. Master Data Service (05Master.dbml)
 - ⏳ Reference data management
 - ⏳ System configuration
 - ⏳ Lookup values
 
-### 9. Workflow Service (07Workflow.dbml)
+### 4. Workflow Service (07Workflow.dbml)
 - ⏳ Process management
 - ⏳ Approval flows
 - ⏳ Task tracking

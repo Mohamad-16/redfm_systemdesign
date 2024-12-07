@@ -9,11 +9,29 @@ info:
     name: RedFM Development Team
     email: dev@redfm.com
 
-servers:
-  - url: http://localhost:5000/v1
-    description: Local development
-
 components:
+  parameters:
+    PageNumber:
+      name: pageNumber
+      in: query
+      description: Page number for pagination (1-based)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+      required: false
+
+    PageSize:
+      name: pageSize
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      required: false
+
   securitySchemes:
     cmsAuth:
       type: http
@@ -807,6 +825,1042 @@ components:
           type: string
           format: date-time
 
+    Event:
+      type: object
+      properties:
+        id:
+          type: string
+        eventName:
+          type: string
+        eventType:
+          type: object
+          properties:
+            uid: 
+              type: string
+            eventTypeId:
+              type: string
+            eventTypeName:
+              type: string
+            eventRating:
+              type: string
+        languages:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              languageId:
+                type: string
+              languageName:
+                type: string
+        eventContactNumber:
+          type: string
+        eventContactEmail:
+          type: string
+        maxParticipants:
+          type: integer
+        eventLanguage:
+          type: string
+        eventDesc:
+          type: string
+        registrationDeadline:
+          type: string
+          format: date-time
+        eventStartDate:
+          type: string
+          format: date-time
+        eventEndDate:
+          type: string
+          format: date-time
+        ageRestriction:
+          type: string
+        geoCoordinates:
+          type: object
+          properties:
+            lat:
+              type: number
+              format: double
+            long:
+              type: number
+              format: double
+        country:
+          $ref: '#/components/schemas/LocationDetail'
+        state:
+          $ref: '#/components/schemas/LocationDetail'
+        city:
+          $ref: '#/components/schemas/LocationDetail'
+        locationOther:
+          type: string
+        eventAddress:
+          type: string
+        eventAddressLandmark:
+          type: string
+        eventVenueGallery:
+          type: array
+          items:
+            $ref: '#/components/schemas/GalleryImage'
+        bookingPrice:
+          type: number
+          format: decimal
+        bookingUrl:
+          type: string
+        bookingButtonText:
+          type: string
+        banners:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              bannerId:
+                type: string
+              bannerName:
+                type: string
+              bannerImageUrl:
+                type: string
+        artistProfiles:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artistProfileId:
+                type: string
+              artistProfileName:
+                type: string
+        promoters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Promoter'
+        faqs:
+          type: array
+          items:
+            $ref: '#/components/schemas/FAQ'
+        healthAndSafety:
+          type: array
+          items:
+            $ref: '#/components/schemas/HealthAndSafety'
+        eventFlashbackGallery:
+          type: array
+          items:
+            $ref: '#/components/schemas/GalleryImage'
+        seoKeywords:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isActive:
+          type: boolean
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    EventType:
+      type: object
+      properties:
+        id:
+          type: string
+        eventTypeName:
+          type: string
+        description:
+          type: string
+        eventRating:
+          type: string
+        isActive:
+          type: boolean
+
+    Promoter:
+      type: object
+      properties:
+        uid:
+          type: string
+        promoterType:
+          type: string
+          enum: [Sponsor, Partner]
+        promoterName:
+          type: string
+        promoterLogoThumbnailUrl:
+          type: string
+        promoterLogoUrl:
+          type: string
+        bio:
+          type: string
+        galleryImages:
+          type: array
+          items:
+            $ref: '#/components/schemas/GalleryImage'
+
+    FAQ:
+      type: object
+      properties:
+        uid:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+
+    HealthAndSafety:
+      type: object
+      properties:
+        uid:
+          type: string
+        question:
+          type: string
+        answer:
+          type: string
+
+    LocationDetail:
+      type: object
+      properties:
+        uid:
+          type: string
+        id:
+          type: string
+        name:
+          type: string
+
+    GalleryImage:
+      type: object
+      properties:
+        uid:
+          type: string
+        url:
+          type: string
+
+    Contest:
+      type: object
+      properties:
+        id:
+          type: string
+        competitionName:
+          type: string
+        description:
+          type: string
+        competitionRules:
+          type: string
+        competitionImageUrl:
+          type: string
+        competitionVideoUrl:
+          type: string
+        competitionUrl:
+          type: string
+        competitionAddresses:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              addressId:
+                type: string
+        startDate:
+          type: string
+          format: date-time
+        endDate:
+          type: string
+          format: date-time
+        seoKeywords:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isActive:
+          type: boolean
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    ContestParticipant:
+      type: object
+      properties:
+        id:
+          type: string
+        competitionId:
+          type: string
+        participant:
+          type: object
+          properties:
+            uid:
+              type: string
+            participantName:
+              type: string
+            participantEmail:
+              type: string
+            participantContactNumber:
+              type: string
+        country:
+          $ref: '#/components/schemas/LocationDetail'
+        state:
+          $ref: '#/components/schemas/LocationDetail'
+        city:
+          $ref: '#/components/schemas/LocationDetail'
+        competitionCategory:
+          type: object
+          properties:
+            uid:
+              type: string
+            categoryId:
+              type: string
+            categoryName:
+              type: string
+        submissionUrl:
+          type: string
+        submissionComment:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    ContestResult:
+      type: object
+      properties:
+        id:
+          type: string
+        competitionId:
+          type: string
+        participant:
+          type: object
+          properties:
+            uid:
+              type: string
+            participantName:
+              type: string
+            participantEmail:
+              type: string
+            participantContactNumber:
+              type: string
+        position:
+          type: integer
+        resultDate:
+          type: string
+          format: date-time
+        country:
+          $ref: '#/components/schemas/LocationDetail'
+        state:
+          $ref: '#/components/schemas/LocationDetail'
+        city:
+          $ref: '#/components/schemas/LocationDetail'
+        createdAt:
+          type: string
+          format: date-time
+
+    ContestAddress:
+      type: object
+      properties:
+        id:
+          type: string
+        addressName:
+          type: string
+        addressLine1:
+          type: string
+        addressLine2:
+          type: string
+        addressLandmark:
+          type: string
+        country:
+          $ref: '#/components/schemas/LocationDetail'
+        state:
+          $ref: '#/components/schemas/LocationDetail'
+        city:
+          $ref: '#/components/schemas/LocationDetail'
+        isActive:
+          type: boolean
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    ContestCategory:
+      type: object
+      properties:
+        id:
+          type: string
+        categoryName:
+          type: string
+        description:
+          type: string
+        isActive:
+          type: boolean
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+    Poll:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        questionText:
+          type: string
+        thumbnailImageUrl:
+          type: string
+        pollStartDate:
+          type: string
+          format: date-time
+        pollEndDate:
+          type: string
+          format: date-time
+        stationDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stationId:
+              type: string
+            stationName:
+              type: string
+        languageDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            languageId:
+              type: string
+            language:
+              type: string
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              optionText:
+                type: string
+              optionImageUrl:
+                type: string
+        isActive:
+          type: boolean
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    PollResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        pollId:
+          type: string
+        userId:
+          type: string
+        selectedOption:
+          type: object
+          properties:
+            uid:
+              type: string
+            optionText:
+              type: string
+        responseDate:
+          type: string
+          format: date-time
+
+    Quiz:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        thumbnailImageUrl:
+          type: string
+        topicTypeDetails:
+          type: object
+          properties:
+            topicTypeId:
+              type: string
+            topicTypeName:
+              type: string
+        topicUrl:
+          type: string
+        quizStartDate:
+          type: string
+          format: date-time
+        quizEndDate:
+          type: string
+          format: date-time
+        stationDetails:
+          type: object
+          properties:
+            stationId:
+              type: string
+            stationName:
+              type: string
+        languageDetails:
+          type: object
+          properties:
+            languageId:
+              type: string
+            languageName:
+              type: string
+        isActive:
+          type: boolean
+          default: true
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    QuizQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+        quizId:
+          type: string
+        questionText:
+          type: string
+        questionType:
+          type: string
+          enum: [multiple_choice]
+        questionOrder:
+          type: integer
+        options:
+          type: array
+          items:
+            type: object
+            properties:
+              optionId:
+                type: integer
+              optionText:
+                type: string
+        correctOptionId:
+          type: integer
+        points:
+          type: integer
+          default: 10
+        isActive:
+          type: boolean
+          default: true
+
+    QuizResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        quizId:
+          type: string
+        questionId:
+          type: string
+        selectedOptionId:
+          type: integer
+        userId:
+          type: string
+        userName:
+          type: string
+        isCorrect:
+          type: boolean
+        pointsEarned:
+          type: integer
+        responseDate:
+          type: string
+          format: date-time
+
+    QuizAttempt:
+      type: object
+      properties:
+        id:
+          type: string
+        quizId:
+          type: string
+        userId:
+          type: string
+        userName:
+          type: string
+        totalPoints:
+          type: integer
+          default: 0
+        totalCorrectAnswers:
+          type: integer
+          default: 0
+        totalQuestions:
+          type: integer
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        isCompleted:
+          type: boolean
+          default: false
+
+    WebStory:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        contentBody:
+          type: string
+        mediaUrl:
+          type: string
+        authorName:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+        webStoryTags:
+          type: array
+          items:
+            type: string
+        countryDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            countryId:
+              type: string
+            countryName:
+              type: string
+        stateDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stateId:
+              type: string
+            stateName:
+              type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        seoKeywordsDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isFeatured:
+          type: boolean
+          default: false
+        isActive:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    Article:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        contentBody:
+          type: string
+        mediaUrl:
+          type: string
+        authorName:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+        articleTags:
+          type: array
+          items:
+            type: string
+        countryDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            countryId:
+              type: string
+            countryName:
+              type: string
+        stateDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stateId:
+              type: string
+            stateName:
+              type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        seoKeywordsDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isFeatured:
+          type: boolean
+          default: false
+        isActive:
+          type: boolean
+          default: true
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    News:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        contentBody:
+          type: string
+        mediaUrl:
+          type: string
+        authorName:
+          type: string
+        publishedAt:
+          type: string
+          format: date-time
+        newsTags:
+          type: array
+          items:
+            type: string
+        countryDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            countryId:
+              type: string
+            countryName:
+              type: string
+        stateDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stateId:
+              type: string
+            stateName:
+              type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        seoKeywordsDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isFeatured:
+          type: boolean
+          default: false
+        isActive:
+          type: boolean
+          default: true
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    ContentTag:
+      type: object
+      properties:
+        id:
+          type: string
+        tagName:
+          type: string
+        tagDescription:
+          type: string
+        isActive:
+          type: boolean
+          default: true
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+
+    SEOKeyword:
+      type: object
+      properties:
+        id:
+          type: string
+        keyword:
+          type: string
+        isActive:
+          type: boolean
+          default: true
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+  responses:
+      UnauthorizedError:
+        description: Authentication information is missing or invalid
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "UNAUTHORIZED"
+                message:
+                  type: string
+                  example: "Invalid or missing authentication token"
+                details:
+                  type: object
+                  nullable: true
+      ForbiddenError:
+        description: The authenticated user does not have access to this resource
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "FORBIDDEN"
+                message:
+                  type: string
+                  example: "You do not have permission to perform this action"
+                details:
+                  type: object
+                  nullable: true
+      NotFoundError:
+        description: The requested resource was not found
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "NOT_FOUND"
+                message:
+                  type: string
+                  example: "The requested resource was not found"
+                details:
+                  type: object
+                  nullable: true
+      BadRequestError:
+        description: The request was invalid or malformed
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "BAD_REQUEST"
+                message:
+                  type: string
+                  example: "Invalid request parameters"
+                details:
+                  type: object
+                  nullable: true
+      ValidationError:
+        description: The request failed validation
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "VALIDATION_ERROR"
+                message:
+                  type: string
+                  example: "One or more validation errors occurred"
+                details:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      field:
+                        type: string
+                      message:
+                        type: string
+      ConflictError:
+        description: The request conflicts with the current state of the server
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "CONFLICT"
+                message:
+                  type: string
+                  example: "Resource already exists or conflicts with existing data"
+                details:
+                  type: object
+                  nullable: true
+      ServerError:
+        description: Internal server error occurred
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                  example: "SERVER_ERROR"
+                message:
+                  type: string
+                  example: "An unexpected error occurred"
+                details:
+                  type: object
+                  nullable: true
+
 tags:
   # Group by microservices
   - name: CMS Auth
@@ -816,7 +1870,7 @@ tags:
   - name: Station
     description: Radio station management (stationsvc)
   - name: Content
-    description: News and content management (contentsvc)
+    description: Content management including web stories, articles, and news
   - name: Contest
     description: Talent hunt and contest management (contestsvc)
   - name: Event
@@ -830,7 +1884,7 @@ tags:
   - name: Profile
     description: RJ and artist profile management (profilesvc)
   - name: Quiz
-    description: Quiz management (quizsvc)
+    description: Quiz management and participation
   - name: Show
     description: Radio show management (showsvc)
 
@@ -900,7 +1954,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/responses/UnauthorizedError'
 
   /cms/auth/register:
     post:
@@ -1070,7 +2124,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Error'
+                $ref: '#/components/responses/UnauthorizedError'
 
   /subscriber/auth/signup:
     post:
@@ -2444,3 +3498,1414 @@ paths:
           description: Insufficient permissions
         '404':
           description: Media or episode not found
+
+  /event:
+    get:
+      tags:
+        - Event
+      summary: List events
+      description: Get a list of events with optional filters
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: isActive
+          in: query
+          schema:
+            type: boolean
+        - name: eventType
+          in: query
+          schema:
+            type: string
+        - name: fromDate
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: toDate
+          in: query
+          schema:
+            type: string
+            format: date-time
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: List of events
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags:
+        - Event
+      summary: Create event
+      description: Create a new event
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+      responses:
+        '201':
+          description: Event created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /event/{eventId}:
+    parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Event
+      summary: Get event details
+      description: Get detailed information about an event
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: Event details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    put:
+      tags:
+        - Event
+      summary: Update event
+      description: Update an existing event
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+      responses:
+        '200':
+          description: Event updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    delete:
+      tags:
+        - Event
+      summary: Delete event
+      description: Soft delete an event
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Event deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /event/type:
+    get:
+      tags:
+        - Event
+      summary: List event types
+      description: Get a list of event types
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: List of event types
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags:
+        - Event
+      summary: Create event type
+      description: Create a new event type
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventType'
+      responses:
+        '201':
+          description: Event type created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /event/type/{eventTypeId}:
+    parameters:
+      - name: eventTypeId
+        in: path
+        required: true
+        schema:
+          type: string
+    put:
+      tags:
+        - Event
+      summary: Update event type
+      description: Update an existing event type
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventType'
+      responses:
+        '200':
+          description: Event type updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    delete:
+      tags:
+        - Event
+      summary: Delete event type
+      description: Soft delete an event type
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Event type deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /contest:
+    get:
+      tags:
+        - Contest
+      summary: List contests
+      description: Get a list of contests with optional filters
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: isActive
+          in: query
+          schema:
+            type: boolean
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: fromDate
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: toDate
+          in: query
+          schema:
+            type: string
+            format: date-time
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: List of contests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags:
+        - Contest
+      summary: Create contest
+      description: Create a new contest
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contest'
+      responses:
+        '201':
+          description: Contest created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /contest/{contestId}:
+    parameters:
+      - name: contestId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Contest
+      summary: Get contest details
+      description: Get detailed information about a contest
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: Contest details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    put:
+      tags:
+        - Contest
+      summary: Update contest
+      description: Update an existing contest
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contest'
+      responses:
+        '200':
+          description: Contest updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    delete:
+      tags:
+        - Contest
+      summary: Delete contest
+      description: Soft delete a contest
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Contest deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /contest/category:
+    get:
+      tags:
+        - Contest
+      summary: List contest categories
+      description: Get a list of contest categories
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: List of contest categories
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags:
+        - Contest
+      summary: Create contest category
+      description: Create a new contest category
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContestCategory'
+      responses:
+        '201':
+          description: Contest category created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /contest/{contestId}/participant:
+    parameters:
+      - name: contestId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Contest
+      summary: List contest participants
+      description: Get a list of participants for a contest
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: List of contest participants
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags:
+        - Contest
+      summary: Register participant
+      description: Register a new participant for the contest
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContestParticipant'
+      responses:
+        '201':
+          description: Participant registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /contest/{contestId}/result:
+    parameters:
+      - name: contestId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Contest
+      summary: Get contest results
+      description: Get the results of a contest
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: Contest results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags:
+        - Contest
+      summary: Declare contest results
+      description: Declare the winners of a contest
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/ContestResult'
+      responses:
+        '201':
+          description: Contest results declared successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /poll:
+    get:
+      tags:
+        - Poll
+      summary: List polls
+      description: Get a list of polls with optional filters
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: station
+          in: query
+          schema:
+            type: string
+        - name: language
+          in: query
+          schema:
+            type: string
+        - name: startDate
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: endDate
+          in: query
+          schema:
+            type: string
+            format: date-time
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: List of polls
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    post:
+      tags:
+        - Poll
+      summary: Create poll
+      description: Create a new poll
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Poll'
+      responses:
+        '201':
+          description: Poll created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /poll/{pollId}:
+    parameters:
+      - name: pollId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Poll
+      summary: Get poll details
+      description: Get detailed information about a poll
+      security:
+        - cmsAuth: []
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: Poll details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    put:
+      tags:
+        - Poll
+      summary: Update poll
+      description: Update an existing poll
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Poll'
+      responses:
+        '200':
+          description: Poll updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    delete:
+      tags:
+        - Poll
+      summary: Delete poll
+      description: Soft delete a poll
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Poll deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /poll/{pollId}/response:
+    parameters:
+      - name: pollId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags:
+        - Poll
+      summary: Submit poll response
+      description: Submit a response to a poll
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PollResponse'
+      responses:
+        '201':
+          description: Poll response submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+    get:
+      tags:
+        - Poll
+      summary: Get poll responses
+      description: Get all responses for a poll
+      security:
+        - cmsAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Poll responses
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponse'
+
+  /quiz:
+    get:
+      tags:
+        - Quiz
+      summary: List quizzes
+      description: Get a list of quizzes with optional filtering
+      operationId: listQuizzes
+      security:
+        - subscriberAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: stationId
+          in: query
+          schema:
+            type: string
+        - name: languageId
+          in: query
+          schema:
+            type: string
+        - name: isActive
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of quizzes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Quiz'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+    post:
+      tags:
+        - Quiz
+      summary: Create quiz
+      description: Create a new quiz (admin only)
+      operationId: createQuiz
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quiz'
+      responses:
+        '201':
+          description: Quiz created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /quiz/{quizId}:
+    parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Quiz
+      summary: Get quiz details
+      description: Get detailed information about a specific quiz
+      operationId: getQuiz
+      security:
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: Quiz details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    put:
+      tags:
+        - Quiz
+      summary: Update quiz
+      description: Update an existing quiz (admin only)
+      operationId: updateQuiz
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Quiz'
+      responses:
+        '200':
+          description: Quiz updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    delete:
+      tags:
+        - Quiz
+      summary: Delete quiz
+      description: Delete a quiz (admin only)
+      operationId: deleteQuiz
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Quiz deleted successfully
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /quiz/{quizId}/questions:
+    parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Quiz
+      summary: List quiz questions
+      description: Get all questions for a specific quiz
+      operationId: listQuizQuestions
+      security:
+        - subscriberAuth: []
+      responses:
+        '200':
+          description: List of quiz questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuizQuestion'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    post:
+      tags:
+        - Quiz
+      summary: Add quiz question
+      description: Add a new question to a quiz (admin only)
+      operationId: addQuizQuestion
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizQuestion'
+      responses:
+        '201':
+          description: Question added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizQuestion'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /quiz/{quizId}/attempt:
+    parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags:
+        - Quiz
+      summary: Start quiz attempt
+      description: Start a new attempt at a quiz
+      operationId: startQuizAttempt
+      security:
+        - subscriberAuth: []
+      responses:
+        '201':
+          description: Quiz attempt started successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizAttempt'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /quiz/{quizId}/attempt/{attemptId}/submit:
+    parameters:
+      - name: quizId
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: attemptId
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags:
+        - Quiz
+      summary: Submit quiz responses
+      description: Submit responses for a quiz attempt
+      operationId: submitQuizResponses
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/QuizResponse'
+      responses:
+        '200':
+          description: Quiz responses submitted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuizAttempt'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /quiz/attempts:
+    get:
+      tags:
+        - Quiz
+      summary: List user quiz attempts
+      description: Get a list of quiz attempts for the current user
+      operationId: listUserQuizAttempts
+      security:
+        - subscriberAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of quiz attempts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/QuizAttempt'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  /content/web-story:
+    get:
+      tags:
+        - Content
+      summary: List web stories
+      description: Get a list of web stories with optional filtering
+      operationId: listWebStories
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of web stories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/WebStory'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+    post:
+      tags:
+        - Content
+      summary: Create web story
+      description: Create a new web story (admin only)
+      operationId: createWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebStory'
+      responses:
+        '201':
+          description: Web story created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebStory'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /content/web-story/{storyId}:
+    parameters:
+      - name: storyId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Content
+      summary: Get web story details
+      description: Get detailed information about a specific web story
+      operationId: getWebStory
+      responses:
+        '200':
+          description: Web story details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebStory'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    put:
+      tags:
+        - Content
+      summary: Update web story
+      description: Update an existing web story (admin only)
+      operationId: updateWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebStory'
+      responses:
+        '200':
+          description: Web story updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebStory'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    delete:
+      tags:
+        - Content
+      summary: Delete web story
+      description: Delete a web story (admin only)
+      operationId: deleteWebStory
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Web story deleted successfully
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /content/article:
+    get:
+      tags:
+        - Content
+      summary: List articles
+      description: Get a list of articles with optional filtering
+      operationId: listArticles
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of articles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Article'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+    post:
+      tags:
+        - Content
+      summary: Create article
+      description: Create a new article (admin only)
+      operationId: createArticle
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Article'
+      responses:
+        '201':
+          description: Article created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Article'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /content/article/{articleId}:
+    parameters:
+      - name: articleId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Content
+      summary: Get article details
+      description: Get detailed information about a specific article
+      operationId: getArticle
+      responses:
+        '200':
+          description: Article details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Article'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    put:
+      tags:
+        - Content
+      summary: Update article
+      description: Update an existing article (admin only)
+      operationId: updateArticle
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Article'
+      responses:
+        '200':
+          description: Article updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Article'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    delete:
+      tags:
+        - Content
+      summary: Delete article
+      description: Delete an article (admin only)
+      operationId: deleteArticle
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Article deleted successfully
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /content/news:
+    get:
+      tags:
+        - Content
+      summary: List news
+      description: Get a list of news with optional filtering
+      operationId: listNews
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of news
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/News'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+    post:
+      tags:
+        - Content
+      summary: Create news
+      description: Create a new news item (admin only)
+      operationId: createNews
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/News'
+      responses:
+        '201':
+          description: News created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/News'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /content/news/{newsId}:
+    parameters:
+      - name: newsId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - Content
+      summary: Get news details
+      description: Get detailed information about a specific news item
+      operationId: getNews
+      responses:
+        '200':
+          description: News details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/News'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    put:
+      tags:
+        - Content
+      summary: Update news
+      description: Update an existing news item (admin only)
+      operationId: updateNews
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/News'
+      responses:
+        '200':
+          description: News updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/News'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+    delete:
+      tags:
+        - Content
+      summary: Delete news
+      description: Delete a news item (admin only)
+      operationId: deleteNews
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: News deleted successfully
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /content/tag:
+    get:
+      tags:
+        - Content
+      summary: List content tags
+      description: Get a list of content tags
+      operationId: listContentTags
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of content tags
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ContentTag'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+    post:
+      tags:
+        - Content
+      summary: Create content tag
+      description: Create a new content tag (admin only)
+      operationId: createContentTag
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentTag'
+      responses:
+        '201':
+          description: Content tag created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentTag'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
+
+  /content/seo-keyword:
+    get:
+      tags:
+        - Content
+      summary: List SEO keywords
+      description: Get a list of SEO keywords
+      operationId: listSEOKeywords
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: List of SEO keywords
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SEOKeyword'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+    post:
+      tags:
+        - Content
+      summary: Create SEO keyword
+      description: Create a new SEO keyword (admin only)
+      operationId: createSEOKeyword
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SEOKeyword'
+      responses:
+        '201':
+          description: SEO keyword created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SEOKeyword'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '403':
+          $ref: '#/components/responses/ForbiddenError'
