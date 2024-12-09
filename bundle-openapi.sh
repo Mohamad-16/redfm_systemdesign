@@ -14,3 +14,4 @@ fi
 
 # Bundle the OpenAPI specification into a single file
 redocly bundle openapi/openapi.yaml --output openapi/bundled.yaml
+redocly build-docs openapi/bundled.yaml -o openapi/api-docs.html
