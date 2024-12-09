@@ -1,0 +1,81 @@
+parameters:
+  - name: artistProfileId
+    in: path
+    required: true
+    description: ID of the artist profile
+    schema:
+      type: string
+
+get:
+  summary: Get artist profile by ID
+  description: Get detailed information about a specific artist profile
+  operationId: getArtistProfile
+  tags:
+    - Artist Profile
+  responses:
+    '200':
+      description: Artist profile details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/artist/artist-profile.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+put:
+  summary: Update artist profile
+  description: Update an existing artist profile with new information
+  operationId: updateArtistProfile
+  tags:
+    - Artist Profile
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/artist/artist-profile.yaml'
+  responses:
+    '200':
+      description: Artist profile updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/artist/artist-profile.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  summary: Delete artist profile
+  description: Mark an artist profile as deleted (soft delete)
+  operationId: deleteArtistProfile
+  tags:
+    - Artist Profile
+  responses:
+    '204':
+      description: Artist profile deleted successfully
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

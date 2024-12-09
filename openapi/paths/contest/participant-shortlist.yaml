@@ -1,0 +1,51 @@
+post:
+  tags:
+    - Contest
+  summary: Shortlist participants
+  description: Shortlist selected participants for a contest
+  operationId: shortlistParticipants
+  security:
+    - adminAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            competitionId:
+              type: string
+              description: ID of the competition
+            participantIds:
+              type: array
+              items:
+                type: string
+              description: List of participant IDs to shortlist
+          required:
+            - competitionId
+            - participantIds
+  responses:
+    '200':
+      description: Participants shortlisted successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+              message:
+                type: string
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/contest/participant.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      description: Competition or participants not found
+      $ref: '../../components/responses/not-found.yaml'

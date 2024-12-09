@@ -1,0 +1,97 @@
+get:
+  summary: List artist profiles
+  description: Get a list of artist profiles with optional filtering
+  operationId: listArtistProfiles
+  tags:
+    - Artist Profile
+  parameters:
+    - name: page
+      in: query
+      description: Page number for pagination
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    - name: artistTypeId
+      in: query
+      description: Filter by artist type ID
+      schema:
+        type: string
+    - name: stationId
+      in: query
+      description: Filter by station ID
+      schema:
+        type: string
+    - name: regionId
+      in: query
+      description: Filter by region ID
+      schema:
+        type: string
+    - name: isActive
+      in: query
+      description: Filter by active status
+      schema:
+        type: boolean
+    - name: isDraft
+      in: query
+      description: Filter by draft status
+      schema:
+        type: boolean
+  responses:
+    '200':
+      description: List of artist profiles
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/artist/artist-profile.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+post:
+  summary: Create a new artist profile
+  description: Create a new artist profile with the provided details
+  operationId: createArtistProfile
+  tags:
+    - Artist Profile
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/artist/artist-profile.yaml'
+  responses:
+    '201':
+      description: Artist profile created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/artist/artist-profile.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

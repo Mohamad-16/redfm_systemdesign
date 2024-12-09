@@ -1,0 +1,96 @@
+parameters:
+  - name: engagementId
+    in: path
+    required: true
+    description: ID of the engagement
+    schema:
+      type: string
+
+get:
+  tags:
+    - Engagement
+  summary: List comments
+  description: Get a paginated list of comments for an engagement
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+  responses:
+    '200':
+      description: Successful operation
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/engagement/comment.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+post:
+  tags:
+    - Engagement
+  summary: Add comment
+  description: Add a comment to an engagement
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            parentCommentId:
+              type: string
+              description: ID of parent comment (for replies)
+            commentText:
+              type: string
+              description: The comment text
+          required:
+            - commentText
+  responses:
+    '201':
+      description: Comment added successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/engagement/comment.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  tags:
+    - Engagement
+  summary: Delete comment
+  description: Delete a comment from an engagement
+  parameters:
+    - name: commentId
+      in: query
+      required: true
+      description: ID of the comment to delete
+      schema:
+        type: string
+  responses:
+    '204':
+      description: Comment deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

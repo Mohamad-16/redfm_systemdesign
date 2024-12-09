@@ -1,0 +1,43 @@
+parameters:
+  - name: engagementId
+    in: path
+    required: true
+    description: ID of the engagement
+    schema:
+      type: string
+
+post:
+  tags:
+    - Engagement
+  summary: Like engagement
+  description: Add a like to an engagement
+  responses:
+    '201':
+      description: Like added successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/engagement/like.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '409':
+      description: User has already liked this engagement
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  tags:
+    - Engagement
+  summary: Unlike engagement
+  description: Remove a like from an engagement
+  responses:
+    '204':
+      description: Like removed successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

@@ -4,61 +4,169 @@ properties:
   id:
     type: string
     description: Unique identifier for the show
-  title:
+  showName:
     type: string
-    description: Title of the show
-  description:
+    description: Name of the show
+    maxLength: 1000
+  showDesc:
     type: string
     description: Description of the show
-  showType:
+  showTimings:
+    type: array
+    description: Recurring show timings with days of week
+    items:
+      type: object
+      properties:
+        days:
+          type: array
+          description: Days of week (1-Sunday to 7-Saturday)
+          items:
+            type: integer
+            minimum: 1
+            maximum: 7
+        startTime:
+          type: string
+          format: time
+          description: Start time in 24-hour format
+        endTime:
+          type: string
+          format: time
+          description: End time in 24-hour format
+  showDate:
     type: string
-    enum: [LIVE, RECORDED, INTERACTIVE]
-    description: Type of the show
-  thumbnailUrl:
+    format: date-time
+  showStartDate:
+    type: string
+    format: date-time
+  showEndDate:
+    type: string
+    format: date-time
+  showStartTime:
+    type: string
+    format: date-time
+  showEndTime:
+    type: string
+    format: date-time
+  showUrl:
     type: string
     format: uri
-    description: URL for show thumbnail
-  bannerUrl:
+    description: URL for Zoom show if applicable
+  mediaUrl:
     type: string
     format: uri
-    description: URL for show banner
-  startTime:
+  mediaDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        url:
+          type: string
+          format: uri
+        mediaType:
+          type: string
+  showThumbnailImageUrl:
     type: string
-    format: time
-    description: Daily start time of the show (HH:mm:ss)
-  duration:
-    type: integer
-    description: Duration in minutes
-  daysOfWeek:
+    format: uri
+  bannerDetails:
     type: array
     items:
-      type: string
-      enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
-    description: Days of the week when the show airs
-  rjDetails:
+      type: object
+      properties:
+        uid:
+          type: string
+        bannerId:
+          type: string
+        bannerName:
+          type: string
+        bannerImageUrl:
+          type: string
+          format: uri
+  gallery:
     type: array
     items:
-      $ref: './rj.yaml'
-    description: List of RJs associated with the show
-  stations:
+      type: object
+      properties:
+        uid:
+          type: string
+        url:
+          type: string
+          format: uri
+        mediaType:
+          type: string
+  artistProfileDetails:
     type: array
     items:
-      $ref: '../station/station.yaml'
-    description: List of stations where the show airs
-  languageDetails:
-    $ref: '../station/language.yaml'
-  isFeatured:
+      type: object
+      properties:
+        uid:
+          type: string
+        artistProfileId:
+          type: string
+        artistProfileName:
+          type: string
+  showTypeDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        showTypeId:
+          type: string
+        showTypeName:
+          type: string
+  cityDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      cityId:
+        type: string
+      cityName:
+        type: string
+  seoKeywordsDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        keywordId:
+          type: string
+        keywordName:
+          type: string
+  isStationWise:
     type: boolean
     default: false
-    description: Whether the show is featured
+  isLive:
+    type: boolean
+    default: false
   isActive:
     type: boolean
-    default: true
-    description: Whether the show is active
+    default: false
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  updatedBy:
+    type: string
+  updatedByName:
+    type: string
+    maxLength: 500
+  updatedAt:
+    type: string
+    format: date-time
+  deletedBy:
+    type: string
 required:
-  - title
-  - showType
-  - startTime
-  - duration
-  - daysOfWeek
-  - languageDetails
+  - id
+  - showName

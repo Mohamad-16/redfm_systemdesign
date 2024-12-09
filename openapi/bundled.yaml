@@ -1572,6 +1572,58 @@ paths:
         '409':
           description: User has already participated in this contest
           $ref: '#/components/responses/conflict'
+  /v1/contest/participant/shortlist:
+    post:
+      tags:
+        - Contest
+      summary: Shortlist participants
+      description: Shortlist selected participants for a contest
+      operationId: shortlistParticipants
+      security:
+        - adminAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                competitionId:
+                  type: string
+                  description: ID of the competition
+                participantIds:
+                  type: array
+                  items:
+                    type: string
+                  description: List of participant IDs to shortlist
+              required:
+                - competitionId
+                - participantIds
+      responses:
+        '200':
+          description: Participants shortlisted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/participant'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: Competition or participants not found
+          $ref: '#/components/responses/not-found'
   /v1/contest/winner:
     get:
       tags:
@@ -1906,8 +1958,8 @@ paths:
       summary: List quizzes
       description: Get a paginated list of quizzes with optional filters
       parameters:
-        - $ref: '#/components/parameters/page-number'
-        - $ref: '#/components/parameters/page-size'
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
         - name: stationId
           in: query
           description: Filter by station ID
@@ -2073,8 +2125,8 @@ paths:
       summary: List quiz attempts
       description: Get a paginated list of quiz attempts with optional filters
       parameters:
-        - $ref: '#/components/parameters/page-number'
-        - $ref: '#/components/parameters/page-size'
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
         - name: quizId
           in: query
           description: Filter by quiz ID
@@ -2525,6 +2577,614 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/engagement:
+    get:
+      tags:
+        - Engagement
+      summary: List engagements
+      description: Get a paginated list of engagements with optional filters
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: type
+          in: query
+          description: Filter by engagement type
+          schema:
+            type: string
+            enum:
+              - EVENT_ENGAGEMENT
+              - IMAGE_ENGAGEMENT
+              - URL_ENGAGEMENT
+              - CONTENT_ENGAGEMENT
+        - name: cityId
+          in: query
+          description: Filter by city ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/engagement'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Engagement
+      summary: Create engagement
+      description: Create a new engagement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/engagement'
+      responses:
+        '201':
+          description: Engagement created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/engagement'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/engagement/{engagementId}:
+    parameters:
+      - name: engagementId
+        in: path
+        required: true
+        description: ID of the engagement
+        schema:
+          type: string
+    get:
+      tags:
+        - Engagement
+      summary: Get engagement details
+      description: Get details of a specific engagement
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/engagement'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      tags:
+        - Engagement
+      summary: Update engagement
+      description: Update an existing engagement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/engagement'
+      responses:
+        '200':
+          description: Engagement updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/engagement'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      tags:
+        - Engagement
+      summary: Delete engagement
+      description: Delete an engagement (soft delete)
+      responses:
+        '204':
+          description: Engagement deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/engagement/{engagementId}/like:
+    parameters:
+      - name: engagementId
+        in: path
+        required: true
+        description: ID of the engagement
+        schema:
+          type: string
+    post:
+      tags:
+        - Engagement
+      summary: Like engagement
+      description: Add a like to an engagement
+      responses:
+        '201':
+          description: Like added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/like'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '409':
+          description: User has already liked this engagement
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      tags:
+        - Engagement
+      summary: Unlike engagement
+      description: Remove a like from an engagement
+      responses:
+        '204':
+          description: Like removed successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/engagement/{engagementId}/comment:
+    parameters:
+      - name: engagementId
+        in: path
+        required: true
+        description: ID of the engagement
+        schema:
+          type: string
+    get:
+      tags:
+        - Engagement
+      summary: List comments
+      description: Get a paginated list of comments for an engagement
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/comment'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Engagement
+      summary: Add comment
+      description: Add a comment to an engagement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                parentCommentId:
+                  type: string
+                  description: ID of parent comment (for replies)
+                commentText:
+                  type: string
+                  description: The comment text
+              required:
+                - commentText
+      responses:
+        '201':
+          description: Comment added successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/comment'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      tags:
+        - Engagement
+      summary: Delete comment
+      description: Delete a comment from an engagement
+      parameters:
+        - name: commentId
+          in: query
+          required: true
+          description: ID of the comment to delete
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Comment deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/artist-profile:
+    get:
+      summary: List artist profiles
+      description: Get a list of artist profiles with optional filtering
+      operationId: listArtistProfiles
+      tags:
+        - Artist Profile
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: artistTypeId
+          in: query
+          description: Filter by artist type ID
+          schema:
+            type: string
+        - name: stationId
+          in: query
+          description: Filter by station ID
+          schema:
+            type: string
+        - name: regionId
+          in: query
+          description: Filter by region ID
+          schema:
+            type: string
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+        - name: isDraft
+          in: query
+          description: Filter by draft status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of artist profiles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/artist-profile'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new artist profile
+      description: Create a new artist profile with the provided details
+      operationId: createArtistProfile
+      tags:
+        - Artist Profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/artist-profile'
+      responses:
+        '201':
+          description: Artist profile created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/artist-profile'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/artist-profile/{artistProfileId}:
+    parameters:
+      - name: artistProfileId
+        in: path
+        required: true
+        description: ID of the artist profile
+        schema:
+          type: string
+    get:
+      summary: Get artist profile by ID
+      description: Get detailed information about a specific artist profile
+      operationId: getArtistProfile
+      tags:
+        - Artist Profile
+      responses:
+        '200':
+          description: Artist profile details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/artist-profile'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update artist profile
+      description: Update an existing artist profile with new information
+      operationId: updateArtistProfile
+      tags:
+        - Artist Profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/artist-profile'
+      responses:
+        '200':
+          description: Artist profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/artist-profile'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete artist profile
+      description: Mark an artist profile as deleted (soft delete)
+      operationId: deleteArtistProfile
+      tags:
+        - Artist Profile
+      responses:
+        '204':
+          description: Artist profile deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/artist-type:
+    get:
+      summary: List artist types
+      description: Get a list of artist types with optional filtering
+      operationId: listArtistTypes
+      tags:
+        - Artist Type
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of artist types
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/artist-type'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new artist type
+      description: Create a new artist type with the provided details
+      operationId: createArtistType
+      tags:
+        - Artist Type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/artist-type'
+      responses:
+        '201':
+          description: Artist type created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/artist-type'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/artist-type/{artistTypeId}:
+    parameters:
+      - name: artistTypeId
+        in: path
+        required: true
+        description: ID of the artist type
+        schema:
+          type: string
+    get:
+      summary: Get artist type by ID
+      description: Get detailed information about a specific artist type
+      operationId: getArtistType
+      tags:
+        - Artist Type
+      responses:
+        '200':
+          description: Artist type details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/artist-type'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update artist type
+      description: Update an existing artist type with new information
+      operationId: updateArtistType
+      tags:
+        - Artist Type
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/artist-type'
+      responses:
+        '200':
+          description: Artist type updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/artist-type'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete artist type
+      description: Mark an artist type as deleted (soft delete)
+      operationId: deleteArtistType
+      tags:
+        - Artist Type
+      responses:
+        '204':
+          description: Artist type deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
 components:
   schemas:
     cms-login-request:
@@ -2718,42 +3378,6 @@ components:
         - userId
         - stationId
         - role
-    rj:
-      type: object
-      description: Radio Jockey (RJ) information
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the RJ
-        name:
-          type: string
-          description: Name of the RJ
-        bio:
-          type: string
-          description: Biography of the RJ
-        profileImageUrl:
-          type: string
-          format: uri
-          description: URL for RJ's profile image
-        socialMediaLinks:
-          type: object
-          properties:
-            facebook:
-              type: string
-              format: uri
-            twitter:
-              type: string
-              format: uri
-            instagram:
-              type: string
-              format: uri
-          description: Social media links for the RJ
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the RJ is active
-      required:
-        - name
     show:
       type: object
       description: Radio show details
@@ -2761,74 +3385,172 @@ components:
         id:
           type: string
           description: Unique identifier for the show
-        title:
+        showName:
           type: string
-          description: Title of the show
-        description:
+          description: Name of the show
+          maxLength: 1000
+        showDesc:
           type: string
           description: Description of the show
-        showType:
+        showTimings:
+          type: array
+          description: Recurring show timings with days of week
+          items:
+            type: object
+            properties:
+              days:
+                type: array
+                description: Days of week (1-Sunday to 7-Saturday)
+                items:
+                  type: integer
+                  minimum: 1
+                  maximum: 7
+              startTime:
+                type: string
+                format: time
+                description: Start time in 24-hour format
+              endTime:
+                type: string
+                format: time
+                description: End time in 24-hour format
+        showDate:
           type: string
-          enum:
-            - LIVE
-            - RECORDED
-            - INTERACTIVE
-          description: Type of the show
-        thumbnailUrl:
+          format: date-time
+        showStartDate:
+          type: string
+          format: date-time
+        showEndDate:
+          type: string
+          format: date-time
+        showStartTime:
+          type: string
+          format: date-time
+        showEndTime:
+          type: string
+          format: date-time
+        showUrl:
           type: string
           format: uri
-          description: URL for show thumbnail
-        bannerUrl:
+          description: URL for Zoom show if applicable
+        mediaUrl:
           type: string
           format: uri
-          description: URL for show banner
-        startTime:
+        mediaDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+                format: uri
+              mediaType:
+                type: string
+        showThumbnailImageUrl:
           type: string
-          format: time
-          description: Daily start time of the show (HH:mm:ss)
-        duration:
-          type: integer
-          description: Duration in minutes
-        daysOfWeek:
+          format: uri
+        bannerDetails:
           type: array
           items:
-            type: string
-            enum:
-              - MONDAY
-              - TUESDAY
-              - WEDNESDAY
-              - THURSDAY
-              - FRIDAY
-              - SATURDAY
-              - SUNDAY
-          description: Days of the week when the show airs
-        rjDetails:
+            type: object
+            properties:
+              uid:
+                type: string
+              bannerId:
+                type: string
+              bannerName:
+                type: string
+              bannerImageUrl:
+                type: string
+                format: uri
+        gallery:
           type: array
           items:
-            $ref: '#/components/schemas/rj'
-          description: List of RJs associated with the show
-        stations:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+                format: uri
+              mediaType:
+                type: string
+        artistProfileDetails:
           type: array
           items:
-            $ref: '#/components/schemas/station'
-          description: List of stations where the show airs
-        languageDetails:
-          $ref: '#/components/schemas/language'
-        isFeatured:
+            type: object
+            properties:
+              uid:
+                type: string
+              artistProfileId:
+                type: string
+              artistProfileName:
+                type: string
+        showTypeDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              showTypeId:
+                type: string
+              showTypeName:
+                type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        seoKeywordsDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keywordId:
+                type: string
+              keywordName:
+                type: string
+        isStationWise:
           type: boolean
           default: false
-          description: Whether the show is featured
+        isLive:
+          type: boolean
+          default: false
         isActive:
           type: boolean
-          default: true
-          description: Whether the show is active
+          default: false
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+          maxLength: 500
+        updatedAt:
+          type: string
+          format: date-time
+        deletedBy:
+          type: string
       required:
-        - title
-        - showType
-        - startTime
-        - duration
-        - daysOfWeek
-        - languageDetails
+        - id
+        - showName
     show-type:
       type: object
       description: Show type information
@@ -3284,53 +4006,79 @@ components:
         id:
           type: string
           description: Unique identifier for the participant entry
-        contestId:
+        competitionId:
           type: string
-          description: ID of the contest
-        userId:
-          type: string
-          description: ID of the participating user
-        submissionDate:
-          type: string
-          format: date-time
-          description: Date and time of participation submission
-        answer:
-          type: string
-          description: Participant's answer or submission content
-        attachmentUrl:
+          description: ID of the competition
+        participantDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            participantName:
+              type: string
+            participantEmail:
+              type: string
+            participantContactNumber:
+              type: string
+        countryDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            countryId:
+              type: string
+            countryName:
+              type: string
+        stateDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stateId:
+              type: string
+            stateName:
+              type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        competitionCategoryDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            competitionCategoryId:
+              type: string
+            competitionCategoryName:
+              type: string
+        submissionUrl:
           type: string
           format: uri
-          description: URL to any attached media (if applicable)
-        score:
-          type: number
-          format: float
-          minimum: 0
-          description: Participant's score (if applicable)
-        rank:
-          type: integer
-          minimum: 1
-          description: Participant's rank (if applicable)
-        isWinner:
+          description: Link to the participant's submission (video, image)
+        submissionComment:
+          type: string
+          description: Comment about the submission
+        isShortlisted:
           type: boolean
           default: false
-          description: Whether this participant is a winner
-        status:
+          description: Whether this participant is shortlisted
+        isActive:
+          type: boolean
+          default: false
+        isDeleted:
+          type: boolean
+          default: false
+        createdAt:
           type: string
-          enum:
-            - SUBMITTED
-            - APPROVED
-            - REJECTED
-            - DISQUALIFIED
-          default: SUBMITTED
-          description: Status of the participation
-        rejectionReason:
-          type: string
-          description: Reason for rejection if status is REJECTED
+          format: date-time
       required:
-        - contestId
-        - userId
-        - submissionDate
-        - answer
+        - competitionId
+        - participantDetails
     winner:
       type: object
       description: Represents a contest winner
@@ -3890,6 +4638,431 @@ components:
         - title
         - contentBody
         - authorName
+    engagement:
+      type: object
+      description: Engagement details for various types of content
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the engagement
+        engagementType:
+          type: string
+          enum:
+            - EVENT_ENGAGEMENT
+            - IMAGE_ENGAGEMENT
+            - URL_ENGAGEMENT
+            - CONTENT_ENGAGEMENT
+          description: Type of engagement
+        engagementTitle:
+          type: string
+          maxLength: 1000
+          description: Title of the engagement
+        engagementDesc:
+          type: string
+          description: Description of the engagement
+        engagementContent:
+          type: string
+          description: Content of the engagement
+        engagementImageUrl:
+          type: string
+          format: uri
+          description: URL of the engagement image
+        engagementVideoUrl:
+          type: string
+          format: uri
+          description: URL of the engagement video
+        engagementUrl:
+          type: string
+          format: uri
+          description: URL for attaching to other content (e.g., Event, Contest)
+        engagementCurrentLikeCount:
+          type: integer
+          minimum: 0
+          description: Current number of likes
+        engagementCurrentCommentCount:
+          type: integer
+          minimum: 0
+          description: Current number of comments
+        engagementCurrentShareCount:
+          type: integer
+          minimum: 0
+          description: Current number of shares
+        countryDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            countryId:
+              type: string
+            countryName:
+              type: string
+        stateDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stateId:
+              type: string
+            stateName:
+              type: string
+        cityDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            cityId:
+              type: string
+            cityName:
+              type: string
+        isActive:
+          type: boolean
+          default: false
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+          maxLength: 500
+        updatedAt:
+          type: string
+          format: date-time
+        deletedBy:
+          type: string
+        deletedByName:
+          type: string
+          maxLength: 500
+        deletedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - engagementType
+        - engagementTitle
+    like:
+      type: object
+      description: Like details for an engagement
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the like
+        engagementId:
+          type: string
+          description: ID of the engagement being liked
+        userId:
+          type: string
+          description: ID of the user who liked
+        userName:
+          type: string
+          maxLength: 500
+          description: Name of the user who liked
+        likeDate:
+          type: string
+          format: date-time
+          description: Date when the like was made
+      required:
+        - id
+        - engagementId
+        - userId
+        - userName
+    comment:
+      type: object
+      description: Comment details for an engagement
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the comment
+        engagementId:
+          type: string
+          description: ID of the engagement being commented on
+        userId:
+          type: string
+          description: ID of the user who commented
+        userName:
+          type: string
+          maxLength: 500
+          description: Name of the user who commented
+        parentCommentId:
+          type: string
+          description: ID of the parent comment (for replies)
+        commentText:
+          type: string
+          description: The comment text
+        commentDate:
+          type: string
+          format: date-time
+          description: Date when the comment was made
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the comment is active
+        isDeleted:
+          type: boolean
+          default: false
+          description: Whether the comment is deleted
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        deletedBy:
+          type: string
+        deletedByName:
+          type: string
+          maxLength: 500
+      required:
+        - id
+        - engagementId
+        - userId
+        - userName
+        - commentText
+    artist-profile:
+      type: object
+      description: Artist profile details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the artist profile
+        artistProfileImageUrl:
+          type: string
+          format: uri
+          description: URL of the artist's profile image
+        artistProfileThumbnailImageUrl:
+          type: string
+          format: uri
+          description: URL of the artist's thumbnail image
+        artistTypeDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            artistTypeId:
+              type: string
+            artistTypeName:
+              type: string
+        name:
+          type: string
+          maxLength: 500
+          description: Name of the artist
+        stationDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stationId:
+              type: string
+            stationName:
+              type: string
+        regionDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            regionId:
+              type: string
+            regionName:
+              type: string
+        languageDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              languageId:
+                type: string
+              languageName:
+                type: string
+        showDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              showId:
+                type: string
+              showName:
+                type: string
+        contactNumber:
+          type: string
+          maxLength: 20
+          description: Encrypted contact number
+        emailAddress:
+          type: string
+          maxLength: 500
+          format: email
+          description: Encrypted email address
+        bio:
+          type: string
+          description: Artist biography
+        socialMediaLink:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platformId:
+                type: string
+              platformName:
+                type: string
+              url:
+                type: string
+                format: uri
+        interests:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              interestId:
+                type: string
+              interestName:
+                type: string
+        gallery:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+                format: uri
+              mediaType:
+                type: string
+        videos:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+                format: uri
+        isDraft:
+          type: boolean
+          default: false
+        isActive:
+          type: boolean
+          default: false
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+          maxLength: 500
+        updatedAt:
+          type: string
+          format: date-time
+        deletedBy:
+          type: string
+        deletedByName:
+          type: string
+          maxLength: 500
+        deletedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+    artist-type:
+      type: object
+      description: Artist type details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the artist type
+        artistTypeName:
+          type: string
+          maxLength: 500
+          description: Name of the artist type
+        artistTypeDesc:
+          type: string
+          description: Description of the artist type
+        isActive:
+          type: boolean
+          default: true
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+          maxLength: 500
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - artistTypeName
+    rj:
+      type: object
+      description: Radio Jockey (RJ) information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the RJ
+        name:
+          type: string
+          description: Name of the RJ
+        bio:
+          type: string
+          description: Biography of the RJ
+        profileImageUrl:
+          type: string
+          format: uri
+          description: URL for RJ's profile image
+        socialMediaLinks:
+          type: object
+          properties:
+            facebook:
+              type: string
+              format: uri
+            twitter:
+              type: string
+              format: uri
+            instagram:
+              type: string
+              format: uri
+          description: Social media links for the RJ
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the RJ is active
+      required:
+        - name
     station-mapping:
       type: object
       description: Show to station mapping
@@ -4073,25 +5246,6 @@ components:
         maximum: 100
         default: 20
       required: false
-    page-number:
-      name: page
-      in: query
-      description: Page number for pagination
-      required: false
-      schema:
-        type: integer
-        minimum: 1
-        default: 1
-    page-size:
-      name: size
-      in: query
-      description: Number of items per page
-      required: false
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 10
   securitySchemes:
     cmsAuth:
       type: http

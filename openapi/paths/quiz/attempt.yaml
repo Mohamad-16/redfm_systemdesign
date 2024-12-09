@@ -4,8 +4,8 @@ get:
   summary: List quiz attempts
   description: Get a paginated list of quiz attempts with optional filters
   parameters:
-    - $ref: '../../components/parameters/page-number.yaml'
-    - $ref: '../../components/parameters/page-size.yaml'
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
     - name: quizId
       in: query
       description: Filter by quiz ID

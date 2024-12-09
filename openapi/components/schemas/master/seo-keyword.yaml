@@ -1,0 +1,27 @@
+type: object
+description: SEO keyword details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the SEO keyword
+  keyword:
+    type: string
+    maxLength: 1000
+    description: The SEO keyword
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - keyword

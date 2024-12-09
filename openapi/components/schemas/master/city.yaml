@@ -1,0 +1,67 @@
+type: object
+description: City details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the city
+  cityName:
+    type: string
+    maxLength: 250
+    description: Name of the city
+  stateId:
+    type: string
+    description: ID of the state this city belongs to
+  regionId:
+    type: string
+    description: ID of the region this city belongs to
+  countryId:
+    type: string
+    description: ID of the country this city belongs to
+  mappedRegionsDetails:
+    type: array
+    description: Array of regions mapped to this city
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        regionId:
+          type: string
+        regionName:
+          type: string
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  updatedBy:
+    type: string
+  updatedByName:
+    type: string
+    maxLength: 500
+  updatedAt:
+    type: string
+    format: date-time
+  deletedBy:
+    type: string
+  deletedByName:
+    type: string
+    maxLength: 500
+  deletedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - cityName
+  - stateId
+  - regionId
+  - countryId

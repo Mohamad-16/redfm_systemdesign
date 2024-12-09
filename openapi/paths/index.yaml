@@ -55,6 +55,8 @@
   $ref: './contest/index.yaml#/~1v1~1contest~1{contestId}'
 /v1/contest/participant:
   $ref: './contest/index.yaml#/~1v1~1contest~1participant'
+/v1/contest/participant/shortlist:
+  $ref: './contest/index.yaml#/~1v1~1contest~1participant~1shortlist'
 /v1/contest/winner:
   $ref: './contest/index.yaml#/~1v1~1contest~1winner'
 
@@ -85,3 +87,23 @@
   $ref: './content/index.yaml#/~1v1~1content~1web-story'
 /v1/content/web-story/{webStoryId}:
   $ref: './content/index.yaml#/~1v1~1content~1web-story~1{webStoryId}'
+
+# Engagement paths
+/v1/engagement:
+  $ref: './engagement/index.yaml#/~1v1~1engagement'
+/v1/engagement/{engagementId}:
+  $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}'
+/v1/engagement/{engagementId}/like:
+  $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}~1like'
+/v1/engagement/{engagementId}/comment:
+  $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}~1comment'
+
+# Artist Profile paths
+/v1/artist-profile:
+  $ref: './artist/index.yaml#/~1v1~1artist-profile'
+/v1/artist-profile/{artistProfileId}:
+  $ref: './artist/index.yaml#/~1v1~1artist-profile~1{artistProfileId}'
+/v1/artist-type:
+  $ref: './artist/index.yaml#/~1v1~1artist-type'
+/v1/artist-type/{artistTypeId}:
+  $ref: './artist/index.yaml#/~1v1~1artist-type~1{artistTypeId}'

@@ -37,7 +37,7 @@ Table article {
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_featured boolean [default:false]
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
@@ -63,7 +63,7 @@ Table news {
   city_details JSON // Obj of { uid, city_id, city_name }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   is_featured boolean [default:false]
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
@@ -80,7 +80,7 @@ Table content_tag {
   id bigserial [pk, increment]
   tag_name varchar(1000)
   tag_description text
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
@@ -93,7 +93,7 @@ Table content_tag {
 Table seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)

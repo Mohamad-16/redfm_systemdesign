@@ -69,3 +69,17 @@ WebStory:
   $ref: './content/web-story.yaml'
 SEOKeyword:
   $ref: './content/seo-keyword.yaml'
+
+# Engagement schemas
+Engagement:
+  $ref: './engagement/engagement.yaml'
+EngagementLike:
+  $ref: './engagement/like.yaml'
+EngagementComment:
+  $ref: './engagement/comment.yaml'
+
+# Artist schemas
+ArtistProfile:
+  $ref: './artist/artist-profile.yaml'
+ArtistType:
+  $ref: './artist/artist-type.yaml'

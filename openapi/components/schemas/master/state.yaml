@@ -1,0 +1,43 @@
+type: object
+description: State details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the state
+  stateName:
+    type: string
+    maxLength: 250
+    description: Name of the state
+  regionId:
+    type: string
+    description: ID of the region this state belongs to
+  countryId:
+    type: string
+    description: ID of the country this state belongs to
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  deletedBy:
+    type: string
+  deletedByName:
+    type: string
+    maxLength: 500
+  deletedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - stateName
+  - regionId
+  - countryId

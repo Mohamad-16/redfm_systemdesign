@@ -5,5 +5,7 @@
   $ref: './contest-id.yaml'
 /v1/contest/participant:
   $ref: './participant.yaml'
+/v1/contest/participant/shortlist:
+  $ref: './participant-shortlist.yaml'
 /v1/contest/winner:
   $ref: './winner.yaml'

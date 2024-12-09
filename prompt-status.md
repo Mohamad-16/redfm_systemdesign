@@ -56,24 +56,47 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - ✅ Content categorization
 - ✅ Content scheduling
 
+### 10. Engagement Service
+- ✅ Created schemas for engagement, likes, and comments
+- ✅ Implemented all CRUD endpoints
+- ✅ Added pagination and filtering
+- ✅ Integrated with bundled specification
+
+### 11. Artist Profile Service
+- ✅ Created schemas for artist profiles and artist types
+- ✅ Implemented all CRUD endpoints
+- ✅ Added pagination and filtering
+- ✅ Integrated with bundled specification
+
+### 12. Master Data Service (In Progress)
+- ✅ Created schemas for:
+  - Country
+  - State
+  - City
+  - Region
+  - Language
+  - Platform
+  - Banner
+  - Banner Page
+  - Banner Section
+  - SEO Keywords
+  - Config
+- 🔄 Implementing endpoints for:
+  - ✅ Country (complete)
+  - ✅ State (complete)
+  - 🔄 City (in progress)
+  - ⏳ Region (pending)
+  - ⏳ Language (pending)
+  - ⏳ Platform (pending)
+  - ⏳ Banner (pending)
+  - ⏳ Banner Page (pending)
+  - ⏳ Banner Section (pending)
+  - ⏳ SEO Keywords (pending)
+  - ⏳ Config (pending)
+
 ## Pending Services
 
-### 1. Engagement Service (09Engagement.dbml)
-- ⏳ User interaction tracking
-- ⏳ Engagement metrics
-- ⏳ Social media integration
-
-### 2. Artist Profile Service (06ArtistProfile.dbml)
-- ⏳ Profile management
-- ⏳ Content and media
-- ⏳ Scheduling
-
-### 3. Master Data Service (05Master.dbml)
-- ⏳ Reference data management
-- ⏳ System configuration
-- ⏳ Lookup values
-
-### 4. Workflow Service (07Workflow.dbml)
+### 1. Workflow Service (07Workflow.dbml)
 - ⏳ Process management
 - ⏳ Approval flows
 - ⏳ Task tracking
@@ -142,3 +165,7 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - Each service implementation includes schemas, endpoints, and security configurations
 - All endpoints follow RESTful principles and include proper documentation
 - Authentication is handled via JWT tokens
+- All services follow consistent patterns for CRUD operations
+- Implemented soft delete functionality across all services
+- Added proper validation and error handling
+- Maintained audit fields for tracking changes

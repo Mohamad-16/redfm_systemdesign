@@ -1,0 +1,22 @@
+type: object
+description: Global configuration settings
+properties:
+  defaultStationId:
+    type: string
+    description: Default station ID for the application
+  internationalDefaultStationId:
+    type: string
+    description: Default station ID for international users
+  metaDescription:
+    type: string
+    description: Default meta description for SEO
+  metaKeywords:
+    type: string
+    description: Default meta keywords for SEO
+  updatedAt:
+    type: string
+    format: date-time
+    description: Last update timestamp
+required:
+  - metaDescription
+  - metaKeywords

@@ -4,46 +4,76 @@ properties:
   id:
     type: string
     description: Unique identifier for the participant entry
-  contestId:
+  competitionId:
     type: string
-    description: ID of the contest
-  userId:
-    type: string
-    description: ID of the participating user
-  submissionDate:
-    type: string
-    format: date-time
-    description: Date and time of participation submission
-  answer:
-    type: string
-    description: Participant's answer or submission content
-  attachmentUrl:
+    description: ID of the competition
+  participantDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      participantName:
+        type: string
+      participantEmail:
+        type: string
+      participantContactNumber:
+        type: string
+  countryDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      countryId:
+        type: string
+      countryName:
+        type: string
+  stateDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      stateId:
+        type: string
+      stateName:
+        type: string
+  cityDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      cityId:
+        type: string
+      cityName:
+        type: string
+  competitionCategoryDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      competitionCategoryId:
+        type: string
+      competitionCategoryName:
+        type: string
+  submissionUrl:
     type: string
     format: uri
-    description: URL to any attached media (if applicable)
-  score:
-    type: number
-    format: float
-    minimum: 0
-    description: Participant's score (if applicable)
-  rank:
-    type: integer
-    minimum: 1
-    description: Participant's rank (if applicable)
-  isWinner:
+    description: Link to the participant's submission (video, image)
+  submissionComment:
+    type: string
+    description: Comment about the submission
+  isShortlisted:
     type: boolean
     default: false
-    description: Whether this participant is a winner
-  status:
+    description: Whether this participant is shortlisted
+  isActive:
+    type: boolean
+    default: false
+  isDeleted:
+    type: boolean
+    default: false
+  createdAt:
     type: string
-    enum: [SUBMITTED, APPROVED, REJECTED, DISQUALIFIED]
-    default: SUBMITTED
-    description: Status of the participation
-  rejectionReason:
-    type: string
-    description: Reason for rejection if status is REJECTED
+    format: date-time
 required:
-  - contestId
-  - userId
-  - submissionDate
-  - answer
+  - competitionId
+  - participantDetails

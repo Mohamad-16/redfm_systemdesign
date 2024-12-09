@@ -1,0 +1,72 @@
+parameters:
+  - name: engagementId
+    in: path
+    required: true
+    description: ID of the engagement
+    schema:
+      type: string
+
+get:
+  tags:
+    - Engagement
+  summary: Get engagement details
+  description: Get details of a specific engagement
+  responses:
+    '200':
+      description: Successful operation
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/engagement/engagement.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+put:
+  tags:
+    - Engagement
+  summary: Update engagement
+  description: Update an existing engagement
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/engagement/engagement.yaml'
+  responses:
+    '200':
+      description: Engagement updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/engagement/engagement.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  tags:
+    - Engagement
+  summary: Delete engagement
+  description: Delete an engagement (soft delete)
+  responses:
+    '204':
+      description: Engagement deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

@@ -4,8 +4,8 @@ get:
   summary: List quizzes
   description: Get a paginated list of quizzes with optional filters
   parameters:
-    - $ref: '../../components/parameters/page-number.yaml'
-    - $ref: '../../components/parameters/page-size.yaml'
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
     - name: stationId
       in: query
       description: Filter by station ID

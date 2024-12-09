@@ -1,0 +1,81 @@
+parameters:
+  - name: countryId
+    in: path
+    required: true
+    description: ID of the country
+    schema:
+      type: string
+
+get:
+  summary: Get country by ID
+  description: Get detailed information about a specific country
+  operationId: getCountry
+  tags:
+    - Master Data
+  responses:
+    '200':
+      description: Country details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/master/country.yaml'
+    '400':
+      $ref: '../../components/responses/BadRequest.yaml'
+    '401':
+      $ref: '../../components/responses/Unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/Forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/NotFound.yaml'
+    '500':
+      $ref: '../../components/responses/InternalServerError.yaml'
+
+put:
+  summary: Update country
+  description: Update an existing country with new information
+  operationId: updateCountry
+  tags:
+    - Master Data
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/master/country.yaml'
+  responses:
+    '200':
+      description: Country updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/master/country.yaml'
+    '400':
+      $ref: '../../components/responses/BadRequest.yaml'
+    '401':
+      $ref: '../../components/responses/Unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/Forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/NotFound.yaml'
+    '500':
+      $ref: '../../components/responses/InternalServerError.yaml'
+
+delete:
+  summary: Delete country
+  description: Mark a country as deleted (soft delete)
+  operationId: deleteCountry
+  tags:
+    - Master Data
+  responses:
+    '204':
+      description: Country deleted successfully
+    '400':
+      $ref: '../../components/responses/BadRequest.yaml'
+    '401':
+      $ref: '../../components/responses/Unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/Forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/NotFound.yaml'
+    '500':
+      $ref: '../../components/responses/InternalServerError.yaml'

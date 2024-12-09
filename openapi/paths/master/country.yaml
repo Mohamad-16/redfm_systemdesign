@@ -1,0 +1,77 @@
+get:
+  summary: List countries
+  description: Get a list of countries with optional filtering
+  operationId: listCountries
+  tags:
+    - Master Data
+  parameters:
+    - name: page
+      in: query
+      description: Page number for pagination
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    - name: isActive
+      in: query
+      description: Filter by active status
+      schema:
+        type: boolean
+  responses:
+    '200':
+      description: List of countries
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/master/country.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '400':
+      $ref: '../../components/responses/BadRequest.yaml'
+    '401':
+      $ref: '../../components/responses/Unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/Forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/InternalServerError.yaml'
+
+post:
+  summary: Create a new country
+  description: Create a new country with the provided details
+  operationId: createCountry
+  tags:
+    - Master Data
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/master/country.yaml'
+  responses:
+    '201':
+      description: Country created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/master/country.yaml'
+    '400':
+      $ref: '../../components/responses/BadRequest.yaml'
+    '401':
+      $ref: '../../components/responses/Unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/Forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/InternalServerError.yaml'

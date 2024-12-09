@@ -3,7 +3,7 @@ Table cms_user {
   contact_number varchar(500) // Encryption
   email varchar(500) [unique, not null] // Encryption
   password varchar(500) // Encryption
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   last_login_device text
   last_login_at datetime

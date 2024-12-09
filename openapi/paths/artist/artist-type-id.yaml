@@ -1,0 +1,81 @@
+parameters:
+  - name: artistTypeId
+    in: path
+    required: true
+    description: ID of the artist type
+    schema:
+      type: string
+
+get:
+  summary: Get artist type by ID
+  description: Get detailed information about a specific artist type
+  operationId: getArtistType
+  tags:
+    - Artist Type
+  responses:
+    '200':
+      description: Artist type details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/artist/artist-type.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+put:
+  summary: Update artist type
+  description: Update an existing artist type with new information
+  operationId: updateArtistType
+  tags:
+    - Artist Type
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/artist/artist-type.yaml'
+  responses:
+    '200':
+      description: Artist type updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/artist/artist-type.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  summary: Delete artist type
+  description: Mark an artist type as deleted (soft delete)
+  operationId: deleteArtistType
+  tags:
+    - Artist Type
+  responses:
+    '204':
+      description: Artist type deleted successfully
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

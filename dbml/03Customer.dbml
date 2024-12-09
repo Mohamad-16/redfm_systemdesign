@@ -26,7 +26,7 @@ Table customer {
   country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
@@ -65,7 +65,7 @@ Table subscription {
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   user_subscription_details JSON // { endpoint, p256dh, auth }
   reminder_date_and_time datetime
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_at datetime [default: `GETDATE()`]
   deleted_at datetime
@@ -108,7 +108,7 @@ Table customer_request {
   customer_request_type varchar(100) // For specifying "Studio_Visit" or "Song_Request"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   created_at datetime [default: `GETDATE()`]
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   deleted_by bigint
   deleted_by_name varchar(500)
@@ -121,7 +121,7 @@ Table favourite {
   user_name varchar(500)
   content_type varchar(100) // For specifying "audio", "video", "playlist"
   content_id JSON
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_at datetime [default: `GETDATE()`]
   deleted_at datetime

@@ -13,7 +13,7 @@ Table poll {
   options JSON // Array of { optionId, optionText }
   topic_type_details JSON // Obj of { topicTypeId, topicTypeName }
   topic_url text
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)
@@ -52,7 +52,7 @@ Table topic_type {
   id bigserial [pk, increment]
   topic_type_name varchar(100) [not null]
   description text
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)

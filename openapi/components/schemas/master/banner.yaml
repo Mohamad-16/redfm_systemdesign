@@ -1,0 +1,130 @@
+type: object
+description: Banner details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the banner
+  bannerName:
+    type: string
+    maxLength: 1000
+    description: Name of the banner
+  bannerImageUrl:
+    type: string
+    format: uri
+    description: URL of the banner image
+  bannerVideoUrl:
+    type: string
+    format: uri
+    description: URL of the banner video
+  bannerPageDetails:
+    type: object
+    description: Details of the page where banner is displayed
+    properties:
+      uid:
+        type: string
+      pageId:
+        type: string
+      pageName:
+        type: string
+  bannerSectionDetails:
+    type: object
+    description: Details of the section where banner is displayed
+    properties:
+      uid:
+        type: string
+      sectionId:
+        type: string
+      sectionName:
+        type: string
+  bannerOrder:
+    type: integer
+    description: Order in which banner should be displayed
+  bannerCallToActionUrl:
+    type: string
+    format: uri
+    description: Call to action URL for the banner
+  startDate:
+    type: string
+    format: date-time
+    description: Start date for banner display
+  endDate:
+    type: string
+    format: date-time
+    description: End date for banner display
+  countryDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      countryId:
+        type: string
+      countryName:
+        type: string
+  stateDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      stateId:
+        type: string
+      stateName:
+        type: string
+  cityDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      cityId:
+        type: string
+      cityName:
+        type: string
+  seoKeywordsDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        keywordId:
+          type: string
+        keyword:
+          type: string
+  isDraft:
+    type: boolean
+    default: false
+  isActive:
+    type: boolean
+    default: false
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  updatedBy:
+    type: string
+  updatedByName:
+    type: string
+    maxLength: 500
+  updatedAt:
+    type: string
+    format: date-time
+  deletedBy:
+    type: string
+  deletedByName:
+    type: string
+    maxLength: 500
+  deletedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - bannerName
+  - bannerImageUrl
+  - startDate
+  - endDate

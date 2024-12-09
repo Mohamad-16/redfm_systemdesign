@@ -1,0 +1,63 @@
+# Country endpoints
+/v1/country:
+  $ref: './country.yaml'
+/v1/country/{countryId}:
+  $ref: './country-id.yaml'
+
+# State endpoints
+/v1/state:
+  $ref: './state.yaml'
+/v1/state/{stateId}:
+  $ref: './state-id.yaml'
+
+# City endpoints
+/v1/city:
+  $ref: './city.yaml'
+/v1/city/{cityId}:
+  $ref: './city-id.yaml'
+
+# Region endpoints
+/v1/region:
+  $ref: './region.yaml'
+/v1/region/{regionId}:
+  $ref: './region-id.yaml'
+
+# Language endpoints
+/v1/language:
+  $ref: './language.yaml'
+/v1/language/{languageId}:
+  $ref: './language-id.yaml'
+
+# Platform endpoints
+/v1/platform:
+  $ref: './platform.yaml'
+/v1/platform/{platformId}:
+  $ref: './platform-id.yaml'
+
+# Banner endpoints
+/v1/banner:
+  $ref: './banner.yaml'
+/v1/banner/{bannerId}:
+  $ref: './banner-id.yaml'
+
+# Banner Page endpoints
+/v1/banner-page:
+  $ref: './banner-page.yaml'
+/v1/banner-page/{bannerPageId}:
+  $ref: './banner-page-id.yaml'
+
+# Banner Section endpoints
+/v1/banner-section:
+  $ref: './banner-section.yaml'
+/v1/banner-section/{bannerSectionId}:
+  $ref: './banner-section-id.yaml'
+
+# SEO Keyword endpoints
+/v1/seo-keyword:
+  $ref: './seo-keyword.yaml'
+/v1/seo-keyword/{seoKeywordId}:
+  $ref: './seo-keyword-id.yaml'
+
+# Config endpoints
+/v1/config:
+  $ref: './config.yaml'

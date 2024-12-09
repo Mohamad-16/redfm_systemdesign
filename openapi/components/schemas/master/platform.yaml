@@ -1,0 +1,35 @@
+type: object
+description: Platform details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the platform
+  platformName:
+    type: string
+    maxLength: 500
+    description: Name of the platform
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  deletedBy:
+    type: string
+  deletedByName:
+    type: string
+    maxLength: 500
+  deletedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - platformName

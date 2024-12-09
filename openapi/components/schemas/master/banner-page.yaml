@@ -1,0 +1,27 @@
+type: object
+description: Banner page details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the banner page
+  pageName:
+    type: string
+    maxLength: 1000
+    description: Name of the banner page
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - pageName

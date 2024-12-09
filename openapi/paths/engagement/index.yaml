@@ -1,0 +1,9 @@
+# Engagement endpoints
+/v1/engagement:
+  $ref: './engagement.yaml'
+/v1/engagement/{engagementId}:
+  $ref: './engagement-id.yaml'
+/v1/engagement/{engagementId}/like:
+  $ref: './like.yaml'
+/v1/engagement/{engagementId}/comment:
+  $ref: './comment.yaml'

@@ -1,0 +1,35 @@
+type: object
+description: Language details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the language
+  languageName:
+    type: string
+    maxLength: 250
+    description: Name of the language
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  deletedBy:
+    type: string
+  deletedByName:
+    type: string
+    maxLength: 500
+  deletedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - languageName

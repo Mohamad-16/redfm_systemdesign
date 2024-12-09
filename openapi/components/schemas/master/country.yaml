@@ -1,0 +1,44 @@
+type: object
+description: Country details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the country
+  countryCode:
+    type: string
+    maxLength: 5
+    description: Country code
+  countryName:
+    type: string
+    maxLength: 100
+    description: Name of the country
+  mobileNumberPrefix:
+    type: string
+    maxLength: 5
+    description: Mobile number prefix for the country
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  deletedBy:
+    type: string
+  deletedByName:
+    type: string
+    maxLength: 500
+  deletedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - countryCode
+  - countryName

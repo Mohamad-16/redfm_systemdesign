@@ -1,0 +1,66 @@
+get:
+  tags:
+    - Engagement
+  summary: List engagements
+  description: Get a paginated list of engagements with optional filters
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - name: type
+      in: query
+      description: Filter by engagement type
+      schema:
+        type: string
+        enum: [EVENT_ENGAGEMENT, IMAGE_ENGAGEMENT, URL_ENGAGEMENT, CONTENT_ENGAGEMENT]
+    - name: cityId
+      in: query
+      description: Filter by city ID
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successful operation
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/engagement/engagement.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+post:
+  tags:
+    - Engagement
+  summary: Create engagement
+  description: Create a new engagement
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/engagement/engagement.yaml'
+  responses:
+    '201':
+      description: Engagement created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/engagement/engagement.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

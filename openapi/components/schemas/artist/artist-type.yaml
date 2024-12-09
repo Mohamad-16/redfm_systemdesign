@@ -1,0 +1,38 @@
+type: object
+description: Artist type details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the artist type
+  artistTypeName:
+    type: string
+    maxLength: 500
+    description: Name of the artist type
+  artistTypeDesc:
+    type: string
+    description: Description of the artist type
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  createdBy:
+    type: string
+  createdByName:
+    type: string
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+  updatedBy:
+    type: string
+  updatedByName:
+    type: string
+    maxLength: 500
+  updatedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - artistTypeName

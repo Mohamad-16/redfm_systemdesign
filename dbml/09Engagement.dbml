@@ -43,7 +43,7 @@ Table engagement_comment {
   parent_comment_id bigint
   comment_text text [not null]
   comment_date datetime [default: `GETDATE()`]
-  is_active bit [not null, default: 1]
+  is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)

@@ -1,0 +1,77 @@
+get:
+  summary: List artist types
+  description: Get a list of artist types with optional filtering
+  operationId: listArtistTypes
+  tags:
+    - Artist Type
+  parameters:
+    - name: page
+      in: query
+      description: Page number for pagination
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    - name: isActive
+      in: query
+      description: Filter by active status
+      schema:
+        type: boolean
+  responses:
+    '200':
+      description: List of artist types
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/artist/artist-type.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+post:
+  summary: Create a new artist type
+  description: Create a new artist type with the provided details
+  operationId: createArtistType
+  tags:
+    - Artist Type
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/artist/artist-type.yaml'
+  responses:
+    '201':
+      description: Artist type created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/artist/artist-type.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
