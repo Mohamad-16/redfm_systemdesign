@@ -1,24 +1,36 @@
 parameters:
-  - name: stationId
+  - name: id
     in: path
     required: true
     schema:
-      type: string
+      type: integer
+      format: int64
     description: ID of the station
 
 get:
   tags:
     - Station
-  summary: Get station details
+  summary: Get station by ID
   description: Get details of a specific station
   operationId: getStation
+  security:
+    - cmsAuth: []
   responses:
     '200':
       description: Station details
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/station.yaml'
+            type: object
+            properties:
+              data:
+                $ref: '../../components/schemas/station/station.yaml'
+              success:
+                type: boolean
+              message:
+                type: string
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '404':
@@ -28,7 +40,7 @@ put:
   tags:
     - Station
   summary: Update station
-  description: Update a station's details (admin only)
+  description: Update an existing station (admin only)
   operationId: updateStation
   security:
     - cmsAuth: []
@@ -44,7 +56,14 @@ put:
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/station.yaml'
+            type: object
+            properties:
+              data:
+                $ref: '../../components/schemas/station/station.yaml'
+              success:
+                type: boolean
+              message:
+                type: string
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
@@ -63,8 +82,21 @@ delete:
   security:
     - cmsAuth: []
   responses:
-    '204':
+    '200':
       description: Station deleted successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: boolean
+              success:
+                type: boolean
+              message:
+                type: string
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '403':

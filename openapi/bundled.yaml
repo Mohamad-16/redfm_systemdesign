@@ -56,28 +56,32 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/auth/cms/verify:
-    get:
+  /v1/auth/cms/validate-token:
+    post:
       tags:
         - CMS Auth
-      summary: Verify CMS token
-      description: Verify if the CMS user's JWT token is valid
-      operationId: verifyCmsToken
-      security:
-        - cmsAuth: []
+      summary: Validate CMS token
+      description: Validate if the CMS user's JWT token is valid
+      operationId: validateCmsToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
       responses:
         '200':
-          description: Token is valid
+          description: Token validation result
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  valid:
+                  isValid:
                     type: boolean
                     example: true
-        '401':
-          $ref: '#/components/responses/unauthorized'
+        '400':
+          $ref: '#/components/responses/bad-request'
   /v1/auth/cms/register:
     post:
       tags:
@@ -247,27 +251,16 @@ paths:
       tags:
         - Station
       summary: List stations
-      description: Get a list of radio stations with optional filtering
-      operationId: listStations
+      description: Get a list of radio stations
+      operationId: getStations
+      security:
+        - cmsAuth: []
       parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - name: countryId
+        - name: language
           in: query
           schema:
             type: string
-        - name: stateId
-          in: query
-          schema:
-            type: string
-        - name: cityId
-          in: query
-          schema:
-            type: string
-        - name: languageId
-          in: query
-          schema:
-            type: string
+          description: Optional language filter
       responses:
         '200':
           description: List of stations
@@ -280,12 +273,12 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/station'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
     post:
@@ -303,39 +296,58 @@ paths:
             schema:
               $ref: '#/components/schemas/station'
       responses:
-        '201':
+        '200':
           description: Station created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/station'
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/station'
+                  success:
+                    type: boolean
+                  message:
+                    type: string
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/station/{stationId}:
+  /v1/station/{id}:
     parameters:
-      - name: stationId
+      - name: id
         in: path
         required: true
         schema:
-          type: string
+          type: integer
+          format: int64
         description: ID of the station
     get:
       tags:
         - Station
-      summary: Get station details
+      summary: Get station by ID
       description: Get details of a specific station
       operationId: getStation
+      security:
+        - cmsAuth: []
       responses:
         '200':
           description: Station details
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/station'
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/station'
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
         '404':
@@ -344,7 +356,7 @@ paths:
       tags:
         - Station
       summary: Update station
-      description: Update a station's details (admin only)
+      description: Update an existing station (admin only)
       operationId: updateStation
       security:
         - cmsAuth: []
@@ -360,7 +372,14 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/station'
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/station'
+                  success:
+                    type: boolean
+                  message:
+                    type: string
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -378,21 +397,95 @@ paths:
       security:
         - cmsAuth: []
       responses:
-        '204':
+        '200':
           description: Station deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: boolean
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/station/user-roles:
+  /v1/station/{stationId}/user/{userId}/role/{roleId}:
+    parameters:
+      - name: stationId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: ID of the station
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: ID of the user
+      - name: roleId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: ID of the role to remove
+    get:
+      tags:
+        - Station Roles
+      summary: Get user's roles at a station
+      description: Gets all roles assigned to a user at a specific station
+      operationId: getUserRoles
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: List of roles assigned to the user at the station
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/station-role'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      tags:
+        - Station Roles
+      summary: Remove a role from a user
+      description: Removes a specific role from a user at a station
+      operationId: removeUserRole
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Role successfully removed
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/station-role:
     post:
       tags:
-        - Station
-      summary: Map user role to station
-      description: Map a user role to a station (admin only)
-      operationId: mapUserRole
+        - Station Roles
+      summary: Assign a role to a user
+      description: Assigns a specific role to a user at a station
+      operationId: assignRole
       security:
         - cmsAuth: []
       requestBody:
@@ -400,99 +493,94 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/user-role'
+              type: object
+              properties:
+                userId:
+                  type: integer
+                  format: int64
+                stationId:
+                  type: integer
+                  format: int64
+                roleId:
+                  type: integer
+                  format: int64
+              required:
+                - userId
+                - stationId
+                - roleId
       responses:
-        '201':
-          description: User role mapped successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/user-role'
+        '200':
+          description: Role successfully assigned
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '409':
-          $ref: '#/components/responses/conflict'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
     get:
       tags:
-        - Station
-      summary: List user roles
-      description: Get a list of user roles mapped to stations
-      operationId: listUserRoles
+        - Station Roles
+      summary: Get all roles at a station
+      description: Gets all role assignments at a specific station
+      operationId: getStationRoles
       security:
         - cmsAuth: []
       parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - name: userId
-          in: query
-          schema:
-            type: string
         - name: stationId
           in: query
+          required: true
           schema:
-            type: string
+            type: integer
+            format: int64
+          description: ID of the station
       responses:
         '200':
-          description: List of user roles
+          description: List of all role assignments at the station
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/user-role'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                type: array
+                items:
+                  $ref: '#/components/schemas/station-role'
         '401':
           $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-  /v1/station/language:
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/region:
     get:
       tags:
-        - Station
-      summary: List languages
-      description: Get a list of supported languages
-      operationId: listLanguages
+        - Region
+      summary: List regions
+      description: Get a list of all regions
+      operationId: getAllRegions
+      security:
+        - cmsAuth: []
       parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
+        - name: includeInactive
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: Whether to include inactive regions
       responses:
         '200':
-          description: List of languages
+          description: List of regions
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/language'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                type: array
+                items:
+                  $ref: '#/components/schemas/region'
         '401':
           $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
     post:
       tags:
-        - Station
-      summary: Create language
-      description: Create a new language (admin only)
-      operationId: createLanguage
+        - Region
+      summary: Create region
+      description: Create a new region (admin only)
+      operationId: createRegion
       security:
         - cmsAuth: []
       requestBody:
@@ -500,22 +588,123 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/language'
+              type: object
+              properties:
+                regionName:
+                  type: string
+                  maxLength: 250
+                isActive:
+                  type: boolean
+                  default: false
+              required:
+                - regionName
       responses:
         '201':
-          description: Language created successfully
+          description: Region created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/language'
+                $ref: '#/components/schemas/region'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-        '409':
-          $ref: '#/components/responses/conflict'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/region/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: ID of the region
+    get:
+      tags:
+        - Region
+      summary: Get region by ID
+      description: Get details of a specific region
+      operationId: getRegionById
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Region details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/region'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      tags:
+        - Region
+      summary: Update region
+      description: Update an existing region (admin only)
+      operationId: updateRegion
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                regionName:
+                  type: string
+                  maxLength: 250
+                isActive:
+                  type: boolean
+              required:
+                - regionName
+      responses:
+        '200':
+          description: Region updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/region'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      tags:
+        - Region
+      summary: Delete region
+      description: Delete a region (admin only)
+      operationId: deleteRegion
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Region deleted successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/region'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/show:
     get:
       tags:
@@ -1696,7 +1885,7 @@ paths:
       description: Shortlist selected participants for a contest
       operationId: shortlistParticipants
       security:
-        - adminAuth: []
+        - cmsAuth: []
       requestBody:
         required: true
         content:
@@ -3386,114 +3575,348 @@ components:
       required:
         - token
         - subscriber
-    location-details:
-      type: object
-      description: Represents location information
-      properties:
-        uid:
-          type: string
-          description: Unique identifier for the location
-        id:
-          type: string
-          description: Legacy identifier for the location
-        name:
-          type: string
-          description: Name of the location
-      required:
-        - uid
-        - name
-    language:
-      type: object
-      description: Language information
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the language
-        name:
-          type: string
-          description: Name of the language
-        code:
-          type: string
-          description: ISO language code
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the language is active
-      required:
-        - name
-        - code
     station:
       type: object
       description: Radio station details
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
           description: Unique identifier for the station
         name:
           type: string
+          maxLength: 500
           description: Name of the station
-        description:
-          type: string
-          description: Description of the station
-        frequency:
-          type: string
-          description: Broadcasting frequency of the station
-        streamUrl:
-          type: string
-          format: uri
-          description: URL for live streaming
         logoUrl:
           type: string
           format: uri
           description: URL for station logo
-        bannerUrl:
+        logoFooterUrl:
           type: string
           format: uri
-          description: URL for station banner
-        countryDetails:
-          $ref: '#/components/schemas/location-details'
-        stateDetails:
-          $ref: '#/components/schemas/location-details'
-        cityDetails:
-          $ref: '#/components/schemas/location-details'
+          description: URL for station footer logo
+        thumbnailLogoUrl:
+          type: string
+          format: uri
+          description: URL for station thumbnail logo
+        address:
+          type: string
+          maxLength: 2000
+          description: Station address
+        phoneNumber:
+          type: string
+          maxLength: 500
+          description: Primary phone number
+        contactNumberDetails:
+          type: array
+          description: List of contact numbers with types
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+                format: uuid
+              contactType:
+                type: string
+                enum:
+                  - Phone
+                  - Landline
+              contactNumber:
+                type: string
+        geoCoordinates:
+          type: object
+          description: Geographic coordinates
+          properties:
+            lat:
+              type: number
+              format: double
+            long:
+              type: number
+              format: double
+        artistProfileDetails:
+          type: array
+          description: Associated artist profiles
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+                format: uuid
+              artistProfileId:
+                type: integer
+                format: int64
+              artistProfileName:
+                type: string
         languageDetails:
-          $ref: '#/components/schemas/language'
+          type: array
+          description: Languages supported by the station
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+                format: uuid
+              languageId:
+                type: integer
+                format: int64
+              languageName:
+                type: string
+        showDetails:
+          type: array
+          description: Shows associated with the station
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+                format: uuid
+              showId:
+                type: integer
+                format: int64
+              showName:
+                type: string
+        countryDetails:
+          type: object
+          description: Station's country information
+          properties:
+            uid:
+              type: string
+              format: uuid
+            countryId:
+              type: integer
+              format: int64
+            countryName:
+              type: string
+        stateDetails:
+          type: object
+          description: Station's state information
+          properties:
+            uid:
+              type: string
+              format: uuid
+            stateId:
+              type: integer
+              format: int64
+            stateName:
+              type: string
+        cityDetails:
+          type: object
+          description: Station's city information
+          properties:
+            uid:
+              type: string
+              format: uuid
+            cityId:
+              type: integer
+              format: int64
+            cityName:
+              type: string
+        addressLandmark:
+          type: string
+          maxLength: 1000
+          description: Landmark near the station
+        pin:
+          type: string
+          maxLength: 20
+          description: PIN/ZIP code
+        socialMediaLinks:
+          type: array
+          description: Social media platform links
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+                format: uuid
+              platformId:
+                type: integer
+                format: int64
+              platformName:
+                type: string
+              url:
+                type: string
+                format: uri
+        seoKeywordsDetails:
+          type: array
+          description: SEO keywords for the station
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+                format: uuid
+              keywordId:
+                type: integer
+                format: int64
+              keywordName:
+                type: string
         isActive:
           type: boolean
-          default: true
+          default: false
           description: Whether the station is active
+        isDeleted:
+          type: boolean
+          default: false
+          description: Whether the station is deleted
+        createdBy:
+          type: integer
+          format: int64
+          description: ID of user who created the station
+        createdByName:
+          type: string
+          maxLength: 500
+          description: Name of user who created the station
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedBy:
+          type: integer
+          format: int64
+          description: ID of user who last updated the station
+        updatedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who last updated the station
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+        deletedBy:
+          type: integer
+          format: int64
+          description: ID of user who deleted the station
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who deleted the station
+        deletedAt:
+          type: string
+          format: date-time
+          description: Deletion timestamp
       required:
         - name
-        - frequency
         - countryDetails
         - stateDetails
         - cityDetails
-        - languageDetails
-    user-role:
+    station-role:
       type: object
-      description: User role mapping for a station
+      description: Station role details
       properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the role assignment
         userId:
-          type: string
+          type: integer
+          format: int64
           description: ID of the user
         stationId:
-          type: string
+          type: integer
+          format: int64
           description: ID of the station
-        role:
+        roleId:
+          type: integer
+          format: int64
+          description: ID of the role
+        createdBy:
+          type: integer
+          format: int64
+          description: ID of user who created the role assignment
+        createdByName:
           type: string
-          enum:
-            - ADMIN
-            - EDITOR
-            - VIEWER
-          description: Role of the user for this station
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the role mapping is active
+          maxLength: 500
+          description: Name of user who created the role assignment
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedBy:
+          type: integer
+          format: int64
+          description: ID of user who last updated the role assignment
+        updatedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who last updated the role assignment
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+        deletedBy:
+          type: integer
+          format: int64
+          description: ID of user who deleted the role assignment
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who deleted the role assignment
+        deletedAt:
+          type: string
+          format: date-time
+          description: Deletion timestamp
       required:
         - userId
         - stationId
-        - role
+        - roleId
+    region:
+      type: object
+      description: Region details
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the region
+        regionName:
+          type: string
+          maxLength: 250
+          description: Name of the region
+        isActive:
+          type: boolean
+          default: false
+          description: Whether the region is active
+        isDeleted:
+          type: boolean
+          default: false
+          description: Whether the region is deleted
+        createdBy:
+          type: integer
+          format: int64
+          description: ID of user who created the region
+        createdByName:
+          type: string
+          maxLength: 500
+          description: Name of user who created the region
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedBy:
+          type: integer
+          format: int64
+          description: ID of user who last updated the region
+        updatedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who last updated the region
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+        deletedBy:
+          type: integer
+          format: int64
+          description: ID of user who deleted the region
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who deleted the region
+        deletedAt:
+          type: string
+          format: date-time
+          description: Deletion timestamp
+      required:
+        - regionName
     show:
       type: object
       description: Radio show details
@@ -3728,6 +4151,42 @@ components:
           description: Whether the tag is active
       required:
         - name
+    location-details:
+      type: object
+      description: Represents location information
+      properties:
+        uid:
+          type: string
+          description: Unique identifier for the location
+        id:
+          type: string
+          description: Legacy identifier for the location
+        name:
+          type: string
+          description: Name of the location
+      required:
+        - uid
+        - name
+    language:
+      type: object
+      description: Language information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the language
+        name:
+          type: string
+          description: Name of the language
+        code:
+          type: string
+          description: ISO language code
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the language is active
+      required:
+        - name
+        - code
     media:
       type: object
       description: Media content details
@@ -4628,22 +5087,6 @@ components:
         - timeTaken
         - isPassed
         - status
-    seo-keyword:
-      type: object
-      description: Represents SEO keyword information
-      properties:
-        uid:
-          type: string
-          description: Unique identifier for the keyword
-        keywordId:
-          type: string
-          description: Legacy identifier for the keyword
-        keywordName:
-          type: string
-          description: The actual keyword text
-      required:
-        - uid
-        - keywordName
     article:
       type: object
       description: Represents an article content type
@@ -4682,11 +5125,12 @@ components:
           $ref: '#/components/schemas/location-details'
         cityDetails:
           $ref: '#/components/schemas/location-details'
-        seoKeywordsDetails:
+        seoKeywords:
           type: array
-          description: List of SEO keywords
+          description: List of SEO keywords for the article
           items:
-            $ref: '#/components/schemas/seo-keyword'
+            type: string
+            maxLength: 1000
         readTimeMinutes:
           type: integer
           description: Estimated reading time in minutes
@@ -4737,11 +5181,12 @@ components:
           $ref: '#/components/schemas/location-details'
         cityDetails:
           $ref: '#/components/schemas/location-details'
-        seoKeywordsDetails:
+        seoKeywords:
           type: array
-          description: List of SEO keywords
+          description: List of SEO keywords for the web story
           items:
-            $ref: '#/components/schemas/seo-keyword'
+            type: string
+            maxLength: 1000
         isFeatured:
           type: boolean
           default: false
@@ -5177,6 +5622,31 @@ components:
           type: string
           format: date-time
           description: When the CMS user was last updated
+    user-role:
+      type: object
+      description: User role mapping for a station
+      properties:
+        userId:
+          type: string
+          description: ID of the user
+        stationId:
+          type: string
+          description: ID of the station
+        role:
+          type: string
+          enum:
+            - ADMIN
+            - EDITOR
+            - VIEWER
+          description: Role of the user for this station
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the role mapping is active
+      required:
+        - userId
+        - stationId
+        - role
     rj:
       type: object
       description: Radio Jockey (RJ) information
@@ -5300,22 +5770,6 @@ components:
             required:
               - code
               - message
-    conflict:
-      description: The request conflicts with existing data
-      content:
-        application/json:
-          schema:
-            type: object
-            properties:
-              code:
-                type: string
-                example: CONFLICT
-              message:
-                type: string
-                example: The request conflicts with existing data
-            required:
-              - code
-              - message
     internal-server-error:
       description: Internal Server Error
       content:
@@ -5329,6 +5783,22 @@ components:
               message:
                 type: string
                 example: An unexpected error occurred
+            required:
+              - code
+              - message
+    conflict:
+      description: The request conflicts with existing data
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: CONFLICT
+              message:
+                type: string
+                example: The request conflicts with existing data
             required:
               - code
               - message

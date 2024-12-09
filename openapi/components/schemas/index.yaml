@@ -69,8 +69,6 @@ Article:
   $ref: './content/article.yaml'
 WebStory:
   $ref: './content/web-story.yaml'
-SEOKeyword:
-  $ref: './content/seo-keyword.yaml'
 
 # Engagement schemas
 Engagement:

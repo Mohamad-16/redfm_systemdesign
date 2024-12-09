@@ -35,11 +35,12 @@ properties:
     $ref: '../common/location-details.yaml'
   cityDetails:
     $ref: '../common/location-details.yaml'
-  seoKeywordsDetails:
+  seoKeywords:
     type: array
-    description: List of SEO keywords
+    description: List of SEO keywords for the article
     items:
-      $ref: './seo-keyword.yaml'
+      type: string
+      maxLength: 1000
   readTimeMinutes:
     type: integer
     description: Estimated reading time in minutes

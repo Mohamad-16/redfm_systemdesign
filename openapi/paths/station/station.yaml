@@ -2,27 +2,16 @@ get:
   tags:
     - Station
   summary: List stations
-  description: Get a list of radio stations with optional filtering
-  operationId: listStations
+  description: Get a list of radio stations
+  operationId: getStations
+  security:
+    - cmsAuth: []
   parameters:
-    - $ref: '../../components/parameters/index.yaml#/PageNumber'
-    - $ref: '../../components/parameters/index.yaml#/PageSize'
-    - name: countryId
+    - name: language
       in: query
       schema:
         type: string
-    - name: stateId
-      in: query
-      schema:
-        type: string
-    - name: cityId
-      in: query
-      schema:
-        type: string
-    - name: languageId
-      in: query
-      schema:
-        type: string
+      description: Optional language filter
   responses:
     '200':
       description: List of stations
@@ -35,12 +24,12 @@ get:
                 type: array
                 items:
                   $ref: '../../components/schemas/station/station.yaml'
-              pageNumber:
-                type: integer
-              pageSize:
-                type: integer
-              totalCount:
-                type: integer
+              success:
+                type: boolean
+              message:
+                type: string
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
 
@@ -59,12 +48,19 @@ post:
         schema:
           $ref: '../../components/schemas/station/station.yaml'
   responses:
-    '201':
+    '200':
       description: Station created successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/station.yaml'
+            type: object
+            properties:
+              data:
+                $ref: '../../components/schemas/station/station.yaml'
+              success:
+                type: boolean
+              message:
+                type: string
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

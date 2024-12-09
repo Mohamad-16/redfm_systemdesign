@@ -32,11 +32,12 @@ properties:
     $ref: '../common/location-details.yaml'
   cityDetails:
     $ref: '../common/location-details.yaml'
-  seoKeywordsDetails:
+  seoKeywords:
     type: array
-    description: List of SEO keywords
+    description: List of SEO keywords for the web story
     items:
-      $ref: './seo-keyword.yaml'
+      type: string
+      maxLength: 1000
   isFeatured:
     type: boolean
     default: false

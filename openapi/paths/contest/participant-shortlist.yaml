@@ -5,7 +5,7 @@ post:
   description: Shortlist selected participants for a contest
   operationId: shortlistParticipants
   security:
-    - adminAuth: []
+    - cmsAuth: []
   requestBody:
     required: true
     content:

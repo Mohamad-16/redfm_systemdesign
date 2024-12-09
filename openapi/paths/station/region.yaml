@@ -1,0 +1,67 @@
+get:
+  tags:
+    - Region
+  summary: List regions
+  description: Get a list of all regions
+  operationId: getAllRegions
+  security:
+    - cmsAuth: []
+  parameters:
+    - name: includeInactive
+      in: query
+      schema:
+        type: boolean
+        default: false
+      description: Whether to include inactive regions
+  responses:
+    '200':
+      description: List of regions
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../../components/schemas/station/region.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+post:
+  tags:
+    - Region
+  summary: Create region
+  description: Create a new region (admin only)
+  operationId: createRegion
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            regionName:
+              type: string
+              maxLength: 250
+            isActive:
+              type: boolean
+              default: false
+          required:
+            - regionName
+  responses:
+    '201':
+      description: Region created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/region.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

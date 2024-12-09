@@ -16,13 +16,21 @@
 
 # Station paths
 /v1/station:
-  $ref: './station/index.yaml#/~1v1~1station'
-/v1/station/{stationId}:
-  $ref: './station/index.yaml#/~1v1~1station~1{stationId}'
-/v1/station/user-roles:
-  $ref: './station/index.yaml#/~1v1~1station~1user-roles'
-/v1/station/language:
-  $ref: './station/index.yaml#/~1v1~1station~1language'
+  $ref: './station/station.yaml'
+/v1/station/{id}:
+  $ref: './station/station-id.yaml'
+
+# Station Role paths
+/v1/station/{stationId}/user/{userId}/role/{roleId}:
+  $ref: './station/user-role-id.yaml'
+/v1/station-role:
+  $ref: './station/user-roles.yaml'
+
+# Region paths
+/v1/region:
+  $ref: './station/region.yaml'
+/v1/region/{id}:
+  $ref: './station/region-id.yaml'
 
 # Show paths
 /v1/show:

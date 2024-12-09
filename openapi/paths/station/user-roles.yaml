@@ -1,9 +1,9 @@
 post:
   tags:
-    - Station
-  summary: Map user role to station
-  description: Map a user role to a station (admin only)
-  operationId: mapUserRole
+    - Station Roles
+  summary: Assign a role to a user
+  description: Assigns a specific role to a user at a station
+  operationId: assignRole
   security:
     - cmsAuth: []
   requestBody:
@@ -11,61 +11,57 @@ post:
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/station/user-role.yaml'
+          type: object
+          properties:
+            userId:
+              type: integer
+              format: int64
+            stationId:
+              type: integer
+              format: int64
+            roleId:
+              type: integer
+              format: int64
+          required:
+            - userId
+            - stationId
+            - roleId
   responses:
-    '201':
-      description: User role mapped successfully
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/station/user-role.yaml'
+    '200':
+      description: Role successfully assigned
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
-    '409':
-      $ref: '../../components/responses/conflict.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
 
 get:
   tags:
-    - Station
-  summary: List user roles
-  description: Get a list of user roles mapped to stations
-  operationId: listUserRoles
+    - Station Roles
+  summary: Get all roles at a station
+  description: Gets all role assignments at a specific station
+  operationId: getStationRoles
   security:
     - cmsAuth: []
   parameters:
-    - $ref: '../../components/parameters/index.yaml#/PageNumber'
-    - $ref: '../../components/parameters/index.yaml#/PageSize'
-    - name: userId
-      in: query
-      schema:
-        type: string
     - name: stationId
       in: query
+      required: true
       schema:
-        type: string
+        type: integer
+        format: int64
+      description: ID of the station
   responses:
     '200':
-      description: List of user roles
+      description: List of all role assignments at the station
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              data:
-                type: array
-                items:
-                  $ref: '../../components/schemas/station/user-role.yaml'
-              pageNumber:
-                type: integer
-              pageSize:
-                type: integer
-              totalCount:
-                type: integer
+            type: array
+            items:
+              $ref: '../../components/schemas/station/station-role.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

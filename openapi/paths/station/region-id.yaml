@@ -1,0 +1,94 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    schema:
+      type: integer
+      format: int64
+    description: ID of the region
+
+get:
+  tags:
+    - Region
+  summary: Get region by ID
+  description: Get details of a specific region
+  operationId: getRegionById
+  security:
+    - cmsAuth: []
+  responses:
+    '200':
+      description: Region details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/region.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+put:
+  tags:
+    - Region
+  summary: Update region
+  description: Update an existing region (admin only)
+  operationId: updateRegion
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            regionName:
+              type: string
+              maxLength: 250
+            isActive:
+              type: boolean
+          required:
+            - regionName
+  responses:
+    '200':
+      description: Region updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/region.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  tags:
+    - Region
+  summary: Delete region
+  description: Delete a region (admin only)
+  operationId: deleteRegion
+  security:
+    - cmsAuth: []
+  responses:
+    '200':
+      description: Region deleted successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/station/region.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
