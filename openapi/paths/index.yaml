@@ -1,8 +1,14 @@
 # Auth paths
 /v1/auth/cms/login:
   $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1login'
-/v1/auth/cms/verify:
-  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1verify'
+/v1/auth/cms/validate-token:
+  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1validate-token'
+/v1/auth/cms/register:
+  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1register'
+/v1/auth/cms/change-password:
+  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1change-password'
+/v1/auth/cms/refresh-token:
+  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1refresh-token'
 /v1/auth/subscriber/login:
   $ref: './auth/subscriber.yaml#/~1v1~1auth~1subscriber~1login'
 /v1/auth/subscriber/verify:

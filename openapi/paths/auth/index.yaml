@@ -1,0 +1,184 @@
+login:
+  post:
+    tags:
+      - CMS Auth
+    summary: CMS user login
+    description: Authenticate a CMS user and return a JWT token
+    operationId: cmsLogin
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - email
+              - password
+            properties:
+              email:
+                type: string
+                format: email
+              password:
+                type: string
+                format: password
+    responses:
+      '200':
+        description: Login successful
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                user:
+                  $ref: '#/components/schemas/cms-user'
+      '400':
+        $ref: '#/components/responses/bad-request'
+      '401':
+        $ref: '#/components/responses/unauthorized'
+
+register:
+  post:
+    tags:
+      - CMS Auth
+    summary: Register new CMS user
+    description: Register a new CMS user (admin only)
+    operationId: cmsRegister
+    security:
+      - cmsAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - email
+              - password
+              - firstName
+            properties:
+              email:
+                type: string
+                format: email
+              password:
+                type: string
+                format: password
+                minLength: 8
+              firstName:
+                type: string
+              lastName:
+                type: string
+              isAdmin:
+                type: boolean
+                default: false
+    responses:
+      '200':
+        description: CMS user registered successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+      '400':
+        $ref: '#/components/responses/bad-request'
+      '401':
+        $ref: '#/components/responses/unauthorized'
+      '403':
+        $ref: '#/components/responses/forbidden'
+
+change-password:
+  post:
+    tags:
+      - CMS Auth
+    summary: Change CMS user password
+    description: Change CMS user's password
+    operationId: cmsChangePassword
+    security:
+      - cmsAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - currentPassword
+              - newPassword
+            properties:
+              currentPassword:
+                type: string
+                format: password
+              newPassword:
+                type: string
+                format: password
+    responses:
+      '200':
+        description: Password changed successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+      '400':
+        $ref: '#/components/responses/bad-request'
+      '401':
+        $ref: '#/components/responses/unauthorized'
+
+validate-token:
+  post:
+    tags:
+      - CMS Auth
+    summary: Validate CMS token
+    description: Validate a CMS JWT token
+    operationId: cmsValidateToken
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: string
+    responses:
+      '200':
+        description: Token validation result
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                isValid:
+                  type: boolean
+      '400':
+        $ref: '#/components/responses/bad-request'
+
+refresh-token:
+  post:
+    tags:
+      - CMS Auth
+    summary: Refresh CMS token
+    description: Get a new CMS JWT token using a refresh token
+    operationId: cmsRefreshToken
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: string
+    responses:
+      '200':
+        description: New token generated successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+      '400':
+        $ref: '#/components/responses/bad-request'
+      '401':
+        $ref: '#/components/responses/unauthorized'
