@@ -1,0 +1,52 @@
+type: object
+required:
+  - name
+  - code
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Unique identifier for the talent hunt category
+  name:
+    type: string
+    description: Name of the talent hunt category
+    minLength: 1
+    maxLength: 100
+  code:
+    type: string
+    description: Unique code for the talent hunt category
+    minLength: 1
+    maxLength: 50
+  description:
+    type: string
+    description: Description of the talent hunt category
+    maxLength: 500
+  isActive:
+    type: boolean
+    description: Whether the talent hunt category is active
+    default: true
+  rules:
+    type: array
+    description: List of rules for the talent hunt category
+    items:
+      type: string
+      maxLength: 500
+  criteria:
+    type: array
+    description: List of criteria for the talent hunt category
+    items:
+      type: string
+      maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+    description: Timestamp when the talent hunt category was created
+  updatedAt:
+    type: string
+    format: date-time
+    description: Timestamp when the talent hunt category was last updated
+  deletedAt:
+    type: string
+    format: date-time
+    nullable: true
+    description: Timestamp when the talent hunt category was deleted (null if not deleted)

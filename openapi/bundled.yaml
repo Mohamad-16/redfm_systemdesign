@@ -1638,16 +1638,11 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
-        - name: status
+        - name: isActive
           in: query
           schema:
-            type: string
-            enum:
-              - DRAFT
-              - SCHEDULED
-              - ACTIVE
-              - COMPLETED
-              - CANCELLED
+            type: boolean
+            description: Filter by active status
         - name: contestType
           in: query
           schema:
@@ -1658,26 +1653,31 @@ paths:
               - SOCIAL_MEDIA
               - CALL_IN
               - OTHER
+            description: Filter by contest type
         - name: stationId
           in: query
           schema:
-            type: string
-        - name: showId
-          in: query
-          schema:
-            type: string
+            type: integer
+            format: int64
+            description: Filter by station ID
         - name: countryId
           in: query
           schema:
-            type: string
+            type: integer
+            format: int64
+            description: Filter by country ID
         - name: stateId
           in: query
           schema:
-            type: string
+            type: integer
+            format: int64
+            description: Filter by state ID
         - name: cityId
           in: query
           schema:
-            type: string
+            type: integer
+            format: int64
+            description: Filter by city ID
       responses:
         '200':
           description: List of contests
@@ -1690,19 +1690,17 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/contest'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
         '401':
           $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
     post:
       tags:
         - Contest
-      summary: Create contest
-      description: Create a new contest (admin only)
+      summary: Create a contest
+      description: Create a new contest
       operationId: createContest
       security:
         - cmsAuth: []
@@ -1723,8 +1721,8 @@ paths:
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/contest/{contestId}:
     parameters:
       - name: contestId
@@ -3490,6 +3488,1601 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/master/language:
+    get:
+      summary: List languages
+      description: Get a list of languages with optional filtering
+      operationId: listLanguages
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of languages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/language'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new language
+      description: Create a new language with the provided details
+      operationId: createLanguage
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/language'
+      responses:
+        '201':
+          description: Language created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/language'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/language/{languageId}:
+    parameters:
+      - name: languageId
+        in: path
+        required: true
+        description: ID of the language
+        schema:
+          type: string
+    get:
+      summary: Get language by ID
+      description: Get detailed information about a specific language
+      operationId: getLanguage
+      tags:
+        - Master Data
+      responses:
+        '200':
+          description: Language details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/language'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update language
+      description: Update an existing language with new information
+      operationId: updateLanguage
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/language'
+      responses:
+        '200':
+          description: Language updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/language'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete language
+      description: Mark a language as deleted (soft delete)
+      operationId: deleteLanguage
+      tags:
+        - Master Data
+      responses:
+        '204':
+          description: Language deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/genre:
+    get:
+      tags:
+        - Master Data
+      summary: Get list of genres
+      description: Retrieve a list of all genres
+      operationId: getGenres
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/genre'
+                      pagination:
+                        $ref: '#/components/schemas/pagination'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '500':
+          description: Internal server error
+    post:
+      tags:
+        - Master Data
+      summary: Create a new genre
+      description: Create a new genre (Admin only)
+      operationId: createGenre
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/genre'
+      responses:
+        '201':
+          description: Genre created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/genre'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - Admin access required
+        '500':
+          description: Internal server error
+  /v1/master/genre/{genreId}:
+    put:
+      tags:
+        - Master Data
+      summary: Update a genre
+      description: Update an existing genre (Admin only)
+      operationId: updateGenre
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: genreId
+          in: path
+          description: ID of genre to update
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/genre'
+      responses:
+        '200':
+          description: Genre updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/genre'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden - Admin access required
+        '404':
+          description: Genre not found
+        '500':
+          description: Internal server error
+  /v1/master/event-category:
+    get:
+      tags:
+        - Master Data
+      summary: Get list of event categories
+      description: Retrieve a list of all event categories
+      operationId: getEventCategories
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/event-category'
+                      pagination:
+                        $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Master Data
+      summary: Create a new event category
+      description: Create a new event category (Admin only)
+      operationId: createEventCategory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/event-category'
+      responses:
+        '201':
+          description: Event category created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/event-category'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/event-category/{eventCategoryId}:
+    put:
+      tags:
+        - Master Data
+      summary: Update an event category
+      description: Update an existing event category (Admin only)
+      operationId: updateEventCategory
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: eventCategoryId
+          in: path
+          description: ID of event category to update
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/event-category'
+      responses:
+        '200':
+          description: Event category updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/event-category'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/talent-hunt-category:
+    get:
+      tags:
+        - Master Data
+      summary: Get list of talent hunt categories
+      description: Retrieve a list of all talent hunt categories
+      operationId: getTalentHuntCategories
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          required: false
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    type: object
+                    properties:
+                      items:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/talent-hunt-category'
+                      pagination:
+                        $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Master Data
+      summary: Create a new talent hunt category
+      description: Create a new talent hunt category (Admin only)
+      operationId: createTalentHuntCategory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/talent-hunt-category'
+      responses:
+        '201':
+          description: Talent hunt category created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/talent-hunt-category'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/talent-hunt-category/{talentHuntCategoryId}:
+    put:
+      tags:
+        - Master Data
+      summary: Update a talent hunt category
+      description: Update an existing talent hunt category (Admin only)
+      operationId: updateTalentHuntCategory
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: talentHuntCategoryId
+          in: path
+          description: ID of talent hunt category to update
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/talent-hunt-category'
+      responses:
+        '200':
+          description: Talent hunt category updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  data:
+                    $ref: '#/components/schemas/talent-hunt-category'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/banner-page:
+    get:
+      summary: List banner pages
+      description: Get a list of banner pages with optional filtering
+      operationId: listBannerPages
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of banner pages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/banner-page'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new banner page
+      description: Create a new banner page with the provided details
+      operationId: createBannerPage
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/banner-page'
+      responses:
+        '201':
+          description: Banner page created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner-page'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/banner-page/{bannerPageId}:
+    parameters:
+      - name: bannerPageId
+        in: path
+        required: true
+        description: ID of the banner page
+        schema:
+          type: string
+    get:
+      summary: Get banner page by ID
+      description: Get detailed information about a specific banner page
+      operationId: getBannerPage
+      tags:
+        - Master Data
+      responses:
+        '200':
+          description: Banner page details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner-page'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update banner page
+      description: Update an existing banner page with new information
+      operationId: updateBannerPage
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/banner-page'
+      responses:
+        '200':
+          description: Banner page updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner-page'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete banner page
+      description: Mark a banner page as deleted (soft delete)
+      operationId: deleteBannerPage
+      tags:
+        - Master Data
+      responses:
+        '204':
+          description: Banner page deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/banner:
+    get:
+      summary: List banners
+      description: Get a list of banners with optional filtering
+      operationId: listBanners
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+        - name: bannerPageId
+          in: query
+          description: Filter by banner page ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of banners
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/banner'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new banner
+      description: Create a new banner with the provided details
+      operationId: createBanner
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/banner'
+      responses:
+        '201':
+          description: Banner created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/banner/{bannerId}:
+    parameters:
+      - name: bannerId
+        in: path
+        required: true
+        description: ID of the banner
+        schema:
+          type: string
+    get:
+      summary: Get banner by ID
+      description: Get detailed information about a specific banner
+      operationId: getBanner
+      tags:
+        - Master Data
+      responses:
+        '200':
+          description: Banner details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update banner
+      description: Update an existing banner with new information
+      operationId: updateBanner
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/banner'
+      responses:
+        '200':
+          description: Banner updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete banner
+      description: Mark a banner as deleted (soft delete)
+      operationId: deleteBanner
+      tags:
+        - Master Data
+      responses:
+        '204':
+          description: Banner deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/config:
+    get:
+      summary: List configurations
+      description: Get a list of configurations with optional filtering
+      operationId: listConfigs
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: key
+          in: query
+          description: Filter by configuration key
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of configurations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/config'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new configuration
+      description: Create a new configuration with the provided details
+      operationId: createConfig
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/config'
+      responses:
+        '201':
+          description: Configuration created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/config'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/platform:
+    get:
+      summary: List platforms
+      description: Get a list of platforms with optional filtering
+      operationId: listPlatforms
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of platforms
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/platform'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new platform
+      description: Create a new platform with the provided details
+      operationId: createPlatform
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/platform'
+      responses:
+        '201':
+          description: Platform created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/platform'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/platform/{platformId}:
+    parameters:
+      - name: platformId
+        in: path
+        required: true
+        description: ID of the platform
+        schema:
+          type: string
+    get:
+      summary: Get platform by ID
+      description: Get detailed information about a specific platform
+      operationId: getPlatform
+      tags:
+        - Master Data
+      responses:
+        '200':
+          description: Platform details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/platform'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update platform
+      description: Update an existing platform with new information
+      operationId: updatePlatform
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/platform'
+      responses:
+        '200':
+          description: Platform updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/platform'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete platform
+      description: Mark a platform as deleted (soft delete)
+      operationId: deletePlatform
+      tags:
+        - Master Data
+      responses:
+        '204':
+          description: Platform deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/state:
+    get:
+      summary: List states
+      description: Get a list of states with optional filtering
+      operationId: listStates
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: countryId
+          in: query
+          description: Filter by country ID
+          schema:
+            type: string
+        - name: regionId
+          in: query
+          description: Filter by region ID
+          schema:
+            type: string
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of states
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/state'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new state
+      description: Create a new state with the provided details
+      operationId: createState
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/state'
+      responses:
+        '201':
+          description: State created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/state'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/state/{stateId}:
+    parameters:
+      - name: stateId
+        in: path
+        required: true
+        description: ID of the state
+        schema:
+          type: string
+    get:
+      summary: Get state by ID
+      description: Get detailed information about a specific state
+      operationId: getState
+      tags:
+        - Master Data
+      responses:
+        '200':
+          description: State details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/state'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update state
+      description: Update an existing state with new information
+      operationId: updateState
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/state'
+      responses:
+        '200':
+          description: State updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/state'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete state
+      description: Mark a state as deleted (soft delete)
+      operationId: deleteState
+      tags:
+        - Master Data
+      responses:
+        '204':
+          description: State deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/city:
+    get:
+      summary: List cities
+      description: Get a list of cities with optional filtering
+      operationId: listCities
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: countryId
+          in: query
+          description: Filter by country ID
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          description: Filter by state ID
+          schema:
+            type: string
+        - name: regionId
+          in: query
+          description: Filter by region ID
+          schema:
+            type: string
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of cities
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/city'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new city
+      description: Create a new city with the provided details
+      operationId: createCity
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/city'
+      responses:
+        '201':
+          description: City created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/city'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/city/{cityId}:
+    parameters:
+      - name: cityId
+        in: path
+        required: true
+        description: ID of the city
+        schema:
+          type: string
+    get:
+      summary: Get city by ID
+      description: Get detailed information about a specific city
+      operationId: getCity
+      tags:
+        - Master Data
+      responses:
+        '200':
+          description: City details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/city'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update city
+      description: Update an existing city with new information
+      operationId: updateCity
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/city'
+      responses:
+        '200':
+          description: City updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/city'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete city
+      description: Mark a city as deleted (soft delete)
+      operationId: deleteCity
+      tags:
+        - Master Data
+      responses:
+        '204':
+          description: City deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/country:
+    get:
+      summary: List countries
+      description: Get a list of countries with optional filtering
+      operationId: listCountries
+      tags:
+        - Master Data
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of countries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/country'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create a new country
+      description: Create a new country with the provided details
+      operationId: createCountry
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/country'
+      responses:
+        '201':
+          description: Country created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/country'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/master/country/{countryId}:
+    parameters:
+      - name: countryId
+        in: path
+        required: true
+        description: ID of the country
+        schema:
+          type: string
+    get:
+      summary: Get country by ID
+      description: Get detailed information about a specific country
+      operationId: getCountry
+      tags:
+        - Master Data
+      responses:
+        '200':
+          description: Country details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/country'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update country
+      description: Update an existing country with new information
+      operationId: updateCountry
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/country'
+      responses:
+        '200':
+          description: Country updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/country'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    delete:
+      summary: Delete country
+      description: Mark a country as deleted (soft delete)
+      operationId: deleteCountry
+      tags:
+        - Master Data
+      responses:
+        '204':
+          description: Country deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
 components:
   schemas:
     cms-login-request:
@@ -4169,24 +5762,72 @@ components:
         - name
     language:
       type: object
-      description: Language information
+      description: Language details
+      required:
+        - code
+        - languageName
       properties:
         id:
           type: string
+          format: uuid
           description: Unique identifier for the language
-        name:
-          type: string
-          description: Name of the language
         code:
           type: string
-          description: ISO language code
+          maxLength: 250
+          description: Language code
+        languageName:
+          type: string
+          maxLength: 250
+          description: Name of the language
+        nativeName:
+          type: string
+          maxLength: 250
+          description: Native name of the language
         isActive:
           type: boolean
           default: true
           description: Whether the language is active
-      required:
-        - name
-        - code
+        isDeleted:
+          type: boolean
+          default: false
+          description: Whether the language is deleted
+        createdBy:
+          type: string
+          format: uuid
+          description: ID of the user who created the language
+        createdByName:
+          type: string
+          maxLength: 500
+          description: Name of the user who created the language
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the language was created
+        updatedBy:
+          type: string
+          format: uuid
+          description: ID of the user who last updated the language
+        updatedByName:
+          type: string
+          maxLength: 500
+          description: Name of the user who last updated the language
+        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the language was last updated
+        deletedBy:
+          type: string
+          format: uuid
+          description: ID of the user who deleted the language
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of the user who deleted the language
+        deletedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp when the language was deleted (null if not deleted)
     media:
       type: object
       description: Media content details
@@ -4538,42 +6179,78 @@ components:
             - CALL_IN
             - OTHER
           description: Type of the contest
-        stationId:
-          type: string
-          description: ID of the station running this contest
-        showId:
-          type: string
-          description: ID of the show associated with this contest (optional)
+        stations:
+          type: array
+          description: List of stations where this contest is active
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                format: int64
+                description: ID of the station
+              name:
+                type: string
+                description: Name of the station
+              logo:
+                type: string
+                format: uri
+                description: URL to the station's logo
+            required:
+              - id
+              - name
         countryDetails:
           $ref: '#/components/schemas/location-details'
         stateDetails:
           $ref: '#/components/schemas/location-details'
         cityDetails:
           $ref: '#/components/schemas/location-details'
-        status:
-          type: string
-          enum:
-            - DRAFT
-            - SCHEDULED
-            - ACTIVE
-            - COMPLETED
-            - CANCELLED
-          default: DRAFT
-          description: Current status of the contest
         isActive:
           type: boolean
           default: true
-          description: Whether the contest is active
+          description: Whether the contest is currently active
+        isDeleted:
+          type: boolean
+          default: false
+          description: Whether the contest has been deleted
+        createdBy:
+          type: integer
+          format: int64
+          description: ID of user who created the contest
+        createdByName:
+          type: string
+          description: Name of user who created the contest
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
       required:
         - title
         - description
-        - rules
         - startDate
         - endDate
-        - prizeDescription
         - contestType
-        - stationId
-        - winnerCount
+        - stations
+    pagination:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of items
+        page:
+          type: integer
+          description: Current page number
+        size:
+          type: integer
+          description: Number of items per page
+        pages:
+          type: integer
+          description: Total number of pages
+      required:
+        - total
+        - page
+        - size
+        - pages
     participant:
       type: object
       description: Represents a contest participant
@@ -4982,26 +6659,6 @@ components:
         - timeLimit
         - passingScore
         - stationId
-    pagination:
-      type: object
-      properties:
-        total:
-          type: integer
-          description: Total number of items
-        page:
-          type: integer
-          description: Current page number
-        size:
-          type: integer
-          description: Number of items per page
-        pages:
-          type: integer
-          description: Total number of pages
-      required:
-        - total
-        - page
-        - size
-        - pages
     attempt:
       type: object
       description: Represents a quiz attempt by a user
@@ -5588,6 +7245,505 @@ components:
       required:
         - id
         - artistTypeName
+    genre:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          description: Name of the genre
+        description:
+          type: string
+          description: Description of the genre
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the genre is active or not
+      required:
+        - name
+    event-category:
+      type: object
+      required:
+        - name
+        - code
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the event category
+        name:
+          type: string
+          description: Name of the event category
+          minLength: 1
+          maxLength: 100
+        code:
+          type: string
+          description: Unique code for the event category
+          minLength: 1
+          maxLength: 50
+        description:
+          type: string
+          description: Description of the event category
+          maxLength: 500
+        isActive:
+          type: boolean
+          description: Whether the event category is active
+          default: true
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the event category was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the event category was last updated
+        deletedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp when the event category was deleted (null if not deleted)
+    talent-hunt-category:
+      type: object
+      required:
+        - name
+        - code
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the talent hunt category
+        name:
+          type: string
+          description: Name of the talent hunt category
+          minLength: 1
+          maxLength: 100
+        code:
+          type: string
+          description: Unique code for the talent hunt category
+          minLength: 1
+          maxLength: 50
+        description:
+          type: string
+          description: Description of the talent hunt category
+          maxLength: 500
+        isActive:
+          type: boolean
+          description: Whether the talent hunt category is active
+          default: true
+        rules:
+          type: array
+          description: List of rules for the talent hunt category
+          items:
+            type: string
+            maxLength: 500
+        criteria:
+          type: array
+          description: List of criteria for the talent hunt category
+          items:
+            type: string
+            maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the talent hunt category was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the talent hunt category was last updated
+        deletedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp when the talent hunt category was deleted (null if not deleted)
+    banner-page:
+      type: object
+      description: Banner page details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the banner page
+        pageName:
+          type: string
+          maxLength: 1000
+          description: Name of the banner page
+        isActive:
+          type: boolean
+          default: true
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - pageName
+    banner:
+      type: object
+      required:
+        - bannerName
+        - bannerImageUrl
+        - startDate
+        - endDate
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the banner
+        bannerName:
+          type: string
+          description: Name of the banner
+          minLength: 1
+          maxLength: 1000
+        bannerImageUrl:
+          type: string
+          format: uri
+          description: URL of the banner image
+        bannerVideoUrl:
+          type: string
+          format: uri
+          description: URL of the banner video (optional)
+        bannerPageId:
+          type: string
+          format: uuid
+          description: ID of the banner page this banner belongs to
+        bannerOrder:
+          type: integer
+          description: Order in which the banner should be displayed
+        bannerCallToActionUrl:
+          type: string
+          format: uri
+          description: Call to action URL for the banner
+        startDate:
+          type: string
+          format: date-time
+          description: Start date and time for banner display
+        endDate:
+          type: string
+          format: date-time
+          description: End date and time for banner display
+        countryDetails:
+          type: object
+          description: Country details for the banner
+          properties:
+            uid:
+              type: string
+              format: uuid
+            countryId:
+              type: string
+              format: uuid
+            countryName:
+              type: string
+        stateDetails:
+          type: object
+          description: State details for the banner
+          properties:
+            uid:
+              type: string
+              format: uuid
+            stateId:
+              type: string
+              format: uuid
+            stateName:
+              type: string
+        cityDetails:
+          type: object
+          description: City details for the banner
+          properties:
+            uid:
+              type: string
+              format: uuid
+            cityId:
+              type: string
+              format: uuid
+            cityName:
+              type: string
+        seoKeywordsDetails:
+          type: array
+          description: SEO keywords for the banner
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+                format: uuid
+              keywordId:
+                type: string
+                format: uuid
+              keyword:
+                type: string
+        isDraft:
+          type: boolean
+          description: Whether the banner is in draft state
+          default: false
+        isActive:
+          type: boolean
+          description: Whether the banner is active
+          default: false
+        isDeleted:
+          type: boolean
+          description: Whether the banner is deleted
+          default: false
+        createdBy:
+          type: string
+          format: uuid
+          description: ID of the user who created the banner
+        createdByName:
+          type: string
+          description: Name of the user who created the banner
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the banner was created
+        updatedBy:
+          type: string
+          format: uuid
+          description: ID of the user who last updated the banner
+        updatedByName:
+          type: string
+          description: Name of the user who last updated the banner
+          maxLength: 500
+        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the banner was last updated
+        deletedBy:
+          type: string
+          format: uuid
+          description: ID of the user who deleted the banner
+        deletedByName:
+          type: string
+          description: Name of the user who deleted the banner
+          maxLength: 500
+        deletedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Timestamp when the banner was deleted (null if not deleted)
+    config:
+      type: object
+      description: Global configuration settings
+      properties:
+        defaultStationId:
+          type: string
+          description: Default station ID for the application
+        internationalDefaultStationId:
+          type: string
+          description: Default station ID for international users
+        metaDescription:
+          type: string
+          description: Default meta description for SEO
+        metaKeywords:
+          type: string
+          description: Default meta keywords for SEO
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+      required:
+        - metaDescription
+        - metaKeywords
+    platform:
+      type: object
+      description: Platform details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the platform
+        platformName:
+          type: string
+          maxLength: 500
+          description: Name of the platform
+        isActive:
+          type: boolean
+          default: true
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        deletedBy:
+          type: string
+        deletedByName:
+          type: string
+          maxLength: 500
+        deletedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - platformName
+    state:
+      type: object
+      description: State details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the state
+        stateName:
+          type: string
+          maxLength: 250
+          description: Name of the state
+        regionId:
+          type: string
+          description: ID of the region this state belongs to
+        countryId:
+          type: string
+          description: ID of the country this state belongs to
+        isActive:
+          type: boolean
+          default: true
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        deletedBy:
+          type: string
+        deletedByName:
+          type: string
+          maxLength: 500
+        deletedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - stateName
+        - regionId
+        - countryId
+    city:
+      type: object
+      description: City details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the city
+        cityName:
+          type: string
+          maxLength: 250
+          description: Name of the city
+        stateId:
+          type: string
+          description: ID of the state this city belongs to
+        regionId:
+          type: string
+          description: ID of the region this city belongs to
+        countryId:
+          type: string
+          description: ID of the country this city belongs to
+        mappedRegionsDetails:
+          type: array
+          description: Array of regions mapped to this city
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              regionId:
+                type: string
+              regionName:
+                type: string
+        isActive:
+          type: boolean
+          default: true
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        updatedBy:
+          type: string
+        updatedByName:
+          type: string
+          maxLength: 500
+        updatedAt:
+          type: string
+          format: date-time
+        deletedBy:
+          type: string
+        deletedByName:
+          type: string
+          maxLength: 500
+        deletedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - cityName
+        - stateId
+        - regionId
+        - countryId
+    country:
+      type: object
+      description: Country details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the country
+        countryCode:
+          type: string
+          maxLength: 5
+          description: Country code
+        countryName:
+          type: string
+          maxLength: 100
+          description: Name of the country
+        mobileNumberPrefix:
+          type: string
+          maxLength: 5
+          description: Mobile number prefix for the country
+        isActive:
+          type: boolean
+          default: true
+        isDeleted:
+          type: boolean
+          default: false
+        createdBy:
+          type: string
+        createdByName:
+          type: string
+          maxLength: 500
+        createdAt:
+          type: string
+          format: date-time
+        deletedBy:
+          type: string
+        deletedByName:
+          type: string
+          maxLength: 500
+        deletedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - countryCode
+        - countryName
     cms-user:
       description: CMS user information
       type: object

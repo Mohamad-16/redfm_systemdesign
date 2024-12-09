@@ -1,0 +1,46 @@
+put:
+  tags:
+    - Master Data
+  summary: Update an event category
+  description: Update an existing event category (Admin only)
+  operationId: updateEventCategory
+  security:
+    - cmsAuth: []
+  parameters:
+    - name: eventCategoryId
+      in: path
+      description: ID of event category to update
+      required: true
+      schema:
+        type: integer
+        format: int64
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/master/event-category.yaml'
+  responses:
+    '200':
+      description: Event category updated successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+              message:
+                type: string
+              data:
+                $ref: '../../components/schemas/master/event-category.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

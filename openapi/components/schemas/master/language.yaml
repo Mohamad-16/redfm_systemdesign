@@ -1,35 +1,67 @@
 type: object
 description: Language details
+required:
+  - code
+  - languageName
 properties:
   id:
     type: string
+    format: uuid
     description: Unique identifier for the language
+  code:
+    type: string
+    maxLength: 250
+    description: Language code
   languageName:
     type: string
     maxLength: 250
     description: Name of the language
+  nativeName:
+    type: string
+    maxLength: 250
+    description: Native name of the language
   isActive:
     type: boolean
     default: true
+    description: Whether the language is active
   isDeleted:
     type: boolean
     default: false
+    description: Whether the language is deleted
   createdBy:
     type: string
+    format: uuid
+    description: ID of the user who created the language
   createdByName:
     type: string
     maxLength: 500
+    description: Name of the user who created the language
   createdAt:
     type: string
     format: date-time
+    description: Timestamp when the language was created
+  updatedBy:
+    type: string
+    format: uuid
+    description: ID of the user who last updated the language
+  updatedByName:
+    type: string
+    maxLength: 500
+    description: Name of the user who last updated the language
+  updatedAt:
+    type: string
+    format: date-time
+    description: Timestamp when the language was last updated
   deletedBy:
     type: string
+    format: uuid
+    description: ID of the user who deleted the language
   deletedByName:
     type: string
     maxLength: 500
+    description: Name of the user who deleted the language
   deletedAt:
     type: string
     format: date-time
-required:
-  - id
-  - languageName
+    nullable: true
+    description: Timestamp when the language was deleted (null if not deleted)

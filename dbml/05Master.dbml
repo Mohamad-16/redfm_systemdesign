@@ -4,76 +4,36 @@ Table country {
   country_name varchar(100) [not null]
   mobile_number_prefix varchar(5)
   is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at datetime
 }
 
 Table state {
   id bigserial [pk, increment]
   state_name varchar(250) [not null]
-  region_id bigint [ref: > region.id]
   country_id bigint [ref: > country.id]
   is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at datetime
 }
 
 Table city {
   id bigserial [pk, increment]
   city_name varchar(250) [not null]
   state_id bigint [ref: > state.id]
-  region_id bigint [ref: > region.id]
   country_id bigint [ref: > country.id]
-  mapped_regions_details JSON // Array of { uid, region_id, region_name }
   is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  updated_by bigint
-  updated_by_name varchar(500)
-  updated_at datetime
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at datetime
 }
 Table social_platform {
   id bigserial [pk, increment]
   platform_name varchar(500) [not null]
   is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at datetime
 }
 
 
 Table language {
   id bigserial [pk, increment]
   language_name varchar(250) [not null]
+  language_code varchar(5)
+  native_name varchar(250)
   is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at datetime
 }
-
 
 
 Table banner {
@@ -81,8 +41,7 @@ Table banner {
   banner_name varchar(1000) [not null]
   banner_image_url text [not null]
   banner_video_url text
-  banner_page_details JSON // Obj of { uid, page_id, page_name }
-  banner_section_details JSON // Obj of { uid, section_id, section_name }
+  banner_page_id bigint [ref: > banner_page.id]
   banner_order int
   banner_call_to_action_url text
   start_date datetime [not null]
@@ -109,12 +68,9 @@ Table banner_page {
   id bigserial [pk, increment]
   page_name varchar(1000) [not null]
   is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
 }
- Table event_category {
+
+Table event_category {
   id bigserial [pk, increment]
   category_name varchar(1000) [not null]
   category_description text

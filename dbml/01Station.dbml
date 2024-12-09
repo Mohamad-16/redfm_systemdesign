@@ -121,36 +121,3 @@ Table station_region_map {
   deleted_by_name varchar(500)
   deleted_at datetime
 }
-
-Table language {
-  id bigserial [pk, increment]
-  code varchar(250) [not null]
-  language_name varchar(250) [not null]
-  native_name varchar(250)
-  is_active boolean [not null, default: false]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  updated_by bigint
-  updated_by_name varchar(500)
-  updated_at datetime
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at datetime
-  indexes {
-    code
-    is_active
-  }
-}
-
-Table station_languages {
-  station_id bigint [ref: > station.id]
-  language_id bigint [ref: > language.id]
-  is_primary boolean [default:false]
-  created_at datetime [default: `GETDATE()`]
-  indexes {
-    station_id
-    language_id
-  }
-}

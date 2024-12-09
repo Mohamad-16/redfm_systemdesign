@@ -40,13 +40,13 @@ get:
               pagination:
                 $ref: '../../components/schemas/common/pagination.yaml'
     '400':
-      $ref: '../../components/responses/BadRequest.yaml'
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
-      $ref: '../../components/responses/Unauthorized.yaml'
+      $ref: '../../components/responses/unauthorized.yaml'
     '403':
-      $ref: '../../components/responses/Forbidden.yaml'
+      $ref: '../../components/responses/forbidden.yaml'
     '500':
-      $ref: '../../components/responses/InternalServerError.yaml'
+      $ref: '../../components/responses/internal-server-error.yaml'
 
 post:
   summary: Create a new country
@@ -68,10 +68,10 @@ post:
           schema:
             $ref: '../../components/schemas/master/country.yaml'
     '400':
-      $ref: '../../components/responses/BadRequest.yaml'
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
-      $ref: '../../components/responses/Unauthorized.yaml'
+      $ref: '../../components/responses/unauthorized.yaml'
     '403':
-      $ref: '../../components/responses/Forbidden.yaml'
+      $ref: '../../components/responses/forbidden.yaml'
     '500':
-      $ref: '../../components/responses/InternalServerError.yaml'
+      $ref: '../../components/responses/internal-server-error.yaml'

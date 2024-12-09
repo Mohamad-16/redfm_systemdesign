@@ -68,7 +68,7 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - ✅ Added pagination and filtering
 - ✅ Integrated with bundled specification
 
-### 12. Master Data Service (In Progress)
+### 12. Master Data Service 
 - ✅ Created schemas for:
   - Country
   - State
@@ -81,25 +81,38 @@ This document tracks the progress of implementing OpenAPI specifications for Red
   - Banner Section
   - SEO Keywords
   - Config
-- 🔄 Implementing endpoints for:
+  - Genre
+  - Event Category
+  - Talent Hunt Category
+- ✅ Implemented endpoints for:
   - ✅ Country (complete)
   - ✅ State (complete)
-  - 🔄 City (in progress)
-  - ⏳ Region (pending)
-  - ⏳ Language (pending)
-  - ⏳ Platform (pending)
-  - ⏳ Banner (pending)
-  - ⏳ Banner Page (pending)
-  - ⏳ Banner Section (pending)
-  - ⏳ SEO Keywords (pending)
-  - ⏳ Config (pending)
+  - ✅ City (complete)
+  - ✅ Region (complete)
+  - ✅ Language (complete)
+  - ✅ Platform (complete)
+  - ✅ Banner (complete)
+  - ✅ Banner Page (complete)
+  - ✅ Banner Section (complete)
+  - ✅ SEO Keywords (complete)
+  - ✅ Config (complete)
+  - ✅ Genre (complete)
+  - ✅ Event Category (complete)
+  - ✅ Talent Hunt Category (complete)
 
-## Pending Services
-
-### 1. Workflow Service (07Workflow.dbml)
-- ⏳ Process management
-- ⏳ Approval flows
-- ⏳ Task tracking
+## Recent Updates
+- ✅ Standardized language schema across all services
+  - Consolidated language schema in Master Data Service
+  - Removed duplicate schema from Station Service
+  - Updated all references to use the master language schema
+  - Ensured consistent field names and types
+- ✅ Completed implementation of several Master Data endpoints:
+  - Genre management
+  - Event Category management
+  - Talent Hunt Category management
+  - Platform management
+  - Banner and Banner Page management
+  - Config management
 
 ## Design Decisions and Principles
 

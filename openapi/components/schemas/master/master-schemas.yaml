@@ -1,0 +1,24 @@
+Language:
+  $ref: ./language.yaml
+Genre:
+  $ref: ./genre.yaml
+EventCategory:
+  $ref: ./event-category.yaml
+TalentHuntCategory:
+  $ref: ./talent-hunt-category.yaml
+BannerPage:
+  $ref: ./banner-page.yaml
+Banner:
+  $ref: ./banner.yaml
+Config:
+  $ref: ./config.yaml
+SocialPlatform:
+  $ref: ./platform.yaml
+State:
+  $ref: ./state.yaml
+City:
+  $ref: ./city.yaml
+Country:
+  $ref: ./country.yaml
+SeoKeywords:
+  $ref: ./seo-keywords.yaml

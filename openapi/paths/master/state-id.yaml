@@ -20,15 +20,15 @@ get:
           schema:
             $ref: '../../components/schemas/master/state.yaml'
     '400':
-      $ref: '../../components/responses/BadRequest.yaml'
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
-      $ref: '../../components/responses/Unauthorized.yaml'
+      $ref: '../../components/responses/unauthorized.yaml'
     '403':
-      $ref: '../../components/responses/Forbidden.yaml'
+      $ref: '../../components/responses/forbidden.yaml'
     '404':
-      $ref: '../../components/responses/NotFound.yaml'
+      $ref: '../../components/responses/not-found.yaml'
     '500':
-      $ref: '../../components/responses/InternalServerError.yaml'
+      $ref: '../../components/responses/internal-server-error.yaml'
 
 put:
   summary: Update state
@@ -50,15 +50,15 @@ put:
           schema:
             $ref: '../../components/schemas/master/state.yaml'
     '400':
-      $ref: '../../components/responses/BadRequest.yaml'
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
-      $ref: '../../components/responses/Unauthorized.yaml'
+      $ref: '../../components/responses/unauthorized.yaml'
     '403':
-      $ref: '../../components/responses/Forbidden.yaml'
+      $ref: '../../components/responses/forbidden.yaml'
     '404':
-      $ref: '../../components/responses/NotFound.yaml'
+      $ref: '../../components/responses/not-found.yaml'
     '500':
-      $ref: '../../components/responses/InternalServerError.yaml'
+      $ref: '../../components/responses/internal-server-error.yaml'
 
 delete:
   summary: Delete state
@@ -70,12 +70,12 @@ delete:
     '204':
       description: State deleted successfully
     '400':
-      $ref: '../../components/responses/BadRequest.yaml'
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
-      $ref: '../../components/responses/Unauthorized.yaml'
+      $ref: '../../components/responses/unauthorized.yaml'
     '403':
-      $ref: '../../components/responses/Forbidden.yaml'
+      $ref: '../../components/responses/forbidden.yaml'
     '404':
-      $ref: '../../components/responses/NotFound.yaml'
+      $ref: '../../components/responses/not-found.yaml'
     '500':
-      $ref: '../../components/responses/InternalServerError.yaml'
+      $ref: '../../components/responses/internal-server-error.yaml'

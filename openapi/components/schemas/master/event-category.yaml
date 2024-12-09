@@ -1,0 +1,40 @@
+type: object
+required:
+  - name
+  - code
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Unique identifier for the event category
+  name:
+    type: string
+    description: Name of the event category
+    minLength: 1
+    maxLength: 100
+  code:
+    type: string
+    description: Unique code for the event category
+    minLength: 1
+    maxLength: 50
+  description:
+    type: string
+    description: Description of the event category
+    maxLength: 500
+  isActive:
+    type: boolean
+    description: Whether the event category is active
+    default: true
+  createdAt:
+    type: string
+    format: date-time
+    description: Timestamp when the event category was created
+  updatedAt:
+    type: string
+    format: date-time
+    description: Timestamp when the event category was last updated
+  deletedAt:
+    type: string
+    format: date-time
+    nullable: true
+    description: Timestamp when the event category was deleted (null if not deleted)

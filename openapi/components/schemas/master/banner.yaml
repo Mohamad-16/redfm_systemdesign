@@ -1,13 +1,19 @@
 type: object
-description: Banner details
+required:
+  - bannerName
+  - bannerImageUrl
+  - startDate
+  - endDate
 properties:
   id:
     type: string
+    format: uuid
     description: Unique identifier for the banner
   bannerName:
     type: string
-    maxLength: 1000
     description: Name of the banner
+    minLength: 1
+    maxLength: 1000
   bannerImageUrl:
     type: string
     format: uri
@@ -15,30 +21,14 @@ properties:
   bannerVideoUrl:
     type: string
     format: uri
-    description: URL of the banner video
-  bannerPageDetails:
-    type: object
-    description: Details of the page where banner is displayed
-    properties:
-      uid:
-        type: string
-      pageId:
-        type: string
-      pageName:
-        type: string
-  bannerSectionDetails:
-    type: object
-    description: Details of the section where banner is displayed
-    properties:
-      uid:
-        type: string
-      sectionId:
-        type: string
-      sectionName:
-        type: string
+    description: URL of the banner video (optional)
+  bannerPageId:
+    type: string
+    format: uuid
+    description: ID of the banner page this banner belongs to
   bannerOrder:
     type: integer
-    description: Order in which banner should be displayed
+    description: Order in which the banner should be displayed
   bannerCallToActionUrl:
     type: string
     format: uri
@@ -46,85 +36,107 @@ properties:
   startDate:
     type: string
     format: date-time
-    description: Start date for banner display
+    description: Start date and time for banner display
   endDate:
     type: string
     format: date-time
-    description: End date for banner display
+    description: End date and time for banner display
   countryDetails:
     type: object
+    description: Country details for the banner
     properties:
       uid:
         type: string
+        format: uuid
       countryId:
         type: string
+        format: uuid
       countryName:
         type: string
   stateDetails:
     type: object
+    description: State details for the banner
     properties:
       uid:
         type: string
+        format: uuid
       stateId:
         type: string
+        format: uuid
       stateName:
         type: string
   cityDetails:
     type: object
+    description: City details for the banner
     properties:
       uid:
         type: string
+        format: uuid
       cityId:
         type: string
+        format: uuid
       cityName:
         type: string
   seoKeywordsDetails:
     type: array
+    description: SEO keywords for the banner
     items:
       type: object
       properties:
         uid:
           type: string
+          format: uuid
         keywordId:
           type: string
+          format: uuid
         keyword:
           type: string
   isDraft:
     type: boolean
+    description: Whether the banner is in draft state
     default: false
   isActive:
     type: boolean
+    description: Whether the banner is active
     default: false
   isDeleted:
     type: boolean
+    description: Whether the banner is deleted
     default: false
   createdBy:
     type: string
+    format: uuid
+    description: ID of the user who created the banner
   createdByName:
     type: string
+    description: Name of the user who created the banner
     maxLength: 500
   createdAt:
     type: string
     format: date-time
+    description: Timestamp when the banner was created
   updatedBy:
     type: string
+    format: uuid
+    description: ID of the user who last updated the banner
   updatedByName:
     type: string
+    description: Name of the user who last updated the banner
     maxLength: 500
   updatedAt:
     type: string
     format: date-time
+    description: Timestamp when the banner was last updated
   deletedBy:
     type: string
+    format: uuid
+    description: ID of the user who deleted the banner
   deletedByName:
     type: string
+    description: Name of the user who deleted the banner
     maxLength: 500
   deletedAt:
     type: string
     format: date-time
-required:
-  - id
-  - bannerName
-  - bannerImageUrl
-  - startDate
-  - endDate
+    nullable: true
+    description: Timestamp when the banner was deleted (null if not deleted)

@@ -1,0 +1,17 @@
+type: object
+properties:
+  id:
+    type: integer
+    format: int64
+  name:
+    type: string
+    description: Name of the genre
+  description:
+    type: string
+    description: Description of the genre
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the genre is active or not
+required:
+  - name

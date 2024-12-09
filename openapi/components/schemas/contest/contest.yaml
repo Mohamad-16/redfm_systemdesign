@@ -48,34 +48,55 @@ properties:
     type: string
     enum: [QUIZ, POLL, SOCIAL_MEDIA, CALL_IN, OTHER]
     description: Type of the contest
-  stationId:
-    type: string
-    description: ID of the station running this contest
-  showId:
-    type: string
-    description: ID of the show associated with this contest (optional)
+  stations:
+    type: array
+    description: List of stations where this contest is active
+    items:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: ID of the station
+        name:
+          type: string
+          description: Name of the station
+        logo:
+          type: string
+          format: uri
+          description: URL to the station's logo
+      required:
+        - id
+        - name
   countryDetails:
     $ref: '../common/location-details.yaml'
   stateDetails:
     $ref: '../common/location-details.yaml'
   cityDetails:
     $ref: '../common/location-details.yaml'
-  status:
-    type: string
-    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
-    default: DRAFT
-    description: Current status of the contest
   isActive:
     type: boolean
     default: true
-    description: Whether the contest is active
+    description: Whether the contest is currently active
+  isDeleted:
+    type: boolean
+    default: false
+    description: Whether the contest has been deleted
+  createdBy:
+    type: integer
+    format: int64
+    description: ID of user who created the contest
+  createdByName:
+    type: string
+    description: Name of user who created the contest
+  createdAt:
+    type: string
+    format: date-time
+    description: Creation timestamp
 required:
   - title
   - description
-  - rules
   - startDate
   - endDate
-  - prizeDescription
   - contestType
-  - stationId
-  - winnerCount
+  - stations

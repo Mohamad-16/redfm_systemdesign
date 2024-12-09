@@ -18,15 +18,15 @@ get:
               data:
                 type: array
                 items:
-                  $ref: '../../components/schemas/station/language.yaml'
-              pageNumber:
-                type: integer
-              pageSize:
-                type: integer
-              totalCount:
-                type: integer
+                  $ref: '../../components/schemas/master/language.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
 
 post:
   tags:
@@ -41,19 +41,19 @@ post:
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/station/language.yaml'
+          $ref: '../../components/schemas/master/language.yaml'
   responses:
     '201':
       description: Language created successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/language.yaml'
+            $ref: '../../components/schemas/master/language.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '403':
       $ref: '../../components/responses/forbidden.yaml'
-    '409':
-      $ref: '../../components/responses/conflict.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

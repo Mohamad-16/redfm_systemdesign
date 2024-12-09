@@ -14,7 +14,7 @@ cms-user:
 Station:
   $ref: './station/station.yaml'
 Language:
-  $ref: './station/language.yaml'
+  $ref: './master/language.yaml'
 UserRole:
   $ref: './station/user-role.yaml'
 

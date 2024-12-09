@@ -1,0 +1,81 @@
+parameters:
+  - name: platformId
+    in: path
+    required: true
+    description: ID of the platform
+    schema:
+      type: string
+
+get:
+  summary: Get platform by ID
+  description: Get detailed information about a specific platform
+  operationId: getPlatform
+  tags:
+    - Master Data
+  responses:
+    '200':
+      description: Platform details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/master/platform.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+put:
+  summary: Update platform
+  description: Update an existing platform with new information
+  operationId: updatePlatform
+  tags:
+    - Master Data
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/master/platform.yaml'
+  responses:
+    '200':
+      description: Platform updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/master/platform.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
+
+delete:
+  summary: Delete platform
+  description: Mark a platform as deleted (soft delete)
+  operationId: deletePlatform
+  tags:
+    - Master Data
+  responses:
+    '204':
+      description: Platform deleted successfully
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

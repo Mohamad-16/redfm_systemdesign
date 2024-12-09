@@ -1,15 +1,15 @@
 Table competition {
   id bigserial [pk, increment]
-  competition_name varchar(1000) [not null]
+  title varchar(1000) [not null]
+  category_details JSON // Obj of { uid, category_id, category_name }
   description text
-  competition_rules text
+  terms_and_conditions text
   competition_image_url text
   competition_video_url text
   competition_url text // For Sharing
   competition_address_details JSON // Array of { uid, address_id }
-  start_date datetime [not null]
-  end_date datetime [not null]
-  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
+  entry_start_date datetime [not null]
+  entry_end_date datetime [not null]
   is_active boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint
@@ -26,14 +26,16 @@ Table competition {
 Table participant {
   id bigserial [pk, increment]
   competition_id bigint [ref: > competition.id]
-  participant_details JSON // Array of { uid, participant_name, participant_email, participant_contact_number }
+  participant_name varchar(1000) [not null]
+  participant_email varchar(1000)
+  participant_contact_number varchar(1000)
   country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
-  competition_category_details JSON // Obj of { uid, competition_category_id, competition_category_name }
   submission_url text // Link to the participant's submission (video, image)
   submission_comment text
   is_shortlisted boolean
+  vote_count bigint
   is_active boolean [default:false]
   is_deleted boolean [default:false]
   created_at datetime [default: `GETDATE()`]
@@ -42,35 +44,8 @@ Table participant {
 Table competition_result {
   id bigserial [pk, increment]
   competition_id bigint [ref: > competition.id]
-  participant_details JSON // Array of { uid, participant_name, participant_email, participant_contact_number }
+  participant_id bigint [ref: > participant.id] // Array of { uid, participant_name, participant_email, participant_contact_number }
   position int
-  result_date datetime [default: `GETDATE()`]
   created_at datetime [default: `GETDATE()`]
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
 }
 
-Table competition_category {
-  id bigserial [pk, increment]
-  competition_category_name varchar(100) [unique, not null]
-  description varchar(1000)
-  is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at datetime
-}
-
-Table seo_keywords {
-  id bigserial [pk, increment]
-  keyword varchar(1000) [unique, not null]
-  is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-}

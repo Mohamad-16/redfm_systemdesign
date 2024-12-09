@@ -36,7 +36,7 @@ properties:
   cityDetails:
     $ref: '../common/location-details.yaml'
   languageDetails:
-    $ref: '../station/language.yaml'
+    $ref: '../master/language.yaml'
   isFeatured:
     type: boolean
     default: false

@@ -1,0 +1,59 @@
+type: object
+required:
+  - keyword
+properties:
+  id:
+    type: string
+    format: uuid
+    description: Unique identifier for the SEO keyword
+  keyword:
+    type: string
+    description: The SEO keyword
+    minLength: 1
+    maxLength: 1000
+    uniqueItems: true
+  isActive:
+    type: boolean
+    description: Whether the SEO keyword is active
+    default: true
+  isDeleted:
+    type: boolean
+    description: Whether the SEO keyword is deleted
+    default: false
+  createdBy:
+    type: string
+    format: uuid
+    description: ID of the user who created the SEO keyword
+  createdByName:
+    type: string
+    description: Name of the user who created the SEO keyword
+    maxLength: 500
+  createdAt:
+    type: string
+    format: date-time
+    description: Timestamp when the SEO keyword was created
+  updatedBy:
+    type: string
+    format: uuid
+    description: ID of the user who last updated the SEO keyword
+  updatedByName:
+    type: string
+    description: Name of the user who last updated the SEO keyword
+    maxLength: 500
+  updatedAt:
+    type: string
+    format: date-time
+    description: Timestamp when the SEO keyword was last updated
+  deletedBy:
+    type: string
+    format: uuid
+    description: ID of the user who deleted the SEO keyword
+  deletedByName:
+    type: string
+    description: Name of the user who deleted the SEO keyword
+    maxLength: 500
+  deletedAt:
+    type: string
+    format: date-time
+    nullable: true
+    description: Timestamp when the SEO keyword was deleted (null if not deleted)

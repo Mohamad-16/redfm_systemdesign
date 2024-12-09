@@ -61,3 +61,21 @@
 # Config endpoints
 /v1/config:
   $ref: './config.yaml'
+
+# Genre endpoints
+/v1/genre:
+  $ref: './genre.yaml'
+/v1/genre/{genreId}:
+  $ref: './genre-id.yaml'
+
+# Event Category endpoints
+/v1/event-category:
+  $ref: './event-category.yaml'
+/v1/event-category/{eventCategoryId}:
+  $ref: './event-category-id.yaml'
+
+# Talent Hunt Category endpoints
+/v1/talent-hunt-category:
+  $ref: './talent-hunt-category.yaml'
+/v1/talent-hunt-category/{talentHuntCategoryId}:
+  $ref: './talent-hunt-category-id.yaml'

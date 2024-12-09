@@ -7,36 +7,41 @@ get:
   parameters:
     - $ref: '../../components/parameters/index.yaml#/PageNumber'
     - $ref: '../../components/parameters/index.yaml#/PageSize'
-    - name: status
+    - name: isActive
       in: query
       schema:
-        type: string
-        enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
+        type: boolean
+        description: Filter by active status
     - name: contestType
       in: query
       schema:
         type: string
         enum: [QUIZ, POLL, SOCIAL_MEDIA, CALL_IN, OTHER]
+        description: Filter by contest type
     - name: stationId
       in: query
       schema:
-        type: string
-    - name: showId
-      in: query
-      schema:
-        type: string
+        type: integer
+        format: int64
+        description: Filter by station ID
     - name: countryId
       in: query
       schema:
-        type: string
+        type: integer
+        format: int64
+        description: Filter by country ID
     - name: stateId
       in: query
       schema:
-        type: string
+        type: integer
+        format: int64
+        description: Filter by state ID
     - name: cityId
       in: query
       schema:
-        type: string
+        type: integer
+        format: int64
+        description: Filter by city ID
   responses:
     '200':
       description: List of contests
@@ -49,20 +54,18 @@ get:
                 type: array
                 items:
                   $ref: '../../components/schemas/contest/contest.yaml'
-              pageNumber:
-                type: integer
-              pageSize:
-                type: integer
-              totalCount:
-                type: integer
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
 
 post:
   tags:
     - Contest
-  summary: Create contest
-  description: Create a new contest (admin only)
+  summary: Create a contest
+  description: Create a new contest
   operationId: createContest
   security:
     - cmsAuth: []
@@ -83,5 +86,5 @@ post:
       $ref: '../../components/responses/bad-request.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
