@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-11-21T07:36:50.940Z
+-- Generated at: 2024-12-11T06:41:47.456Z
 
 CREATE TABLE "media" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -12,7 +12,7 @@ CREATE TABLE "media" (
   "media_genre" JSON,
   "media_subgenre" JSON,
   "artist_profile_details" JSON,
-  "published_at" datetime,
+  "published_at" timestamptz,
   "thumbnail_url" text,
   "duration" int,
   "description" text,
@@ -26,21 +26,22 @@ CREATE TABLE "media" (
   "city_details" JSON,
   "social_media_link" JSON,
   "seo_keywords_details" JSON,
-  "is_featured" bit NOT NULL DEFAULT 0,
-  "is_active" bit NOT NULL DEFAULT 0,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "status" varchar(20) DEFAULT 'Draft',
+  "is_featured" boolean DEFAULT false,
+  "is_live" boolean DEFAULT false,
+  "is_deleted" boolean DEFAULT false,
   "primary_region_id" bigint,
   "primary_region_name" varchar(250),
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
+  "updated_at" timestamptz,
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
-  "deleted_at" datetime,
-  "is_series" bit NOT NULL DEFAULT 0
+  "deleted_at" timestamptz,
+  "is_series" boolean DEFAULT false
 );
 
 CREATE TABLE "media_audit" (
@@ -48,7 +49,7 @@ CREATE TABLE "media_audit" (
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
+  "updated_at" timestamptz,
   "changes" JSONB
 );
 
@@ -57,32 +58,32 @@ CREATE TABLE "media_tag" (
   "tag_name" varchar(1000),
   "tag_description" text,
   "tag_popularity" int,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 CREATE TABLE "media_category" (
   "id" BIGSERIAL PRIMARY KEY,
   "category_name" varchar(1000) UNIQUE NOT NULL,
   "category_description" text,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 CREATE TABLE "seo_keywords" (
   "id" BIGSERIAL PRIMARY KEY,
   "keyword" varchar(1000) UNIQUE NOT NULL,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 CREATE TABLE "episodes" (
@@ -91,13 +92,13 @@ CREATE TABLE "episodes" (
   "episode_title" varchar(1000) NOT NULL,
   "episode_number" int NOT NULL,
   "duration" int,
-  "published_at" datetime,
+  "published_at" timestamptz,
   "description" text,
   "thumbnail_url" text,
   "episode_media_url" text,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 CREATE TABLE "episodes_audit" (
@@ -105,7 +106,7 @@ CREATE TABLE "episodes_audit" (
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime DEFAULT (GETDATE()),
+  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "changes" JSONB
 );
 

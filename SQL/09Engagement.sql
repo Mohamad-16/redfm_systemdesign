@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-11-21T07:36:49.094Z
+-- Generated at: 2024-12-11T06:41:45.705Z
 
 CREATE TABLE "engagement" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -17,17 +17,17 @@ CREATE TABLE "engagement" (
   "country_details" JSON,
   "state_details" JSON,
   "city_details" JSON,
-  "is_active" bit NOT NULL DEFAULT 0,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "is_active" boolean DEFAULT false,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
+  "updated_at" timestamptz,
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "deleted_at" timestamptz
 );
 
 CREATE TABLE "engagement_like" (
@@ -35,7 +35,7 @@ CREATE TABLE "engagement_like" (
   "engagement_id" bigint,
   "user_id" bigint,
   "user_name" varchar(500),
-  "like_date" datetime DEFAULT (GETDATE())
+  "like_date" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 CREATE TABLE "engagement_comment" (
@@ -45,14 +45,14 @@ CREATE TABLE "engagement_comment" (
   "user_name" varchar(500),
   "parent_comment_id" bigint,
   "comment_text" text NOT NULL,
-  "comment_date" datetime DEFAULT (GETDATE()),
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "comment_date" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "deleted_at" timestamptz
 );
 
 CREATE TABLE "engagement_share" (
@@ -60,7 +60,7 @@ CREATE TABLE "engagement_share" (
   "engagement_id" bigint,
   "user_id" bigint,
   "user_name" varchar(500),
-  "share_date" datetime DEFAULT (GETDATE()),
+  "share_date" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "shared_to" varchar(500)
 );
 

@@ -1,101 +1,43 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-11-21T07:36:41.450Z
+-- Generated at: 2024-12-11T06:41:36.666Z
 
 CREATE TABLE "country" (
   "id" BIGSERIAL,
   "country_code" varchar(5),
   "country_name" varchar(100) NOT NULL,
   "mobile_number_prefix" varchar(5),
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime,
+  "is_active" boolean DEFAULT true,
   PRIMARY KEY ("id", "country_code")
 );
 
 CREATE TABLE "state" (
   "id" BIGSERIAL PRIMARY KEY,
   "state_name" varchar(250) NOT NULL,
-  "region_id" bigint,
   "country_id" bigint,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "is_active" boolean DEFAULT true
 );
 
 CREATE TABLE "city" (
   "id" BIGSERIAL PRIMARY KEY,
   "city_name" varchar(250) NOT NULL,
   "state_id" bigint,
-  "region_id" bigint,
   "country_id" bigint,
-  "mapped_regions_details" JSON,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "updated_by" bigint,
-  "updated_by_name" varchar(500),
-  "updated_at" datetime,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "region" (
+CREATE TABLE "social_platform" (
   "id" BIGSERIAL PRIMARY KEY,
-  "region_name" varchar(250) NOT NULL,
-  "country_id" bigint,
-  "mapped_no_of_cities" int,
-  "mapped_cities_details" JSON,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "updated_by" bigint,
-  "updated_by_name" varchar(500),
-  "updated_at" datetime,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "platform_name" varchar(500) NOT NULL,
+  "is_active" boolean DEFAULT true
 );
 
 CREATE TABLE "language" (
   "id" BIGSERIAL PRIMARY KEY,
   "language_name" varchar(250) NOT NULL,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
-);
-
-CREATE TABLE "platform" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "platform_name" varchar(500) NOT NULL,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "language_code" varchar(5),
+  "native_name" varchar(250),
+  "is_active" boolean DEFAULT true
 );
 
 CREATE TABLE "banner" (
@@ -103,19 +45,15 @@ CREATE TABLE "banner" (
   "banner_name" varchar(1000) NOT NULL,
   "banner_image_url" text NOT NULL,
   "banner_video_url" text,
-  "banner_page_details" JSON,
-  "banner_section_details" JSON,
+  "banner_page_id" bigint,
   "banner_order" int,
   "banner_call_to_action_url" text,
   "start_date" datetime NOT NULL,
   "end_date" datetime NOT NULL,
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
-  "seo_keywords_details" JSON,
-  "is_draft" bit NOT NULL DEFAULT 0,
-  "is_active" bit NOT NULL DEFAULT 0,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "station_details" JSON,
+  "status" varchar(20) DEFAULT 'Draft',
+  "is_deleted" boolean DEFAULT false,
+  "is_live" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" datetime DEFAULT (GETDATE()),
@@ -130,18 +68,26 @@ CREATE TABLE "banner" (
 CREATE TABLE "banner_page" (
   "id" BIGSERIAL PRIMARY KEY,
   "page_name" varchar(1000) NOT NULL,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "is_active" boolean DEFAULT true
+);
+
+CREATE TABLE "event_category" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "category_name" varchar(1000) NOT NULL,
+  "category_description" text,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" datetime DEFAULT (GETDATE())
 );
 
-CREATE TABLE "banner_section" (
+CREATE TABLE "talent_hunt_category" (
   "id" BIGSERIAL PRIMARY KEY,
-  "section_name" varchar(1000) NOT NULL,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "category_name" varchar(1000) NOT NULL,
+  "category_description" text,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" datetime DEFAULT (GETDATE())
@@ -150,8 +96,8 @@ CREATE TABLE "banner_section" (
 CREATE TABLE "seo_keywords" (
   "id" BIGSERIAL PRIMARY KEY,
   "keyword" varchar(1000) UNIQUE NOT NULL,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" datetime DEFAULT (GETDATE())
@@ -162,19 +108,45 @@ CREATE TABLE "config" (
   "international_default_station_id" bigint,
   "meta_description" text NOT NULL,
   "meta_keywords" text NOT NULL,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "updated_at" datetime
 );
 
-ALTER TABLE "state" ADD FOREIGN KEY ("region_id") REFERENCES "region" ("id");
+CREATE TABLE "genre" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "name" varchar(500) NOT NULL,
+  "description" text,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
+  "created_by" bigint,
+  "created_by_name" varchar(500),
+  "created_at" datetime DEFAULT (GETDATE()),
+  "updated_by" bigint,
+  "updated_by_name" varchar(500),
+  "updated_at" datetime
+);
+
+CREATE TABLE "genre_ranking" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "genre_id" bigint,
+  "station_id" bigint,
+  "subscriber_id" bigint,
+  "rank" int NOT NULL,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
+  "created_by" bigint,
+  "created_by_name" varchar(500),
+  "created_at" datetime DEFAULT (GETDATE()),
+  "updated_by" bigint,
+  "updated_by_name" varchar(500),
+  "updated_at" datetime
+);
 
 ALTER TABLE "state" ADD FOREIGN KEY ("country_id") REFERENCES "country" ("id");
 
 ALTER TABLE "city" ADD FOREIGN KEY ("state_id") REFERENCES "state" ("id");
 
-ALTER TABLE "city" ADD FOREIGN KEY ("region_id") REFERENCES "region" ("id");
-
 ALTER TABLE "city" ADD FOREIGN KEY ("country_id") REFERENCES "country" ("id");
 
-ALTER TABLE "region" ADD FOREIGN KEY ("country_id") REFERENCES "country" ("id");
+ALTER TABLE "banner" ADD FOREIGN KEY ("banner_page_id") REFERENCES "banner_page" ("id");
+
+ALTER TABLE "genre_ranking" ADD FOREIGN KEY ("genre_id") REFERENCES "genre" ("id");

@@ -1,102 +1,60 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-11-21T07:36:54.660Z
+-- Generated at: 2024-12-11T06:41:51.054Z
 
 CREATE TABLE "competition" (
   "id" BIGSERIAL PRIMARY KEY,
-  "competition_name" varchar(1000) NOT NULL,
+  "title" varchar(1000) NOT NULL,
+  "category_details" JSON,
   "description" text,
-  "competition_rules" text,
+  "terms_and_conditions" text,
   "competition_image_url" text,
   "competition_video_url" text,
   "competition_url" text,
   "competition_address_details" JSON,
-  "start_date" datetime NOT NULL,
-  "end_date" datetime NOT NULL,
-  "seo_keywords_details" JSON,
-  "is_active" bit NOT NULL DEFAULT 0,
-  "is_deleted" bit NOT NULL DEFAULT 0,
+  "entry_start_date" timestamptz NOT NULL,
+  "entry_end_date" timestamptz NOT NULL,
+  "is_active" boolean DEFAULT false,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
+  "updated_at" timestamptz,
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "deleted_at" timestamptz
 );
 
 CREATE TABLE "participant" (
   "id" BIGSERIAL PRIMARY KEY,
   "competition_id" bigint,
-  "participant_details" JSON,
+  "participant_name" varchar(1000) NOT NULL,
+  "participant_email" varchar(1000),
+  "participant_contact_number" varchar(1000),
   "country_details" JSON,
   "state_details" JSON,
   "city_details" JSON,
-  "competition_category_details" JSON,
   "submission_url" text,
   "submission_comment" text,
-  "is_active" bit NOT NULL DEFAULT 0,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_at" datetime DEFAULT (GETDATE())
+  "is_shortlisted" boolean,
+  "vote_count" bigint,
+  "is_active" boolean DEFAULT false,
+  "is_deleted" boolean DEFAULT false,
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 CREATE TABLE "competition_result" (
   "id" BIGSERIAL PRIMARY KEY,
   "competition_id" bigint,
-  "participant_details" JSON,
+  "participant_id" bigint,
   "position" int,
-  "result_date" datetime DEFAULT (GETDATE()),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON
-);
-
-CREATE TABLE "competition_address" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "address_name" varchar(1000),
-  "address_line_1" varchar(1000),
-  "address_line_2" varchar(1000),
-  "address_landmark" varchar(1000),
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
-);
-
-CREATE TABLE "competition_category" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "competition_category_name" varchar(100) UNIQUE NOT NULL,
-  "description" varchar(1000),
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
-);
-
-CREATE TABLE "seo_keywords" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "keyword" varchar(1000) UNIQUE NOT NULL,
-  "is_active" bit NOT NULL DEFAULT 1,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 ALTER TABLE "participant" ADD FOREIGN KEY ("competition_id") REFERENCES "competition" ("id");
 
 ALTER TABLE "competition_result" ADD FOREIGN KEY ("competition_id") REFERENCES "competition" ("id");
+
+ALTER TABLE "competition_result" ADD FOREIGN KEY ("participant_id") REFERENCES "participant" ("id");
