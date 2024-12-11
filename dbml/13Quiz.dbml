@@ -7,21 +7,21 @@ Table quiz {
   thumbnail_image_url text
   topic_type_details JSON // Obj of { topicTypeId, topicTypeName }
   topic_url text
-  quiz_start_date datetime [not null]
-  quiz_end_date datetime [not null]
+  quiz_start_date timestamptz [not null]
+  quiz_end_date timestamptz [not null]
   station_details JSON // Obj of { stationId, stationName }
   language_details JSON // Obj of { languageId, languageName }
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by varchar(100)
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by varchar(100)
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 
   indexes {
     (quiz_start_date, quiz_end_date) // Index for date filtering
@@ -43,13 +43,13 @@ Table quiz_question {
   is_deleted boolean [default:false]
   created_by varchar(100)
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by varchar(100)
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by varchar(100)
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 
   indexes {
     (quiz_id, question_order) // Index for ordered question retrieval
@@ -66,8 +66,8 @@ Table quiz_response {
   user_name varchar(500)
   is_correct boolean [not null]
   points_earned int [not null]
-  response_date datetime [not null, default: `GETDATE()`]
-  created_at datetime [default: `GETDATE()`]
+  response_date timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 
   indexes {
     (quiz_id, user_id) // Index for user's quiz responses
@@ -84,10 +84,10 @@ Table quiz_attempt {
   total_points int [not null, default: 0]
   total_correct_answers int [not null, default: 0]
   total_questions int [not null]
-  start_time datetime [not null]
-  end_time datetime
+  start_time timestamptz [not null]
+  end_time timestamptz
   is_completed boolean [default:false]
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 
   indexes {
     (quiz_id, user_id) // Index for user's quiz attempts
@@ -102,8 +102,8 @@ Table quiz_type {
   type_name varchar(100) [not null]
   description text
   is_active boolean [default:true]
-  created_at datetime [default: `GETDATE()`]
-  updated_at datetime
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz
 }
 
 Table question_type {
@@ -111,6 +111,6 @@ Table question_type {
   type_name varchar(100) [not null] // e.g., 'multiple_choice', 'true_false'
   description text
   is_active boolean [default:true]
-  created_at datetime [default: `GETDATE()`]
-  updated_at datetime
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz
 }

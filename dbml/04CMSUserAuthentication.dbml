@@ -6,19 +6,19 @@ Table cms_user {
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   last_login_device text
-  last_login_at datetime
+  last_login_at timestamptz
   last_login_ip varchar(100)
   last_login_geo_coordinates JSON // obj of { lat, long}
   mapped_cities_details JSON // Array of { uid, city_id, city_name }
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table cms_user_audit {
@@ -26,6 +26,6 @@ Table cms_user_audit {
   audited_id bigint [ref: > cms_user.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime [default: `GETDATE()`]
+  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
   changes JSONB  
 }

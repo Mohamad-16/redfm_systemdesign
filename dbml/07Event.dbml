@@ -1,46 +1,47 @@
 Table live_event {
   id bigserial [pk, increment]
-  event_name varchar(1000) [not null]
-  event_type_details JSON // Obj of { uid, event_type_id, event_type_name, event_rating }
+  name varchar(1000) [not null]
+  event_type_details JSON // Obj of { uid, type_id, type_name, rating }
   language_details JSON // Array of { uid, language_id, language_name }
-  event_contact_number varchar(20)
-  event_contact_email varchar(500)
+  contact_number varchar(20)
+  contact_email varchar(500)
   max_participants int
-  event_language varchar(100)
-  event_desc text
-  registration_deadline datetime
-  event_start_date datetime
-  event_end_date datetime
-  age_restriction varchar(50)
+  desc text
+  registration_deadline timestamptz
+  start_date date
+  end_date date
+  start_time time
+  end_time time
+  age_restriction varchar(20)
   geo_coordinates JSON // obj of { lat, long}
   country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }
   location_other varchar(250)
-  event_address varchar(2000)
-  event_address_landmark varchar(1000)
-  event_venue_gallery_image JSON // Array of { uid, url }
+  address varchar(2000)
+  address_landmark varchar(1000)
+  venue_gallery_image JSON // Array of { uid, url }
   booking_price decimal
   booking_url text
   booking_button_text varchar(500)
+  promotion_text varchar(30)
   banner_details JSON // Array of { uid, banner_id, banner_name, banner_image_url }
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
-  promoter_details JSON // Array of { uid, promoter_type // "Sponsor" or "Partner", promoter_name, promoter_logo_thumbnail_image_url, promoter_logo_image_url, bio, gallery_image }
   faq_details JSON // Array of { uid, faq_question, faq_answer }
-  health_and_safety_details JSON // Array of { uid, health_and_safety_question, health_and_safety_answer }
-  event_flashback_gallery_image JSON // Array of { uid, url }
+  flashback_gallery_image JSON // Array of { uid, url }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  is_active boolean [default:false]
+  status varchar(20) [default: 'Draft'] // For specifying "Draft", "Active"
+  is_live boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table event_type {
@@ -52,20 +53,10 @@ Table event_type {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
-}
-
-Table promoter {
-  id bigserial [pk, increment]
-  promoter_type varchar(100)
-  promoter_name varchar(100)
-  promoter_logo_thumbnail_image_url text
-  promoter_logo_url text
-  bio text
-  gallery_image JSON // Array of { uid, url }
+  deleted_at timestamptz
 }
 
 Table faq {
@@ -87,5 +78,5 @@ Table seo_keywords {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 }

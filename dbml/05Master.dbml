@@ -46,13 +46,10 @@ Table banner {
   banner_call_to_action_url text
   start_date datetime [not null]
   end_date datetime [not null]
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
-  seo_keywords_details JSON // Array of { uid, keyword_id, keyword }
-  is_draft boolean [default:false]
-  is_active boolean [default:false]
+  station_details JSON // Obj of { uid, station_id, station_name }
+  status varchar(20) [default: 'Draft'] // For specifying "Draft", "Active"
   is_deleted boolean [default:false]
+  is_live boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
@@ -107,5 +104,35 @@ Table config {
   international_default_station_id bigint 
   meta_description text [not null]
   meta_keywords text [not null]
+  updated_at datetime
+}
+
+Table genre {
+  id bigserial [pk, increment]
+  name varchar(500) [not null]
+  description text
+  is_active boolean [default:true]
+  is_deleted boolean [default:false]
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by bigint
+  updated_by_name varchar(500)
+  updated_at datetime
+}
+
+Table genre_ranking {
+  id bigserial [pk, increment]
+  genre_id bigint [ref: > genre.id]
+  station_id bigint
+  subscriber_id bigint
+  rank int [not null]
+  is_active boolean [default:true]
+  is_deleted boolean [default:false]
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by bigint
+  updated_by_name varchar(500)
   updated_at datetime
 }

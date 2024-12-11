@@ -7,20 +7,20 @@ Table customer {
   sso_provider varchar(100) // SSO provider name (e.g., Google, Facebook)
   sso_user_id varchar(500) // User ID from the SSO provider
   last_login_device text
-  last_login_at datetime
+  last_login_at timestamptz
   last_login_ip varchar(100)
   password_reset_url text
   password_reset_token varchar(1000) // Encryption
-  password_reset_expiration datetime // Configurable
+  password_reset_expiration timestamptz // Configurable
   profile_picture_url text
   is_contact_number_verified boolean [default:false]
   contact_verification_otp varchar(20) // Encryption
-  contact_verified_at datetime
+  contact_verified_at timestamptz
   is_email_verified boolean [default:false]
   email_verification_url text
-  email_verified_at datetime
+  email_verified_at timestamptz
   is_subscription_active boolean [default:false]
-  subscription_expiry_date datetime
+  subscription_expiry_date timestamptz
   subscription_details JSON // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
   geo_coordinates JSON // obj of { lat, long}
   country_details JSON // Obj of { uid, country_id, country_name}
@@ -30,13 +30,13 @@ Table customer {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table customer_audit {
@@ -44,7 +44,7 @@ Table customer_audit {
   audited_id bigint
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime [default: `GETDATE()`]
+  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
   changes JSONB  
 }
 
@@ -52,9 +52,9 @@ Table refresh_token {
   id bigserial [pk, increment]
   customer_id bigint
   token varchar(1000) [not null] // Encryption
-  expires_at datetime [not null]
-  created_at datetime [default: `GETDATE()`]
-  revoked_on datetime
+  expires_at timestamptz [not null]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  revoked_on timestamptz
   is_revoked boolean [default:false]
 }
 
@@ -64,11 +64,11 @@ Table subscription {
   subscription_type varchar(100) // For specifying "reminder", "newsletter"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   user_subscription_details JSON // { endpoint, p256dh, auth }
-  reminder_date_and_time datetime
+  reminder_date_and_time timestamptz
   is_active boolean [default:true]
   is_deleted boolean [default:false]
-  created_at datetime [default: `GETDATE()`]
-  deleted_at datetime
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  deleted_at timestamptz
 }
 
 Table feedback_form {
@@ -86,13 +86,13 @@ Table feedback_form {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table feedback_response {
@@ -100,19 +100,19 @@ Table feedback_response {
   feedback_id bigint [ref: > feedback_form.id]
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
   feedback_form_response JSON // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 }
 
 Table customer_request {
   id bigserial [pk, increment]
   customer_request_type varchar(100) // For specifying "Studio_Visit" or "Song_Request"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table favourite {
@@ -123,8 +123,8 @@ Table favourite {
   content_id JSON
   is_active boolean [default:true]
   is_deleted boolean [default:false]
-  created_at datetime [default: `GETDATE()`]
-  deleted_at datetime
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  deleted_at timestamptz
 }
 
 Table watch_history {
@@ -134,7 +134,7 @@ Table watch_history {
   content_type varchar(100) // For specifying "audio", "video", "playlist"
   content_id JSON
   watch_time int // duration in seconds
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   country_details JSON // Obj of { uid, country_id, country_name}
   state_details JSON // Obj of { uid, state_id, state_name }
   city_details JSON // Obj of { uid, city_id, city_name }

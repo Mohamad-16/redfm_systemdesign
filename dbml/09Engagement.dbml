@@ -17,13 +17,13 @@ Table engagement {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 // Logged In User can like or comment Same as Youtube
@@ -32,7 +32,7 @@ Table engagement_like {
   engagement_id bigint [ref: > engagement.id]
   user_id bigint
   user_name varchar(500)
-  like_date datetime [default: `GETDATE()`]
+  like_date timestamptz [default: `CURRENT_TIMESTAMP`]
 }
 
 Table engagement_comment {
@@ -42,14 +42,14 @@ Table engagement_comment {
   user_name varchar(500)
   parent_comment_id bigint
   comment_text text [not null]
-  comment_date datetime [default: `GETDATE()`]
+  comment_date timestamptz [default: `CURRENT_TIMESTAMP`]
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 // Optional User Details for Sharing
@@ -58,7 +58,6 @@ Table engagement_share {
   engagement_id bigint [ref: > engagement.id]
   user_id bigint
   user_name varchar(500)
-  share_date datetime [default: `GETDATE()`]
+  share_date timestamptz [default: `CURRENT_TIMESTAMP`]
   shared_to varchar(500) // If Available
 }
-

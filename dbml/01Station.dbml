@@ -22,13 +22,13 @@ Table station {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime [default: `GETDATE()`]
+  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table station_audit {
@@ -36,7 +36,7 @@ Table station_audit {
   audited_id bigint [ref: > station.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime [default: `GETDATE()`]
+  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
   changes JSONB  
 }
 
@@ -47,7 +47,13 @@ Table seo_keywords {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  updated_by bigint
+  updated_by_name varchar(500)
+  updated_at timestamptz
+  deleted_by bigint
+  deleted_by_name varchar(500)
+  deleted_at timestamptz
 }
 
 Table user_station_role_map {
@@ -57,13 +63,13 @@ Table user_station_role_map {
   role_id bigint [ref: > role.id]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table role {
@@ -75,13 +81,13 @@ Table role {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 
 Table role_audit {
@@ -89,7 +95,7 @@ Table role_audit {
   audited_id bigint [ref: > role.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime [default: `GETDATE()`]
+  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
   changes JSONB  
 }
 Table region {
@@ -99,13 +105,13 @@ Table region {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }
 Table station_region_map {
   id bigserial [pk, increment]
@@ -113,11 +119,11 @@ Table station_region_map {
   station_id bigint [ref: > station.id]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
 }

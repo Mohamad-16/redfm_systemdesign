@@ -8,7 +8,7 @@ Table media {
   media_genre JSON // Obj of { uid, tag_id, tag_name }
   media_subgenre JSON // Array of { uid, tag_id, tag_name }
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
-  published_at datetime // When the content was published
+  published_at timestamptz // When the content was published
   thumbnail_url text // Optional, if you want to store a thumbnail image for the media
   duration int // Duration in seconds
   description text
@@ -22,20 +22,21 @@ Table media {
   city_details JSON // Obj of { uid, city_id, city_name }
   social_media_link JSON // Array of { uid, platform_id, platform_name, url }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
+  status varchar(20) [default: 'Draft'] // For specifying "Draft", "Active"
   is_featured boolean [default:false]
-  is_active boolean [default:false]
+  is_live boolean [default:false]
   is_deleted boolean [default:false]
   primary_region_id bigint
   primary_region_name varchar(250)
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   deleted_by bigint
   deleted_by_name varchar(500)
-  deleted_at datetime
+  deleted_at timestamptz
   is_series boolean [default:false] // Indicates if the media is a series
 }
 
@@ -44,7 +45,7 @@ Table media_audit {
   audited_id bigint [ref: > media.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
   changes JSONB 
 }
 
@@ -57,7 +58,7 @@ Table media_tag {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 }
 
 Table media_category {
@@ -68,7 +69,7 @@ Table media_category {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 }
 
 Table seo_keywords {
@@ -78,7 +79,7 @@ Table seo_keywords {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 }
 
 Table episodes {
@@ -87,19 +88,20 @@ Table episodes {
   episode_title varchar(1000) [not null]
   episode_number int [not null] // To specify the order of episodes
   duration int // Duration in seconds
-  published_at datetime // When the episode was published
+  published_at timestamptz // When the episode was published
   description text
   thumbnail_url text // Optional, if you want to store a thumbnail image for the episode
   episode_media_url text // URL for the episode media
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 }
+
 Table episodes_audit {
   id bigserial [pk, increment]
   audited_id bigint [ref: > episodes.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime [default: `GETDATE()`]
+  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
   changes JSONB  
 }
