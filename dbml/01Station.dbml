@@ -90,6 +90,7 @@ Table role {
   deleted_at timestamptz
 }
 
+
 Table role_audit {
   id bigserial [pk, increment]
   audited_id bigint [ref: > role.id]
@@ -98,6 +99,31 @@ Table role_audit {
   updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
   changes JSONB  
 }
+
+Table permission_group {
+  id bigserial [pk, increment]
+  group_name varchar(100) [not null]
+  display_order int [not null]
+  is_active boolean [default:true]
+}
+
+Table permission {
+  id bigserial [pk, increment]
+  group_id bigint [ref: > permission_group.id]
+  permission_id varchar(100) [unique, not null] 
+  display_name varchar(100) [not null]
+  description varchar(1000)
+  display_order int [not null]
+  is_active boolean [default:true]
+}
+
+Table role_permission {
+  id bigserial [pk, increment]
+  role_id bigint [ref: > role.id]
+  permission_id bigint [ref: > permission.id]
+  is_active boolean [default:true]
+}
+
 Table region {
   id bigserial [pk, increment]
   region_name varchar(250) [not null]

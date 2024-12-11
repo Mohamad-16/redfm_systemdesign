@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T06:41:29.192Z
+-- Generated at: 2024-12-11T10:58:16.459Z
 
 CREATE TABLE "station" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -103,6 +103,30 @@ CREATE TABLE "role_audit" (
   "changes" JSONB
 );
 
+CREATE TABLE "permission_group" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "group_name" varchar(100) NOT NULL,
+  "display_order" int NOT NULL,
+  "is_active" boolean DEFAULT true
+);
+
+CREATE TABLE "permission" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "group_id" bigint,
+  "permission_id" varchar(100) UNIQUE NOT NULL,
+  "display_name" varchar(100) NOT NULL,
+  "description" varchar(1000),
+  "display_order" int NOT NULL,
+  "is_active" boolean DEFAULT true
+);
+
+CREATE TABLE "role_permission" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "role_id" bigint,
+  "permission_id" bigint,
+  "is_active" boolean DEFAULT true
+);
+
 CREATE TABLE "region" (
   "id" BIGSERIAL PRIMARY KEY,
   "region_name" varchar(250) NOT NULL,
@@ -141,6 +165,12 @@ ALTER TABLE "user_station_role_map" ADD FOREIGN KEY ("station_id") REFERENCES "s
 ALTER TABLE "user_station_role_map" ADD FOREIGN KEY ("role_id") REFERENCES "role" ("id");
 
 ALTER TABLE "role_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "role" ("id");
+
+ALTER TABLE "permission" ADD FOREIGN KEY ("group_id") REFERENCES "permission_group" ("id");
+
+ALTER TABLE "role_permission" ADD FOREIGN KEY ("role_id") REFERENCES "role" ("id");
+
+ALTER TABLE "role_permission" ADD FOREIGN KEY ("permission_id") REFERENCES "permission" ("id");
 
 ALTER TABLE "station_region_map" ADD FOREIGN KEY ("region_id") REFERENCES "region" ("id");
 

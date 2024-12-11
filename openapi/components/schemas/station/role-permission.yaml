@@ -1,0 +1,40 @@
+type: object
+properties:
+  role:
+    type: object
+    properties:
+      id:
+        type: integer
+        format: int64
+      name:
+        type: string
+      description:
+        type: string
+  permissionGroups:
+    type: array
+    items:
+      type: object
+      properties:
+        groupName:
+          type: string
+        displayOrder:
+          type: integer
+        permissions:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              displayName:
+                type: string
+              description:
+                type: string
+              displayOrder:
+                type: integer
+              enabled:
+                type: boolean
+              # indicates if this permission is currently assigned to the role
+required:
+  - role
+  - permissionGroups
