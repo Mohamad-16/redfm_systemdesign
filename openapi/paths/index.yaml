@@ -13,6 +13,12 @@
   $ref: './auth/subscriber.yaml#/~1v1~1auth~1subscriber~1login'
 /v1/auth/subscriber/verify:
   $ref: './auth/subscriber.yaml#/~1v1~1auth~1subscriber~1verify'
+/v1/auth/subscriber/social-login:
+  $ref: './auth/social-auth.yaml#/~1v1~1auth~1subscriber~1social-login'
+/v1/auth/subscriber/social-link:
+  $ref: './auth/social-auth.yaml#/~1v1~1auth~1subscriber~1social-link'
+/v1/auth/subscriber/social-unlink:
+  $ref: './auth/social-auth.yaml#/~1v1~1auth~1subscriber~1social-unlink'
 
 # Station paths
 /v1/station:

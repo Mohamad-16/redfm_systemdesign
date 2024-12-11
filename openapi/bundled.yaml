@@ -9,10 +9,10 @@ info:
     name: RedFM Development Team
     email: dev@redfm.com
 tags:
-  - name: CMS Auth
-    description: CMS user authentication and authorization (cmssvc)
-  - name: Subscriber Auth
-    description: Subscriber authentication and authorization
+  - name: CMS
+    description: Operations for CMS authentication and user management
+  - name: Subscriber
+    description: Operations for subscriber authentication and authorization
   - name: Station
     description: Station management
   - name: Show
@@ -33,7 +33,7 @@ paths:
   /v1/auth/cms/login:
     post:
       tags:
-        - CMS Auth
+        - CMS
       summary: Login for CMS users
       description: Authenticate CMS users with email and password
       operationId: cmsLogin
@@ -59,7 +59,7 @@ paths:
   /v1/auth/cms/validate-token:
     post:
       tags:
-        - CMS Auth
+        - CMS
       summary: Validate CMS token
       description: Validate if the CMS user's JWT token is valid
       operationId: validateCmsToken
@@ -85,7 +85,7 @@ paths:
   /v1/auth/cms/register:
     post:
       tags:
-        - CMS Auth
+        - CMS
       summary: Register new CMS user
       description: Register a new CMS user (admin only)
       operationId: cmsRegister
@@ -135,7 +135,7 @@ paths:
   /v1/auth/cms/change-password:
     post:
       tags:
-        - CMS Auth
+        - CMS
       summary: Change CMS user password
       description: Change CMS user's password
       operationId: cmsChangePassword
@@ -174,7 +174,7 @@ paths:
   /v1/auth/cms/refresh-token:
     post:
       tags:
-        - CMS Auth
+        - CMS
       summary: Refresh CMS token
       description: Get a new CMS JWT token using a refresh token
       operationId: cmsRefreshToken
@@ -201,7 +201,7 @@ paths:
   /v1/auth/subscriber/login:
     post:
       tags:
-        - Subscriber Auth
+        - Subscriber
       summary: Login for subscribers
       description: Authenticate subscribers with phone number and OTP
       operationId: subscriberLogin
@@ -227,7 +227,7 @@ paths:
   /v1/auth/subscriber/verify:
     get:
       tags:
-        - Subscriber Auth
+        - Subscriber
       summary: Verify subscriber token
       description: Verify if the subscriber's JWT token is valid
       operationId: verifySubscriberToken
@@ -246,6 +246,117 @@ paths:
                     example: true
         '401':
           $ref: '#/components/responses/unauthorized'
+  /v1/auth/subscriber/social-login:
+    post:
+      tags:
+        - Subscriber
+      summary: Social login for subscribers
+      description: Authenticate subscribers using social login providers (Google, Facebook, Twitter)
+      operationId: subscriberSocialLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/social-login-request'
+      responses:
+        '200':
+          description: Social login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/social-login-response'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/auth/subscriber/social-link:
+    post:
+      tags:
+        - Subscriber
+      summary: Link social account
+      description: Link an additional social login provider to existing account
+      operationId: linkSocialAccount
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/social-login-request'
+      responses:
+        '200':
+          description: Social account linked successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Social account linked successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/auth/subscriber/social-unlink:
+    post:
+      tags:
+        - Subscriber
+      summary: Unlink social account
+      description: Remove a linked social login provider from existing account
+      operationId: unlinkSocialAccount
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - provider
+              properties:
+                provider:
+                  type: string
+                  enum:
+                    - Google
+                    - Facebook
+                    - Twitter
+      responses:
+        '200':
+          description: Social account unlinked successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Social account unlinked successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/station:
     get:
       tags:
@@ -4245,6 +4356,14 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+        - name: platformType
+          in: query
+          description: Filter by platform type (Social or Streaming)
+          schema:
+            type: string
+            enum:
+              - Social
+              - Streaming
         - name: isActive
           in: query
           description: Filter by active status
@@ -4525,6 +4644,70 @@ components:
       required:
         - token
         - subscriber
+    social-login-request:
+      type: object
+      description: Social login request
+      required:
+        - provider
+        - accessToken
+      properties:
+        provider:
+          type: string
+          enum:
+            - Google
+            - Facebook
+            - Twitter
+          description: Social login provider
+        accessToken:
+          type: string
+          description: Access token from the social provider
+        idToken:
+          type: string
+          description: ID token (required for Google)
+    social-login-response:
+      type: object
+      description: Social login response
+      required:
+        - accessToken
+        - refreshToken
+        - user
+      properties:
+        accessToken:
+          type: string
+          description: JWT access token
+        refreshToken:
+          type: string
+          description: JWT refresh token
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+            name:
+              type: string
+            email:
+              type: string
+            profilePicture:
+              type: string
+              format: uri
+            isEmailVerified:
+              type: boolean
+            provider:
+              type: string
+              enum:
+                - Google
+                - Facebook
+                - Twitter
+            socialProfile:
+              type: object
+              properties:
+                providerId:
+                  type: string
+                providerEmail:
+                  type: string
+                profileUrl:
+                  type: string
+                  format: uri
     audit-fields:
       type: object
       description: Common audit fields with timezone-aware timestamps
@@ -7306,22 +7489,6 @@ components:
             required:
               - code
               - message
-    not-found:
-      description: The requested resource was not found
-      content:
-        application/json:
-          schema:
-            type: object
-            properties:
-              code:
-                type: string
-                example: NOT_FOUND
-              message:
-                type: string
-                example: The requested resource was not found
-            required:
-              - code
-              - message
     internal-server-error:
       description: Internal Server Error
       content:
@@ -7335,6 +7502,22 @@ components:
               message:
                 type: string
                 example: An unexpected error occurred
+            required:
+              - code
+              - message
+    not-found:
+      description: The requested resource was not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: NOT_FOUND
+              message:
+                type: string
+                example: The requested resource was not found
             required:
               - code
               - message

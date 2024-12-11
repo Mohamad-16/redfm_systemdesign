@@ -1,7 +1,7 @@
 /v1/auth/cms/login:
   post:
     tags:
-      - CMS Auth
+      - CMS
     summary: Login for CMS users
     description: Authenticate CMS users with email and password
     operationId: cmsLogin
@@ -28,7 +28,7 @@
 /v1/auth/cms/validate-token:
   post:
     tags:
-      - CMS Auth
+      - CMS
     summary: Validate CMS token
     description: Validate if the CMS user's JWT token is valid
     operationId: validateCmsToken
@@ -55,7 +55,7 @@
 /v1/auth/cms/register:
   post:
     tags:
-      - CMS Auth
+      - CMS
     summary: Register new CMS user
     description: Register a new CMS user (admin only)
     operationId: cmsRegister
@@ -106,7 +106,7 @@
 /v1/auth/cms/change-password:
   post:
     tags:
-      - CMS Auth
+      - CMS
     summary: Change CMS user password
     description: Change CMS user's password
     operationId: cmsChangePassword
@@ -146,7 +146,7 @@
 /v1/auth/cms/refresh-token:
   post:
     tags:
-      - CMS Auth
+      - CMS
     summary: Refresh CMS token
     description: Get a new CMS JWT token using a refresh token
     operationId: cmsRefreshToken

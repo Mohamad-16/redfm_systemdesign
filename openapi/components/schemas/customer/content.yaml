@@ -1,9 +1,23 @@
 type: object
 description: Customer content preferences
 properties:
+  userId:
+    type: integer
+    format: int64
   contentType:
     type: string
     enum: [audio, video, playlist]
     description: Type of content
+  contentId:
+    type: integer
+    format: int64
+  createdAt:
+    type: string
+    format: date-time
+  deletedAt:
+    type: string
+    format: date-time
 required:
+  - userId
   - contentType
+  - contentId

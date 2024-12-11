@@ -19,10 +19,10 @@ paths:
 
 # Tags for service grouping
 tags:
-  - name: CMS Auth
-    description: CMS user authentication and authorization (cmssvc)
-  - name: Subscriber Auth
-    description: Subscriber authentication and authorization
+  - name: CMS
+    description: Operations for CMS authentication and user management
+  - name: Subscriber
+    description: Operations for subscriber authentication and authorization
   - name: Station
     description: Station management
   - name: Show

@@ -63,7 +63,7 @@ Table subscription {
   id bigserial [pk, increment]
   subscription_type varchar(100) // For specifying "reminder", "newsletter"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
-  user_subscription_details JSON // { endpoint, p256dh, auth }
+  user_subscription_details JSONB // { endpoint, p256dh, auth }
   reminder_date_and_time timestamptz
   is_active boolean [default:true]
   is_deleted boolean [default:false]
@@ -78,7 +78,7 @@ Table feedback_form {
   feedback_desc text
   feedback_content text
   feedback_content_url text // For Attaching it to any other URLs (ex. Event, Contest)
-  feedback_form_content_structure JSON // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
+  feedback_form_content_structure JSONB // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
   feedback_image_url text
   feedback_video_url text
   feedback_url text // For Sharing
@@ -98,8 +98,8 @@ Table feedback_form {
 Table feedback_response {
   id bigserial [pk, increment]
   feedback_id bigint [ref: > feedback_form.id]
-  user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
-  feedback_form_response JSON // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
+  user_details JSONB // Obj of { uid, user_name, user_contact_number, user_email }
+  feedback_form_response JSONB // Array Obj of { uid, content_type, content_desc, content_text, content_rating, response_rating, content_options, response_option, response_text }
   created_at timestamptz [default: `CURRENT_TIMESTAMP`]
 }
 
@@ -107,6 +107,7 @@ Table customer_request {
   id bigserial [pk, increment]
   customer_request_type varchar(100) // For specifying "Studio_Visit" or "Song_Request"
   user_details JSON // Obj of { uid, user_name, user_contact_number, user_email }
+  request_details JSONB
   created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   is_active boolean [default:true]
   is_deleted boolean [default:false]
@@ -118,11 +119,8 @@ Table customer_request {
 Table favourite {
   id bigserial [pk, increment]
   user_id bigint
-  user_name varchar(500)
   content_type varchar(100) // For specifying "audio", "video", "playlist"
-  content_id JSON
-  is_active boolean [default:true]
-  is_deleted boolean [default:false]
+  content_id bigint
   created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   deleted_at timestamptz
 }
@@ -132,10 +130,10 @@ Table watch_history {
   ip_address varchar(50)
   geo_coordinates JSON // obj of { lat, long}
   content_type varchar(100) // For specifying "audio", "video", "playlist"
-  content_id JSON
+  content_id bigint
   watch_time int // duration in seconds
   created_at timestamptz [default: `CURRENT_TIMESTAMP`]
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
+  country_details JSONB // Obj of { uid, country_id, country_name}
+  state_details JSONB // Obj of { uid, state_id, state_name }
+  city_details JSONB // Obj of { uid, city_id, city_name }
 }

@@ -1,7 +1,7 @@
 /v1/auth/subscriber/login:
   post:
     tags:
-      - Subscriber Auth
+      - Subscriber
     summary: Login for subscribers
     description: Authenticate subscribers with phone number and OTP
     operationId: subscriberLogin
@@ -28,7 +28,7 @@
 /v1/auth/subscriber/verify:
   get:
     tags:
-      - Subscriber Auth
+      - Subscriber
     summary: Verify subscriber token
     description: Verify if the subscriber's JWT token is valid
     operationId: verifySubscriberToken

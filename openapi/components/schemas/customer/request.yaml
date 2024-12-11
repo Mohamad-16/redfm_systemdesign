@@ -1,12 +1,41 @@
 type: object
 description: Customer request
 properties:
-  requestType:
+  customerRequestType:
     type: string
     enum: [Studio_Visit, Song_Request]
     description: Type of customer request
-  details:
-    type: string
+  userDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      userName:
+        type: string
+      userContactNumber:
+        type: string
+      userEmail:
+        type: string
+  requestDetails:
+    type: object
     description: Additional details about the request
+  createdAt:
+    type: string
+    format: date-time
+  isActive:
+    type: boolean
+    default: true
+  isDeleted:
+    type: boolean
+    default: false
+  deletedBy:
+    type: integer
+    format: int64
+  deletedByName:
+    type: string
+  deletedAt:
+    type: string
+    format: date-time
 required:
-  - requestType
+  - customerRequestType
+  - userDetails

@@ -1,0 +1,110 @@
+/v1/auth/subscriber/social-login:
+  post:
+    tags:
+      - Subscriber
+    summary: Social login for subscribers
+    description: Authenticate subscribers using social login providers (Google, Facebook, Twitter)
+    operationId: subscriberSocialLogin
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/auth/social-login-request.yaml'
+    responses:
+      '200':
+        description: Social login successful
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/auth/social-login-response.yaml'
+      '400':
+        $ref: '../../components/responses/bad-request.yaml'
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'
+      '403':
+        $ref: '../../components/responses/forbidden.yaml'
+      '500':
+        $ref: '../../components/responses/internal-server-error.yaml'
+
+/v1/auth/subscriber/social-link:
+  post:
+    tags:
+      - Subscriber
+    summary: Link social account
+    description: Link an additional social login provider to existing account
+    operationId: linkSocialAccount
+    security:
+      - subscriberAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/auth/social-login-request.yaml'
+    responses:
+      '200':
+        description: Social account linked successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                message:
+                  type: string
+                  example: "Social account linked successfully"
+      '400':
+        $ref: '../../components/responses/bad-request.yaml'
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'
+      '403':
+        $ref: '../../components/responses/forbidden.yaml'
+      '500':
+        $ref: '../../components/responses/internal-server-error.yaml'
+
+/v1/auth/subscriber/social-unlink:
+  post:
+    tags:
+      - Subscriber
+    summary: Unlink social account
+    description: Remove a linked social login provider from existing account
+    operationId: unlinkSocialAccount
+    security:
+      - subscriberAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required:
+              - provider
+            properties:
+              provider:
+                type: string
+                enum: [Google, Facebook, Twitter]
+    responses:
+      '200':
+        description: Social account unlinked successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                success:
+                  type: boolean
+                  example: true
+                message:
+                  type: string
+                  example: "Social account unlinked successfully"
+      '400':
+        $ref: '../../components/responses/bad-request.yaml'
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'
+      '403':
+        $ref: '../../components/responses/forbidden.yaml'
+      '500':
+        $ref: '../../components/responses/internal-server-error.yaml'

@@ -1,0 +1,40 @@
+type: object
+description: Social login response
+required:
+  - accessToken
+  - refreshToken
+  - user
+properties:
+  accessToken:
+    type: string
+    description: JWT access token
+  refreshToken:
+    type: string
+    description: JWT refresh token
+  user:
+    type: object
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      email:
+        type: string
+      profilePicture:
+        type: string
+        format: uri
+      isEmailVerified:
+        type: boolean
+      provider:
+        type: string
+        enum: [Google, Facebook, Twitter]
+      socialProfile:
+        type: object
+        properties:
+          providerId:
+            type: string
+          providerEmail:
+            type: string
+          profileUrl:
+            type: string
+            format: uri

@@ -5,9 +5,41 @@ properties:
     type: string
     enum: [reminder, newsletter]
     description: Type of subscription
+  userDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      userName:
+        type: string
+      userContactNumber:
+        type: string
+      userEmail:
+        type: string
+  userSubscriptionDetails:
+    type: object
+    properties:
+      endpoint:
+        type: string
+      p256dh:
+        type: string
+      auth:
+        type: string
+  reminderDateAndTime:
+    type: string
+    format: date-time
   isActive:
     type: boolean
     default: true
-    description: Whether the subscription is active
+  isDeleted:
+    type: boolean
+    default: false
+  createdAt:
+    type: string
+    format: date-time
+  deletedAt:
+    type: string
+    format: date-time
 required:
   - subscriptionType
+  - userDetails

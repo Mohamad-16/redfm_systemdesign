@@ -1,0 +1,16 @@
+type: object
+description: Social login request
+required:
+  - provider
+  - accessToken
+properties:
+  provider:
+    type: string
+    enum: [Google, Facebook, Twitter]
+    description: Social login provider
+  accessToken:
+    type: string
+    description: Access token from the social provider
+  idToken:
+    type: string
+    description: ID token (required for Google)
