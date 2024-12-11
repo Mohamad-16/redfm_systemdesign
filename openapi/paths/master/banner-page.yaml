@@ -47,31 +47,3 @@ get:
       $ref: '../../components/responses/forbidden.yaml'
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'
-
-post:
-  summary: Create a new banner page
-  description: Create a new banner page with the provided details
-  operationId: createBannerPage
-  tags:
-    - Master Data
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: '../../components/schemas/master/banner-page.yaml'
-  responses:
-    '201':
-      description: Banner page created successfully
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/master/banner-page.yaml'
-    '400':
-      $ref: '../../components/responses/bad-request.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
-    '500':
-      $ref: '../../components/responses/internal-server-error.yaml'

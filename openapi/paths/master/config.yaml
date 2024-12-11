@@ -1,46 +1,18 @@
 get:
-  summary: List configurations
-  description: Get a list of configurations with optional filtering
-  operationId: listConfigs
+  summary: Get configuration
+  description: Get system configuration
+  operationId: getConfig
+  security:
+    - cmsAuth: []
   tags:
     - Master Data
-  parameters:
-    - name: page
-      in: query
-      description: Page number for pagination
-      schema:
-        type: integer
-        minimum: 1
-        default: 1
-    - name: limit
-      in: query
-      description: Number of items per page
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 10
-    - name: key
-      in: query
-      description: Filter by configuration key
-      schema:
-        type: string
   responses:
     '200':
-      description: List of configurations
+      description: Configuration retrieved successfully
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              data:
-                type: array
-                items:
-                  $ref: '../../components/schemas/master/config.yaml'
-              pagination:
-                $ref: '../../components/schemas/common/pagination.yaml'
-    '400':
-      $ref: '../../components/responses/bad-request.yaml'
+            $ref: '../../components/schemas/master/config.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '403':
@@ -48,10 +20,12 @@ get:
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'
 
-post:
-  summary: Create a new configuration
-  description: Create a new configuration with the provided details
-  operationId: createConfig
+put:
+  summary: Update configuration
+  description: Update system configuration
+  operationId: updateConfig
+  security:
+    - cmsAuth: []
   tags:
     - Master Data
   requestBody:
@@ -61,8 +35,8 @@ post:
         schema:
           $ref: '../../components/schemas/master/config.yaml'
   responses:
-    '201':
-      description: Configuration created successfully
+    '200':
+      description: Configuration updated successfully
       content:
         application/json:
           schema:

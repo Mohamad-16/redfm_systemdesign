@@ -2,17 +2,20 @@ type: object
 description: State details
 properties:
   id:
-    type: string
+    type: integer
+    format: int64
     description: Unique identifier for the state
   stateName:
     type: string
     maxLength: 250
     description: Name of the state
   regionId:
-    type: string
+    type: integer
+    format: int64
     description: ID of the region this state belongs to
   countryId:
-    type: string
+    type: integer
+    format: int64
     description: ID of the country this state belongs to
   isActive:
     type: boolean
@@ -21,7 +24,8 @@ properties:
     type: boolean
     default: false
   createdBy:
-    type: string
+    type: integer
+    format: int64
   createdByName:
     type: string
     maxLength: 500
@@ -29,7 +33,8 @@ properties:
     type: string
     format: date-time
   deletedBy:
-    type: string
+    type: integer
+    format: int64
   deletedByName:
     type: string
     maxLength: 500

@@ -125,8 +125,6 @@
 # Master Service paths
 /v1/master/language:
   $ref: './master/language.yaml'
-/v1/master/language/{languageId}:
-  $ref: './master/language-id.yaml'
 
 /v1/master/genre:
   $ref: './master/genre.yaml'
@@ -158,20 +156,12 @@
 
 /v1/master/platform:
   $ref: './master/platform.yaml'
-/v1/master/platform/{platformId}:
-  $ref: './master/platform-id.yaml'
 
 /v1/master/state:
   $ref: './master/state.yaml'
-/v1/master/state/{stateId}:
-  $ref: './master/state-id.yaml'
 
 /v1/master/city:
   $ref: './master/city.yaml'
-/v1/master/city/{cityId}:
-  $ref: './master/city-id.yaml'
 
 /v1/master/country:
   $ref: './master/country.yaml'
-/v1/master/country/{countryId}:
-  $ref: './master/country-id.yaml'

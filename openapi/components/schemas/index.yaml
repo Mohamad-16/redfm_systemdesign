@@ -83,3 +83,10 @@ ArtistProfile:
   $ref: './artist/artist-profile.yaml'
 ArtistType:
   $ref: './artist/artist-type.yaml'
+
+# Common schemas
+common:
+  locationDetails:
+    $ref: './common/location-details.yaml'
+  auditFields:
+    $ref: './common/audit-fields.yaml'

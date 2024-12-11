@@ -1,221 +1,234 @@
 type: object
 description: Radio station details
-properties:
-  id:
-    type: integer
-    format: int64
-    description: Unique identifier for the station
-  name:
-    type: string
-    maxLength: 500
-    description: Name of the station
-  logoUrl:
-    type: string
-    format: uri
-    description: URL for station logo
-  logoFooterUrl:
-    type: string
-    format: uri
-    description: URL for station footer logo
-  thumbnailLogoUrl:
-    type: string
-    format: uri
-    description: URL for station thumbnail logo
-  address:
-    type: string
-    maxLength: 2000
-    description: Station address
-  phoneNumber:
-    type: string
-    maxLength: 500
-    description: Primary phone number
-  contactNumberDetails:
-    type: array
-    description: List of contact numbers with types
-    items:
-      type: object
-      properties:
-        uid:
-          type: string
-          format: uuid
-        contactType:
-          type: string
-          enum: [Phone, Landline]
-        contactNumber:
-          type: string
-  geoCoordinates:
-    type: object
-    description: Geographic coordinates
+allOf:
+  - $ref: '../common/audit-fields.yaml'
+  - type: object
     properties:
-      lat:
-        type: number
-        format: double
-      long:
-        type: number
-        format: double
-  artistProfileDetails:
-    type: array
-    description: Associated artist profiles
-    items:
-      type: object
-      properties:
-        uid:
-          type: string
-          format: uuid
-        artistProfileId:
-          type: integer
-          format: int64
-        artistProfileName:
-          type: string
-  languageDetails:
-    type: array
-    description: Languages supported by the station
-    items:
-      type: object
-      properties:
-        uid:
-          type: string
-          format: uuid
-        languageId:
-          type: integer
-          format: int64
-        languageName:
-          type: string
-  showDetails:
-    type: array
-    description: Shows associated with the station
-    items:
-      type: object
-      properties:
-        uid:
-          type: string
-          format: uuid
-        showId:
-          type: integer
-          format: int64
-        showName:
-          type: string
-  countryDetails:
-    type: object
-    description: Station's country information
-    properties:
-      uid:
+      id:
         type: string
-        format: uuid
-      countryId:
+        description: Unique identifier for the station
+      name:
+        type: string
+        maxLength: 500
+        description: Name of the station
+      logoUrl:
+        type: string
+        format: uri
+        maxLength: 1000
+        description: URL for station logo
+      logoFooterUrl:
+        type: string
+        format: uri
+        maxLength: 1000
+        description: URL for station footer logo
+      thumbnailLogoUrl:
+        type: string
+        format: uri
+        maxLength: 1000
+        description: URL for station thumbnail logo
+      address:
+        type: string
+        maxLength: 2000
+        description: Station address
+      phoneNumber:
+        type: string
+        maxLength: 500
+        description: Primary phone number
+      contactNumberDetails:
+        type: array
+        description: List of contact numbers with types
+        items:
+          type: object
+          properties:
+            uid:
+              type: string
+              format: uuid
+            contactType:
+              type: string
+              enum: [Phone, Landline]
+            contactNumber:
+              type: string
+      geoCoordinates:
+        type: object
+        description: Geographic coordinates
+        properties:
+          lat:
+            type: number
+            format: double
+          long:
+            type: number
+            format: double
+      artistProfileDetails:
+        type: array
+        description: Associated artist profiles
+        items:
+          type: object
+          properties:
+            uid:
+              type: string
+              format: uuid
+            artistProfileId:
+              type: integer
+              format: int64
+            artistProfileName:
+              type: string
+      languageDetails:
+        type: array
+        description: Languages supported by the station
+        items:
+          type: object
+          properties:
+            uid:
+              type: string
+              format: uuid
+            languageId:
+              type: integer
+              format: int64
+            languageName:
+              type: string
+      showDetails:
+        type: array
+        description: Shows associated with the station
+        items:
+          type: object
+          properties:
+            uid:
+              type: string
+              format: uuid
+            showId:
+              type: integer
+              format: int64
+            showName:
+              type: string
+      countryDetails:
+        type: object
+        description: Station's country information
+        properties:
+          uid:
+            type: string
+            format: uuid
+          countryId:
+            type: integer
+            format: int64
+          countryName:
+            type: string
+      stateDetails:
+        type: object
+        description: Station's state information
+        properties:
+          uid:
+            type: string
+            format: uuid
+          stateId:
+            type: integer
+            format: int64
+          stateName:
+            type: string
+      cityDetails:
+        type: object
+        description: Station's city information
+        properties:
+          uid:
+            type: string
+            format: uuid
+          cityId:
+            type: integer
+            format: int64
+          cityName:
+            type: string
+      addressLandmark:
+        type: string
+        maxLength: 1000
+        description: Landmark near the station
+      pin:
+        type: string
+        maxLength: 20
+        description: PIN/ZIP code
+      socialMediaLinks:
+        type: array
+        description: Social media platform links
+        items:
+          type: object
+          properties:
+            uid:
+              type: string
+              format: uuid
+            platformId:
+              type: integer
+              format: int64
+            platformName:
+              type: string
+            url:
+              type: string
+              format: uri
+      seoKeywordsDetails:
+        type: array
+        description: SEO keywords for the station
+        items:
+          type: object
+          properties:
+            uid:
+              type: string
+              format: uuid
+            keywordId:
+              type: integer
+              format: int64
+            keywordName:
+              type: string
+      status:
+        type: string
+        enum: [Draft, Active]
+        default: Draft
+        description: Current status of the station
+      isLive:
+        type: boolean
+        default: false
+        description: Whether the station is currently live
+      isActive:
+        type: boolean
+        default: false
+        description: Whether the station is active
+      isDeleted:
+        type: boolean
+        default: false
+        description: Whether the station is deleted
+      createdBy:
         type: integer
         format: int64
-      countryName:
+        description: ID of user who created the station
+      createdByName:
         type: string
-  stateDetails:
-    type: object
-    description: Station's state information
-    properties:
-      uid:
+        maxLength: 500
+        description: Name of user who created the station
+      createdAt:
         type: string
-        format: uuid
-      stateId:
+        format: date-time
+        description: Creation timestamp
+      updatedBy:
         type: integer
         format: int64
-      stateName:
+        description: ID of user who last updated the station
+      updatedByName:
         type: string
-  cityDetails:
-    type: object
-    description: Station's city information
-    properties:
-      uid:
+        maxLength: 500
+        description: Name of user who last updated the station
+      updatedAt:
         type: string
-        format: uuid
-      cityId:
+        format: date-time
+        description: Last update timestamp
+      deletedBy:
         type: integer
         format: int64
-      cityName:
+        description: ID of user who deleted the station
+      deletedByName:
         type: string
-  addressLandmark:
-    type: string
-    maxLength: 1000
-    description: Landmark near the station
-  pin:
-    type: string
-    maxLength: 20
-    description: PIN/ZIP code
-  socialMediaLinks:
-    type: array
-    description: Social media platform links
-    items:
-      type: object
-      properties:
-        uid:
-          type: string
-          format: uuid
-        platformId:
-          type: integer
-          format: int64
-        platformName:
-          type: string
-        url:
-          type: string
-          format: uri
-  seoKeywordsDetails:
-    type: array
-    description: SEO keywords for the station
-    items:
-      type: object
-      properties:
-        uid:
-          type: string
-          format: uuid
-        keywordId:
-          type: integer
-          format: int64
-        keywordName:
-          type: string
-  isActive:
-    type: boolean
-    default: false
-    description: Whether the station is active
-  isDeleted:
-    type: boolean
-    default: false
-    description: Whether the station is deleted
-  createdBy:
-    type: integer
-    format: int64
-    description: ID of user who created the station
-  createdByName:
-    type: string
-    maxLength: 500
-    description: Name of user who created the station
-  createdAt:
-    type: string
-    format: date-time
-    description: Creation timestamp
-  updatedBy:
-    type: integer
-    format: int64
-    description: ID of user who last updated the station
-  updatedByName:
-    type: string
-    maxLength: 500
-    description: Name of user who last updated the station
-  updatedAt:
-    type: string
-    format: date-time
-    description: Last update timestamp
-  deletedBy:
-    type: integer
-    format: int64
-    description: ID of user who deleted the station
-  deletedByName:
-    type: string
-    maxLength: 500
-    description: Name of user who deleted the station
-  deletedAt:
-    type: string
-    format: date-time
-    description: Deletion timestamp
-required:
-  - name
-  - countryDetails
-  - stateDetails
-  - cityDetails
+        maxLength: 500
+        description: Name of user who deleted the station
+      deletedAt:
+        type: string
+        format: date-time
+        description: Deletion timestamp
+    required:
+      - id
+      - name
+      - status

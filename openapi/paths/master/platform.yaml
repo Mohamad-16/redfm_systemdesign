@@ -20,6 +20,12 @@ get:
         minimum: 1
         maximum: 100
         default: 10
+    - name: platformType
+      in: query
+      description: Filter by platform type (Social or Streaming)
+      schema:
+        type: string
+        enum: [Social, Streaming]
     - name: isActive
       in: query
       description: Filter by active status
@@ -39,34 +45,6 @@ get:
                   $ref: '../../components/schemas/master/platform.yaml'
               pagination:
                 $ref: '../../components/schemas/common/pagination.yaml'
-    '400':
-      $ref: '../../components/responses/bad-request.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
-    '500':
-      $ref: '../../components/responses/internal-server-error.yaml'
-
-post:
-  summary: Create a new platform
-  description: Create a new platform with the provided details
-  operationId: createPlatform
-  tags:
-    - Master Data
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: '../../components/schemas/master/platform.yaml'
-  responses:
-    '201':
-      description: Platform created successfully
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/master/platform.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

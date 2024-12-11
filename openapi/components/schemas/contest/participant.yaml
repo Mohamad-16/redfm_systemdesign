@@ -61,6 +61,11 @@ properties:
   submissionComment:
     type: string
     description: Comment about the submission
+  status:
+    type: string
+    enum: [Pending, Shortlisted, Rejected]
+    default: Pending
+    description: Current status of the participant
   isShortlisted:
     type: boolean
     default: false

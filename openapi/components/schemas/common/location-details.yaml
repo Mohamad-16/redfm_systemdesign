@@ -1,12 +1,9 @@
 type: object
-description: Represents location information
+description: Represents basic location information
 properties:
   uid:
     type: string
     description: Unique identifier for the location
-  id:
-    type: string
-    description: Legacy identifier for the location
   name:
     type: string
     description: Name of the location

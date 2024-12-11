@@ -73,8 +73,8 @@ properties:
     readOnly: true
   status:
     type: string
-    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
-    default: DRAFT
+    enum: [Draft, Scheduled, Active, Completed, Cancelled]
+    default: Draft
     description: Current status of the poll
   isActive:
     type: boolean

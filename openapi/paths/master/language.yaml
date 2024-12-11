@@ -1,6 +1,6 @@
 get:
   summary: List languages
-  description: Get a list of languages with optional filtering
+  description: Get a list of supported languages
   operationId: listLanguages
   tags:
     - Master Data
@@ -41,37 +41,5 @@ get:
                 $ref: '../../components/schemas/common/pagination.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
-    '500':
-      $ref: '../../components/responses/internal-server-error.yaml'
-
-post:
-  summary: Create a new language
-  description: Create a new language with the provided details
-  operationId: createLanguage
-  tags:
-    - Master Data
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: '../../components/schemas/master/language.yaml'
-  responses:
-    '201':
-      description: Language created successfully
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/master/language.yaml'
-    '400':
-      $ref: '../../components/responses/bad-request.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'

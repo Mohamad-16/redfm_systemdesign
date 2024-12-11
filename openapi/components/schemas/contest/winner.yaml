@@ -23,8 +23,8 @@ properties:
     description: Date and time when the winner was declared
   status:
     type: string
-    enum: [PENDING, CONTACTED, CONFIRMED, PRIZE_DELIVERED, DECLINED]
-    default: PENDING
+    enum: [Pending, Contacted, Confirmed, PrizeDelivered, Declined]
+    default: Pending
     description: Current status of the winner
   contactDetails:
     type: object

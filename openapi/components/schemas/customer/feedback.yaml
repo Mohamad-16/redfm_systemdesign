@@ -1,0 +1,13 @@
+type: object
+description: Customer feedback
+properties:
+  feedbackType:
+    type: string
+    enum: [site, event, feedback]
+    description: Type of feedback
+  comment:
+    type: string
+    description: Feedback comment
+required:
+  - feedbackType
+  - comment

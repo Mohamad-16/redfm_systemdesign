@@ -2,7 +2,8 @@ type: object
 description: Country details
 properties:
   id:
-    type: string
+    type: integer
+    format: int64
     description: Unique identifier for the country
   countryCode:
     type: string

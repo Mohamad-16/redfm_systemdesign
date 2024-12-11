@@ -12,7 +12,7 @@ properties:
     description: Description of the media content
   mediaType:
     type: string
-    enum: [PODCAST, AUDIO_STORY, MUSIC]
+    enum: [Audio, Video]
     description: Type of media content
   thumbnailUrl:
     type: string
@@ -45,6 +45,11 @@ properties:
     type: boolean
     default: true
     description: Whether the media is active
+  status:
+    type: string
+    enum: [Draft, Active]
+    default: Draft
+    description: Current status of the media content
 required:
   - title
   - mediaType

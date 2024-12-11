@@ -23,7 +23,7 @@ properties:
           description: Question text
         type:
           type: string
-          enum: [MULTIPLE_CHOICE, TRUE_FALSE, FILL_IN_BLANK]
+          enum: [MultipleChoice, TrueFalse, FillInBlank]
           description: Type of question
         options:
           type: array
@@ -120,8 +120,8 @@ properties:
     readOnly: true
   status:
     type: string
-    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
-    default: DRAFT
+    enum: [Draft, Scheduled, Active, Completed, Cancelled]
+    default: Draft
     description: Current status of the quiz
   isActive:
     type: boolean

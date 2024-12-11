@@ -1,60 +1,57 @@
 get:
+  summary: List genres
+  description: Get a list of genres with optional filtering
+  operationId: listGenres
   tags:
     - Master Data
-  summary: Get list of genres
-  description: Retrieve a list of all genres
-  operationId: getGenres
   parameters:
     - name: page
       in: query
       description: Page number for pagination
-      required: false
       schema:
         type: integer
+        minimum: 1
         default: 1
     - name: limit
       in: query
       description: Number of items per page
-      required: false
       schema:
         type: integer
+        minimum: 1
+        maximum: 100
         default: 10
+    - name: isActive
+      in: query
+      description: Filter by active status
+      schema:
+        type: boolean
   responses:
     '200':
-      description: Successful operation
+      description: List of genres
       content:
         application/json:
           schema:
             type: object
             properties:
-              success:
-                type: boolean
-              message:
-                type: string
               data:
-                type: object
-                properties:
-                  items:
-                    type: array
-                    items:
-                      $ref: '../../components/schemas/master/genre.yaml'
-                  pagination:
-                    $ref: '../../components/schemas/common/pagination.yaml'
+                type: array
+                items:
+                  $ref: '../../components/schemas/master/genre.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
     '400':
-      description: Bad request
-    '401':
-      description: Unauthorized
+      $ref: '../../components/responses/bad-request.yaml'
     '500':
-      description: Internal server error
+      $ref: '../../components/responses/internal-server-error.yaml'
 
 post:
-  tags:
-    - Master Data
   summary: Create a new genre
-  description: Create a new genre (Admin only)
+  description: Create a new genre with the provided details
   operationId: createGenre
   security:
     - cmsAuth: []
+  tags:
+    - Master Data
   requestBody:
     required: true
     content:
@@ -67,19 +64,12 @@ post:
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              success:
-                type: boolean
-              message:
-                type: string
-              data:
-                $ref: '../../components/schemas/master/genre.yaml'
+            $ref: '../../components/schemas/master/genre.yaml'
     '400':
-      description: Bad request
+      $ref: '../../components/responses/bad-request.yaml'
     '401':
-      description: Unauthorized
+      $ref: '../../components/responses/unauthorized.yaml'
     '403':
-      description: Forbidden - Admin access required
+      $ref: '../../components/responses/forbidden.yaml'
     '500':
-      description: Internal server error
+      $ref: '../../components/responses/internal-server-error.yaml'

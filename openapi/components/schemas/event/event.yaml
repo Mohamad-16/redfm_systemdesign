@@ -40,7 +40,7 @@ properties:
       - address
   eventType:
     type: string
-    enum: [CONCERT, MEET_AND_GREET, LIVE_SHOW, CHARITY, AWARD_CEREMONY, OTHER]
+    enum: [Concert, MeetAndGreet, LiveShow, Charity, AwardCeremony, Other]
     description: Type of the event
   coverImageUrl:
     type: string
@@ -84,8 +84,8 @@ properties:
     description: Price of the ticket (0 for free events)
   status:
     type: string
-    enum: [DRAFT, SCHEDULED, ACTIVE, COMPLETED, CANCELLED]
-    default: DRAFT
+    enum: [Draft, Scheduled, Active, Completed, Cancelled]
+    default: Draft
     description: Current status of the event
   isActive:
     type: boolean

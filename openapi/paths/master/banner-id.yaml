@@ -1,41 +1,19 @@
-parameters:
-  - name: bannerId
-    in: path
-    required: true
-    description: ID of the banner
-    schema:
-      type: string
-
-get:
-  summary: Get banner by ID
-  description: Get detailed information about a specific banner
-  operationId: getBanner
-  tags:
-    - Master Data
-  responses:
-    '200':
-      description: Banner details
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/master/banner.yaml'
-    '400':
-      $ref: '../../components/responses/bad-request.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
-    '404':
-      $ref: '../../components/responses/not-found.yaml'
-    '500':
-      $ref: '../../components/responses/internal-server-error.yaml'
-
 put:
-  summary: Update banner
-  description: Update an existing banner with new information
+  summary: Update a banner
+  description: Update an existing banner with the provided details
   operationId: updateBanner
+  security:
+    - cmsAuth: []
   tags:
     - Master Data
+  parameters:
+    - name: bannerId
+      in: path
+      required: true
+      description: ID of the banner to update
+      schema:
+        type: integer
+        format: int64
   requestBody:
     required: true
     content:
@@ -60,15 +38,29 @@ put:
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'
 
-delete:
-  summary: Delete banner
-  description: Mark a banner as deleted (soft delete)
-  operationId: deleteBanner
+post:
+  summary: Publish a banner
+  description: Publish an existing banner
+  operationId: publishBanner
+  security:
+    - cmsAuth: []
   tags:
     - Master Data
+  parameters:
+    - name: bannerId
+      in: path
+      required: true
+      description: ID of the banner to publish
+      schema:
+        type: integer
+        format: int64
   responses:
-    '204':
-      description: Banner deleted successfully
+    '200':
+      description: Banner published successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/master/banner.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

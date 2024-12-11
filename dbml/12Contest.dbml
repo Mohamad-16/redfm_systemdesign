@@ -34,7 +34,7 @@ Table participant {
   city_details JSON // Obj of { uid, city_id, city_name }
   submission_url text // Link to the participant's submission (video, image)
   submission_comment text
-  is_shortlisted boolean
+  status varchar(20) [default: 'Pending'] // For specifying "Pending", "Shortlisted", "Rejected"
   vote_count bigint
   is_active boolean [default:false]
   is_deleted boolean [default:false]

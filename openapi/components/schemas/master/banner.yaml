@@ -41,6 +41,30 @@ properties:
     type: string
     format: date-time
     description: End date and time for banner display
+  stationDetails:
+    type: object
+    description: Station details for the banner
+    properties:
+      uid:
+        type: string
+        format: uuid
+      stationId:
+        type: string
+        format: uuid
+      stationName:
+        type: string
+  regionDetails:
+    type: object
+    description: Region details for the banner
+    properties:
+      uid:
+        type: string
+        format: uuid
+      regionId:
+        type: string
+        format: uuid
+      regionName:
+        type: string
   countryDetails:
     type: object
     description: Country details for the banner

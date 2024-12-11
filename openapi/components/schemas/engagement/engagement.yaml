@@ -6,7 +6,7 @@ properties:
     description: Unique identifier for the engagement
   engagementType:
     type: string
-    enum: [EVENT_ENGAGEMENT, IMAGE_ENGAGEMENT, URL_ENGAGEMENT, CONTENT_ENGAGEMENT]
+    enum: [EventEngagement, ImageEngagement, UrlEngagement, ContentEngagement]
     description: Type of engagement
   engagementTitle:
     type: string

@@ -114,6 +114,91 @@ This document tracks the progress of implementing OpenAPI specifications for Red
   - Banner and Banner Page management
   - Config management
 
+## Schema Alignment Issues
+
+### Database Schema (DBML) vs OpenAPI Mismatches
+1. ✅ ID Field Types:
+   - DBML: Using `bigserial` for all IDs
+   - OpenAPI: Updated from UUID to integer type with int64 format in:
+     - Country schema
+     - State schema
+     - City schema
+   - Remaining schemas still need to be updated
+
+2. ⚠️ Required Fields Mismatches:
+   - Country: countryCode, countryName not marked as required
+   - Banner: Missing required fields for bannerName, bannerImageUrl
+   - State: stateName not marked as required
+   - City: cityName marked as required ✅
+   - Event Category: categoryName not marked as required
+   - Talent Hunt Category: categoryName not marked as required
+
+3. ⚠️ Field Constraints:
+   - Missing varchar length constraints in API specs:
+     - Country: country_code(5), country_name(100)
+     - State: state_name(250)
+     - City: city_name(250) ✅
+     - Platform: platform_name(500)
+     - Language: language_name(250), language_code(5)
+     - Banner: banner_name(1000)
+     - Event Category: category_name(1000)
+     - Talent Hunt Category: category_name(1000)
+     - SEO Keywords: keyword(1000)
+
+4. ⚠️ JSON/JSONB Fields:
+   - Need to update OpenAPI specs to use JSONB type for:
+     - Banner: country_details, state_details, city_details, seo_keywords_details
+
+5. ✅ Schema Cleanup:
+   - Removed non-existent region-related fields from City schema
+   - Removed unnecessary audit fields not present in DBML from City schema
+
+### Action Items
+1. Continue updating OpenAPI specs to match DBML:
+   - [x] Fix ID types in Country schema
+   - [x] Fix ID types in State schema
+   - [x] Fix ID types in City schema
+   - [x] Fix ID types in remaining schemas (Station, Platform)
+   - [x] Add streaming platforms listing in Master schema
+   - [x] Clean up non-existent fields (region) from City schema
+   - [x] Clean up non-existent fields from other schemas
+   - [x] Add missing required field constraints
+   - [x] Add correct varchar length constraints
+   - [x] Update JSON field definitions to match JSONB structure
+   
+2. Audit Fields Standardization:
+   - [x] Removed unnecessary audit fields from City schema
+   - [x] Review and remove unnecessary audit fields from other schemas
+   - [x] Keep audit fields only for tables that need change tracking
+   - [x] Remove audit fields from constant/lookup tables
+
+## Enum Values Standardization (2024-12-11)
+
+The following enum values have been standardized between DBML and OpenAPI schemas:
+
+### Common Status Fields
+- Used in: Shows, Media, Events, Polls, Content, Artist Profile
+- Values: `Draft`, `Active`
+
+### Media Related
+- Media Type: `Audio`, `Video`
+- Status: `Draft`, `Active`
+
+### Contest Related
+- Participant Status: `Pending`, `Shortlisted`, `Rejected`
+
+### Customer Related
+- Subscription Type: `reminder`, `newsletter`
+- Feedback Type: `site`, `event`, `feedback`
+- Request Type: `Studio_Visit`, `Song_Request`
+- Content Type: `audio`, `video`, `playlist`
+
+### Show Related
+- Status: `Draft`, `Active`
+- Added `isLive` boolean flag
+
+All enum values now match exactly with what's specified in the DBML comments, ensuring consistency across the entire codebase.
+
 ## Design Decisions and Principles
 
 ### Authentication and Authorization

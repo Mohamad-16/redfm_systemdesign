@@ -1,102 +1,89 @@
 type: object
 description: Represents a contest
-properties:
-  id:
-    type: string
-    description: Unique identifier for the contest
-  title:
-    type: string
-    description: Title of the contest
-  description:
-    type: string
-    description: Detailed description of the contest
-  rules:
-    type: string
-    description: Contest rules and guidelines
-  startDate:
-    type: string
-    format: date-time
-    description: Start date and time of the contest
-  endDate:
-    type: string
-    format: date-time
-    description: End date and time of the contest
-  prizeDescription:
-    type: string
-    description: Description of the contest prizes
-  coverImageUrl:
-    type: string
-    format: uri
-    description: URL to the contest cover image
-  termsAndConditionsUrl:
-    type: string
-    format: uri
-    description: URL to terms and conditions document
-  maxParticipants:
-    type: integer
-    minimum: 1
-    description: Maximum number of participants allowed
-  participantCount:
-    type: integer
-    description: Current number of participants
-    readOnly: true
-  winnerCount:
-    type: integer
-    minimum: 1
-    description: Number of winners to be selected
-  contestType:
-    type: string
-    enum: [QUIZ, POLL, SOCIAL_MEDIA, CALL_IN, OTHER]
-    description: Type of the contest
-  stations:
-    type: array
-    description: List of stations where this contest is active
-    items:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: ID of the station
-        name:
-          type: string
-          description: Name of the station
-        logo:
-          type: string
-          format: uri
-          description: URL to the station's logo
-      required:
-        - id
-        - name
-  countryDetails:
-    $ref: '../common/location-details.yaml'
-  stateDetails:
-    $ref: '../common/location-details.yaml'
-  cityDetails:
-    $ref: '../common/location-details.yaml'
-  isActive:
-    type: boolean
-    default: true
-    description: Whether the contest is currently active
-  isDeleted:
-    type: boolean
-    default: false
-    description: Whether the contest has been deleted
-  createdBy:
-    type: integer
-    format: int64
-    description: ID of user who created the contest
-  createdByName:
-    type: string
-    description: Name of user who created the contest
-  createdAt:
-    type: string
-    format: date-time
-    description: Creation timestamp
-required:
-  - title
-  - description
-  - startDate
-  - endDate
-  - contestType
-  - stations
+allOf:
+  - $ref: '../common/audit-fields.yaml'
+  - type: object
+    properties:
+      id:
+        type: string
+        description: Unique identifier for the contest
+      title:
+        type: string
+        description: Title of the contest
+      description:
+        type: string
+        description: Detailed description of the contest
+      rules:
+        type: string
+        description: Contest rules and guidelines
+      startDate:
+        type: string
+        format: date-time
+        description: Start date and time of the contest (stored as timestamptz)
+      endDate:
+        type: string
+        format: date-time
+        description: End date and time of the contest (stored as timestamptz)
+      prizeDescription:
+        type: string
+        description: Description of the contest prizes
+      coverImageUrl:
+        type: string
+        format: uri
+        description: URL to the contest cover image
+      termsAndConditionsUrl:
+        type: string
+        format: uri
+        description: URL to terms and conditions document
+      maxParticipants:
+        type: integer
+        minimum: 1
+        description: Maximum number of participants allowed
+      participantCount:
+        type: integer
+        description: Current number of participants
+        readOnly: true
+      winnerCount:
+        type: integer
+        minimum: 1
+        description: Number of winners to be selected
+      contestType:
+        type: string
+        enum: [Quiz, Poll, SocialMedia, CallIn, Other]
+        description: Type of the contest
+      status:
+        type: string
+        enum: [Draft, Active, Completed, Cancelled]
+        description: Current status of the contest
+      isLive:
+        type: boolean
+        description: Indicates if the contest is currently live
+      stations:
+        type: array
+        items:
+          $ref: '../station/station.yaml'
+        description: List of stations where this contest is available
+      countryDetails:
+        $ref: '../common/location-details.yaml'
+      stateDetails:
+        $ref: '../common/location-details.yaml'
+      cityDetails:
+        $ref: '../common/location-details.yaml'
+      createdBy:
+        type: integer
+        format: int64
+        description: ID of user who created the contest
+      createdByName:
+        type: string
+        description: Name of user who created the contest
+      createdAt:
+        type: string
+        format: date-time
+        description: Creation timestamp
+    required:
+      - title
+      - description
+      - startDate
+      - endDate
+      - contestType
+      - status

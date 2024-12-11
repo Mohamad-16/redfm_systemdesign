@@ -30,8 +30,8 @@ properties:
     description: Total amount paid for the tickets
   paymentStatus:
     type: string
-    enum: [PENDING, COMPLETED, FAILED, REFUNDED]
-    default: PENDING
+    enum: [Pending, Completed, Failed, Refunded]
+    default: Pending
     description: Status of the payment
   paymentId:
     type: string
@@ -58,8 +58,8 @@ properties:
     description: Details of all attendees
   status:
     type: string
-    enum: [REGISTERED, CONFIRMED, CANCELLED, ATTENDED]
-    default: REGISTERED
+    enum: [Registered, Confirmed, Cancelled, Attended]
+    default: Registered
     description: Status of the registration
   qrCodeUrl:
     type: string

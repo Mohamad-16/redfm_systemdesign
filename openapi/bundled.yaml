@@ -3491,7 +3491,7 @@ paths:
   /v1/master/language:
     get:
       summary: List languages
-      description: Get a list of languages with optional filtering
+      description: Get a list of supported languages
       operationId: listLanguages
       tags:
         - Master Data
@@ -3532,175 +3532,62 @@ paths:
                     $ref: '#/components/schemas/pagination'
         '400':
           $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new language
-      description: Create a new language with the provided details
-      operationId: createLanguage
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/language'
-      responses:
-        '201':
-          description: Language created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/language'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/master/language/{languageId}:
-    parameters:
-      - name: languageId
-        in: path
-        required: true
-        description: ID of the language
-        schema:
-          type: string
-    get:
-      summary: Get language by ID
-      description: Get detailed information about a specific language
-      operationId: getLanguage
-      tags:
-        - Master Data
-      responses:
-        '200':
-          description: Language details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/language'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    put:
-      summary: Update language
-      description: Update an existing language with new information
-      operationId: updateLanguage
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/language'
-      responses:
-        '200':
-          description: Language updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/language'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      summary: Delete language
-      description: Mark a language as deleted (soft delete)
-      operationId: deleteLanguage
-      tags:
-        - Master Data
-      responses:
-        '204':
-          description: Language deleted successfully
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/genre:
     get:
+      summary: List genres
+      description: Get a list of genres with optional filtering
+      operationId: listGenres
       tags:
         - Master Data
-      summary: Get list of genres
-      description: Retrieve a list of all genres
-      operationId: getGenres
       parameters:
         - name: page
           in: query
           description: Page number for pagination
-          required: false
           schema:
             type: integer
+            minimum: 1
             default: 1
         - name: limit
           in: query
           description: Number of items per page
-          required: false
           schema:
             type: integer
+            minimum: 1
+            maximum: 100
             default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
       responses:
         '200':
-          description: Successful operation
+          description: List of genres
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
                   data:
-                    type: object
-                    properties:
-                      items:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/genre'
-                      pagination:
-                        $ref: '#/components/schemas/pagination'
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/genre'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
         '400':
-          description: Bad request
-        '401':
-          description: Unauthorized
+          $ref: '#/components/responses/bad-request'
         '500':
-          description: Internal server error
+          $ref: '#/components/responses/internal-server-error'
     post:
-      tags:
-        - Master Data
       summary: Create a new genre
-      description: Create a new genre (Admin only)
+      description: Create a new genre with the provided details
       operationId: createGenre
       security:
         - cmsAuth: []
+      tags:
+        - Master Data
       requestBody:
         required: true
         content:
@@ -3713,36 +3600,29 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-                  data:
-                    $ref: '#/components/schemas/genre'
+                $ref: '#/components/schemas/genre'
         '400':
-          description: Bad request
+          $ref: '#/components/responses/bad-request'
         '401':
-          description: Unauthorized
+          $ref: '#/components/responses/unauthorized'
         '403':
-          description: Forbidden - Admin access required
+          $ref: '#/components/responses/forbidden'
         '500':
-          description: Internal server error
+          $ref: '#/components/responses/internal-server-error'
   /v1/master/genre/{genreId}:
     put:
-      tags:
-        - Master Data
       summary: Update a genre
-      description: Update an existing genre (Admin only)
+      description: Update an existing genre with the provided details
       operationId: updateGenre
       security:
         - cmsAuth: []
+      tags:
+        - Master Data
       parameters:
         - name: genreId
           in: path
-          description: ID of genre to update
           required: true
+          description: ID of the genre to update
           schema:
             type: integer
             format: int64
@@ -3758,81 +3638,71 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-                  data:
-                    $ref: '#/components/schemas/genre'
+                $ref: '#/components/schemas/genre'
         '400':
-          description: Bad request
+          $ref: '#/components/responses/bad-request'
         '401':
-          description: Unauthorized
+          $ref: '#/components/responses/unauthorized'
         '403':
-          description: Forbidden - Admin access required
+          $ref: '#/components/responses/forbidden'
         '404':
-          description: Genre not found
+          $ref: '#/components/responses/not-found'
         '500':
-          description: Internal server error
+          $ref: '#/components/responses/internal-server-error'
   /v1/master/event-category:
     get:
+      summary: List event categories
+      description: Get a list of event categories with optional filtering
+      operationId: listEventCategories
       tags:
         - Master Data
-      summary: Get list of event categories
-      description: Retrieve a list of all event categories
-      operationId: getEventCategories
       parameters:
         - name: page
           in: query
           description: Page number for pagination
-          required: false
           schema:
             type: integer
+            minimum: 1
             default: 1
         - name: limit
           in: query
           description: Number of items per page
-          required: false
           schema:
             type: integer
+            minimum: 1
+            maximum: 100
             default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
       responses:
         '200':
-          description: Successful operation
+          description: List of event categories
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
                   data:
-                    type: object
-                    properties:
-                      items:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/event-category'
-                      pagination:
-                        $ref: '#/components/schemas/pagination'
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/event-category'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
         '400':
           $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
     post:
-      tags:
-        - Master Data
       summary: Create a new event category
-      description: Create a new event category (Admin only)
+      description: Create a new event category with the provided details
       operationId: createEventCategory
       security:
         - cmsAuth: []
+      tags:
+        - Master Data
       requestBody:
         required: true
         content:
@@ -3845,14 +3715,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-                  data:
-                    $ref: '#/components/schemas/event-category'
+                $ref: '#/components/schemas/event-category'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -3863,18 +3726,18 @@ paths:
           $ref: '#/components/responses/internal-server-error'
   /v1/master/event-category/{eventCategoryId}:
     put:
-      tags:
-        - Master Data
       summary: Update an event category
-      description: Update an existing event category (Admin only)
+      description: Update an existing event category with the provided details
       operationId: updateEventCategory
       security:
         - cmsAuth: []
+      tags:
+        - Master Data
       parameters:
         - name: eventCategoryId
           in: path
-          description: ID of event category to update
           required: true
+          description: ID of the event category to update
           schema:
             type: integer
             format: int64
@@ -3890,14 +3753,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-                  data:
-                    $ref: '#/components/schemas/event-category'
+                $ref: '#/components/schemas/event-category'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -3910,61 +3766,58 @@ paths:
           $ref: '#/components/responses/internal-server-error'
   /v1/master/talent-hunt-category:
     get:
+      summary: List talent hunt categories
+      description: Get a list of talent hunt categories with optional filtering
+      operationId: listTalentHuntCategories
       tags:
         - Master Data
-      summary: Get list of talent hunt categories
-      description: Retrieve a list of all talent hunt categories
-      operationId: getTalentHuntCategories
       parameters:
         - name: page
           in: query
           description: Page number for pagination
-          required: false
           schema:
             type: integer
+            minimum: 1
             default: 1
         - name: limit
           in: query
           description: Number of items per page
-          required: false
           schema:
             type: integer
+            minimum: 1
+            maximum: 100
             default: 10
+        - name: isActive
+          in: query
+          description: Filter by active status
+          schema:
+            type: boolean
       responses:
         '200':
-          description: Successful operation
+          description: List of talent hunt categories
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
                   data:
-                    type: object
-                    properties:
-                      items:
-                        type: array
-                        items:
-                          $ref: '#/components/schemas/talent-hunt-category'
-                      pagination:
-                        $ref: '#/components/schemas/pagination'
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/talent-hunt-category'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
         '400':
           $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
     post:
-      tags:
-        - Master Data
       summary: Create a new talent hunt category
-      description: Create a new talent hunt category (Admin only)
+      description: Create a new talent hunt category with the provided details
       operationId: createTalentHuntCategory
       security:
         - cmsAuth: []
+      tags:
+        - Master Data
       requestBody:
         required: true
         content:
@@ -3977,14 +3830,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-                  data:
-                    $ref: '#/components/schemas/talent-hunt-category'
+                $ref: '#/components/schemas/talent-hunt-category'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -3995,18 +3841,18 @@ paths:
           $ref: '#/components/responses/internal-server-error'
   /v1/master/talent-hunt-category/{talentHuntCategoryId}:
     put:
-      tags:
-        - Master Data
       summary: Update a talent hunt category
-      description: Update an existing talent hunt category (Admin only)
+      description: Update an existing talent hunt category with the provided details
       operationId: updateTalentHuntCategory
       security:
         - cmsAuth: []
+      tags:
+        - Master Data
       parameters:
         - name: talentHuntCategoryId
           in: path
-          description: ID of talent hunt category to update
           required: true
+          description: ID of the talent hunt category to update
           schema:
             type: integer
             format: int64
@@ -4022,14 +3868,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  message:
-                    type: string
-                  data:
-                    $ref: '#/components/schemas/talent-hunt-category'
+                $ref: '#/components/schemas/talent-hunt-category'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4082,33 +3921,6 @@ paths:
                       $ref: '#/components/schemas/banner-page'
                   pagination:
                     $ref: '#/components/schemas/pagination'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new banner page
-      description: Create a new banner page with the provided details
-      operationId: createBannerPage
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/banner-page'
-      responses:
-        '201':
-          description: Banner page created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/banner-page'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4224,11 +4036,17 @@ paths:
           description: Filter by active status
           schema:
             type: boolean
+        - name: isDraft
+          in: query
+          description: Filter by draft status
+          schema:
+            type: boolean
         - name: bannerPageId
           in: query
           description: Filter by banner page ID
           schema:
-            type: string
+            type: integer
+            format: int64
       responses:
         '200':
           description: List of banners
@@ -4255,6 +4073,8 @@ paths:
       summary: Create a new banner
       description: Create a new banner with the provided details
       operationId: createBanner
+      security:
+        - cmsAuth: []
       tags:
         - Master Data
       requestBody:
@@ -4279,42 +4099,22 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/banner/{bannerId}:
-    parameters:
-      - name: bannerId
-        in: path
-        required: true
-        description: ID of the banner
-        schema:
-          type: string
-    get:
-      summary: Get banner by ID
-      description: Get detailed information about a specific banner
-      operationId: getBanner
-      tags:
-        - Master Data
-      responses:
-        '200':
-          description: Banner details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/banner'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
     put:
-      summary: Update banner
-      description: Update an existing banner with new information
+      summary: Update a banner
+      description: Update an existing banner with the provided details
       operationId: updateBanner
+      security:
+        - cmsAuth: []
       tags:
         - Master Data
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to update
+          schema:
+            type: integer
+            format: int64
       requestBody:
         required: true
         content:
@@ -4338,15 +4138,29 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-    delete:
-      summary: Delete banner
-      description: Mark a banner as deleted (soft delete)
-      operationId: deleteBanner
+    post:
+      summary: Publish a banner
+      description: Publish an existing banner
+      operationId: publishBanner
+      security:
+        - cmsAuth: []
       tags:
         - Master Data
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to publish
+          schema:
+            type: integer
+            format: int64
       responses:
-        '204':
-          description: Banner deleted successfully
+        '200':
+          description: Banner published successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4359,58 +4173,32 @@ paths:
           $ref: '#/components/responses/internal-server-error'
   /v1/master/config:
     get:
-      summary: List configurations
-      description: Get a list of configurations with optional filtering
-      operationId: listConfigs
+      summary: Get configuration
+      description: Get system configuration
+      operationId: getConfig
+      security:
+        - cmsAuth: []
       tags:
         - Master Data
-      parameters:
-        - name: page
-          in: query
-          description: Page number for pagination
-          schema:
-            type: integer
-            minimum: 1
-            default: 1
-        - name: limit
-          in: query
-          description: Number of items per page
-          schema:
-            type: integer
-            minimum: 1
-            maximum: 100
-            default: 10
-        - name: key
-          in: query
-          description: Filter by configuration key
-          schema:
-            type: string
       responses:
         '200':
-          description: List of configurations
+          description: Configuration retrieved successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/config'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
-        '400':
-          $ref: '#/components/responses/bad-request'
+                $ref: '#/components/schemas/config'
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new configuration
-      description: Create a new configuration with the provided details
-      operationId: createConfig
+    put:
+      summary: Update configuration
+      description: Update system configuration
+      operationId: updateConfig
+      security:
+        - cmsAuth: []
       tags:
         - Master Data
       requestBody:
@@ -4420,8 +4208,8 @@ paths:
             schema:
               $ref: '#/components/schemas/config'
       responses:
-        '201':
-          description: Configuration created successfully
+        '200':
+          description: Configuration updated successfully
           content:
             application/json:
               schema:
@@ -4484,112 +4272,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new platform
-      description: Create a new platform with the provided details
-      operationId: createPlatform
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/platform'
-      responses:
-        '201':
-          description: Platform created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/platform'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/master/platform/{platformId}:
-    parameters:
-      - name: platformId
-        in: path
-        required: true
-        description: ID of the platform
-        schema:
-          type: string
-    get:
-      summary: Get platform by ID
-      description: Get detailed information about a specific platform
-      operationId: getPlatform
-      tags:
-        - Master Data
-      responses:
-        '200':
-          description: Platform details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/platform'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    put:
-      summary: Update platform
-      description: Update an existing platform with new information
-      operationId: updatePlatform
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/platform'
-      responses:
-        '200':
-          description: Platform updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/platform'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      summary: Delete platform
-      description: Mark a platform as deleted (soft delete)
-      operationId: deletePlatform
-      tags:
-        - Master Data
-      responses:
-        '204':
-          description: Platform deleted successfully
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/master/state:
     get:
       summary: List states
@@ -4617,12 +4299,8 @@ paths:
           in: query
           description: Filter by country ID
           schema:
-            type: string
-        - name: regionId
-          in: query
-          description: Filter by region ID
-          schema:
-            type: string
+            type: integer
+            format: int64
         - name: isActive
           in: query
           description: Filter by active status
@@ -4650,112 +4328,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new state
-      description: Create a new state with the provided details
-      operationId: createState
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/state'
-      responses:
-        '201':
-          description: State created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/state'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/master/state/{stateId}:
-    parameters:
-      - name: stateId
-        in: path
-        required: true
-        description: ID of the state
-        schema:
-          type: string
-    get:
-      summary: Get state by ID
-      description: Get detailed information about a specific state
-      operationId: getState
-      tags:
-        - Master Data
-      responses:
-        '200':
-          description: State details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/state'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    put:
-      summary: Update state
-      description: Update an existing state with new information
-      operationId: updateState
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/state'
-      responses:
-        '200':
-          description: State updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/state'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      summary: Delete state
-      description: Mark a state as deleted (soft delete)
-      operationId: deleteState
-      tags:
-        - Master Data
-      responses:
-        '204':
-          description: State deleted successfully
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/master/city:
     get:
       summary: List cities
@@ -4779,21 +4351,18 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-        - name: countryId
-          in: query
-          description: Filter by country ID
-          schema:
-            type: string
         - name: stateId
           in: query
           description: Filter by state ID
           schema:
-            type: string
-        - name: regionId
+            type: integer
+            format: int64
+        - name: countryId
           in: query
-          description: Filter by region ID
+          description: Filter by country ID
           schema:
-            type: string
+            type: integer
+            format: int64
         - name: isActive
           in: query
           description: Filter by active status
@@ -4819,112 +4388,6 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new city
-      description: Create a new city with the provided details
-      operationId: createCity
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/city'
-      responses:
-        '201':
-          description: City created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/city'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/master/city/{cityId}:
-    parameters:
-      - name: cityId
-        in: path
-        required: true
-        description: ID of the city
-        schema:
-          type: string
-    get:
-      summary: Get city by ID
-      description: Get detailed information about a specific city
-      operationId: getCity
-      tags:
-        - Master Data
-      responses:
-        '200':
-          description: City details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/city'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    put:
-      summary: Update city
-      description: Update an existing city with new information
-      operationId: updateCity
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/city'
-      responses:
-        '200':
-          description: City updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/city'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      summary: Delete city
-      description: Mark a city as deleted (soft delete)
-      operationId: deleteCity
-      tags:
-        - Master Data
-      responses:
-        '204':
-          description: City deleted successfully
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/country:
@@ -4975,112 +4438,6 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new country
-      description: Create a new country with the provided details
-      operationId: createCountry
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/country'
-      responses:
-        '201':
-          description: Country created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/country'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/master/country/{countryId}:
-    parameters:
-      - name: countryId
-        in: path
-        required: true
-        description: ID of the country
-        schema:
-          type: string
-    get:
-      summary: Get country by ID
-      description: Get detailed information about a specific country
-      operationId: getCountry
-      tags:
-        - Master Data
-      responses:
-        '200':
-          description: Country details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/country'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    put:
-      summary: Update country
-      description: Update an existing country with new information
-      operationId: updateCountry
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/country'
-      responses:
-        '200':
-          description: Country updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/country'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      summary: Delete country
-      description: Mark a country as deleted (soft delete)
-      operationId: deleteCountry
-      tags:
-        - Master Data
-      responses:
-        '204':
-          description: Country deleted successfully
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
 components:
@@ -5168,230 +4525,265 @@ components:
       required:
         - token
         - subscriber
-    station:
+    audit-fields:
       type: object
-      description: Radio station details
+      description: Common audit fields with timezone-aware timestamps
       properties:
-        id:
-          type: integer
-          format: int64
-          description: Unique identifier for the station
-        name:
-          type: string
-          maxLength: 500
-          description: Name of the station
-        logoUrl:
-          type: string
-          format: uri
-          description: URL for station logo
-        logoFooterUrl:
-          type: string
-          format: uri
-          description: URL for station footer logo
-        thumbnailLogoUrl:
-          type: string
-          format: uri
-          description: URL for station thumbnail logo
-        address:
-          type: string
-          maxLength: 2000
-          description: Station address
-        phoneNumber:
-          type: string
-          maxLength: 500
-          description: Primary phone number
-        contactNumberDetails:
-          type: array
-          description: List of contact numbers with types
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-                format: uuid
-              contactType:
-                type: string
-                enum:
-                  - Phone
-                  - Landline
-              contactNumber:
-                type: string
-        geoCoordinates:
-          type: object
-          description: Geographic coordinates
-          properties:
-            lat:
-              type: number
-              format: double
-            long:
-              type: number
-              format: double
-        artistProfileDetails:
-          type: array
-          description: Associated artist profiles
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-                format: uuid
-              artistProfileId:
-                type: integer
-                format: int64
-              artistProfileName:
-                type: string
-        languageDetails:
-          type: array
-          description: Languages supported by the station
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-                format: uuid
-              languageId:
-                type: integer
-                format: int64
-              languageName:
-                type: string
-        showDetails:
-          type: array
-          description: Shows associated with the station
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-                format: uuid
-              showId:
-                type: integer
-                format: int64
-              showName:
-                type: string
-        countryDetails:
-          type: object
-          description: Station's country information
-          properties:
-            uid:
-              type: string
-              format: uuid
-            countryId:
-              type: integer
-              format: int64
-            countryName:
-              type: string
-        stateDetails:
-          type: object
-          description: Station's state information
-          properties:
-            uid:
-              type: string
-              format: uuid
-            stateId:
-              type: integer
-              format: int64
-            stateName:
-              type: string
-        cityDetails:
-          type: object
-          description: Station's city information
-          properties:
-            uid:
-              type: string
-              format: uuid
-            cityId:
-              type: integer
-              format: int64
-            cityName:
-              type: string
-        addressLandmark:
-          type: string
-          maxLength: 1000
-          description: Landmark near the station
-        pin:
-          type: string
-          maxLength: 20
-          description: PIN/ZIP code
-        socialMediaLinks:
-          type: array
-          description: Social media platform links
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-                format: uuid
-              platformId:
-                type: integer
-                format: int64
-              platformName:
-                type: string
-              url:
-                type: string
-                format: uri
-        seoKeywordsDetails:
-          type: array
-          description: SEO keywords for the station
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-                format: uuid
-              keywordId:
-                type: integer
-                format: int64
-              keywordName:
-                type: string
-        isActive:
-          type: boolean
-          default: false
-          description: Whether the station is active
-        isDeleted:
-          type: boolean
-          default: false
-          description: Whether the station is deleted
-        createdBy:
-          type: integer
-          format: int64
-          description: ID of user who created the station
-        createdByName:
-          type: string
-          maxLength: 500
-          description: Name of user who created the station
         createdAt:
           type: string
           format: date-time
-          description: Creation timestamp
-        updatedBy:
-          type: integer
-          format: int64
-          description: ID of user who last updated the station
-        updatedByName:
-          type: string
-          maxLength: 500
-          description: Name of user who last updated the station
+          description: Creation timestamp with timezone (stored as timestamptz in PostgreSQL)
+          readOnly: true
         updatedAt:
           type: string
           format: date-time
-          description: Last update timestamp
-        deletedBy:
-          type: integer
-          format: int64
-          description: ID of user who deleted the station
-        deletedByName:
-          type: string
-          maxLength: 500
-          description: Name of user who deleted the station
+          description: Last update timestamp with timezone (stored as timestamptz in PostgreSQL)
+          readOnly: true
         deletedAt:
           type: string
           format: date-time
-          description: Deletion timestamp
-      required:
-        - name
-        - countryDetails
-        - stateDetails
-        - cityDetails
+          description: Deletion timestamp with timezone (stored as timestamptz in PostgreSQL)
+          readOnly: true
+          nullable: true
+    station:
+      type: object
+      description: Radio station details
+      allOf:
+        - $ref: '#/components/schemas/audit-fields'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: Unique identifier for the station
+            name:
+              type: string
+              maxLength: 500
+              description: Name of the station
+            logoUrl:
+              type: string
+              format: uri
+              maxLength: 1000
+              description: URL for station logo
+            logoFooterUrl:
+              type: string
+              format: uri
+              maxLength: 1000
+              description: URL for station footer logo
+            thumbnailLogoUrl:
+              type: string
+              format: uri
+              maxLength: 1000
+              description: URL for station thumbnail logo
+            address:
+              type: string
+              maxLength: 2000
+              description: Station address
+            phoneNumber:
+              type: string
+              maxLength: 500
+              description: Primary phone number
+            contactNumberDetails:
+              type: array
+              description: List of contact numbers with types
+              items:
+                type: object
+                properties:
+                  uid:
+                    type: string
+                    format: uuid
+                  contactType:
+                    type: string
+                    enum:
+                      - Phone
+                      - Landline
+                  contactNumber:
+                    type: string
+            geoCoordinates:
+              type: object
+              description: Geographic coordinates
+              properties:
+                lat:
+                  type: number
+                  format: double
+                long:
+                  type: number
+                  format: double
+            artistProfileDetails:
+              type: array
+              description: Associated artist profiles
+              items:
+                type: object
+                properties:
+                  uid:
+                    type: string
+                    format: uuid
+                  artistProfileId:
+                    type: integer
+                    format: int64
+                  artistProfileName:
+                    type: string
+            languageDetails:
+              type: array
+              description: Languages supported by the station
+              items:
+                type: object
+                properties:
+                  uid:
+                    type: string
+                    format: uuid
+                  languageId:
+                    type: integer
+                    format: int64
+                  languageName:
+                    type: string
+            showDetails:
+              type: array
+              description: Shows associated with the station
+              items:
+                type: object
+                properties:
+                  uid:
+                    type: string
+                    format: uuid
+                  showId:
+                    type: integer
+                    format: int64
+                  showName:
+                    type: string
+            countryDetails:
+              type: object
+              description: Station's country information
+              properties:
+                uid:
+                  type: string
+                  format: uuid
+                countryId:
+                  type: integer
+                  format: int64
+                countryName:
+                  type: string
+            stateDetails:
+              type: object
+              description: Station's state information
+              properties:
+                uid:
+                  type: string
+                  format: uuid
+                stateId:
+                  type: integer
+                  format: int64
+                stateName:
+                  type: string
+            cityDetails:
+              type: object
+              description: Station's city information
+              properties:
+                uid:
+                  type: string
+                  format: uuid
+                cityId:
+                  type: integer
+                  format: int64
+                cityName:
+                  type: string
+            addressLandmark:
+              type: string
+              maxLength: 1000
+              description: Landmark near the station
+            pin:
+              type: string
+              maxLength: 20
+              description: PIN/ZIP code
+            socialMediaLinks:
+              type: array
+              description: Social media platform links
+              items:
+                type: object
+                properties:
+                  uid:
+                    type: string
+                    format: uuid
+                  platformId:
+                    type: integer
+                    format: int64
+                  platformName:
+                    type: string
+                  url:
+                    type: string
+                    format: uri
+            seoKeywordsDetails:
+              type: array
+              description: SEO keywords for the station
+              items:
+                type: object
+                properties:
+                  uid:
+                    type: string
+                    format: uuid
+                  keywordId:
+                    type: integer
+                    format: int64
+                  keywordName:
+                    type: string
+            status:
+              type: string
+              enum:
+                - Draft
+                - Active
+              default: Draft
+              description: Current status of the station
+            isLive:
+              type: boolean
+              default: false
+              description: Whether the station is currently live
+            isActive:
+              type: boolean
+              default: false
+              description: Whether the station is active
+            isDeleted:
+              type: boolean
+              default: false
+              description: Whether the station is deleted
+            createdBy:
+              type: integer
+              format: int64
+              description: ID of user who created the station
+            createdByName:
+              type: string
+              maxLength: 500
+              description: Name of user who created the station
+            createdAt:
+              type: string
+              format: date-time
+              description: Creation timestamp
+            updatedBy:
+              type: integer
+              format: int64
+              description: ID of user who last updated the station
+            updatedByName:
+              type: string
+              maxLength: 500
+              description: Name of user who last updated the station
+            updatedAt:
+              type: string
+              format: date-time
+              description: Last update timestamp
+            deletedBy:
+              type: integer
+              format: int64
+              description: ID of user who deleted the station
+            deletedByName:
+              type: string
+              maxLength: 500
+              description: Name of user who deleted the station
+            deletedAt:
+              type: string
+              format: date-time
+              description: Deletion timestamp
+          required:
+            - id
+            - name
+            - status
     station-role:
       type: object
       description: Station role details
@@ -5650,10 +5042,18 @@ components:
                 type: string
               keywordName:
                 type: string
-        isStationWise:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Current status of the show
+        isLive:
           type: boolean
           default: false
-        isLive:
+          description: Whether the show is currently live
+        isStationWise:
           type: boolean
           default: false
         isActive:
@@ -5746,14 +5146,11 @@ components:
         - name
     location-details:
       type: object
-      description: Represents location information
+      description: Represents basic location information
       properties:
         uid:
           type: string
           description: Unique identifier for the location
-        id:
-          type: string
-          description: Legacy identifier for the location
         name:
           type: string
           description: Name of the location
@@ -5844,9 +5241,8 @@ components:
         mediaType:
           type: string
           enum:
-            - PODCAST
-            - AUDIO_STORY
-            - MUSIC
+            - Audio
+            - Video
           description: Type of media content
         thumbnailUrl:
           type: string
@@ -5879,6 +5275,13 @@ components:
           type: boolean
           default: true
           description: Whether the media is active
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Current status of the media content
       required:
         - title
         - mediaType
@@ -5971,12 +5374,12 @@ components:
         eventType:
           type: string
           enum:
-            - CONCERT
-            - MEET_AND_GREET
-            - LIVE_SHOW
-            - CHARITY
-            - AWARD_CEREMONY
-            - OTHER
+            - Concert
+            - MeetAndGreet
+            - LiveShow
+            - Charity
+            - AwardCeremony
+            - Other
           description: Type of the event
         coverImageUrl:
           type: string
@@ -6021,12 +5424,12 @@ components:
         status:
           type: string
           enum:
-            - DRAFT
-            - SCHEDULED
-            - ACTIVE
-            - COMPLETED
-            - CANCELLED
-          default: DRAFT
+            - Draft
+            - Scheduled
+            - Active
+            - Completed
+            - Cancelled
+          default: Draft
           description: Current status of the event
         isActive:
           type: boolean
@@ -6075,11 +5478,11 @@ components:
         paymentStatus:
           type: string
           enum:
-            - PENDING
-            - COMPLETED
-            - FAILED
-            - REFUNDED
-          default: PENDING
+            - Pending
+            - Completed
+            - Failed
+            - Refunded
+          default: Pending
           description: Status of the payment
         paymentId:
           type: string
@@ -6107,11 +5510,11 @@ components:
         status:
           type: string
           enum:
-            - REGISTERED
-            - CONFIRMED
-            - CANCELLED
-            - ATTENDED
-          default: REGISTERED
+            - Registered
+            - Confirmed
+            - Cancelled
+            - Attended
+          default: Registered
           description: Status of the registration
         qrCodeUrl:
           type: string
@@ -6126,111 +5529,102 @@ components:
     contest:
       type: object
       description: Represents a contest
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the contest
-        title:
-          type: string
-          description: Title of the contest
-        description:
-          type: string
-          description: Detailed description of the contest
-        rules:
-          type: string
-          description: Contest rules and guidelines
-        startDate:
-          type: string
-          format: date-time
-          description: Start date and time of the contest
-        endDate:
-          type: string
-          format: date-time
-          description: End date and time of the contest
-        prizeDescription:
-          type: string
-          description: Description of the contest prizes
-        coverImageUrl:
-          type: string
-          format: uri
-          description: URL to the contest cover image
-        termsAndConditionsUrl:
-          type: string
-          format: uri
-          description: URL to terms and conditions document
-        maxParticipants:
-          type: integer
-          minimum: 1
-          description: Maximum number of participants allowed
-        participantCount:
-          type: integer
-          description: Current number of participants
-          readOnly: true
-        winnerCount:
-          type: integer
-          minimum: 1
-          description: Number of winners to be selected
-        contestType:
-          type: string
-          enum:
-            - QUIZ
-            - POLL
-            - SOCIAL_MEDIA
-            - CALL_IN
-            - OTHER
-          description: Type of the contest
-        stations:
-          type: array
-          description: List of stations where this contest is active
-          items:
-            type: object
-            properties:
-              id:
-                type: integer
-                format: int64
-                description: ID of the station
-              name:
-                type: string
-                description: Name of the station
-              logo:
-                type: string
-                format: uri
-                description: URL to the station's logo
-            required:
-              - id
-              - name
-        countryDetails:
-          $ref: '#/components/schemas/location-details'
-        stateDetails:
-          $ref: '#/components/schemas/location-details'
-        cityDetails:
-          $ref: '#/components/schemas/location-details'
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the contest is currently active
-        isDeleted:
-          type: boolean
-          default: false
-          description: Whether the contest has been deleted
-        createdBy:
-          type: integer
-          format: int64
-          description: ID of user who created the contest
-        createdByName:
-          type: string
-          description: Name of user who created the contest
-        createdAt:
-          type: string
-          format: date-time
-          description: Creation timestamp
-      required:
-        - title
-        - description
-        - startDate
-        - endDate
-        - contestType
-        - stations
+      allOf:
+        - $ref: '#/components/schemas/audit-fields'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: Unique identifier for the contest
+            title:
+              type: string
+              description: Title of the contest
+            description:
+              type: string
+              description: Detailed description of the contest
+            rules:
+              type: string
+              description: Contest rules and guidelines
+            startDate:
+              type: string
+              format: date-time
+              description: Start date and time of the contest (stored as timestamptz)
+            endDate:
+              type: string
+              format: date-time
+              description: End date and time of the contest (stored as timestamptz)
+            prizeDescription:
+              type: string
+              description: Description of the contest prizes
+            coverImageUrl:
+              type: string
+              format: uri
+              description: URL to the contest cover image
+            termsAndConditionsUrl:
+              type: string
+              format: uri
+              description: URL to terms and conditions document
+            maxParticipants:
+              type: integer
+              minimum: 1
+              description: Maximum number of participants allowed
+            participantCount:
+              type: integer
+              description: Current number of participants
+              readOnly: true
+            winnerCount:
+              type: integer
+              minimum: 1
+              description: Number of winners to be selected
+            contestType:
+              type: string
+              enum:
+                - Quiz
+                - Poll
+                - SocialMedia
+                - CallIn
+                - Other
+              description: Type of the contest
+            status:
+              type: string
+              enum:
+                - Draft
+                - Active
+                - Completed
+                - Cancelled
+              description: Current status of the contest
+            isLive:
+              type: boolean
+              description: Indicates if the contest is currently live
+            stations:
+              type: array
+              items:
+                $ref: '#/components/schemas/station'
+              description: List of stations where this contest is available
+            countryDetails:
+              $ref: '#/components/schemas/location-details'
+            stateDetails:
+              $ref: '#/components/schemas/location-details'
+            cityDetails:
+              $ref: '#/components/schemas/location-details'
+            createdBy:
+              type: integer
+              format: int64
+              description: ID of user who created the contest
+            createdByName:
+              type: string
+              description: Name of user who created the contest
+            createdAt:
+              type: string
+              format: date-time
+              description: Creation timestamp
+          required:
+            - title
+            - description
+            - startDate
+            - endDate
+            - contestType
+            - status
     pagination:
       type: object
       properties:
@@ -6315,6 +5709,14 @@ components:
         submissionComment:
           type: string
           description: Comment about the submission
+        status:
+          type: string
+          enum:
+            - Pending
+            - Shortlisted
+            - Rejected
+          default: Pending
+          description: Current status of the participant
         isShortlisted:
           type: boolean
           default: false
@@ -6358,12 +5760,12 @@ components:
         status:
           type: string
           enum:
-            - PENDING
-            - CONTACTED
-            - CONFIRMED
-            - PRIZE_DELIVERED
-            - DECLINED
-          default: PENDING
+            - Pending
+            - Contacted
+            - Confirmed
+            - PrizeDelivered
+            - Declined
+          default: Pending
           description: Current status of the winner
         contactDetails:
           type: object
@@ -6458,12 +5860,12 @@ components:
         status:
           type: string
           enum:
-            - DRAFT
-            - SCHEDULED
-            - ACTIVE
-            - COMPLETED
-            - CANCELLED
-          default: DRAFT
+            - Draft
+            - Scheduled
+            - Active
+            - Completed
+            - Cancelled
+          default: Draft
           description: Current status of the poll
         isActive:
           type: boolean
@@ -6539,9 +5941,9 @@ components:
               type:
                 type: string
                 enum:
-                  - MULTIPLE_CHOICE
-                  - TRUE_FALSE
-                  - FILL_IN_BLANK
+                  - MultipleChoice
+                  - TrueFalse
+                  - FillInBlank
                 description: Type of question
               options:
                 type: array
@@ -6639,12 +6041,12 @@ components:
         status:
           type: string
           enum:
-            - DRAFT
-            - SCHEDULED
-            - ACTIVE
-            - COMPLETED
-            - CANCELLED
-          default: DRAFT
+            - Draft
+            - Scheduled
+            - Active
+            - Completed
+            - Cancelled
+          default: Draft
           description: Current status of the quiz
         isActive:
           type: boolean
@@ -6728,11 +6130,11 @@ components:
         status:
           type: string
           enum:
-            - IN_PROGRESS
-            - SUBMITTED
-            - TIMED_OUT
-            - CANCELLED
-          default: IN_PROGRESS
+            - InProgress
+            - Submitted
+            - TimedOut
+            - Cancelled
+          default: InProgress
           description: Status of the attempt
       required:
         - quizId
@@ -6866,10 +6268,10 @@ components:
         engagementType:
           type: string
           enum:
-            - EVENT_ENGAGEMENT
-            - IMAGE_ENGAGEMENT
-            - URL_ENGAGEMENT
-            - CONTENT_ENGAGEMENT
+            - EventEngagement
+            - ImageEngagement
+            - UrlEngagement
+            - ContentEngagement
           description: Type of engagement
         engagementTitle:
           type: string
@@ -7429,6 +6831,30 @@ components:
           type: string
           format: date-time
           description: End date and time for banner display
+        stationDetails:
+          type: object
+          description: Station details for the banner
+          properties:
+            uid:
+              type: string
+              format: uuid
+            stationId:
+              type: string
+              format: uuid
+            stationName:
+              type: string
+        regionDetails:
+          type: object
+          description: Region details for the banner
+          properties:
+            uid:
+              type: string
+              format: uuid
+            regionId:
+              type: string
+              format: uuid
+            regionName:
+              type: string
         countryDetails:
           type: object
           description: Country details for the banner
@@ -7553,56 +6979,65 @@ components:
         - metaKeywords
     platform:
       type: object
-      description: Platform details
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the platform
-        platformName:
-          type: string
-          maxLength: 500
-          description: Name of the platform
-        isActive:
-          type: boolean
-          default: true
-        isDeleted:
-          type: boolean
-          default: false
-        createdBy:
-          type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
-        deletedBy:
-          type: string
-        deletedByName:
-          type: string
-          maxLength: 500
-        deletedAt:
-          type: string
-          format: date-time
-      required:
-        - id
-        - platformName
+      description: Platform details (including streaming platforms)
+      allOf:
+        - $ref: '#/components/schemas/audit-fields'
+        - type: object
+          properties:
+            id:
+              type: string
+              description: Unique identifier for the platform
+            platformName:
+              type: string
+              maxLength: 500
+              description: Name of the platform
+            platformType:
+              type: string
+              enum:
+                - Social
+                - Streaming
+              description: Type of platform
+            platformUrl:
+              type: string
+              format: uri
+              maxLength: 1000
+              description: Base URL of the platform
+            iconUrl:
+              type: string
+              format: uri
+              maxLength: 1000
+              description: URL for platform icon
+            status:
+              type: string
+              enum:
+                - Draft
+                - Active
+              default: Active
+              description: Current status of the platform
+          required:
+            - id
+            - platformName
+            - platformType
+            - status
     state:
       type: object
       description: State details
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
           description: Unique identifier for the state
         stateName:
           type: string
           maxLength: 250
           description: Name of the state
         regionId:
-          type: string
+          type: integer
+          format: int64
           description: ID of the region this state belongs to
         countryId:
-          type: string
+          type: integer
+          format: int64
           description: ID of the country this state belongs to
         isActive:
           type: boolean
@@ -7611,7 +7046,8 @@ components:
           type: boolean
           default: false
         createdBy:
-          type: string
+          type: integer
+          format: int64
         createdByName:
           type: string
           maxLength: 500
@@ -7619,7 +7055,8 @@ components:
           type: string
           format: date-time
         deletedBy:
-          type: string
+          type: integer
+          format: int64
         deletedByName:
           type: string
           maxLength: 500
@@ -7636,75 +7073,34 @@ components:
       description: City details
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
           description: Unique identifier for the city
         cityName:
           type: string
           maxLength: 250
           description: Name of the city
         stateId:
-          type: string
+          type: integer
+          format: int64
           description: ID of the state this city belongs to
-        regionId:
-          type: string
-          description: ID of the region this city belongs to
         countryId:
-          type: string
+          type: integer
+          format: int64
           description: ID of the country this city belongs to
-        mappedRegionsDetails:
-          type: array
-          description: Array of regions mapped to this city
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-              regionId:
-                type: string
-              regionName:
-                type: string
         isActive:
           type: boolean
           default: true
-        isDeleted:
-          type: boolean
-          default: false
-        createdBy:
-          type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
-        updatedBy:
-          type: string
-        updatedByName:
-          type: string
-          maxLength: 500
-        updatedAt:
-          type: string
-          format: date-time
-        deletedBy:
-          type: string
-        deletedByName:
-          type: string
-          maxLength: 500
-        deletedAt:
-          type: string
-          format: date-time
+          description: Whether the city is active
       required:
-        - id
         - cityName
-        - stateId
-        - regionId
-        - countryId
     country:
       type: object
       description: Country details
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
           description: Unique identifier for the country
         countryCode:
           type: string
@@ -7791,9 +7187,9 @@ components:
         role:
           type: string
           enum:
-            - ADMIN
-            - EDITOR
-            - VIEWER
+            - Admin
+            - Editor
+            - Viewer
           description: Role of the user for this station
         isActive:
           type: boolean

@@ -25,11 +25,17 @@ get:
       description: Filter by active status
       schema:
         type: boolean
+    - name: isDraft
+      in: query
+      description: Filter by draft status
+      schema:
+        type: boolean
     - name: bannerPageId
       in: query
       description: Filter by banner page ID
       schema:
-        type: string
+        type: integer
+        format: int64
   responses:
     '200':
       description: List of banners
@@ -57,6 +63,8 @@ post:
   summary: Create a new banner
   description: Create a new banner with the provided details
   operationId: createBanner
+  security:
+    - cmsAuth: []
   tags:
     - Master Data
   requestBody:

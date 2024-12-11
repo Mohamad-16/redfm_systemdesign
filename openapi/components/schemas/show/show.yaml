@@ -137,10 +137,16 @@ properties:
           type: string
         keywordName:
           type: string
-  isStationWise:
+  status:
+    type: string
+    enum: [Draft, Active]
+    default: Draft
+    description: Current status of the show
+  isLive:
     type: boolean
     default: false
-  isLive:
+    description: Whether the show is currently live
+  isStationWise:
     type: boolean
     default: false
   isActive:

@@ -1,0 +1,9 @@
+type: object
+description: Customer content preferences
+properties:
+  contentType:
+    type: string
+    enum: [audio, video, playlist]
+    description: Type of content
+required:
+  - contentType

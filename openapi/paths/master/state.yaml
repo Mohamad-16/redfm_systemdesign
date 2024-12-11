@@ -24,12 +24,8 @@ get:
       in: query
       description: Filter by country ID
       schema:
-        type: string
-    - name: regionId
-      in: query
-      description: Filter by region ID
-      schema:
-        type: string
+        type: integer
+        format: int64
     - name: isActive
       in: query
       description: Filter by active status
@@ -49,34 +45,6 @@ get:
                   $ref: '../../components/schemas/master/state.yaml'
               pagination:
                 $ref: '../../components/schemas/common/pagination.yaml'
-    '400':
-      $ref: '../../components/responses/bad-request.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
-    '500':
-      $ref: '../../components/responses/internal-server-error.yaml'
-
-post:
-  summary: Create a new state
-  description: Create a new state with the provided details
-  operationId: createState
-  tags:
-    - Master Data
-  requestBody:
-    required: true
-    content:
-      application/json:
-        schema:
-          $ref: '../../components/schemas/master/state.yaml'
-  responses:
-    '201':
-      description: State created successfully
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/master/state.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

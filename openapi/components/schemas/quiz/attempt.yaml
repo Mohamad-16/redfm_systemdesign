@@ -65,8 +65,8 @@ properties:
     description: Whether the quiz was passed
   status:
     type: string
-    enum: [IN_PROGRESS, SUBMITTED, TIMED_OUT, CANCELLED]
-    default: IN_PROGRESS
+    enum: [InProgress, Submitted, TimedOut, Cancelled]
+    default: InProgress
     description: Status of the attempt
 required:
   - quizId

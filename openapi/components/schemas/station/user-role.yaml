@@ -9,7 +9,7 @@ properties:
     description: ID of the station
   role:
     type: string
-    enum: [ADMIN, EDITOR, VIEWER]
+    enum: [Admin, Editor, Viewer]
     description: Role of the user for this station
   isActive:
     type: boolean

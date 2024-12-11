@@ -3,7 +3,6 @@ Table media {
   media_title varchar(1000) [not null]
   media_url text [not null]
   media_type varchar(100) // For Specifying "Audio", "Video"
-  media_subtype varchar(100) // For specifying "Podcast", "Video Series", etc.
   media_category JSON // Obj of { uid, category_id, category_name }
   media_genre JSON // Obj of { uid, tag_id, tag_name }
   media_subgenre JSON // Array of { uid, tag_id, tag_name }

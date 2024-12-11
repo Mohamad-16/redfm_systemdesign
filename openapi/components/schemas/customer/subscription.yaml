@@ -1,0 +1,13 @@
+type: object
+description: Customer subscription preferences
+properties:
+  subscriptionType:
+    type: string
+    enum: [reminder, newsletter]
+    description: Type of subscription
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the subscription is active
+required:
+  - subscriptionType

@@ -1,0 +1,12 @@
+type: object
+description: Customer request
+properties:
+  requestType:
+    type: string
+    enum: [Studio_Visit, Song_Request]
+    description: Type of customer request
+  details:
+    type: string
+    description: Additional details about the request
+required:
+  - requestType
