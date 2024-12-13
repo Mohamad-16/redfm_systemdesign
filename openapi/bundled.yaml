@@ -529,6 +529,43 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/station/{stationId}/user/{userId}/roles:
+    parameters:
+      - name: stationId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: ID of the station
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+        description: ID of the user
+    get:
+      tags:
+        - Station Roles
+      summary: Get user's roles at a station
+      description: Gets all roles assigned to a user at a specific station
+      operationId: getUserRolesByStation
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: List of roles assigned to the user at the station
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/station-role'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/station/{stationId}/user/{userId}/role/{roleId}:
     parameters:
       - name: stationId
@@ -552,27 +589,6 @@ paths:
           type: integer
           format: int64
         description: ID of the role to remove
-    get:
-      tags:
-        - Station Roles
-      summary: Get user's roles at a station
-      description: Gets all roles assigned to a user at a specific station
-      operationId: getUserRoles
-      security:
-        - cmsAuth: []
-      responses:
-        '200':
-          description: List of roles assigned to the user at the station
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/station-role'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
     delete:
       tags:
         - Station Roles
@@ -657,6 +673,94 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/role:
+    get:
+      tags:
+        - Station
+      summary: List all roles
+      description: Get a list of all available roles in the system
+      operationId: listRoles
+      responses:
+        '200':
+          description: List of roles retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  roles:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/role'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/role-permission:
+    get:
+      tags:
+        - Station
+      summary: Get permissions for a role
+      description: Get all permissions for a specific role, including both assigned and available permissions
+      operationId: getRolePermissions
+      parameters:
+        - name: roleId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Role permissions retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/role-permission'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: Role not found
+    put:
+      tags:
+        - Station
+      summary: Update role permissions
+      description: Enable or disable permissions for a specific role
+      operationId: updateRolePermissions
+      parameters:
+        - name: roleId
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                permissions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      permissionId:
+                        type: string
+                      enabled:
+                        type: boolean
+      responses:
+        '200':
+          description: Role permissions updated successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: Role not found
   /v1/region:
     get:
       tags:
@@ -1049,14 +1153,15 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortOrder'
         - name: mediaType
           in: query
           schema:
             type: string
             enum:
-              - PODCAST
-              - AUDIO_STORY
-              - MUSIC
+              - Audio
+              - Video
         - name: categoryId
           in: query
           schema:
@@ -1069,19 +1174,19 @@ paths:
           in: query
           schema:
             type: boolean
-        - name: countryId
+        - name: isEditorChoice
           in: query
           schema:
-            type: string
-        - name: stateId
-          in: query
-          schema:
-            type: string
-        - name: cityId
+            type: boolean
+        - name: genre
           in: query
           schema:
             type: string
         - name: languageId
+          in: query
+          schema:
+            type: string
+        - name: search
           in: query
           schema:
             type: string
@@ -1342,6 +1447,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortOrder'
+        - name: episodeId
+          in: query
+          schema:
+            type: string
       responses:
         '200':
           description: List of episodes
@@ -1739,6 +1850,131 @@ paths:
         '409':
           description: Event is full or user has already registered
           $ref: '#/components/responses/conflict'
+  /v1/event/flashback:
+    get:
+      tags:
+        - Event
+      summary: Get random flashback gallery items
+      description: |
+        Retrieve N random flashback gallery items across all events.
+        Supports filtering by media type, station, and date range.
+      operationId: getRandomFlashbacks
+      parameters:
+        - name: limit
+          in: query
+          description: Number of random flashbacks to return
+          schema:
+            type: integer
+            default: 5
+            minimum: 1
+            maximum: 50
+        - name: mediaType
+          in: query
+          description: Filter by media type
+          schema:
+            type: string
+            enum:
+              - photo
+              - video
+        - name: stationId
+          in: query
+          description: Filter by station ID
+          schema:
+            type: string
+        - name: fromDate
+          in: query
+          description: Get flashbacks from this date onwards
+          schema:
+            type: string
+            format: date
+        - name: toDate
+          in: query
+          description: Get flashbacks until this date
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Successfully retrieved random flashbacks
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/flashback-item'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/event/{eventId}/flashback:
+    get:
+      tags:
+        - Event
+      summary: Get flashback gallery items
+      description: |
+        Retrieves random flashback gallery items from historical linked events.
+        For example, if this is "Southside Story 2025", it will randomly select flashbacks 
+        from linked historical events (2024, 2023, 2022) that were specified in the linkedEvents array.
+
+        The endpoint will:
+        1. Find all linked historical events
+        2. Randomly select flashbacks from their galleries
+        3. Return them ordered by date taken
+      operationId: getEventFlashbacks
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          description: ID of the reference event
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Maximum number of random flashbacks to return
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 50
+        - name: mediaType
+          in: query
+          description: Filter by media type (optional)
+          schema:
+            type: string
+            enum:
+              - photo
+              - video
+      responses:
+        '200':
+          description: Successfully retrieved flashbacks
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    description: Array of randomly selected flashbacks from historical linked events
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/flashback-item'
+                        - type: object
+                          properties:
+                            eventName:
+                              type: string
+                              description: Name of the historical event this flashback is from
+                            eventYear:
+                              type: integer
+                              description: Year when this historical event took place
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/contest:
     get:
       tags:
@@ -1928,10 +2164,9 @@ paths:
           schema:
             type: string
             enum:
-              - SUBMITTED
-              - APPROVED
-              - REJECTED
-              - DISQUALIFIED
+              - Pending
+              - Shortlisted
+              - Rejected
         - name: isWinner
           in: query
           schema:
@@ -2116,6 +2351,79 @@ paths:
         '409':
           description: Winner already declared for this rank
           $ref: '#/components/responses/conflict'
+  /v1/contest/vote:
+    post:
+      tags:
+        - Contest
+      summary: Vote for a contest participant
+      description: |
+        Allows subscribers to vote for a participant in a contest.
+        Rate limiting and voting rules apply based on contest configuration.
+      security:
+        - subscriberAuth: []
+      operationId: voteForContestParticipant
+      requestBody:
+        required: true
+        description: Vote details
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContestVote'
+      responses:
+        '200':
+          description: Vote successfully cast
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContestVoteResponse'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    enum:
+                      - RATE_LIMIT_EXCEEDED
+                      - DAILY_LIMIT_EXCEEDED
+                      - TOTAL_LIMIT_EXCEEDED
+                  message:
+                    type: string
+                  nextVoteAllowedAt:
+                    type: string
+                    format: date-time
+                required:
+                  - error
+                  - message
+                  - nextVoteAllowedAt
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/contests/status:
+    get:
+      tags:
+        - Contest
+      summary: Get status of all contest phases
+      description: Returns information about registration, voting, and completed contests
+      operationId: getContestStatus
+      responses:
+        '200':
+          description: Contest status information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/contest-status'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/poll:
     get:
       tags:
@@ -2697,7 +3005,7 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/content/article:
+  /v1/article:
     get:
       tags:
         - Content
@@ -2778,7 +3086,7 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/content/article/{articleId}:
+  /v1/article/{articleId}:
     parameters:
       - name: articleId
         in: path
@@ -2849,7 +3157,7 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/content/web-story:
+  /v1/web-story:
     get:
       tags:
         - Content
@@ -2920,7 +3228,7 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/content/web-story/{webStoryId}:
+  /v1/web-story/{webStoryId}:
     parameters:
       - name: webStoryId
         in: path
@@ -3599,6 +3907,169 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/subscriber/favorites:
+    get:
+      tags:
+        - Subscriber
+      summary: List favorites
+      description: Get a list of favorited content
+      operationId: listFavorites
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortOrder'
+        - name: contentType
+          in: query
+          description: Filter by content type
+          schema:
+            type: string
+            enum:
+              - audio
+              - video
+              - episode
+      responses:
+        '200':
+          description: List of favorites
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  favorites:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/favorite'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Subscriber
+      summary: Add to favorites
+      description: Add content to favorites
+      operationId: addToFavorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/favorite-request'
+      responses:
+        '201':
+          description: Content added to favorites
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '409':
+          description: Content already in favorites
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/subscriber/favorites/ids:
+    get:
+      tags:
+        - Subscriber
+      summary: Get favorite status for content IDs
+      description: Check which content IDs are favorited
+      operationId: getFavoriteIds
+      parameters:
+        - name: contentType
+          in: query
+          required: true
+          description: Content type to check
+          schema:
+            type: string
+            enum:
+              - audio
+              - video
+              - episode
+        - name: contentIds
+          in: query
+          required: true
+          description: Comma-separated list of content IDs to check
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of favorited content IDs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  favoriteIds:
+                    type: array
+                    items:
+                      type: integer
+                      format: int64
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/subscriber/favorites/{contentId}:
+    parameters:
+      - name: contentId
+        in: path
+        required: true
+        description: ID of the content
+        schema:
+          type: integer
+          format: int64
+    delete:
+      tags:
+        - Subscriber
+      summary: Remove from favorites
+      description: Remove content from favorites
+      operationId: removeFromFavorites
+      parameters:
+        - name: contentType
+          in: query
+          required: true
+          description: Type of content
+          schema:
+            type: string
+            enum:
+              - audio
+              - video
+              - episode
+      responses:
+        '200':
+          description: Content removed from favorites
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    get:
+      tags:
+        - Subscriber
+      summary: Check if content is favorited
+      description: Check if specific content is in favorites
+      operationId: checkFavoriteStatus
+      parameters:
+        - name: contentType
+          in: query
+          required: true
+          description: Type of content
+          schema:
+            type: string
+            enum:
+              - audio
+              - video
+              - episode
+      responses:
+        '200':
+          description: Favorite status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isFavorite:
+                    type: boolean
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/master/language:
     get:
       summary: List languages
@@ -3673,6 +4144,11 @@ paths:
           description: Filter by active status
           schema:
             type: boolean
+        - name: station
+          in: query
+          description: Filter by station
+          schema:
+            type: string
       responses:
         '200':
           description: List of genres
@@ -4042,10 +4518,10 @@ paths:
           $ref: '#/components/responses/internal-server-error'
   /v1/master/banner-page/{bannerPageId}:
     parameters:
-      - name: bannerPageId
+      - name: bannerPage
         in: path
         required: true
-        description: ID of the banner page
+        description: Name of the banner page
         schema:
           type: string
     get:
@@ -4152,12 +4628,11 @@ paths:
           description: Filter by draft status
           schema:
             type: boolean
-        - name: bannerPageId
+        - name: bannerPage
           in: query
-          description: Filter by banner page ID
+          description: Filter by banner page Name
           schema:
-            type: integer
-            format: int64
+            type: string
       responses:
         '200':
           description: List of banners
@@ -5027,6 +5502,56 @@ components:
         - userId
         - stationId
         - roleId
+    role:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        description:
+          type: string
+    role-permission:
+      type: object
+      properties:
+        role:
+          type: object
+          properties:
+            id:
+              type: integer
+              format: int64
+            name:
+              type: string
+            description:
+              type: string
+        permissionGroups:
+          type: array
+          items:
+            type: object
+            properties:
+              groupName:
+                type: string
+              displayOrder:
+                type: integer
+              permissions:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    displayName:
+                      type: string
+                    description:
+                      type: string
+                    displayOrder:
+                      type: integer
+                    enabled:
+                      type: boolean
+      required:
+        - role
+        - permissionGroups
     region:
       type: object
       description: Region details
@@ -5427,6 +5952,9 @@ components:
             - Audio
             - Video
           description: Type of media content
+        genre:
+          type: string
+          description: Genre of the media content
         thumbnailUrl:
           type: string
           format: uri
@@ -5454,6 +5982,10 @@ components:
           type: boolean
           default: false
           description: Whether the media is featured
+        isEditorChoice:
+          type: boolean
+          default: false
+          description: Whether the media is editor's choice
         isActive:
           type: boolean
           default: true
@@ -5520,113 +6052,223 @@ components:
         id:
           type: string
           description: Unique identifier for the event
-        title:
+        name:
           type: string
-          description: Title of the event
-        description:
+          maxLength: 1000
+          description: Name of the event
+        desc:
           type: string
           description: Detailed description of the event
-        startDateTime:
+        event_type_details:
+          type: object
+          properties:
+            uid:
+              type: string
+            type_id:
+              type: integer
+            type_name:
+              type: string
+            rating:
+              type: string
+        language_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              language_id:
+                type: integer
+              language_name:
+                type: string
+        contact_number:
+          type: string
+          maxLength: 20
+          description: Contact phone number for the event
+        contact_email:
+          type: string
+          maxLength: 500
+          format: email
+          description: Contact email for the event
+        max_participants:
+          type: integer
+          minimum: 0
+          description: Maximum number of participants allowed
+        registration_deadline:
           type: string
           format: date-time
-          description: Start date and time of the event
-        endDateTime:
+          description: Deadline for event registration
+        start_date:
           type: string
-          format: date-time
-          description: End date and time of the event
+          format: date
+          description: Start date of the event
+        end_date:
+          type: string
+          format: date
+          description: End date of the event
+        start_time:
+          type: string
+          format: time
+          description: Start time of the event
+        end_time:
+          type: string
+          format: time
+          description: End time of the event
+        age_restriction:
+          type: string
+          maxLength: 20
+          description: Age restriction for the event
         venue:
           type: object
           properties:
             name:
               type: string
-              description: Name of the venue
             address:
               type: string
-              description: Address of the venue
             latitude:
               type: number
               format: double
-              description: Latitude coordinate of the venue
             longitude:
               type: number
               format: double
-              description: Longitude coordinate of the venue
-          required:
-            - name
-            - address
-        eventType:
+        geo_coordinates:
+          type: object
+          properties:
+            lat:
+              type: number
+            long:
+              type: number
+        address_landmark:
           type: string
-          enum:
-            - Concert
-            - MeetAndGreet
-            - LiveShow
-            - Charity
-            - AwardCeremony
-            - Other
-          description: Type of the event
-        coverImageUrl:
+          maxLength: 1000
+          description: Landmark near the event venue
+        booking_price:
+          type: number
+          format: decimal
+          minimum: 0
+          description: Price for event booking
+        booking_url:
           type: string
           format: uri
-          description: URL to the event cover image
-        galleryUrls:
+          description: URL to book event tickets
+        booking_button_text:
+          type: string
+          maxLength: 500
+          description: Text to display on booking button
+        promotion_text:
+          type: string
+          maxLength: 30
+          description: Promotional text for the event
+        banner_details:
           type: array
           items:
-            type: string
-            format: uri
-          description: URLs to event gallery images
-        stationId:
-          type: string
-          description: ID of the station organizing this event
-        showId:
-          type: string
-          description: ID of the show associated with this event (optional)
-        rjIds:
+            type: object
+            properties:
+              uid:
+                type: string
+              banner_id:
+                type: integer
+              banner_name:
+                type: string
+              banner_image_url:
+                type: string
+        artist_profile_details:
           type: array
           items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artist_profile_id:
+                type: integer
+              artist_profile_name:
+                type: string
+        faq_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              faq_question:
+                type: string
+              faq_answer:
+                type: string
+        flashback_gallery:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+        seo_keywords_details:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              keyword_id:
+                type: integer
+              keyword_name:
+                type: string
+        linkedEvents:
+          type: array
+          description: IDs of previous events that this event is linked to (e.g. previous years' events)
+          items:
             type: string
-          description: IDs of RJs participating in the event
-        countryDetails:
-          $ref: '#/components/schemas/location-details'
-        stateDetails:
-          $ref: '#/components/schemas/location-details'
-        cityDetails:
-          $ref: '#/components/schemas/location-details'
-        capacity:
-          type: integer
-          minimum: 1
-          description: Maximum number of attendees allowed
-        registeredCount:
-          type: integer
-          description: Current number of registered attendees
-          readOnly: true
-        ticketPrice:
-          type: number
-          format: float
-          minimum: 0
-          description: Price of the ticket (0 for free events)
+            format: uuid
+        previousEventId:
+          type: string
+          format: uuid
+          description: ID of the previous instance of this event
         status:
           type: string
           enum:
             - Draft
-            - Scheduled
             - Active
-            - Completed
-            - Cancelled
           default: Draft
           description: Current status of the event
-        isActive:
+        is_live:
           type: boolean
-          default: true
-          description: Whether the event is active
+          default: false
+          description: Whether the event is live
+        is_deleted:
+          type: boolean
+          default: false
+        created_by:
+          type: integer
+        created_by_name:
+          type: string
+          maxLength: 500
+        created_at:
+          type: string
+          format: date-time
+        updated_by:
+          type: integer
+        updated_by_name:
+          type: string
+          maxLength: 500
+        updated_at:
+          type: string
+          format: date-time
+        deleted_by:
+          type: integer
+        deleted_by_name:
+          type: string
+          maxLength: 500
+        deleted_at:
+          type: string
+          format: date-time
       required:
-        - title
-        - description
-        - startDateTime
-        - endDateTime
+        - name
+        - event_type_details
+        - language_details
+        - start_date
+        - end_date
         - venue
-        - eventType
-        - stationId
-        - capacity
     registration:
       type: object
       description: Represents an event registration
@@ -5709,6 +6351,49 @@ components:
         - registrationDate
         - numberOfTickets
         - attendeeDetails
+    flashback-item:
+      type: object
+      description: Schema for a flashback gallery item
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the flashback media
+        eventId:
+          type: string
+          description: ID of the event this media belongs to
+        eventName:
+          type: string
+          description: Name of the event
+        mediaUrl:
+          type: string
+          format: uri
+          description: URL to access the media
+        thumbnailUrl:
+          type: string
+          format: uri
+          description: URL for media thumbnail
+        mediaType:
+          type: string
+          enum:
+            - photo
+            - video
+          description: Type of media
+        takenAt:
+          type: string
+          format: date-time
+          description: When the photo/video was taken
+        eventDate:
+          type: string
+          format: date-time
+          description: When the event took place
+      required:
+        - id
+        - eventId
+        - eventName
+        - mediaUrl
+        - thumbnailUrl
+        - mediaType
+        - takenAt
     contest:
       type: object
       description: Represents a contest
@@ -5808,6 +6493,22 @@ components:
             - endDate
             - contestType
             - status
+    sort:
+      type: object
+      properties:
+        sortBy:
+          type: string
+          description: Field name to sort by
+        sortOrder:
+          type: string
+          enum:
+            - asc
+            - desc
+          default: asc
+          description: Sort order (ascending or descending)
+      required:
+        - sortBy
+        - sortOrder
     pagination:
       type: object
       properties:
@@ -5823,6 +6524,8 @@ components:
         pages:
           type: integer
           description: Total number of pages
+        sort:
+          $ref: '#/components/schemas/sort'
       required:
         - total
         - page
@@ -5966,6 +6669,134 @@ components:
         - rank
         - prizeAwarded
         - awardedAt
+    ContestVote:
+      type: object
+      description: Schema for contest participant voting
+      properties:
+        contestId:
+          type: string
+          description: ID of the contest
+        participantId:
+          type: string
+          description: ID of the participant being voted for
+      required:
+        - contestId
+        - participantId
+    ContestVoteResponse:
+      type: object
+      description: Response schema for contest voting
+      properties:
+        success:
+          type: boolean
+          description: Whether the vote was successfully cast
+        message:
+          type: string
+          description: Response message
+        voteCount:
+          type: integer
+          description: Current vote count for the participant
+        remainingVotes:
+          type: integer
+          description: Number of votes remaining for the subscriber
+        nextVoteAllowedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the subscriber can vote again
+      required:
+        - success
+        - message
+        - voteCount
+    contest-winner:
+      type: object
+      properties:
+        rank:
+          type: integer
+          description: Rank of the winner
+        participantId:
+          type: integer
+          format: int64
+          description: ID of the participant
+        name:
+          type: string
+          description: Name of the participant
+        profileImage:
+          type: string
+          format: uri
+          description: Profile image URL of the participant
+        voteCount:
+          type: integer
+          description: Number of votes received
+        prize:
+          type: string
+          description: Prize won by the participant
+      required:
+        - rank
+        - participantId
+        - name
+    contest-status:
+      type: object
+      properties:
+        registration:
+          type: object
+          nullable: true
+          properties:
+            contestId:
+              type: integer
+              format: int64
+              description: ID of the contest in registration phase
+            contestName:
+              type: string
+              description: Name of the contest
+            description:
+              type: string
+              description: Description of the contest
+            registrationEndDate:
+              type: string
+              format: date-time
+              description: End date for registration
+            rules:
+              type: array
+              items:
+                type: string
+              description: List of contest rules
+        voting:
+          type: object
+          nullable: true
+          properties:
+            contestId:
+              type: integer
+              format: int64
+              description: ID of the contest in voting phase
+            contestName:
+              type: string
+              description: Name of the contest
+            description:
+              type: string
+              description: Description of the contest
+            votingEndDate:
+              type: string
+              format: date-time
+              description: End date for voting
+        completed:
+          type: object
+          nullable: true
+          properties:
+            contestId:
+              type: integer
+              format: int64
+              description: ID of the completed contest
+            contestName:
+              type: string
+              description: Name of the contest
+            completedDate:
+              type: string
+              format: date-time
+              description: Date when contest was completed
+            winners:
+              type: array
+              items:
+                $ref: '#/components/schemas/contest-winner'
+              description: List of contest winners
     poll:
       type: object
       description: Represents a poll
@@ -6830,6 +7661,44 @@ components:
       required:
         - id
         - artistTypeName
+    favorite:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        contentId:
+          type: integer
+          format: int64
+        contentType:
+          type: string
+          enum:
+            - audio
+            - video
+            - episode
+        addedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - contentId
+        - contentType
+        - addedAt
+    favorite-request:
+      type: object
+      properties:
+        contentId:
+          type: integer
+          format: int64
+        contentType:
+          type: string
+          enum:
+            - audio
+            - video
+            - episode
+      required:
+        - contentId
+        - contentType
     genre:
       type: object
       properties:
@@ -6956,17 +7825,7 @@ components:
         isActive:
           type: boolean
           default: true
-        isDeleted:
-          type: boolean
-          default: false
-        createdBy:
-          type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
+          description: Flag indicating if the banner page is active
       required:
         - id
         - pageName
@@ -6995,10 +7854,9 @@ components:
           type: string
           format: uri
           description: URL of the banner video (optional)
-        bannerPageId:
+        bannerPage:
           type: string
-          format: uuid
-          description: ID of the banner page this banner belongs to
+          description: name of the banner page this banner belongs to
         bannerOrder:
           type: integer
           description: Order in which the banner should be displayed
@@ -7600,6 +8458,24 @@ components:
         minimum: 1
         maximum: 100
         default: 20
+      required: false
+    SortBy:
+      name: sortBy
+      in: query
+      description: Field to sort by
+      schema:
+        type: string
+      required: false
+    SortOrder:
+      name: sortOrder
+      in: query
+      description: Sort order (asc or desc)
+      schema:
+        type: string
+        enum:
+          - asc
+          - desc
+        default: desc
       required: false
   securitySchemes:
     cmsAuth:
