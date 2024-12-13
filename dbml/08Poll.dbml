@@ -28,7 +28,7 @@ Table poll {
 
   indexes {
     (poll_start_date, poll_end_date) // Index for date filtering
-    is_active // Index for active polls
+    is_live // Index for active polls
     (station_details, language_details) // Index for filtering by station and language
   }
 }

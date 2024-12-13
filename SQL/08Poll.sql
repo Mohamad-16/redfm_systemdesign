@@ -1,58 +1,69 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-11-21T07:36:47.157Z
+-- Generated at: 2024-12-13T06:15:18.086Z
 
 CREATE TABLE "poll" (
   "id" BIGSERIAL PRIMARY KEY,
-  "topic_title" varchar(1000),
+  "title" varchar(1000) NOT NULL,
+  "description" text,
+  "question_text" varchar(1000) NOT NULL,
+  "thumbnail_image_url" text,
+  "poll_start_date" timestamptz NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+  "poll_end_date" timestamptz NOT NULL,
+  "station_details" JSON,
+  "language_details" JSON,
+  "options" JSON,
   "topic_type_details" JSON,
-  "topic_desc" text,
-  "topic_image_url" text,
   "topic_url" text,
-  "topic_option_details" JSON,
-  "topic_start_date" datetime NOT NULL,
-  "topic_end_date" datetime NOT NULL,
-  "quiz_answer" int,
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
-  "is_active" bit NOT NULL DEFAULT 0,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
+  "status" varchar(20) DEFAULT 'Draft',
+  "is_live" boolean DEFAULT false,
+  "is_deleted" boolean DEFAULT false,
+  "created_by" varchar(100),
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "updated_by" bigint,
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_by" varchar(100),
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
-  "deleted_by" bigint,
+  "updated_at" timestamptz,
+  "deleted_by" varchar(100),
   "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "deleted_at" timestamptz
 );
 
 CREATE TABLE "poll_response" (
   "id" BIGSERIAL PRIMARY KEY,
-  "topic_id" bigint,
-  "topic_option_id" bigint,
-  "user_id" bigint,
+  "poll_id" bigint,
+  "selected_option_id" int NOT NULL,
+  "user_id" varchar(100),
   "user_name" varchar(500),
-  "response_date" datetime NOT NULL DEFAULT (GETDATE())
+  "response_date" timestamptz NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
 CREATE TABLE "topic_type" (
   "id" BIGSERIAL PRIMARY KEY,
-  "topic_type_name" varchar(1000),
-  "topic_type_desc" text,
-  "is_active" bit NOT NULL DEFAULT 0,
-  "is_deleted" bit NOT NULL DEFAULT 0,
-  "created_by" bigint,
+  "topic_type_name" varchar(100) NOT NULL,
+  "description" text,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
+  "created_by" varchar(100),
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
-  "updated_by" bigint,
+  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_by" varchar(100),
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
-  "deleted_by" bigint,
+  "updated_at" timestamptz,
+  "deleted_by" varchar(100),
   "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "deleted_at" timestamptz
 );
 
-ALTER TABLE "poll_response" ADD FOREIGN KEY ("topic_id") REFERENCES "poll" ("id");
+CREATE INDEX ON "poll" ("poll_start_date", "poll_end_date");
+
+CREATE INDEX ON "poll" ("is_live");
+
+CREATE INDEX ON "poll" ("station_details", "language_details");
+
+CREATE INDEX ON "poll_response" ("poll_id", "user_id");
+
+CREATE INDEX ON "poll_response" ("user_id", "response_date");
+
+ALTER TABLE "poll_response" ADD FOREIGN KEY ("poll_id") REFERENCES "poll" ("id");
