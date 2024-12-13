@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T06:41:34.880Z
+-- Generated at: 2024-12-13T06:15:07.968Z
 
 CREATE TABLE "cms_user" (
   "id" BIGSERIAL PRIMARY KEY,
