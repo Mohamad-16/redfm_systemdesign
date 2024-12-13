@@ -1,0 +1,19 @@
+type: object
+properties:
+  id:
+    type: integer
+    format: int64
+  contentId:
+    type: integer
+    format: int64
+  contentType:
+    type: string
+    enum: [audio, video, episode]
+  addedAt:
+    type: string
+    format: date-time
+required:
+  - id
+  - contentId
+  - contentType
+  - addedAt

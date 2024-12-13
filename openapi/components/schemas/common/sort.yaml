@@ -1,0 +1,13 @@
+type: object
+properties:
+  sortBy:
+    type: string
+    description: Field name to sort by
+  sortOrder:
+    type: string
+    enum: [asc, desc]
+    default: asc
+    description: Sort order (ascending or descending)
+required:
+  - sortBy
+  - sortOrder
