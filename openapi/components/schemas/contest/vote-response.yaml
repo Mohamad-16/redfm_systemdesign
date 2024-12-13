@@ -1,0 +1,24 @@
+ContestVoteResponse:
+  type: object
+  description: Response schema for contest voting
+  properties:
+    success:
+      type: boolean
+      description: Whether the vote was successfully cast
+    message:
+      type: string
+      description: Response message
+    voteCount:
+      type: integer
+      description: Current vote count for the participant
+    remainingVotes:
+      type: integer
+      description: Number of votes remaining for the subscriber
+    nextVoteAllowedAt:
+      type: string
+      format: date-time
+      description: Timestamp when the subscriber can vote again
+  required:
+    - success
+    - message
+    - voteCount

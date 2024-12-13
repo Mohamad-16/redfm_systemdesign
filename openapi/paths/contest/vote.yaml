@@ -1,0 +1,56 @@
+post:
+  tags:
+    - Contest
+  summary: Vote for a contest participant
+  description: |
+    Allows subscribers to vote for a participant in a contest.
+    Rate limiting and voting rules apply based on contest configuration.
+  security:
+    - subscriberAuth: []
+  operationId: voteForContestParticipant
+  requestBody:
+    required: true
+    description: Vote details
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/contest/vote.yaml#/ContestVote'
+  responses:
+    '200':
+      description: Vote successfully cast
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/contest/vote-response.yaml#/ContestVoteResponse'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '429':
+      description: Too many requests
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                enum:
+                  - RATE_LIMIT_EXCEEDED
+                  - DAILY_LIMIT_EXCEEDED
+                  - TOTAL_LIMIT_EXCEEDED
+              message:
+                type: string
+              nextVoteAllowedAt:
+                type: string
+                format: date-time
+            required:
+              - error
+              - message
+              - nextVoteAllowedAt
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
