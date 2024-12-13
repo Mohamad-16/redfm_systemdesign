@@ -4,99 +4,218 @@ properties:
   id:
     type: string
     description: Unique identifier for the event
-  title:
+  name:
     type: string
-    description: Title of the event
-  description:
+    maxLength: 1000
+    description: Name of the event
+  desc:
     type: string
     description: Detailed description of the event
-  startDateTime:
+  event_type_details:
+    type: object
+    properties:
+      uid:
+        type: string
+      type_id:
+        type: integer
+      type_name:
+        type: string
+      rating:
+        type: string
+  language_details:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        language_id:
+          type: integer
+        language_name:
+          type: string
+  contact_number:
+    type: string
+    maxLength: 20
+    description: Contact phone number for the event
+  contact_email:
+    type: string
+    maxLength: 500
+    format: email
+    description: Contact email for the event
+  max_participants:
+    type: integer
+    minimum: 0
+    description: Maximum number of participants allowed
+  registration_deadline:
     type: string
     format: date-time
-    description: Start date and time of the event
-  endDateTime:
+    description: Deadline for event registration
+  start_date:
     type: string
-    format: date-time
-    description: End date and time of the event
+    format: date
+    description: Start date of the event
+  end_date:
+    type: string
+    format: date
+    description: End date of the event
+  start_time:
+    type: string
+    format: time
+    description: Start time of the event
+  end_time:
+    type: string
+    format: time
+    description: End time of the event
+  age_restriction:
+    type: string
+    maxLength: 20
+    description: Age restriction for the event
   venue:
     type: object
     properties:
       name:
         type: string
-        description: Name of the venue
       address:
         type: string
-        description: Address of the venue
       latitude:
         type: number
         format: double
-        description: Latitude coordinate of the venue
       longitude:
         type: number
         format: double
-        description: Longitude coordinate of the venue
-    required:
-      - name
-      - address
-  eventType:
+  geo_coordinates:
+    type: object
+    properties:
+      lat:
+        type: number
+      long:
+        type: number
+  address_landmark:
     type: string
-    enum: [Concert, MeetAndGreet, LiveShow, Charity, AwardCeremony, Other]
-    description: Type of the event
-  coverImageUrl:
+    maxLength: 1000
+    description: Landmark near the event venue
+  booking_price:
+    type: number
+    format: decimal
+    minimum: 0
+    description: Price for event booking
+  booking_url:
     type: string
     format: uri
-    description: URL to the event cover image
-  galleryUrls:
+    description: URL to book event tickets
+  booking_button_text:
+    type: string
+    maxLength: 500
+    description: Text to display on booking button
+  promotion_text:
+    type: string
+    maxLength: 30
+    description: Promotional text for the event
+  banner_details:
     type: array
     items:
-      type: string
-      format: uri
-    description: URLs to event gallery images
-  stationId:
-    type: string
-    description: ID of the station organizing this event
-  showId:
-    type: string
-    description: ID of the show associated with this event (optional)
-  rjIds:
+      type: object
+      properties:
+        uid:
+          type: string
+        banner_id:
+          type: integer
+        banner_name:
+          type: string
+        banner_image_url:
+          type: string
+  artist_profile_details:
     type: array
     items:
+      type: object
+      properties:
+        uid:
+          type: string
+        artist_profile_id:
+          type: integer
+        artist_profile_name:
+          type: string
+  faq_details:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        faq_question:
+          type: string
+        faq_answer:
+          type: string
+  flashback_gallery:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        url:
+          type: string
+  seo_keywords_details:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        keyword_id:
+          type: integer
+        keyword_name:
+          type: string
+  linkedEvents:
+    type: array
+    description: IDs of previous events that this event is linked to (e.g. previous years' events)
+    items:
       type: string
-    description: IDs of RJs participating in the event
-  countryDetails:
-    $ref: '../common/location-details.yaml'
-  stateDetails:
-    $ref: '../common/location-details.yaml'
-  cityDetails:
-    $ref: '../common/location-details.yaml'
-  capacity:
-    type: integer
-    minimum: 1
-    description: Maximum number of attendees allowed
-  registeredCount:
-    type: integer
-    description: Current number of registered attendees
-    readOnly: true
-  ticketPrice:
-    type: number
-    format: float
-    minimum: 0
-    description: Price of the ticket (0 for free events)
+      format: uuid
+  previousEventId:
+    type: string
+    format: uuid
+    description: ID of the previous instance of this event
   status:
     type: string
-    enum: [Draft, Scheduled, Active, Completed, Cancelled]
+    enum: [Draft, Active]
     default: Draft
     description: Current status of the event
-  isActive:
+  is_live:
     type: boolean
-    default: true
-    description: Whether the event is active
+    default: false
+    description: Whether the event is live
+  is_deleted:
+    type: boolean
+    default: false
+  created_by:
+    type: integer
+  created_by_name:
+    type: string
+    maxLength: 500
+  created_at:
+    type: string
+    format: date-time
+  updated_by:
+    type: integer
+  updated_by_name:
+    type: string
+    maxLength: 500
+  updated_at:
+    type: string
+    format: date-time
+  deleted_by:
+    type: integer
+  deleted_by_name:
+    type: string
+    maxLength: 500
+  deleted_at:
+    type: string
+    format: date-time
 required:
-  - title
-  - description
-  - startDateTime
-  - endDateTime
+  - name
+  - event_type_details
+  - language_details
+  - start_date
+  - end_date
   - venue
-  - eventType
-  - stationId
-  - capacity

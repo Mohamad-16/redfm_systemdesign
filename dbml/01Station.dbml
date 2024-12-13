@@ -76,7 +76,6 @@ Table role {
   id bigserial [pk, increment]
   role_name varchar(100) [unique, not null]
   description varchar(1000)
-  access JSON
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
