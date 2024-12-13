@@ -38,6 +38,7 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - ✅ Participant registration
 - ✅ Result declaration and winner management
 - ✅ Location and address handling
+- ✅ Contest voting API work
 
 ### 7. Poll Service (08Poll.dbml)
 - ✅ Poll management endpoints
@@ -113,6 +114,103 @@ This document tracks the progress of implementing OpenAPI specifications for Red
   - Platform management
   - Banner and Banner Page management
   - Config management
+- ✅ Favorites Functionality Implementation
+  - ✅ Created favorite schema and request schema
+  - ✅ Implemented favorite management endpoints:
+    - POST /v1/subscriber/favorites: Add to favorites
+    - GET /v1/subscriber/favorites: List favorites with pagination
+    - GET /v1/subscriber/favorites/ids: Batch check favorite status
+    - GET /v1/subscriber/favorites/{contentId}: Check single favorite status
+    - DELETE /v1/subscriber/favorites/{contentId}: Remove from favorites
+  - ✅ Added content type filtering (audio, video, episode)
+  - ✅ Integrated pagination and sorting support
+  - ✅ Added proper error responses and validation
+
+## OpenAPI Changes
+
+### Role Management Endpoints
+- Added new endpoint `/v1/station/{stationId}/user/{userId}/roles` to get all roles for a user at a station
+- Removed GET method from `/v1/station/{stationId}/user/{userId}/role/{roleId}` endpoint
+- Updated security requirements to use `cmsAuth`
+
+### SEO Keywords
+- Removed SEO keywords management endpoints:
+  - Removed `/v1/seo-keywords` endpoints
+  - Removed `/v1/seo-keywords/{id}` endpoints
+  - Removed SEO keywords schema definitions
+- SEO keywords are now handled as a simple array of strings in the station schema
+
+### Schema Updates
+- Updated station schema to use `seoKeywords` array of strings instead of `seoKeywordsDetails` object
+- Removed `SeoKeyword` and related schemas
+- Standardized schema property names to use camelCase
+
+## Next Steps
+- [ ] Review and update authentication/authorization flows
+- [ ] Add validation rules for request/response schemas
+- [ ] Document error responses for all endpoints
+- [ ] Add rate limiting specifications
+- [ ] Review Events API payload against DBML schema (07Event.dbml):
+  - [ ] Verify all JSON fields match DBML structure:
+    - event_type_details
+    - language_details
+    - geo_coordinates
+    - country_details
+    - state_details
+    - city_details
+    - venue_gallery_image
+    - banner_details
+    - artist_profile_details
+    - faq_details
+    - flashback_gallery
+    - linked_events
+  - [ ] Check field constraints (varchar lengths, required fields)
+  - [ ] Validate datetime formats for all date/time fields
+  - [ ] Ensure proper handling of booking_price decimal type
+  - [ ] Verify status enum values match DBML defaults
+- [ ] Update Media Service Episode Playlist:
+  - [ ] Enhance list episodes endpoint with smart playlist logic:
+    - When current episode is last: Return last N episodes (N = page limit)
+    - When current episode is in middle: Return next N episodes (N = page limit)
+  - [ ] Use existing page size parameter as N for consistency
+  - [ ] Update episode ordering to ensure correct sequence
+  - [ ] Add episode sequence tracking in DBML
+  - [ ] Update API documentation for playlist behavior
+  - [ ] Add example responses for different playlist scenarios
+  - [ ] Consider adding previous/next episode navigation endpoints
+- [ ] Update Content Service naming:
+  - [ ] Change content->article to content->redline in schemas and endpoints
+  - [ ] Update related documentation and references
+  - [ ] Verify all dependent services still work with new naming
+  - [ ] Review Redlines implementation against UX design:
+    - [ ] Compare all fields in DBML with UX mockups
+    - [ ] Verify required fields match UX form requirements
+    - [ ] Check field types align with UX input components
+    - [ ] Validate enum values match UX dropdowns
+    - [ ] Ensure all UX features have corresponding API endpoints
+    - [ ] Review pagination and sorting requirements
+    - [ ] Check filter options match UX search/filter components
+- [ ] Update Contest Status Management:
+  - [ ] Add contest phase status field in DBML:
+    - Registration Open
+    - Voting Open
+    - Winner Declared
+  - [ ] Update API schemas to include phase transitions
+  - [ ] Add validation to ensure only one contest per phase
+  - [ ] Add endpoints for phase transitions:
+    - Start/End Registration
+    - Start/End Voting
+    - Declare Winners
+  - [ ] Update participant status to match phases:
+    - Pending
+    - Shortlisted
+    - Rejected
+  - [ ] Add constraints to prevent invalid state transitions
+  - [ ] Update documentation for contest lifecycle management
+- [ ] Integrate favorites with Media Service episode list
+- [ ] Add favorite count tracking
+- [ ] Implement caching for favorite status checks
+- [ ] Add bulk favorite/unfavorite operations
 
 ## Schema Alignment Issues
 
@@ -267,3 +365,39 @@ All enum values now match exactly with what's specified in the DBML comments, en
 - Implemented soft delete functionality across all services
 - Added proper validation and error handling
 - Maintained audit fields for tracking changes
+
+## Prompt Status
+
+### Completed
+1. Event API and Schema
+   - Created DBML and SQL schema for events
+   - Defined OpenAPI spec for event endpoints
+   - Updated venue structure with name, address, and coordinates
+   - Renamed table from `live_event` to `event`
+   - Added event linking for recurring events
+
+2. Contest API and Schema
+   - Created DBML and SQL schema for contests
+   - Defined OpenAPI spec for contest endpoints
+   - Added voting functionality:
+     - POST `/v1/contest/vote` endpoint
+     - Rate limiting and security controls
+     - Vote tracking and response schemas
+     - Error handling for various scenarios
+
+3. Event Flashback Gallery [✓]
+   - [x] Added `linkedEvents` array to event schema to link recurring events (e.g. Southside Story 2025 links to 2024, 2023, 2022)
+   - [x] Simplified API endpoints:
+     - GET `/v1/event/flashback` - Get flashbacks across all events
+     - GET `/v1/event/{eventId}/flashback` - Get flashbacks from linked events
+   - [x] Added comprehensive API documentation explaining:
+     - Random selection of flashbacks
+     - Historical event linking
+     - Media type filtering
+   - [x] Updated database schema to support event linking
+   - [x] Removed unnecessary complexity in favor of direct event linking
+
+### Notes
+- All APIs follow RESTful principles
+- Authentication and authorization implemented
+- Documentation maintained in OpenAPI format
