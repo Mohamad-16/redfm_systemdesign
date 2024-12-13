@@ -27,10 +27,16 @@
   $ref: './station/station-id.yaml'
 
 # Station Role paths
+/v1/station/{stationId}/user/{userId}/roles:
+  $ref: './station/user-roles-by-station.yaml'
 /v1/station/{stationId}/user/{userId}/role/{roleId}:
   $ref: './station/user-role-id.yaml'
 /v1/station-role:
   $ref: './station/user-roles.yaml'
+/v1/role:
+  $ref: './station/roles.yaml'
+/v1/role-permission:
+  $ref: './station/role-permissions.yaml'
 
 # Region paths
 /v1/region:
@@ -67,6 +73,10 @@
   $ref: './event/index.yaml#/~1v1~1event~1{eventId}'
 /v1/event/registration:
   $ref: './event/index.yaml#/~1v1~1event~1registration'
+/v1/event/flashback:
+  $ref: './event/index.yaml#/~1v1~1event~1flashback'
+/v1/event/{eventId}/flashback:
+  $ref: './event/index.yaml#/~1v1~1event~1{eventId}~1flashback'
 
 # Contest paths
 /v1/contest:
@@ -79,6 +89,10 @@
   $ref: './contest/index.yaml#/~1v1~1contest~1participant~1shortlist'
 /v1/contest/winner:
   $ref: './contest/index.yaml#/~1v1~1contest~1winner'
+/v1/contest/vote:
+  $ref: './contest/index.yaml#/~1v1~1contest~1vote'
+/v1/contests/status:
+  $ref: './contest/status.yaml'
 
 # Poll paths
 /v1/poll:
@@ -99,13 +113,13 @@
   $ref: './quiz/index.yaml#/~1v1~1quiz~1attempt~1{attemptId}'
 
 # Content paths
-/v1/content/article:
+/v1/article:
   $ref: './content/index.yaml#/~1v1~1content~1article'
-/v1/content/article/{articleId}:
+/v1/article/{articleId}:
   $ref: './content/index.yaml#/~1v1~1content~1article~1{articleId}'
-/v1/content/web-story:
+/v1/web-story:
   $ref: './content/index.yaml#/~1v1~1content~1web-story'
-/v1/content/web-story/{webStoryId}:
+/v1/web-story/{webStoryId}:
   $ref: './content/index.yaml#/~1v1~1content~1web-story~1{webStoryId}'
 
 # Engagement paths
@@ -127,6 +141,14 @@
   $ref: './artist/index.yaml#/~1v1~1artist-type'
 /v1/artist-type/{artistTypeId}:
   $ref: './artist/index.yaml#/~1v1~1artist-type~1{artistTypeId}'
+
+# Subscriber paths
+/v1/subscriber/favorites:
+  $ref: './subscriber/favorites.yaml'
+/v1/subscriber/favorites/ids:
+  $ref: './subscriber/favorites-ids.yaml'
+/v1/subscriber/favorites/{contentId}:
+  $ref: './subscriber/favorite-id.yaml'
 
 # Master Service paths
 /v1/master/language:

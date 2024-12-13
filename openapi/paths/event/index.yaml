@@ -5,3 +5,7 @@
   $ref: './event-id.yaml'
 /v1/event/registration:
   $ref: './registration.yaml'
+/v1/event/flashback:
+  $ref: './flashback.yaml'
+/v1/event/{eventId}/flashback:
+  $ref: './flashbacks.yaml'

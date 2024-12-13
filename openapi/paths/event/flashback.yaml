@@ -1,0 +1,56 @@
+get:
+  tags:
+    - Event
+  summary: Get random flashback gallery items
+  description: |
+    Retrieve N random flashback gallery items across all events.
+    Supports filtering by media type, station, and date range.
+  operationId: getRandomFlashbacks
+  parameters:
+    - name: limit
+      in: query
+      description: Number of random flashbacks to return
+      schema:
+        type: integer
+        default: 5
+        minimum: 1
+        maximum: 50
+    - name: mediaType
+      in: query
+      description: Filter by media type
+      schema:
+        type: string
+        enum: [photo, video]
+    - name: stationId
+      in: query
+      description: Filter by station ID
+      schema:
+        type: string
+    - name: fromDate
+      in: query
+      description: Get flashbacks from this date onwards
+      schema:
+        type: string
+        format: date
+    - name: toDate
+      in: query
+      description: Get flashbacks until this date
+      schema:
+        type: string
+        format: date
+  responses:
+    '200':
+      description: Successfully retrieved random flashbacks
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/event/flashback-item.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

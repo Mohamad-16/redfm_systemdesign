@@ -1,0 +1,63 @@
+get:
+  tags:
+    - Event
+  summary: Get flashback gallery items
+  description: |
+    Retrieves random flashback gallery items from historical linked events.
+    For example, if this is "Southside Story 2025", it will randomly select flashbacks 
+    from linked historical events (2024, 2023, 2022) that were specified in the linkedEvents array.
+    
+    The endpoint will:
+    1. Find all linked historical events
+    2. Randomly select flashbacks from their galleries
+    3. Return them ordered by date taken
+  operationId: getEventFlashbacks
+  parameters:
+    - name: eventId
+      in: path
+      required: true
+      description: ID of the reference event
+      schema:
+        type: string
+    - name: limit
+      in: query
+      description: Maximum number of random flashbacks to return
+      schema:
+        type: integer
+        default: 10
+        minimum: 1
+        maximum: 50
+    - name: mediaType
+      in: query
+      description: Filter by media type (optional)
+      schema:
+        type: string
+        enum: [photo, video]
+  responses:
+    '200':
+      description: Successfully retrieved flashbacks
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                description: Array of randomly selected flashbacks from historical linked events
+                items:
+                  allOf:
+                    - $ref: '../../components/schemas/event/flashback-item.yaml'
+                    - type: object
+                      properties:
+                        eventName:
+                          type: string
+                          description: Name of the historical event this flashback is from
+                        eventYear:
+                          type: integer
+                          description: Year when this historical event took place
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
