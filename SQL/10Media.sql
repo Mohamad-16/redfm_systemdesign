@@ -1,13 +1,12 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T06:41:47.456Z
+-- Generated at: 2024-12-13T06:15:22.080Z
 
 CREATE TABLE "media" (
   "id" BIGSERIAL PRIMARY KEY,
   "media_title" varchar(1000) NOT NULL,
   "media_url" text NOT NULL,
   "media_type" varchar(100),
-  "media_subtype" varchar(100),
   "media_category" JSON,
   "media_genre" JSON,
   "media_subgenre" JSON,
@@ -28,6 +27,7 @@ CREATE TABLE "media" (
   "seo_keywords_details" JSON,
   "status" varchar(20) DEFAULT 'Draft',
   "is_featured" boolean DEFAULT false,
+  "is_editor_choice" boolean DEFAULT false,
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "primary_region_id" bigint,

@@ -23,6 +23,7 @@ Table media {
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
   status varchar(20) [default: 'Draft'] // For specifying "Draft", "Active"
   is_featured boolean [default:false]
+  is_editor_choice boolean [default:false]
   is_live boolean [default:false]
   is_deleted boolean [default:false]
   primary_region_id bigint
