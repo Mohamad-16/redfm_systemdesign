@@ -1,8 +1,8 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T06:41:40.177Z
+-- Generated at: 2024-12-13T06:15:14.074Z
 
-CREATE TABLE "live_event" (
+CREATE TABLE "event" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(1000) NOT NULL,
   "event_type_details" JSON,
@@ -24,7 +24,6 @@ CREATE TABLE "live_event" (
   "location_other" varchar(250),
   "address" varchar(2000),
   "address_landmark" varchar(1000),
-  "venue_gallery_image" JSON,
   "booking_price" decimal,
   "booking_url" text,
   "booking_button_text" varchar(500),
@@ -32,7 +31,7 @@ CREATE TABLE "live_event" (
   "banner_details" JSON,
   "artist_profile_details" JSON,
   "faq_details" JSON,
-  "flashback_gallery_image" JSON,
+  "flashback_gallery" JSON,
   "seo_keywords_details" JSON,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
@@ -43,21 +42,6 @@ CREATE TABLE "live_event" (
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" timestamptz
-);
-
-CREATE TABLE "event_type" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "event_type_name" varchar(100) UNIQUE NOT NULL,
-  "description" varchar(1000),
-  "event_rating" varchar(50),
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
   "deleted_at" timestamptz

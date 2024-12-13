@@ -1,4 +1,4 @@
-Table live_event {
+Table event {
   id bigserial [pk, increment]
   name varchar(1000) [not null]
   event_type_details JSON // Obj of { uid, type_id, type_name, rating }
@@ -13,14 +13,9 @@ Table live_event {
   start_time time
   end_time time
   age_restriction varchar(20)
+  venue JSON // obj of { name, address, latitude, longitude }
   geo_coordinates JSON // obj of { lat, long}
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
-  location_other varchar(250)
-  address varchar(2000)
   address_landmark varchar(1000)
-  venue_gallery_image JSON // Array of { uid, url }
   booking_price decimal
   booking_url text
   booking_button_text varchar(500)
@@ -28,9 +23,10 @@ Table live_event {
   banner_details JSON // Array of { uid, banner_id, banner_name, banner_image_url }
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   faq_details JSON // Array of { uid, faq_question, faq_answer }
-  flashback_gallery_image JSON // Array of { uid, url }
+  flashback_gallery JSON // Array of { uid, url }
   seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
-  status varchar(20) [default: 'Draft'] // For specifying "Draft", "Active"
+  linked_events JSON [note: 'Array of previous event IDs that this event is linked to']
+  status varchar(20) [default: 'Draft'] // Draft, Active
   is_live boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint
@@ -39,21 +35,6 @@ Table live_event {
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at timestamptz
-}
-
-Table event_type {
-  id bigserial [pk, increment]
-  event_type_name varchar(100) [unique, not null]
-  description varchar(1000)
-  event_rating varchar(50)
-  is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
   deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at timestamptz
