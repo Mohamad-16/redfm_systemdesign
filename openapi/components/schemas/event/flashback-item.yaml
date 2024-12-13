@@ -1,0 +1,40 @@
+type: object
+description: Schema for a flashback gallery item
+properties:
+  id:
+    type: string
+    description: Unique identifier for the flashback media
+  eventId:
+    type: string
+    description: ID of the event this media belongs to
+  eventName:
+    type: string
+    description: Name of the event
+  mediaUrl:
+    type: string
+    format: uri
+    description: URL to access the media
+  thumbnailUrl:
+    type: string
+    format: uri
+    description: URL for media thumbnail
+  mediaType:
+    type: string
+    enum: [photo, video]
+    description: Type of media
+  takenAt:
+    type: string
+    format: date-time
+    description: When the photo/video was taken
+  eventDate:
+    type: string
+    format: date-time
+    description: When the event took place
+required:
+  - id
+  - eventId
+  - eventName
+  - mediaUrl
+  - thumbnailUrl
+  - mediaType
+  - takenAt

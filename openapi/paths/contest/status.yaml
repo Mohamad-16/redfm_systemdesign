@@ -1,0 +1,15 @@
+get:
+  tags:
+    - Contest
+  summary: Get status of all contest phases
+  description: Returns information about registration, voting, and completed contests
+  operationId: getContestStatus
+  responses:
+    '200':
+      description: Contest status information
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/contest/contest-status.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'
