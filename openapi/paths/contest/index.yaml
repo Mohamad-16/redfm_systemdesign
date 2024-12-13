@@ -9,3 +9,5 @@
   $ref: './participant-shortlist.yaml'
 /v1/contest/winner:
   $ref: './winner.yaml'
+/v1/contest/vote:
+  $ref: './vote.yaml'

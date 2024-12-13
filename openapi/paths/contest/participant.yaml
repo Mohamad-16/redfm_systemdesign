@@ -19,7 +19,7 @@ get:
       in: query
       schema:
         type: string
-        enum: [SUBMITTED, APPROVED, REJECTED, DISQUALIFIED]
+        enum: ["Pending", "Shortlisted", "Rejected"]
     - name: isWinner
       in: query
       schema:

@@ -15,7 +15,7 @@ get:
               roles:
                 type: array
                 items:
-                  $ref: '../../components/schemas/station/role.yaml'
+                  $ref: '../../components/schemas/station/role-permission.yaml#/properties/role'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '403':

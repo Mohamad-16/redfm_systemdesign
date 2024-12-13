@@ -7,11 +7,13 @@ get:
   parameters:
     - $ref: '../../components/parameters/index.yaml#/PageNumber'
     - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - $ref: '../../components/parameters/index.yaml#/SortBy'
+    - $ref: '../../components/parameters/index.yaml#/SortOrder'
     - name: mediaType
       in: query
       schema:
         type: string
-        enum: [PODCAST, AUDIO_STORY, MUSIC]
+        enum: [Audio, Video]
     - name: categoryId
       in: query
       schema:
@@ -24,19 +26,19 @@ get:
       in: query
       schema:
         type: boolean
-    - name: countryId
+    - name: isEditorChoice
       in: query
       schema:
-        type: string
-    - name: stateId
-      in: query
-      schema:
-        type: string
-    - name: cityId
+        type: boolean
+    - name: genre
       in: query
       schema:
         type: string
     - name: languageId
+      in: query
+      schema:
+        type: string
+    - name: search
       in: query
       schema:
         type: string

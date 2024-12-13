@@ -21,28 +21,6 @@ parameters:
       format: int64
     description: ID of the role to remove
 
-get:
-  tags:
-    - Station Roles
-  summary: Get user's roles at a station
-  description: Gets all roles assigned to a user at a specific station
-  operationId: getUserRoles
-  security:
-    - cmsAuth: []
-  responses:
-    '200':
-      description: List of roles assigned to the user at the station
-      content:
-        application/json:
-          schema:
-            type: array
-            items:
-              $ref: '../../components/schemas/station/station-role.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '500':
-      $ref: '../../components/responses/internal-server-error.yaml'
-
 delete:
   tags:
     - Station Roles

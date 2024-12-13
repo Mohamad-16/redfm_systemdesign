@@ -25,6 +25,11 @@ get:
       description: Filter by active status
       schema:
         type: boolean
+    - name: station
+      in: query
+      description: Filter by station
+      schema:
+        type: string
   responses:
     '200':
       description: List of genres

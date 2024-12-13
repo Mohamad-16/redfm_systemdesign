@@ -1,8 +1,8 @@
 parameters:
-  - name: bannerPageId
+  - name: bannerPage
     in: path
     required: true
-    description: ID of the banner page
+    description: Name of the banner page
     schema:
       type: string
 
