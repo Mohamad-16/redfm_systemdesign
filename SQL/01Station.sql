@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T10:58:16.459Z
+-- Generated at: 2024-12-13T06:15:01.725Z
 
 CREATE TABLE "station" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -80,7 +80,6 @@ CREATE TABLE "role" (
   "id" BIGSERIAL PRIMARY KEY,
   "role_name" varchar(100) UNIQUE NOT NULL,
   "description" varchar(1000),
-  "access" JSON,
   "is_active" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
