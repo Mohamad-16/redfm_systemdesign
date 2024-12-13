@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T06:41:38.427Z
+-- Generated at: 2024-12-13T06:15:12.107Z
 
 CREATE TABLE "artist_profile" (
   "id" BIGSERIAL PRIMARY KEY,
