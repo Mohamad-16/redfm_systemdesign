@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T06:41:32.973Z
+-- Generated at: 2024-12-13T06:15:05.827Z
 
 CREATE TABLE "customer" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -66,7 +66,7 @@ CREATE TABLE "subscription" (
   "id" BIGSERIAL PRIMARY KEY,
   "subscription_type" varchar(100),
   "user_details" JSON,
-  "user_subscription_details" JSON,
+  "user_subscription_details" JSONB,
   "reminder_date_and_time" timestamptz,
   "is_active" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
@@ -81,7 +81,7 @@ CREATE TABLE "feedback_form" (
   "feedback_desc" text,
   "feedback_content" text,
   "feedback_content_url" text,
-  "feedback_form_content_structure" JSON,
+  "feedback_form_content_structure" JSONB,
   "feedback_image_url" text,
   "feedback_video_url" text,
   "feedback_url" text,
@@ -101,8 +101,8 @@ CREATE TABLE "feedback_form" (
 CREATE TABLE "feedback_response" (
   "id" BIGSERIAL PRIMARY KEY,
   "feedback_id" bigint,
-  "user_details" JSON,
-  "feedback_form_response" JSON,
+  "user_details" JSONB,
+  "feedback_form_response" JSONB,
   "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
 );
 
@@ -110,6 +110,7 @@ CREATE TABLE "customer_request" (
   "id" BIGSERIAL PRIMARY KEY,
   "customer_request_type" varchar(100),
   "user_details" JSON,
+  "request_details" JSONB,
   "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "is_active" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
@@ -121,11 +122,8 @@ CREATE TABLE "customer_request" (
 CREATE TABLE "favourite" (
   "id" BIGSERIAL PRIMARY KEY,
   "user_id" bigint,
-  "user_name" varchar(500),
   "content_type" varchar(100),
-  "content_id" JSON,
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
+  "content_id" bigint,
   "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "deleted_at" timestamptz
 );
@@ -135,12 +133,12 @@ CREATE TABLE "watch_history" (
   "ip_address" varchar(50),
   "geo_coordinates" JSON,
   "content_type" varchar(100),
-  "content_id" JSON,
+  "content_id" bigint,
   "watch_time" int,
   "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON
+  "country_details" JSONB,
+  "state_details" JSONB,
+  "city_details" JSONB
 );
 
 ALTER TABLE "feedback_response" ADD FOREIGN KEY ("feedback_id") REFERENCES "feedback_form" ("id");
