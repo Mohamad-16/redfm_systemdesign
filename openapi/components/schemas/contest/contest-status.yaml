@@ -1,0 +1,63 @@
+type: object
+properties:
+  registration:
+    type: object
+    nullable: true
+    properties:
+      contestId:
+        type: integer
+        format: int64
+        description: ID of the contest in registration phase
+      contestName:
+        type: string
+        description: Name of the contest
+      description:
+        type: string
+        description: Description of the contest
+      registrationEndDate:
+        type: string
+        format: date-time
+        description: End date for registration
+      rules:
+        type: array
+        items:
+          type: string
+        description: List of contest rules
+  voting:
+    type: object
+    nullable: true
+    properties:
+      contestId:
+        type: integer
+        format: int64
+        description: ID of the contest in voting phase
+      contestName:
+        type: string
+        description: Name of the contest
+      description:
+        type: string
+        description: Description of the contest
+      votingEndDate:
+        type: string
+        format: date-time
+        description: End date for voting
+  completed:
+    type: object
+    nullable: true
+    properties:
+      contestId:
+        type: integer
+        format: int64
+        description: ID of the completed contest
+      contestName:
+        type: string
+        description: Name of the contest
+      completedDate:
+        type: string
+        format: date-time
+        description: Date when contest was completed
+      winners:
+        type: array
+        items:
+          $ref: './contest-winner.yaml'
+        description: List of contest winners

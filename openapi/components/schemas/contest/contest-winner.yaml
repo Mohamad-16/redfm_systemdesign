@@ -1,0 +1,26 @@
+type: object
+properties:
+  rank:
+    type: integer
+    description: Rank of the winner
+  participantId:
+    type: integer
+    format: int64
+    description: ID of the participant
+  name:
+    type: string
+    description: Name of the participant
+  profileImage:
+    type: string
+    format: uri
+    description: Profile image URL of the participant
+  voteCount:
+    type: integer
+    description: Number of votes received
+  prize:
+    type: string
+    description: Prize won by the participant
+required:
+  - rank
+  - participantId
+  - name

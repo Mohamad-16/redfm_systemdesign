@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-11T06:41:51.054Z
+-- Generated at: 2024-12-13T06:15:26.025Z
 
 CREATE TABLE "competition" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -38,7 +38,7 @@ CREATE TABLE "participant" (
   "city_details" JSON,
   "submission_url" text,
   "submission_comment" text,
-  "is_shortlisted" boolean,
+  "status" varchar(20) DEFAULT 'Pending',
   "vote_count" bigint,
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
