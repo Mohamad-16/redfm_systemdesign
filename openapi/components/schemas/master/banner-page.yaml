@@ -11,17 +11,7 @@ properties:
   isActive:
     type: boolean
     default: true
-  isDeleted:
-    type: boolean
-    default: false
-  createdBy:
-    type: string
-  createdByName:
-    type: string
-    maxLength: 500
-  createdAt:
-    type: string
-    format: date-time
+    description: Flag indicating if the banner page is active
 required:
   - id
   - pageName

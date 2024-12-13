@@ -22,10 +22,9 @@ properties:
     type: string
     format: uri
     description: URL of the banner video (optional)
-  bannerPageId:
+  bannerPage:
     type: string
-    format: uuid
-    description: ID of the banner page this banner belongs to
+    description: name of the banner page this banner belongs to
   bannerOrder:
     type: integer
     description: Order in which the banner should be displayed

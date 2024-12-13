@@ -12,6 +12,8 @@ properties:
   pages:
     type: integer
     description: Total number of pages
+  sort:
+    $ref: './sort.yaml'
 required:
   - total
   - page

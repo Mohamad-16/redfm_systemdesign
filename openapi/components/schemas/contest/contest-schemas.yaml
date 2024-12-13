@@ -1,6 +1,12 @@
 Contest:
   $ref: './contest.yaml'
-Participant:
+ContestParticipant:
   $ref: './participant.yaml'
-Winner:
+ContestParticipantShortlist:
+  $ref: './participant-shortlist.yaml'
+ContestWinner:
   $ref: './winner.yaml'
+ContestVote:
+  $ref: './vote.yaml'
+ContestVoteResponse:
+  $ref: './vote-response.yaml'

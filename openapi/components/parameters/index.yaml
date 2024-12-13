@@ -18,3 +18,21 @@ PageSize:
     maximum: 100
     default: 20
   required: false
+
+SortBy:
+  name: sortBy
+  in: query
+  description: Field to sort by
+  schema:
+    type: string
+  required: false
+
+SortOrder:
+  name: sortOrder
+  in: query
+  description: Sort order (asc or desc)
+  schema:
+    type: string
+    enum: [asc, desc]
+    default: desc
+  required: false
