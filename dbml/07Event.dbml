@@ -20,7 +20,6 @@ Table event {
   booking_url text
   booking_button_text varchar(500)
   promotion_text varchar(30)
-  banner_details JSON // Array of { uid, banner_id, banner_name, banner_image_url }
   artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
   faq_details JSON // Array of { uid, faq_question, faq_answer }
   flashback_gallery JSON // Array of { uid, url }
