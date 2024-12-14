@@ -207,7 +207,7 @@
   tags:
     - name: Contest
       description: Contest management
-/v1/contest/{contestId}:
+/v1/contest/{id}:
   $ref: './contest/contest-id.yaml'
   tags:
     - name: Contest
@@ -229,11 +229,6 @@
       description: Contest management
 /v1/contest/vote:
   $ref: './contest/index.yaml#/~1v1~1contest~1vote'
-  tags:
-    - name: Contest
-      description: Contest management
-/v1/contest/start-voting:
-  $ref: './contest/start-voting.yaml'
   tags:
     - name: Contest
       description: Contest management

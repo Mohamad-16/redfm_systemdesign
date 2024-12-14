@@ -2384,7 +2384,7 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/contest/{contestId}:
+  /v1/contest/{id}:
     tags:
       - name: Contest
         description: Contest management
@@ -2435,6 +2435,69 @@ paths:
                 $ref: '#/components/schemas/contest'
         '400':
           $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    patch:
+      tags:
+        - Contest
+      summary: Update contest status
+      description: Update contest status (e.g., move to voting phase)
+      operationId: updateContestStatus
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+              properties:
+                status:
+                  type: string
+                  enum:
+                    - Draft
+                    - Published
+                    - Registration
+                    - Shortlisting
+                    - Voting
+                    - Completed
+                  description: New status for the contest
+      responses:
+        '200':
+          description: Contest status updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Contest status updated successfully
+                  contestStatus:
+                    type: string
+                    enum:
+                      - Draft
+                      - Published
+                      - Registration
+                      - Shortlisting
+                      - Voting
+                      - Completed
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Invalid status transition or contest requirements not met
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
@@ -2812,61 +2875,6 @@ paths:
                   - nextVoteAllowedAt
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/contest/start-voting:
-    tags:
-      - name: Contest
-        description: Contest management
-    post:
-      tags:
-        - Contest
-      summary: Start voting phase
-      description: Move contest to voting phase after shortlisting is complete
-      operationId: startVoting
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - contestId
-              properties:
-                contestId:
-                  type: string
-                  description: ID of the contest
-      responses:
-        '200':
-          description: Successfully moved contest to voting phase
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: Contest moved to voting phase successfully
-                  contestStatus:
-                    type: string
-                    enum:
-                      - Voting
-        '400':
-          description: Bad request
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Contest must have shortlisted participants to start voting
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
   /v1/banner:
     tags:
       - name: Banner
