@@ -28,7 +28,7 @@ put:
   tags:
     - Media
   summary: Update media
-  description: Update media content details (admin only)
+  description: Update media content details 
   operationId: updateMedia
   security:
     - cmsAuth: []
@@ -58,7 +58,7 @@ delete:
   tags:
     - Media
   summary: Delete media
-  description: Delete media content (admin only)
+  description: Delete media content 
   operationId: deleteMedia
   security:
     - cmsAuth: []

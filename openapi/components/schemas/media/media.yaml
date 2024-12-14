@@ -14,24 +14,20 @@ properties:
     type: string
     enum: [Audio, Video]
     description: Type of media content
-  genre:
-    type: string
-    description: Genre of the media content
+  genreDetail:
+    type: object
+    properties:
+      uid:
+        type: string
+      genreId:
+        type: integer
+        format: int64
+      genreName:
+        type: string
   thumbnailUrl:
     type: string
     format: uri
     description: URL for media thumbnail
-  bannerUrl:
-    type: string
-    format: uri
-    description: URL for media banner
-  categoryDetails:
-    $ref: './category.yaml'
-  tags:
-    type: array
-    items:
-      $ref: './tag.yaml'
-    description: List of tags associated with the media
   countryDetails:
     $ref: '../common/location-details.yaml'
   stateDetails:

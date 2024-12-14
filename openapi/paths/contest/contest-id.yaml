@@ -28,7 +28,7 @@ put:
   tags:
     - Contest
   summary: Update contest
-  description: Update contest details (admin only)
+  description: Update contest details 
   operationId: updateContest
   security:
     - cmsAuth: []
@@ -58,7 +58,7 @@ delete:
   tags:
     - Contest
   summary: Delete contest
-  description: Delete a contest (admin only)
+  description: Delete a contest 
   operationId: deleteContest
   security:
     - cmsAuth: []

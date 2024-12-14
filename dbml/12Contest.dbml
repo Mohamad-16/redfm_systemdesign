@@ -1,7 +1,7 @@
 Table competition {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
-  category_details JSON // Obj of { uid, category_id, category_name }
+  category_detail JSON // Obj of { uid, category_id, category_name }
   description text
   terms_and_conditions text
   competition_image_url text
@@ -10,6 +10,7 @@ Table competition {
   competition_address_details JSON // Array of { uid, address_id }
   entry_start_date timestamptz [not null]
   entry_end_date timestamptz [not null]
+  status varchar(20) [default: 'Draft'] // For specifying "Draft", "Registration", "Voting", "Completed"
   is_active boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint

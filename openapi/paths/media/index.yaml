@@ -3,10 +3,6 @@
   $ref: './media.yaml'
 /v1/media/{mediaId}:
   $ref: './media-id.yaml'
-/v1/media/category:
-  $ref: './category.yaml'
-/v1/media/tag:
-  $ref: './tag.yaml'
 /v1/media/{mediaId}/episodes:
   $ref: './episodes.yaml'
 /v1/media/{mediaId}/episodes/{episodeId}:

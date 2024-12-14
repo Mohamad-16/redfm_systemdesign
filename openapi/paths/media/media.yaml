@@ -14,26 +14,14 @@ get:
       schema:
         type: string
         enum: [Audio, Video]
-    - name: categoryId
-      in: query
-      schema:
-        type: string
-    - name: tagId
-      in: query
-      schema:
-        type: string
-    - name: featured
-      in: query
-      schema:
-        type: boolean
-    - name: isEditorChoice
-      in: query
-      schema:
-        type: boolean
     - name: genre
       in: query
       schema:
         type: string
+    - name: isEditorChoice
+      in: query
+      schema:
+        type: boolean
     - name: languageId
       in: query
       schema:
@@ -67,7 +55,7 @@ post:
   tags:
     - Media
   summary: Create media
-  description: Create new media content (admin only)
+  description: Create new media content 
   operationId: createMedia
   security:
     - cmsAuth: []

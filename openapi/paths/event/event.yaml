@@ -76,7 +76,7 @@ post:
   tags:
     - Event
   summary: Create event
-  description: Create a new event (admin only)
+  description: Create a new event 
   operationId: createEvent
   security:
     - cmsAuth: []

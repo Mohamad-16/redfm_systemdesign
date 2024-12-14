@@ -1,27 +1,26 @@
 parameters:
-  - name: id
+  - name: groupTagId
     in: path
     required: true
     schema:
-      type: integer
-      format: int64
-    description: ID of the region
+      type: string
+    description: ID of the group tag
 
 get:
   tags:
-    - Region
-  summary: Get region by ID
-  description: Get details of a specific region
-  operationId: getRegionById
+    - Station
+  summary: Get group tag details
+  description: Get details of a specific group tag
+  operationId: getGroupTag
   security:
     - cmsAuth: []
   responses:
     '200':
-      description: Region details
+      description: Group tag details
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/region.yaml'
+            $ref: '../../components/schemas/master/group-tag.yaml'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '404':
@@ -31,10 +30,10 @@ get:
 
 put:
   tags:
-    - Region
-  summary: Update region
-  description: Update an existing region (admin only)
-  operationId: updateRegion
+    - Station
+  summary: Update group tag
+  description: Update group tag details (admin only)
+  operationId: updateGroupTag
   security:
     - cmsAuth: []
   requestBody:
@@ -44,20 +43,22 @@ put:
         schema:
           type: object
           properties:
-            regionName:
+            name:
               type: string
               maxLength: 250
+              description: Name of the group tag
             isActive:
               type: boolean
+              description: Whether the group tag is active
           required:
-            - regionName
+            - name
   responses:
     '200':
-      description: Region updated successfully
+      description: Group tag updated successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/region.yaml'
+            $ref: '../../components/schemas/master/group-tag.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
@@ -71,19 +72,15 @@ put:
 
 delete:
   tags:
-    - Region
-  summary: Delete region
-  description: Delete a region (admin only)
-  operationId: deleteRegion
+    - Station
+  summary: Delete group tag
+  description: Delete a group tag (admin only)
+  operationId: deleteGroupTag
   security:
     - cmsAuth: []
   responses:
-    '200':
-      description: Region deleted successfully
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/station/region.yaml'
+    '204':
+      description: Group tag deleted successfully
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '403':

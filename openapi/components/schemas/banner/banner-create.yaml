@@ -1,0 +1,43 @@
+type: object
+description: Banner creation request
+required:
+  - title
+  - imageUrl
+  - bannerPageId
+properties:
+  title:
+    type: string
+    description: Title of the banner
+  description:
+    type: string
+    description: Description of the banner
+  imageUrl:
+    type: string
+    format: uri
+    description: URL of the banner image
+  bannerPageId:
+    type: string
+    description: ID of the banner page where this banner appears
+  redirectUrl:
+    type: string
+    format: uri
+    description: URL to redirect to when banner is clicked
+  startDate:
+    type: string
+    format: date-time
+    description: Start date and time for banner display
+  endDate:
+    type: string
+    format: date-time
+    description: End date and time for banner display
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the banner is active
+  isDraft:
+    type: boolean
+    default: true
+    description: Whether the banner is in draft state
+  sequence:
+    type: integer
+    description: Display sequence of the banner

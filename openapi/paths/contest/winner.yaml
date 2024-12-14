@@ -44,9 +44,11 @@ get:
 post:
   tags:
     - Contest
-  summary: Declare contest winner
-  description: Declare a participant as winner (admin only)
-  operationId: declareWinner
+  summary: Declare contest winners
+  description: |
+    Declare multiple participants as winners .
+    If rank is not specified, it will be determined by voting count.
+  operationId: declareWinners
   security:
     - cmsAuth: []
   requestBody:
@@ -54,14 +56,43 @@ post:
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/contest/winner.yaml'
+          type: object
+          required:
+            - contestId
+            - winners
+          properties:
+            contestId:
+              type: string
+              description: ID of the contest
+            winners:
+              type: array
+              items:
+                type: object
+                required:
+                  - participantId
+                properties:
+                  participantId:
+                    type: string
+                    description: ID of the winning participant
+                  rank:
+                    type: integer
+                    minimum: 1
+                    description: Optional winner's rank. If not specified, will be determined by voting count
   responses:
     '201':
-      description: Winner declared successfully
+      description: Winners declared successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/contest/winner.yaml'
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Successfully declared 3 winners"
+              winners:
+                type: array
+                items:
+                  $ref: '../../components/schemas/contest/winner.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
@@ -69,5 +100,17 @@ post:
     '403':
       $ref: '../../components/responses/forbidden.yaml'
     '409':
-      description: Winner already declared for this rank
-      $ref: '../../components/responses/conflict.yaml'
+      description: One or more winners already declared
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Some participants are already declared as winners"
+              conflictingParticipantIds:
+                type: array
+                items:
+                  type: string
+                description: List of participant IDs that are already winners

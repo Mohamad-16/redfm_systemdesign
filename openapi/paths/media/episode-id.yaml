@@ -34,7 +34,7 @@ put:
   tags:
     - Media
   summary: Update episode
-  description: Update episode details (admin only)
+  description: Update episode details
   operationId: updateEpisode
   security:
     - cmsAuth: []
@@ -64,7 +64,7 @@ delete:
   tags:
     - Media
   summary: Delete episode
-  description: Delete an episode (admin only)
+  description: Delete an episode 
   operationId: deleteEpisode
   security:
     - cmsAuth: []

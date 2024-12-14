@@ -32,7 +32,7 @@ post:
   tags:
     - Media
   summary: Create media tag
-  description: Create a new media tag (admin only)
+  description: Create a new media tag 
   operationId: createMediaTag
   security:
     - cmsAuth: []

@@ -2,7 +2,7 @@ get:
   tags:
     - Poll
   summary: List poll votes
-  description: Get a list of votes for all polls with optional filtering (admin only)
+  description: Get a list of votes for all polls with optional filtering 
   operationId: listVotes
   security:
     - cmsAuth: []

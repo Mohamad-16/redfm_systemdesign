@@ -33,6 +33,9 @@ tags:
     description: Content management
 paths:
   /v1/cms/login:
+    tags:
+      - name: CMS
+        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -59,6 +62,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/cms/validate-token:
+    tags:
+      - name: CMS
+        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -87,6 +93,9 @@ paths:
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/cms/register:
+    tags:
+      - name: CMS
+        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -117,6 +126,9 @@ paths:
         '409':
           $ref: '#/components/responses/conflict'
   /v1/cms/change-password:
+    tags:
+      - name: CMS
+        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -151,6 +163,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/cms/refresh-token:
+    tags:
+      - name: CMS
+        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -180,6 +195,9 @@ paths:
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/subscriber/signup:
+    tags:
+      - name: Subscriber
+        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -206,6 +224,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/login:
+    tags:
+      - name: Subscriber
+        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -232,6 +253,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/subscriber/verify:
+    tags:
+      - name: Subscriber
+        description: Subscriber authentication and management
     get:
       tags:
         - Subscriber
@@ -254,6 +278,9 @@ paths:
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/subscriber/social-login:
+    tags:
+      - name: Subscriber
+        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -282,6 +309,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/social-signup:
+    tags:
+      - name: Subscriber
+        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -308,6 +338,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/social-link:
+    tags:
+      - name: Subscriber
+        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -345,6 +378,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/social-unlink:
+    tags:
+      - name: Subscriber
+        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -391,6 +427,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station:
+    tags:
+      - name: Station
+        description: Station management
     get:
       tags:
         - Station
@@ -460,6 +499,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/station/{id}:
+    tags:
+      - name: Station
+        description: Station management
     parameters:
       - name: id
         in: path
@@ -562,7 +604,92 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/user/{userId}/roles:
+    tags:
+      - name: Station
+        description: Station management
+    get:
+      tags:
+        - User Station Roles
+      summary: Get all roles for a user
+      description: Get all roles assigned to a user across all stations
+      operationId: getUserAllRoles
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+          description: ID of the user
+      responses:
+        '200':
+          description: List of all roles assigned to the user across stations
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        stationId:
+                          type: integer
+                          format: int64
+                          description: ID of the station
+                        stationName:
+                          type: string
+                          description: Name of the station
+                        stationCode:
+                          type: string
+                          description: Code of the station
+                        roles:
+                          type: array
+                          items:
+                            $ref: '#/components/schemas/station-role'
+                          description: List of roles at this station
+                example:
+                  data:
+                    - stationId: 1
+                      stationName: RedFM Mumbai
+                      stationCode: RFM-MUM
+                      roles:
+                        - id: 1
+                          name: Station Manager
+                          code: STATION_MANAGER
+                          permissions:
+                            - MANAGE_SHOWS
+                            - MANAGE_EVENTS
+                        - id: 2
+                          name: Content Manager
+                          code: CONTENT_MANAGER
+                          permissions:
+                            - MANAGE_CONTENT
+                    - stationId: 2
+                      stationName: RedFM Delhi
+                      stationCode: RFM-DEL
+                      roles:
+                        - id: 3
+                          name: Show Manager
+                          code: SHOW_MANAGER
+                          permissions:
+                            - MANAGE_SHOWS
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          description: User not found
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/station/{stationId}/user/{userId}/roles:
+    tags:
+      - name: Station
+        description: Station management
     parameters:
       - name: stationId
         in: path
@@ -600,6 +727,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station/{stationId}/user/{userId}/role/{roleId}:
+    tags:
+      - name: Station
+        description: Station management
     parameters:
       - name: stationId
         in: path
@@ -640,6 +770,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station-role:
+    tags:
+      - name: Station
+        description: Station management
     post:
       tags:
         - User Station Roles
@@ -707,6 +840,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/role:
+    tags:
+      - name: Station
+        description: Station management
     get:
       tags:
         - Station
@@ -730,6 +866,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/role-permission:
+    tags:
+      - name: Station
+        description: Station management
     get:
       tags:
         - Station
@@ -794,13 +933,107 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           description: Role not found
-  /v1/region:
+  /v1/user/stations:
+    tags:
+      - name: Station
+        description: Station management
     get:
       tags:
-        - Region
-      summary: List regions
-      description: Get a list of all regions
-      operationId: getAllRegions
+        - User Station Roles
+      summary: Get user's accessible stations
+      description: Get list of stations that the authenticated CMS user has access to
+      operationId: getUserAccessibleStations
+      security:
+        - cmsAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortOrder'
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Search term to filter stations by name
+        - name: isActive
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Filter stations by active status
+      responses:
+        '200':
+          description: List of stations the user has access to
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/station'
+                        - type: object
+                          properties:
+                            roles:
+                              type: array
+                              items:
+                                $ref: '#/components/schemas/station-role'
+                              description: List of roles user has at this station
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+                example:
+                  data:
+                    - id: 1
+                      name: RedFM Mumbai
+                      code: RFM-MUM
+                      description: RedFM Mumbai Station
+                      regionId: 1
+                      regionName: Mumbai
+                      isActive: true
+                      roles:
+                        - id: 1
+                          name: Station Manager
+                          code: STATION_MANAGER
+                          permissions:
+                            - MANAGE_SHOWS
+                            - MANAGE_EVENTS
+                    - id: 2
+                      name: RedFM Delhi
+                      code: RFM-DEL
+                      description: RedFM Delhi Station
+                      regionId: 2
+                      regionName: Delhi
+                      isActive: true
+                      roles:
+                        - id: 2
+                          name: Content Manager
+                          code: CONTENT_MANAGER
+                          permissions:
+                            - MANAGE_CONTENT
+                  pageNumber: 1
+                  pageSize: 10
+                  totalCount: 2
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/station/group-tag:
+    tags:
+      - name: Station
+        description: Station management
+    get:
+      tags:
+        - Station
+      summary: List group tags
+      description: Get list of all group tags
+      operationId: listGroupTags
       security:
         - cmsAuth: []
       parameters:
@@ -809,26 +1042,31 @@ paths:
           schema:
             type: boolean
             default: false
-          description: Whether to include inactive regions
+          description: Whether to include inactive group tags
       responses:
         '200':
-          description: List of regions
+          description: List of group tags
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/region'
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/group-tag'
+                  totalCount:
+                    type: integer
         '401':
           $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
     post:
       tags:
-        - Region
-      summary: Create region
-      description: Create a new region (admin only)
-      operationId: createRegion
+        - Station
+      summary: Create group tag
+      description: Create a new group tag (admin only)
+      operationId: createGroupTag
       security:
         - cmsAuth: []
       requestBody:
@@ -837,22 +1075,19 @@ paths:
           application/json:
             schema:
               type: object
-              properties:
-                regionName:
-                  type: string
-                  maxLength: 250
-                isActive:
-                  type: boolean
-                  default: false
               required:
-                - regionName
+                - name
+              properties:
+                name:
+                  type: string
+                  description: Name of the group tag
       responses:
         '201':
-          description: Region created successfully
+          description: Group tag created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/region'
+                $ref: '#/components/schemas/group-tag'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -861,30 +1096,32 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/region/{id}:
+  /v1/station/group-tag/{groupTagId}:
+    tags:
+      - name: Station
+        description: Station management
     parameters:
-      - name: id
+      - name: groupTagId
         in: path
         required: true
         schema:
-          type: integer
-          format: int64
-        description: ID of the region
+          type: string
+        description: ID of the group tag
     get:
       tags:
-        - Region
-      summary: Get region by ID
-      description: Get details of a specific region
-      operationId: getRegionById
+        - Station
+      summary: Get group tag details
+      description: Get details of a specific group tag
+      operationId: getGroupTag
       security:
         - cmsAuth: []
       responses:
         '200':
-          description: Region details
+          description: Group tag details
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/region'
+                $ref: '#/components/schemas/group-tag'
         '401':
           $ref: '#/components/responses/unauthorized'
         '404':
@@ -893,10 +1130,10 @@ paths:
           $ref: '#/components/responses/internal-server-error'
     put:
       tags:
-        - Region
-      summary: Update region
-      description: Update an existing region (admin only)
-      operationId: updateRegion
+        - Station
+      summary: Update group tag
+      description: Update group tag details (admin only)
+      operationId: updateGroupTag
       security:
         - cmsAuth: []
       requestBody:
@@ -906,20 +1143,22 @@ paths:
             schema:
               type: object
               properties:
-                regionName:
+                name:
                   type: string
                   maxLength: 250
+                  description: Name of the group tag
                 isActive:
                   type: boolean
+                  description: Whether the group tag is active
               required:
-                - regionName
+                - name
       responses:
         '200':
-          description: Region updated successfully
+          description: Group tag updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/region'
+                $ref: '#/components/schemas/group-tag'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -932,19 +1171,15 @@ paths:
           $ref: '#/components/responses/internal-server-error'
     delete:
       tags:
-        - Region
-      summary: Delete region
-      description: Delete a region (admin only)
-      operationId: deleteRegion
+        - Station
+      summary: Delete group tag
+      description: Delete a group tag (admin only)
+      operationId: deleteGroupTag
       security:
         - cmsAuth: []
       responses:
-        '200':
-          description: Region deleted successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/region'
+        '204':
+          description: Group tag deleted successfully
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
@@ -954,6 +1189,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/show:
+    tags:
+      - name: Show
+        description: Show management
     get:
       tags:
         - Show
@@ -1023,7 +1261,7 @@ paths:
       tags:
         - Show
       summary: Create show
-      description: Create a new show (admin only)
+      description: Create a new show
       operationId: createShow
       security:
         - cmsAuth: []
@@ -1047,6 +1285,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/show/{showId}:
+    tags:
+      - name: Show
+        description: Show management
     parameters:
       - name: showId
         in: path
@@ -1075,7 +1316,7 @@ paths:
       tags:
         - Show
       summary: Update show
-      description: Update show details (admin only)
+      description: Update show details
       operationId: updateShow
       security:
         - cmsAuth: []
@@ -1104,7 +1345,7 @@ paths:
       tags:
         - Show
       summary: Delete show
-      description: Delete a show (admin only)
+      description: Delete a show
       operationId: deleteShow
       security:
         - cmsAuth: []
@@ -1118,6 +1359,9 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/show/type:
+    tags:
+      - name: Show
+        description: Show management
     get:
       tags:
         - Show
@@ -1177,6 +1421,9 @@ paths:
         '409':
           $ref: '#/components/responses/conflict'
   /v1/media:
+    tags:
+      - name: Media
+        description: Media content management
     get:
       tags:
         - Media
@@ -1195,26 +1442,14 @@ paths:
             enum:
               - Audio
               - Video
-        - name: categoryId
-          in: query
-          schema:
-            type: string
-        - name: tagId
-          in: query
-          schema:
-            type: string
-        - name: featured
-          in: query
-          schema:
-            type: boolean
-        - name: isEditorChoice
-          in: query
-          schema:
-            type: boolean
         - name: genre
           in: query
           schema:
             type: string
+        - name: isEditorChoice
+          in: query
+          schema:
+            type: boolean
         - name: languageId
           in: query
           schema:
@@ -1247,7 +1482,7 @@ paths:
       tags:
         - Media
       summary: Create media
-      description: Create new media content (admin only)
+      description: Create new media content
       operationId: createMedia
       security:
         - cmsAuth: []
@@ -1271,6 +1506,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/media/{mediaId}:
+    tags:
+      - name: Media
+        description: Media content management
     parameters:
       - name: mediaId
         in: path
@@ -1299,7 +1537,7 @@ paths:
       tags:
         - Media
       summary: Update media
-      description: Update media content details (admin only)
+      description: Update media content details
       operationId: updateMedia
       security:
         - cmsAuth: []
@@ -1328,7 +1566,7 @@ paths:
       tags:
         - Media
       summary: Delete media
-      description: Delete media content (admin only)
+      description: Delete media content
       operationId: deleteMedia
       security:
         - cmsAuth: []
@@ -1341,129 +1579,10 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/media/category:
-    get:
-      tags:
-        - Media
-      summary: List media categories
-      description: Get a list of media categories
-      operationId: listMediaCategories
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - name: parentCategoryId
-          in: query
-          schema:
-            type: string
-      responses:
-        '200':
-          description: List of media categories
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/category'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
-        '401':
-          $ref: '#/components/responses/unauthorized'
-    post:
-      tags:
-        - Media
-      summary: Create media category
-      description: Create a new media category (admin only)
-      operationId: createMediaCategory
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/category'
-      responses:
-        '201':
-          description: Category created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/category'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '409':
-          $ref: '#/components/responses/conflict'
-  /v1/media/tag:
-    get:
-      tags:
-        - Media
-      summary: List media tags
-      description: Get a list of media tags
-      operationId: listMediaTags
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-      responses:
-        '200':
-          description: List of media tags
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/tag'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
-        '401':
-          $ref: '#/components/responses/unauthorized'
-    post:
-      tags:
-        - Media
-      summary: Create media tag
-      description: Create a new media tag (admin only)
-      operationId: createMediaTag
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/tag'
-      responses:
-        '201':
-          description: Tag created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/tag'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '409':
-          $ref: '#/components/responses/conflict'
   /v1/media/{mediaId}/episodes:
+    tags:
+      - name: Media
+        description: Media content management
     parameters:
       - name: mediaId
         in: path
@@ -1492,6 +1611,14 @@ paths:
           schema:
             type: string
           description: Optional. If provided, returns smart playlist based on current episode
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - Draft
+              - Active
+          description: Filter episodes by status
       responses:
         '200':
           description: List of episodes
@@ -1518,7 +1645,7 @@ paths:
       tags:
         - Media
       summary: Create episode
-      description: Create a new episode for media content (admin only)
+      description: Create a new episode for media content
       operationId: createEpisode
       security:
         - cmsAuth: []
@@ -1544,6 +1671,9 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/media/{mediaId}/episodes/{episodeId}:
+    tags:
+      - name: Media
+        description: Media content management
     parameters:
       - name: mediaId
         in: path
@@ -1578,7 +1708,7 @@ paths:
       tags:
         - Media
       summary: Update episode
-      description: Update episode details (admin only)
+      description: Update episode details
       operationId: updateEpisode
       security:
         - cmsAuth: []
@@ -1607,7 +1737,7 @@ paths:
       tags:
         - Media
       summary: Delete episode
-      description: Delete an episode (admin only)
+      description: Delete an episode
       operationId: deleteEpisode
       security:
         - cmsAuth: []
@@ -1621,6 +1751,9 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/media/{mediaId}/episodes/{episodeId}/navigation:
+    tags:
+      - name: Media
+        description: Media content management
     get:
       tags:
         - Media
@@ -1673,6 +1806,9 @@ paths:
         '404':
           description: Media, episode, or adjacent episode not found
   /v1/event:
+    tags:
+      - name: Event
+        description: Event management
     get:
       tags:
         - Event
@@ -1761,7 +1897,7 @@ paths:
       tags:
         - Event
       summary: Create event
-      description: Create a new event (admin only)
+      description: Create a new event
       operationId: createEvent
       security:
         - cmsAuth: []
@@ -1785,6 +1921,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/event/{eventId}:
+    tags:
+      - name: Event
+        description: Event management
     parameters:
       - name: eventId
         in: path
@@ -1813,7 +1952,7 @@ paths:
       tags:
         - Event
       summary: Update event
-      description: Update event details (admin only)
+      description: Update event details
       operationId: updateEvent
       security:
         - cmsAuth: []
@@ -1842,7 +1981,7 @@ paths:
       tags:
         - Event
       summary: Delete event
-      description: Delete an event (admin only)
+      description: Delete an event
       operationId: deleteEvent
       security:
         - cmsAuth: []
@@ -1856,6 +1995,9 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/event/registration:
+    tags:
+      - name: Event
+        description: Event management
     get:
       tags:
         - Event
@@ -1942,6 +2084,9 @@ paths:
           description: Event is full or user has already registered
           $ref: '#/components/responses/conflict'
   /v1/event/flashback:
+    tags:
+      - name: Event
+        description: Event management
     get:
       tags:
         - Event
@@ -2001,6 +2146,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/event/{eventId}/flashback:
+    tags:
+      - name: Event
+        description: Event management
     get:
       tags:
         - Event
@@ -2067,6 +2215,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/contest:
+    tags:
+      - name: Contest
+        description: Contest management
     get:
       tags:
         - Contest
@@ -2162,6 +2313,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/contest/{contestId}:
+    tags:
+      - name: Contest
+        description: Contest management
     parameters:
       - name: contestId
         in: path
@@ -2190,7 +2344,7 @@ paths:
       tags:
         - Contest
       summary: Update contest
-      description: Update contest details (admin only)
+      description: Update contest details
       operationId: updateContest
       security:
         - cmsAuth: []
@@ -2219,7 +2373,7 @@ paths:
       tags:
         - Contest
       summary: Delete contest
-      description: Delete a contest (admin only)
+      description: Delete a contest
       operationId: deleteContest
       security:
         - cmsAuth: []
@@ -2233,6 +2387,9 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/contest/participant:
+    tags:
+      - name: Contest
+        description: Contest management
     get:
       tags:
         - Contest
@@ -2312,13 +2469,16 @@ paths:
         '409':
           description: User has already participated in this contest
           $ref: '#/components/responses/conflict'
-  /v1/contest/participant/shortlist:
+  /v1/contest/participant/status:
+    tags:
+      - name: Contest
+        description: Contest management
     post:
       tags:
         - Contest
-      summary: Shortlist participants
-      description: Shortlist selected participants for a contest
-      operationId: shortlistParticipants
+      summary: Update participant statuses
+      description: Update status of multiple participants (Shortlisted/Rejected)
+      operationId: updateParticipantStatus
       security:
         - cmsAuth: []
       requestBody:
@@ -2327,44 +2487,79 @@ paths:
           application/json:
             schema:
               type: object
+              required:
+                - contestId
+                - participants
               properties:
-                competitionId:
+                contestId:
                   type: string
-                  description: ID of the competition
-                participantIds:
+                  description: ID of the contest
+                participants:
                   type: array
                   items:
-                    type: string
-                  description: List of participant IDs to shortlist
-              required:
-                - competitionId
-                - participantIds
+                    type: object
+                    required:
+                      - participantId
+                      - status
+                    properties:
+                      participantId:
+                        type: string
+                        description: ID of the participant
+                      status:
+                        type: string
+                        enum:
+                          - Shortlisted
+                          - Rejected
+                        description: New status for the participant
       responses:
         '200':
-          description: Participants shortlisted successfully
+          description: Successfully updated participant statuses
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  success:
-                    type: boolean
                   message:
                     type: string
-                  data:
+                    example: Successfully updated status for 5 participants
+                  shortlistedCount:
+                    type: integer
+                    description: Number of participants shortlisted
+                  rejectedCount:
+                    type: integer
+                    description: Number of participants rejected
+                  participants:
                     type: array
                     items:
-                      $ref: '#/components/schemas/participant'
+                      type: object
+                      properties:
+                        participantId:
+                          type: string
+                        status:
+                          type: string
+                          enum:
+                            - Shortlisted
+                            - Rejected
         '400':
-          $ref: '#/components/responses/bad-request'
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Contest must be in registration phase to update participant status
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
         '404':
-          description: Competition or participants not found
           $ref: '#/components/responses/not-found'
   /v1/contest/winner:
+    tags:
+      - name: Contest
+        description: Contest management
     get:
       tags:
         - Contest
@@ -2415,9 +2610,11 @@ paths:
     post:
       tags:
         - Contest
-      summary: Declare contest winner
-      description: Declare a participant as winner (admin only)
-      operationId: declareWinner
+      summary: Declare contest winners
+      description: |
+        Declare multiple participants as winners .
+        If rank is not specified, it will be determined by voting count.
+      operationId: declareWinners
       security:
         - cmsAuth: []
       requestBody:
@@ -2425,14 +2622,43 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/winner'
+              type: object
+              required:
+                - contestId
+                - winners
+              properties:
+                contestId:
+                  type: string
+                  description: ID of the contest
+                winners:
+                  type: array
+                  items:
+                    type: object
+                    required:
+                      - participantId
+                    properties:
+                      participantId:
+                        type: string
+                        description: ID of the winning participant
+                      rank:
+                        type: integer
+                        minimum: 1
+                        description: Optional winner's rank. If not specified, will be determined by voting count
       responses:
         '201':
-          description: Winner declared successfully
+          description: Winners declared successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/winner'
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Successfully declared 3 winners
+                  winners:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/winner'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -2440,9 +2666,24 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
         '409':
-          description: Winner already declared for this rank
-          $ref: '#/components/responses/conflict'
+          description: One or more winners already declared
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Some participants are already declared as winners
+                  conflictingParticipantIds:
+                    type: array
+                    items:
+                      type: string
+                    description: List of participant IDs that are already winners
   /v1/contest/vote:
+    tags:
+      - name: Contest
+        description: Contest management
     post:
       tags:
         - Contest
@@ -2499,23 +2740,481 @@ paths:
                   - nextVoteAllowedAt
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/contests/status:
-    get:
+  /v1/contest/start-voting:
+    tags:
+      - name: Contest
+        description: Contest management
+    post:
       tags:
         - Contest
-      summary: Get status of all contest phases
-      description: Returns information about registration, voting, and completed contests
-      operationId: getContestStatus
+      summary: Start voting phase
+      description: Move contest to voting phase after shortlisting is complete
+      operationId: startVoting
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - contestId
+              properties:
+                contestId:
+                  type: string
+                  description: ID of the contest
       responses:
         '200':
-          description: Contest status information
+          description: Successfully moved contest to voting phase
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/contest-status'
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Contest moved to voting phase successfully
+                  contestStatus:
+                    type: string
+                    enum:
+                      - Voting
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: Contest must have shortlisted participants to start voting
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/banner:
+    tags:
+      - name: Banner
+        description: Banner management
+    get:
+      tags:
+        - Banner
+      summary: List banners
+      description: Get list of banners
+      operationId: listBanners
+      parameters:
+        - name: page
+          in: query
+          description: Page number for pagination
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          description: Number of items per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of banners
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/banner'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Banner
+      summary: Create banner
+      description: Create a new banner
+      operationId: createBanner
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/banner-create'
+      responses:
+        '201':
+          description: Banner created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/banner/{bannerId}:
+    tags:
+      - name: Banner
+        description: Banner management
+    put:
+      summary: Update a banner
+      description: Update an existing banner with the provided details
+      operationId: updateBanner
+      security:
+        - cmsAuth: []
+      tags:
+        - Banner
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/banner-update'
+      responses:
+        '200':
+          description: Banner updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Publish a banner
+      description: Publish an existing banner
+      operationId: publishBanner
+      security:
+        - cmsAuth: []
+      tags:
+        - Banner
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to publish
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Banner published successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/live-chat:
+    tags:
+      - name: Live Chat
+        description: Live Chat management
+    post:
+      tags:
+        - Live Chat
+      summary: Create live chat
+      description: Create a new live chat event
+      operationId: createLiveChat
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - title
+                - startTime
+                - endTime
+                - zoomMeetingLink
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                showId:
+                  type: string
+                  description: Optional show ID to associate with
+                rjIds:
+                  type: array
+                  description: Optional list of RJ IDs to associate with
+                  items:
+                    type: string
+                startTime:
+                  type: string
+                  format: date-time
+                endTime:
+                  type: string
+                  format: date-time
+                zoomMeetingLink:
+                  type: string
+                  format: uri
+                groupTags:
+                  type: array
+                  items:
+                    type: string
+                stations:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Live chat created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/live-chat'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+    get:
+      tags:
+        - Live Chat
+      summary: List live chats
+      description: Get list of live chats with optional filtering
+      operationId: listLiveChats
+      parameters:
+        - name: showId
+          in: query
+          schema:
+            type: string
+            description: Filter by associated show
+        - name: rjId
+          in: query
+          schema:
+            type: string
+            description: Filter by associated RJ
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - Scheduled
+              - Live
+              - Completed
+              - Cancelled
+        - name: startDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: endDate
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: isActive
+          in: query
+          schema:
+            type: boolean
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        '200':
+          description: List of live chats
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/live-chat'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/live-chat/{liveChatId}:
+    tags:
+      - name: Live Chat
+        description: Live Chat management
+    get:
+      tags:
+        - Live Chat
+      summary: Get live chat details
+      description: Get details of a specific live chat
+      operationId: getLiveChat
+      parameters:
+        - name: liveChatId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Live chat details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/live-chat'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Live Chat
+      summary: Update live chat
+      description: Update an existing live chat
+      operationId: updateLiveChat
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: liveChatId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                showId:
+                  type: string
+                rjIds:
+                  type: array
+                  items:
+                    type: string
+                startTime:
+                  type: string
+                  format: date-time
+                endTime:
+                  type: string
+                  format: date-time
+                zoomMeetingLink:
+                  type: string
+                  format: uri
+                groupTags:
+                  type: array
+                  items:
+                    type: string
+                stations:
+                  type: array
+                  items:
+                    type: string
+                status:
+                  type: string
+                  enum:
+                    - Scheduled
+                    - Live
+                    - Completed
+                    - Cancelled
+                isActive:
+                  type: boolean
+      responses:
+        '200':
+          description: Live chat updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/live-chat'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Live Chat
+      summary: Delete live chat
+      description: Delete an existing live chat
+      operationId: deleteLiveChat
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: liveChatId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Live chat deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
   /v1/poll:
+    tags:
+      - name: Poll
+        description: Poll management
     get:
       tags:
         - Poll
@@ -2589,7 +3288,7 @@ paths:
       tags:
         - Poll
       summary: Create poll
-      description: Create a new poll (admin only)
+      description: Create a new poll
       operationId: createPoll
       security:
         - cmsAuth: []
@@ -2613,6 +3312,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/poll/{pollId}:
+    tags:
+      - name: Poll
+        description: Poll management
     parameters:
       - name: pollId
         in: path
@@ -2641,7 +3343,7 @@ paths:
       tags:
         - Poll
       summary: Update poll
-      description: Update poll details (admin only)
+      description: Update poll details
       operationId: updatePoll
       security:
         - cmsAuth: []
@@ -2670,7 +3372,7 @@ paths:
       tags:
         - Poll
       summary: Delete poll
-      description: Delete a poll (admin only)
+      description: Delete a poll
       operationId: deletePoll
       security:
         - cmsAuth: []
@@ -2684,11 +3386,14 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/poll/vote:
+    tags:
+      - name: Poll
+        description: Poll management
     get:
       tags:
         - Poll
       summary: List poll votes
-      description: Get a list of votes for all polls with optional filtering (admin only)
+      description: Get a list of votes for all polls with optional filtering
       operationId: listVotes
       security:
         - cmsAuth: []
@@ -2765,6 +3470,9 @@ paths:
           description: User has already voted for this poll
           $ref: '#/components/responses/conflict'
   /v1/quiz:
+    tags:
+      - name: Quiz
+        description: Quiz management
     get:
       tags:
         - Quiz
@@ -2860,6 +3568,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/quiz/{quizId}:
+    tags:
+      - name: Quiz
+        description: Quiz management
     parameters:
       - name: quizId
         in: path
@@ -2932,6 +3643,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/quiz/attempt:
+    tags:
+      - name: Quiz
+        description: Quiz management
     get:
       tags:
         - Quiz
@@ -3020,6 +3734,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/quiz/attempt/{attemptId}:
+    tags:
+      - name: Quiz
+        description: Quiz management
     parameters:
       - name: attemptId
         in: path
@@ -3097,6 +3814,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement:
+    tags:
+      - name: Engagement
+        description: Engagement management
     get:
       tags:
         - Engagement
@@ -3167,6 +3887,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement/{engagementId}:
+    tags:
+      - name: Engagement
+        description: Engagement management
     parameters:
       - name: engagementId
         in: path
@@ -3237,6 +3960,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement/{engagementId}/like:
+    tags:
+      - name: Engagement
+        description: Engagement management
     parameters:
       - name: engagementId
         in: path
@@ -3279,6 +4005,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement/{engagementId}/comment:
+    tags:
+      - name: Engagement
+        description: Engagement management
     parameters:
       - name: engagementId
         in: path
@@ -3373,6 +4102,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/artist-profile:
+    tags:
+      - name: Artist Profile
+        description: Artist Profile management
     get:
       summary: List artist profiles
       description: Get a list of artist profiles with optional filtering
@@ -3470,6 +4202,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/artist-profile/{artistProfileId}:
+    tags:
+      - name: Artist Profile
+        description: Artist Profile management
     parameters:
       - name: artistProfileId
         in: path
@@ -3549,6 +4284,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/artist-type:
+    tags:
+      - name: Artist Profile
+        description: Artist Profile management
     get:
       summary: List artist types
       description: Get a list of artist types with optional filtering
@@ -3626,6 +4364,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/artist-type/{artistTypeId}:
+    tags:
+      - name: Artist Profile
+        description: Artist Profile management
     parameters:
       - name: artistTypeId
         in: path
@@ -3705,6 +4446,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/favorites:
+    tags:
+      - name: Subscriber
+        description: Subscriber management
     get:
       tags:
         - Subscriber
@@ -3763,6 +4507,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/favorites/ids:
+    tags:
+      - name: Subscriber
+        description: Subscriber management
     get:
       tags:
         - Subscriber
@@ -3804,6 +4551,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/favorites/{contentId}:
+    tags:
+      - name: Subscriber
+        description: Subscriber management
     parameters:
       - name: contentId
         in: path
@@ -3868,6 +4618,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/language:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List languages
       description: Get a list of supported languages
@@ -3914,6 +4667,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/genre:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List genres
       description: Get a list of genres with optional filtering
@@ -3994,6 +4750,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/genre/{genreId}:
+    tags:
+      - name: Master Data
+        description: Master data management
     put:
       summary: Update a genre
       description: Update an existing genre with the provided details
@@ -4034,6 +4793,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/event-category:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List event categories
       description: Get a list of event categories with optional filtering
@@ -4109,6 +4871,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/event-category/{eventCategoryId}:
+    tags:
+      - name: Master Data
+        description: Master data management
     put:
       summary: Update an event category
       description: Update an existing event category with the provided details
@@ -4149,6 +4914,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/talent-hunt-category:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List talent hunt categories
       description: Get a list of talent hunt categories with optional filtering
@@ -4224,6 +4992,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/talent-hunt-category/{talentHuntCategoryId}:
+    tags:
+      - name: Master Data
+        description: Master data management
     put:
       summary: Update a talent hunt category
       description: Update an existing talent hunt category with the provided details
@@ -4264,6 +5035,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/banner-page:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List banner pages
       description: Get a list of banner pages with optional filtering
@@ -4314,6 +5088,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/banner-page/{bannerPageId}:
+    tags:
+      - name: Master Data
+        description: Master data management
     parameters:
       - name: bannerPage
         in: path
@@ -4392,169 +5169,10 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/master/banner:
-    get:
-      summary: List banners
-      description: Get a list of banners with optional filtering
-      operationId: listBanners
-      tags:
-        - Master Data
-      parameters:
-        - name: page
-          in: query
-          description: Page number for pagination
-          schema:
-            type: integer
-            minimum: 1
-            default: 1
-        - name: limit
-          in: query
-          description: Number of items per page
-          schema:
-            type: integer
-            minimum: 1
-            maximum: 100
-            default: 10
-        - name: isActive
-          in: query
-          description: Filter by active status
-          schema:
-            type: boolean
-        - name: isDraft
-          in: query
-          description: Filter by draft status
-          schema:
-            type: boolean
-        - name: bannerPage
-          in: query
-          description: Filter by banner page Name
-          schema:
-            type: string
-      responses:
-        '200':
-          description: List of banners
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/banner'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Create a new banner
-      description: Create a new banner with the provided details
-      operationId: createBanner
-      security:
-        - cmsAuth: []
-      tags:
-        - Master Data
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/banner'
-      responses:
-        '201':
-          description: Banner created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/banner'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/master/banner/{bannerId}:
-    put:
-      summary: Update a banner
-      description: Update an existing banner with the provided details
-      operationId: updateBanner
-      security:
-        - cmsAuth: []
-      tags:
-        - Master Data
-      parameters:
-        - name: bannerId
-          in: path
-          required: true
-          description: ID of the banner to update
-          schema:
-            type: integer
-            format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/banner'
-      responses:
-        '200':
-          description: Banner updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/banner'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Publish a banner
-      description: Publish an existing banner
-      operationId: publishBanner
-      security:
-        - cmsAuth: []
-      tags:
-        - Master Data
-      parameters:
-        - name: bannerId
-          in: path
-          required: true
-          description: ID of the banner to publish
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '200':
-          description: Banner published successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/banner'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/master/config:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: Get configuration
       description: Get system configuration
@@ -4606,6 +5224,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/platform:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List platforms
       description: Get a list of platforms with optional filtering
@@ -4664,6 +5285,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/state:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List states
       description: Get a list of states with optional filtering
@@ -4720,6 +5344,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/city:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List cities
       description: Get a list of cities with optional filtering
@@ -4782,6 +5409,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/country:
+    tags:
+      - name: Master Data
+        description: Master data management
     get:
       summary: List countries
       description: Get a list of countries with optional filtering
@@ -4832,6 +5462,9 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/redline:
+    tags:
+      - name: Content
+        description: Content management
     get:
       tags:
         - Redline
@@ -4887,6 +5520,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/redline/{redlineId}:
+    tags:
+      - name: Content
+        description: Content management
     get:
       tags:
         - Redline
@@ -4967,6 +5603,9 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/web-story:
+    tags:
+      - name: Content
+        description: Content management
     get:
       tags:
         - Content
@@ -5016,7 +5655,7 @@ paths:
       tags:
         - Content
       summary: Create web story
-      description: Create a new web story (admin only)
+      description: Create a new web story
       operationId: createWebStory
       security:
         - cmsAuth: []
@@ -5038,6 +5677,9 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/web-story/{webStoryId}:
+    tags:
+      - name: Content
+        description: Content management
     parameters:
       - name: webStoryId
         in: path
@@ -5066,7 +5708,7 @@ paths:
       tags:
         - Content
       summary: Update web story
-      description: Update web story details (admin only)
+      description: Update web story details
       operationId: updateWebStory
       security:
         - cmsAuth: []
@@ -5095,7 +5737,7 @@ paths:
       tags:
         - Content
       summary: Delete web story
-      description: Delete a web story (admin only)
+      description: Delete a web story
       operationId: deleteWebStory
       security:
         - cmsAuth: []
@@ -5819,64 +6461,47 @@ components:
       required:
         - role
         - permissionGroups
-    region:
+    group-tag:
       type: object
-      description: Region details
+      description: Group tag details
       properties:
         id:
           type: integer
           format: int64
-          description: Unique identifier for the region
-        regionName:
+          description: Unique identifier for the group tag
+        name:
           type: string
-          maxLength: 250
-          description: Name of the region
+          description: Name of the group tag
         isActive:
           type: boolean
-          default: false
-          description: Whether the region is active
-        isDeleted:
-          type: boolean
-          default: false
-          description: Whether the region is deleted
+          default: true
+          description: Whether the group tag is active
         createdBy:
-          type: integer
-          format: int64
-          description: ID of user who created the region
+          type: string
         createdByName:
           type: string
           maxLength: 500
-          description: Name of user who created the region
         createdAt:
           type: string
           format: date-time
-          description: Creation timestamp
         updatedBy:
-          type: integer
-          format: int64
-          description: ID of user who last updated the region
+          type: string
         updatedByName:
           type: string
           maxLength: 500
-          description: Name of user who last updated the region
         updatedAt:
           type: string
           format: date-time
-          description: Last update timestamp
         deletedBy:
-          type: integer
-          format: int64
-          description: ID of user who deleted the region
+          type: string
         deletedByName:
           type: string
           maxLength: 500
-          description: Name of user who deleted the region
         deletedAt:
           type: string
           format: date-time
-          description: Deletion timestamp
       required:
-        - regionName
+        - name
     show:
       type: object
       description: Radio show details
@@ -5884,14 +6509,14 @@ components:
         id:
           type: string
           description: Unique identifier for the show
-        showName:
+        name:
           type: string
           description: Name of the show
           maxLength: 1000
-        showDesc:
+        description:
           type: string
           description: Description of the show
-        showTimings:
+        timings:
           type: array
           description: Recurring show timings with days of week
           items:
@@ -5912,30 +6537,9 @@ components:
                 type: string
                 format: time
                 description: End time in 24-hour format
-        showDate:
-          type: string
-          format: date-time
-        showStartDate:
-          type: string
-          format: date-time
-        showEndDate:
-          type: string
-          format: date-time
-        showStartTime:
-          type: string
-          format: date-time
-        showEndTime:
-          type: string
-          format: date-time
-        showUrl:
-          type: string
-          format: uri
-          description: URL for Zoom show if applicable
-        mediaUrl:
-          type: string
-          format: uri
-        mediaDetails:
+        thumbnailImageDetails:
           type: array
+          description: Array of thumbnail images for the show
           items:
             type: object
             properties:
@@ -5944,79 +6548,34 @@ components:
               url:
                 type: string
                 format: uri
-              mediaType:
-                type: string
-        showThumbnailImageUrl:
-          type: string
-          format: uri
-        bannerDetails:
+        rjDetails:
           type: array
+          description: Array of RJs associated with the show
           items:
             type: object
             properties:
               uid:
                 type: string
-              bannerId:
+              rjId:
                 type: string
-              bannerName:
+              rjName:
                 type: string
-              bannerImageUrl:
-                type: string
-                format: uri
-        gallery:
+        stationDetails:
           type: array
+          description: Array of stations associated with the show
           items:
             type: object
             properties:
               uid:
                 type: string
-              url:
+              stationId:
                 type: string
-                format: uri
-              mediaType:
+              stationName:
                 type: string
-        artistProfileDetails:
-          type: array
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-              artistProfileId:
-                type: string
-              artistProfileName:
-                type: string
-        showTypeDetails:
-          type: array
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-              showTypeId:
-                type: string
-              showTypeName:
-                type: string
-        cityDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            cityId:
-              type: string
-            cityName:
-              type: string
-        seoKeywordsDetails:
-          type: array
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-              keywordId:
-                type: string
-              keywordName:
-                type: string
+        isStationWise:
+          type: boolean
+          default: false
+          description: Whether the show is station-specific
         status:
           type: string
           enum:
@@ -6027,37 +6586,46 @@ components:
         isLive:
           type: boolean
           default: false
-          description: Whether the show is currently live
-        isStationWise:
-          type: boolean
-          default: false
-        isActive:
-          type: boolean
-          default: false
+          description: Whether the show is visible to end users
         isDeleted:
           type: boolean
           default: false
+          description: Whether the show is marked as deleted
         createdBy:
           type: string
+          description: ID of user who created the show
         createdByName:
           type: string
           maxLength: 500
+          description: Name of user who created the show
         createdAt:
           type: string
           format: date-time
+          description: When the show was created
         updatedBy:
           type: string
+          description: ID of user who last updated the show
         updatedByName:
           type: string
           maxLength: 500
+          description: Name of user who last updated the show
         updatedAt:
           type: string
           format: date-time
+          description: When the show was last updated
         deletedBy:
           type: string
+          description: ID of user who deleted the show
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who deleted the show
+        deletedAt:
+          type: string
+          format: date-time
+          description: When the show was deleted
       required:
-        - id
-        - showName
+        - name
     show-type:
       type: object
       description: Show type information
@@ -6075,48 +6643,6 @@ components:
           type: boolean
           default: true
           description: Whether the show type is active
-      required:
-        - name
-    category:
-      type: object
-      description: Media category information
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the category
-        name:
-          type: string
-          description: Name of the category
-        description:
-          type: string
-          description: Description of the category
-        iconUrl:
-          type: string
-          format: uri
-          description: URL for category icon
-        parentCategoryId:
-          type: string
-          description: ID of the parent category (if any)
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the category is active
-      required:
-        - name
-    tag:
-      type: object
-      description: Media tag information
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the tag
-        name:
-          type: string
-          description: Name of the tag
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the tag is active
       required:
         - name
     location-details:
@@ -6219,24 +6745,20 @@ components:
             - Audio
             - Video
           description: Type of media content
-        genre:
-          type: string
-          description: Genre of the media content
+        genreDetail:
+          type: object
+          properties:
+            uid:
+              type: string
+            genreId:
+              type: integer
+              format: int64
+            genreName:
+              type: string
         thumbnailUrl:
           type: string
           format: uri
           description: URL for media thumbnail
-        bannerUrl:
-          type: string
-          format: uri
-          description: URL for media banner
-        categoryDetails:
-          $ref: '#/components/schemas/category'
-        tags:
-          type: array
-          items:
-            $ref: '#/components/schemas/tag'
-          description: List of tags associated with the media
         countryDetails:
           $ref: '#/components/schemas/location-details'
         stateDetails:
@@ -6310,6 +6832,24 @@ components:
           type: boolean
           default: true
           description: Whether the episode is active
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the episode
+        updatedBy:
+          type: integer
+          format: int64
+          description: ID of the user who last updated the episode
+        updatedByName:
+          type: string
+          description: Name of the user who last updated the episode
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
       required:
         - mediaId
         - title
@@ -6333,17 +6873,15 @@ components:
         desc:
           type: string
           description: Detailed description of the event
-        eventTypeDetails:
+        eventCategoryDetail:
           type: object
           properties:
             uid:
               type: string
-            typeId:
+            categoryId:
               type: integer
               format: int64
-            typeName:
-              type: string
-            rating:
+            categoryName:
               type: string
         languageDetails:
           type: array
@@ -6729,23 +7267,24 @@ components:
               type: integer
               minimum: 1
               description: Number of winners to be selected
-            contestType:
-              type: string
-              enum:
-                - Quiz
-                - Poll
-                - SocialMedia
-                - CallIn
-                - Other
-              description: Type of the contest
             status:
               type: string
               enum:
                 - Draft
-                - Active
+                - Registration
+                - Voting
                 - Completed
-                - Cancelled
               description: Current status of the contest
+            categoryDetail:
+              type: object
+              properties:
+                uid:
+                  type: string
+                categoryId:
+                  type: integer
+                  format: int64
+                categoryName:
+                  type: string
             isLive:
               type: boolean
               description: Indicates if the contest is currently live
@@ -6823,6 +7362,14 @@ components:
         id:
           type: string
           description: Unique identifier for the participant entry
+        status:
+          type: string
+          enum:
+            - Registered
+            - Shortlisted
+            - Rejected
+          default: Registered
+          description: Current status of the participant
         competitionId:
           type: string
           description: ID of the competition
@@ -6880,14 +7427,6 @@ components:
         submissionComment:
           type: string
           description: Comment about the submission
-        status:
-          type: string
-          enum:
-            - Pending
-            - Shortlisted
-            - Rejected
-          default: Pending
-          description: Current status of the participant
         isShortlisted:
           type: boolean
           default: false
@@ -6921,13 +7460,6 @@ components:
           type: integer
           minimum: 1
           description: Winner's rank (1st, 2nd, 3rd, etc.)
-        prizeAwarded:
-          type: string
-          description: Description of the prize awarded
-        awardedAt:
-          type: string
-          format: date-time
-          description: Date and time when the winner was declared
         status:
           type: string
           enum:
@@ -6951,9 +7483,6 @@ components:
       required:
         - contestId
         - participantId
-        - rank
-        - prizeAwarded
-        - awardedAt
     ContestVote:
       type: object
       description: Schema for contest participant voting
@@ -6991,97 +7520,228 @@ components:
         - success
         - message
         - voteCount
-    contest-winner:
+    banner:
       type: object
+      description: Banner object
+      required:
+        - id
+        - title
+        - imageUrl
+        - bannerPageId
       properties:
-        rank:
-          type: integer
-          description: Rank of the winner
-        participantId:
-          type: integer
-          format: int64
-          description: ID of the participant
-        name:
+        id:
           type: string
-          description: Name of the participant
-        profileImage:
+          description: Unique identifier for the banner
+        title:
+          type: string
+          description: Title of the banner
+        description:
+          type: string
+          description: Description of the banner
+        imageUrl:
           type: string
           format: uri
-          description: Profile image URL of the participant
-        voteCount:
-          type: integer
-          description: Number of votes received
-        prize:
+          description: URL of the banner image
+        bannerPageId:
           type: string
-          description: Prize won by the participant
-      required:
-        - rank
-        - participantId
-        - name
-    contest-status:
+          description: ID of the banner page where this banner appears
+        redirectUrl:
+          type: string
+          format: uri
+          description: URL to redirect to when banner is clicked
+        startDate:
+          type: string
+          format: date-time
+          description: Start date and time for banner display
+        endDate:
+          type: string
+          format: date-time
+          description: End date and time for banner display
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the banner is active
+        isDraft:
+          type: boolean
+          default: true
+          description: Whether the banner is in draft state
+        sequence:
+          type: integer
+          description: Display sequence of the banner
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+    banner-create:
       type: object
+      description: Banner creation request
+      required:
+        - title
+        - imageUrl
+        - bannerPageId
       properties:
-        registration:
+        title:
+          type: string
+          description: Title of the banner
+        description:
+          type: string
+          description: Description of the banner
+        imageUrl:
+          type: string
+          format: uri
+          description: URL of the banner image
+        bannerPageId:
+          type: string
+          description: ID of the banner page where this banner appears
+        redirectUrl:
+          type: string
+          format: uri
+          description: URL to redirect to when banner is clicked
+        startDate:
+          type: string
+          format: date-time
+          description: Start date and time for banner display
+        endDate:
+          type: string
+          format: date-time
+          description: End date and time for banner display
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the banner is active
+        isDraft:
+          type: boolean
+          default: true
+          description: Whether the banner is in draft state
+        sequence:
+          type: integer
+          description: Display sequence of the banner
+    banner-update:
+      type: object
+      description: Banner update request
+      properties:
+        title:
+          type: string
+          description: Title of the banner
+        description:
+          type: string
+          description: Description of the banner
+        imageUrl:
+          type: string
+          format: uri
+          description: URL of the banner image
+        bannerPageId:
+          type: string
+          description: ID of the banner page where this banner appears
+        redirectUrl:
+          type: string
+          format: uri
+          description: URL to redirect to when banner is clicked
+        startDate:
+          type: string
+          format: date-time
+          description: Start date and time for banner display
+        endDate:
+          type: string
+          format: date-time
+          description: End date and time for banner display
+        isActive:
+          type: boolean
+          description: Whether the banner is active
+        isDraft:
+          type: boolean
+          description: Whether the banner is in draft state
+        sequence:
+          type: integer
+          description: Display sequence of the banner
+    live-chat:
+      type: object
+      description: Live chat event details
+      required:
+        - id
+        - title
+        - startTime
+        - endTime
+        - zoomMeetingLink
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the live chat
+        title:
+          type: string
+          description: Title of the live chat
+        description:
+          type: string
+          description: Description of the live chat
+        showDetails:
           type: object
-          nullable: true
+          description: Optional associated show details
           properties:
-            contestId:
-              type: integer
-              format: int64
-              description: ID of the contest in registration phase
-            contestName:
+            id:
               type: string
-              description: Name of the contest
-            description:
+              description: ID of the show
+            title:
               type: string
-              description: Description of the contest
-            registrationEndDate:
-              type: string
-              format: date-time
-              description: End date for registration
-            rules:
-              type: array
-              items:
+              description: Title of the show
+        rjDetails:
+          type: array
+          description: Optional list of RJs participating in the live chat
+          items:
+            type: object
+            properties:
+              id:
                 type: string
-              description: List of contest rules
-        voting:
-          type: object
-          nullable: true
-          properties:
-            contestId:
-              type: integer
-              format: int64
-              description: ID of the contest in voting phase
-            contestName:
-              type: string
-              description: Name of the contest
-            description:
-              type: string
-              description: Description of the contest
-            votingEndDate:
-              type: string
-              format: date-time
-              description: End date for voting
-        completed:
-          type: object
-          nullable: true
-          properties:
-            contestId:
-              type: integer
-              format: int64
-              description: ID of the completed contest
-            contestName:
-              type: string
-              description: Name of the contest
-            completedDate:
-              type: string
-              format: date-time
-              description: Date when contest was completed
-            winners:
-              type: array
-              items:
-                $ref: '#/components/schemas/contest-winner'
-              description: List of contest winners
+                description: ID of the RJ
+              name:
+                type: string
+                description: Name of the RJ
+        startTime:
+          type: string
+          format: date-time
+          description: Start time of the live chat
+        endTime:
+          type: string
+          format: date-time
+          description: End time of the live chat
+        zoomMeetingLink:
+          type: string
+          format: uri
+          description: Zoom meeting link for the live chat
+        groupTags:
+          type: array
+          items:
+            type: string
+          description: List of group tag IDs for targeting specific audiences
+        stations:
+          type: array
+          items:
+            type: string
+          description: List of station IDs where this live chat is available
+        status:
+          type: string
+          enum:
+            - Scheduled
+            - Live
+            - Completed
+            - Cancelled
+          default: Scheduled
+          description: Current status of the live chat
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the live chat is active
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
     poll:
       type: object
       description: Represents a poll
@@ -8002,172 +8662,6 @@ components:
       required:
         - id
         - pageName
-    banner:
-      type: object
-      required:
-        - bannerName
-        - bannerImageUrl
-        - startDate
-        - endDate
-      properties:
-        id:
-          type: string
-          format: uuid
-          description: Unique identifier for the banner
-        bannerName:
-          type: string
-          description: Name of the banner
-          minLength: 1
-          maxLength: 1000
-        bannerImageUrl:
-          type: string
-          format: uri
-          description: URL of the banner image
-        bannerVideoUrl:
-          type: string
-          format: uri
-          description: URL of the banner video (optional)
-        bannerPage:
-          type: string
-          description: name of the banner page this banner belongs to
-        bannerOrder:
-          type: integer
-          description: Order in which the banner should be displayed
-        bannerCallToActionUrl:
-          type: string
-          format: uri
-          description: Call to action URL for the banner
-        startDate:
-          type: string
-          format: date-time
-          description: Start date and time for banner display
-        endDate:
-          type: string
-          format: date-time
-          description: End date and time for banner display
-        stationDetails:
-          type: object
-          description: Station details for the banner
-          properties:
-            uid:
-              type: string
-              format: uuid
-            stationId:
-              type: string
-              format: uuid
-            stationName:
-              type: string
-        regionDetails:
-          type: object
-          description: Region details for the banner
-          properties:
-            uid:
-              type: string
-              format: uuid
-            regionId:
-              type: string
-              format: uuid
-            regionName:
-              type: string
-        countryDetails:
-          type: object
-          description: Country details for the banner
-          properties:
-            uid:
-              type: string
-              format: uuid
-            countryId:
-              type: string
-              format: uuid
-            countryName:
-              type: string
-        stateDetails:
-          type: object
-          description: State details for the banner
-          properties:
-            uid:
-              type: string
-              format: uuid
-            stateId:
-              type: string
-              format: uuid
-            stateName:
-              type: string
-        cityDetails:
-          type: object
-          description: City details for the banner
-          properties:
-            uid:
-              type: string
-              format: uuid
-            cityId:
-              type: string
-              format: uuid
-            cityName:
-              type: string
-        seoKeywordsDetails:
-          type: array
-          description: SEO keywords for the banner
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-                format: uuid
-              keywordId:
-                type: string
-                format: uuid
-              keyword:
-                type: string
-        isDraft:
-          type: boolean
-          description: Whether the banner is in draft state
-          default: false
-        isActive:
-          type: boolean
-          description: Whether the banner is active
-          default: false
-        isDeleted:
-          type: boolean
-          description: Whether the banner is deleted
-          default: false
-        createdBy:
-          type: string
-          format: uuid
-          description: ID of the user who created the banner
-        createdByName:
-          type: string
-          description: Name of the user who created the banner
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
-          description: Timestamp when the banner was created
-        updatedBy:
-          type: string
-          format: uuid
-          description: ID of the user who last updated the banner
-        updatedByName:
-          type: string
-          description: Name of the user who last updated the banner
-          maxLength: 500
-        updatedAt:
-          type: string
-          format: date-time
-          description: Timestamp when the banner was last updated
-        deletedBy:
-          type: string
-          format: uuid
-          description: ID of the user who deleted the banner
-        deletedByName:
-          type: string
-          description: Name of the user who deleted the banner
-          maxLength: 500
-        deletedAt:
-          type: string
-          format: date-time
-          nullable: true
-          description: Timestamp when the banner was deleted (null if not deleted)
     config:
       type: object
       description: Global configuration settings
@@ -8545,6 +9039,22 @@ components:
         - showId
         - stationId
         - startTime
+    tag:
+      type: object
+      description: Media tag information
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the tag
+        name:
+          type: string
+          description: Name of the tag
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the tag is active
+      required:
+        - name
   responses:
     bad-request:
       description: The request was invalid or malformed

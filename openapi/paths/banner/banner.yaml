@@ -1,9 +1,9 @@
 get:
-  summary: List banners
-  description: Get a list of banners with optional filtering
-  operationId: listBanners
   tags:
-    - Master Data
+    - Banner
+  summary: List banners
+  description: Get list of banners
+  operationId: listBanners
   parameters:
     - name: page
       in: query
@@ -20,19 +20,8 @@ get:
         minimum: 1
         maximum: 100
         default: 10
-    - name: isActive
+    - name: search
       in: query
-      description: Filter by active status
-      schema:
-        type: boolean
-    - name: isDraft
-      in: query
-      description: Filter by draft status
-      schema:
-        type: boolean
-    - name: bannerPage
-      in: query
-      description: Filter by banner page Name
       schema:
         type: string
   responses:
@@ -46,7 +35,7 @@ get:
               data:
                 type: array
                 items:
-                  $ref: '../../components/schemas/master/banner.yaml'
+                  $ref: '../../components/schemas/banner/banner.yaml'
               pagination:
                 $ref: '../../components/schemas/common/pagination.yaml'
     '400':
@@ -59,26 +48,26 @@ get:
       $ref: '../../components/responses/internal-server-error.yaml'
 
 post:
-  summary: Create a new banner
-  description: Create a new banner with the provided details
+  tags:
+    - Banner
+  summary: Create banner
+  description: Create a new banner
   operationId: createBanner
   security:
     - cmsAuth: []
-  tags:
-    - Master Data
   requestBody:
     required: true
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/master/banner.yaml'
+          $ref: '../../components/schemas/banner/banner-create.yaml'
   responses:
     '201':
       description: Banner created successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/master/banner.yaml'
+            $ref: '../../components/schemas/banner/banner.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

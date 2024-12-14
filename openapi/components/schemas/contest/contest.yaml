@@ -47,14 +47,24 @@ allOf:
         type: integer
         minimum: 1
         description: Number of winners to be selected
-      contestType:
-        type: string
-        enum: [Quiz, Poll, SocialMedia, CallIn, Other]
-        description: Type of the contest
       status:
         type: string
-        enum: [Draft, Active, Completed, Cancelled]
+        enum:
+          - Draft
+          - Registration
+          - Voting
+          - Completed
         description: Current status of the contest
+      categoryDetail:
+        type: object
+        properties:
+          uid:
+            type: string
+          categoryId:
+            type: integer
+            format: int64
+          categoryName:
+            type: string
       isLive:
         type: boolean
         description: Indicates if the contest is currently live

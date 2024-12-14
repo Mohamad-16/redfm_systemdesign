@@ -48,7 +48,7 @@ post:
   tags:
     - Content
   summary: Create web story
-  description: Create a new web story (admin only)
+  description: Create a new web story 
   operationId: createWebStory
   security:
     - cmsAuth: []

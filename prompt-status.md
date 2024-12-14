@@ -8,6 +8,11 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - ✅ Basic station management endpoints
 - ✅ User role mapping
 - ✅ Language management
+- ✅ Update Station User Role APIs:
+  - ✅ Add endpoint to get user's accessible stations
+  - ✅ Add endpoint to get all roles for a user across stations
+  - ✅ Remove unnecessary regionId filter from user-stations endpoint
+  - ✅ Review and verify all role-related endpoints are properly documented
 
 ### 2. Show Service (02Show.dbml)
 - ✅ Show management endpoints

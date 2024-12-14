@@ -58,7 +58,7 @@ post:
   tags:
     - Show
   summary: Create show
-  description: Create a new show (admin only)
+  description: Create a new show 
   operationId: createShow
   security:
     - cmsAuth: []

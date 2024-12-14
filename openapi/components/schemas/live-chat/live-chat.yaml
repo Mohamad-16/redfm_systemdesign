@@ -1,0 +1,79 @@
+type: object
+description: Live chat event details
+required:
+  - id
+  - title
+  - startTime
+  - endTime
+  - zoomMeetingLink
+properties:
+  id:
+    type: string
+    description: Unique identifier for the live chat
+  title:
+    type: string
+    description: Title of the live chat
+  description:
+    type: string
+    description: Description of the live chat
+  showDetails:
+    type: object
+    description: Optional associated show details
+    properties:
+      id:
+        type: string
+        description: ID of the show
+      title:
+        type: string
+        description: Title of the show
+  rjDetails:
+    type: array
+    description: Optional list of RJs participating in the live chat
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID of the RJ
+        name:
+          type: string
+          description: Name of the RJ
+  startTime:
+    type: string
+    format: date-time
+    description: Start time of the live chat
+  endTime:
+    type: string
+    format: date-time
+    description: End time of the live chat
+  zoomMeetingLink:
+    type: string
+    format: uri
+    description: Zoom meeting link for the live chat
+  groupTags:
+    type: array
+    items:
+      type: string
+    description: List of group tag IDs for targeting specific audiences
+  stations:
+    type: array
+    items:
+      type: string
+    description: List of station IDs where this live chat is available
+  status:
+    type: string
+    enum: [Scheduled, Live, Completed, Cancelled]
+    default: Scheduled
+    description: Current status of the live chat
+  isActive:
+    type: boolean
+    default: true
+    description: Whether the live chat is active
+  createdAt:
+    type: string
+    format: date-time
+    description: Creation timestamp
+  updatedAt:
+    type: string
+    format: date-time
+    description: Last update timestamp

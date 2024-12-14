@@ -5,28 +5,27 @@ put:
   security:
     - cmsAuth: []
   tags:
-    - Master Data
+    - Banner
   parameters:
     - name: bannerId
       in: path
       required: true
       description: ID of the banner to update
       schema:
-        type: integer
-        format: int64
+        type: string
   requestBody:
     required: true
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/master/banner.yaml'
+          $ref: '../../components/schemas/banner/banner-update.yaml'
   responses:
     '200':
       description: Banner updated successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/master/banner.yaml'
+            $ref: '../../components/schemas/banner/banner.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
@@ -45,22 +44,21 @@ post:
   security:
     - cmsAuth: []
   tags:
-    - Master Data
+    - Banner
   parameters:
     - name: bannerId
       in: path
       required: true
       description: ID of the banner to publish
       schema:
-        type: integer
-        format: int64
+        type: string
   responses:
     '200':
       description: Banner published successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/master/banner.yaml'
+            $ref: '../../components/schemas/banner/banner.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

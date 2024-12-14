@@ -27,6 +27,12 @@ get:
       schema:
         type: string
       description: Optional. If provided, returns smart playlist based on current episode
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [Draft, Active]
+      description: Filter episodes by status
   responses:
     '200':
       description: List of episodes
@@ -54,7 +60,7 @@ post:
   tags:
     - Media
   summary: Create episode
-  description: Create a new episode for media content (admin only)
+  description: Create a new episode for media content 
   operationId: createEpisode
   security:
     - cmsAuth: []

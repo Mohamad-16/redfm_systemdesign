@@ -14,13 +14,6 @@ properties:
     type: integer
     minimum: 1
     description: Winner's rank (1st, 2nd, 3rd, etc.)
-  prizeAwarded:
-    type: string
-    description: Description of the prize awarded
-  awardedAt:
-    type: string
-    format: date-time
-    description: Date and time when the winner was declared
   status:
     type: string
     enum: [Pending, Contacted, Confirmed, PrizeDelivered, Declined]
@@ -39,6 +32,3 @@ properties:
 required:
   - contestId
   - participantId
-  - rank
-  - prizeAwarded
-  - awardedAt

@@ -123,9 +123,9 @@ Table role_permission {
   is_active boolean [default:true]
 }
 
-Table region {
+Table group_tag {
   id bigserial [pk, increment]
-  region_name varchar(250) [not null]
+  name varchar(250) [not null]
   is_active boolean [not null, default: false]
   is_deleted boolean [default:false]
   created_by bigint
@@ -138,17 +138,14 @@ Table region {
   deleted_by_name varchar(500)
   deleted_at timestamptz
 }
-Table station_region_map {
+
+Table station_group_tag_map {
   id bigserial [pk, increment]
-  region_id bigint [ref: > region.id]
   station_id bigint [ref: > station.id]
+  group_tag_id bigint [ref: > group_tag.id]
+  is_active boolean [default:true]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at timestamptz [default: `CURRENT_TIMESTAMP`]
-  updated_by bigint
-  updated_by_name varchar(500)
-  updated_at timestamptz
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at timestamptz
 }

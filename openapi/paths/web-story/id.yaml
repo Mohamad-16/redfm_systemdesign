@@ -28,7 +28,7 @@ put:
   tags:
     - Content
   summary: Update web story
-  description: Update web story details (admin only)
+  description: Update web story details 
   operationId: updateWebStory
   security:
     - cmsAuth: []
@@ -58,7 +58,7 @@ delete:
   tags:
     - Content
   summary: Delete web story
-  description: Delete a web story (admin only)
+  description: Delete a web story 
   operationId: deleteWebStory
   security:
     - cmsAuth: []

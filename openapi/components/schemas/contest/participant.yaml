@@ -4,6 +4,11 @@ properties:
   id:
     type: string
     description: Unique identifier for the participant entry
+  status:
+    type: string
+    enum: [Registered, Shortlisted, Rejected]
+    default: Registered
+    description: Current status of the participant
   competitionId:
     type: string
     description: ID of the competition
@@ -61,11 +66,6 @@ properties:
   submissionComment:
     type: string
     description: Comment about the submission
-  status:
-    type: string
-    enum: [Pending, Shortlisted, Rejected]
-    default: Pending
-    description: Current status of the participant
   isShortlisted:
     type: boolean
     default: false

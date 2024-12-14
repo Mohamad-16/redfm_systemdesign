@@ -28,7 +28,7 @@ put:
   tags:
     - Event
   summary: Update event
-  description: Update event details (admin only)
+  description: Update event details 
   operationId: updateEvent
   security:
     - cmsAuth: []
@@ -58,7 +58,7 @@ delete:
   tags:
     - Event
   summary: Delete event
-  description: Delete an event (admin only)
+  description: Delete an event 
   operationId: deleteEvent
   security:
     - cmsAuth: []

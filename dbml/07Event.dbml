@@ -1,7 +1,7 @@
 Table event {
   id bigserial [pk, increment]
   name varchar(1000) [not null]
-  event_type_details JSON // Obj of { uid, type_id, type_name, rating }
+  event_category_detail JSON // Obj of { uid, type_id, type_name, rating }
   language_details JSON // Array of { uid, language_id, language_name }
   contact_number varchar(20)
   contact_email varchar(500)

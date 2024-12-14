@@ -1,0 +1,79 @@
+post:
+  tags:
+    - Contest
+  summary: Update participant statuses
+  description: Update status of multiple participants (Shortlisted/Rejected)
+  operationId: updateParticipantStatus
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - contestId
+            - participants
+          properties:
+            contestId:
+              type: string
+              description: ID of the contest
+            participants:
+              type: array
+              items:
+                type: object
+                required:
+                  - participantId
+                  - status
+                properties:
+                  participantId:
+                    type: string
+                    description: ID of the participant
+                  status:
+                    type: string
+                    enum: [Shortlisted, Rejected]
+                    description: New status for the participant
+  responses:
+    '200':
+      description: Successfully updated participant statuses
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Successfully updated status for 5 participants"
+              shortlistedCount:
+                type: integer
+                description: Number of participants shortlisted
+              rejectedCount:
+                type: integer
+                description: Number of participants rejected
+              participants:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    participantId:
+                      type: string
+                    status:
+                      type: string
+                      enum: [Shortlisted, Rejected]
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Contest must be in registration phase to update participant status"
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

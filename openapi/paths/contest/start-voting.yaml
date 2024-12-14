@@ -1,0 +1,50 @@
+post:
+  tags:
+    - Contest
+  summary: Start voting phase
+  description: Move contest to voting phase after shortlisting is complete
+  operationId: startVoting
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - contestId
+          properties:
+            contestId:
+              type: string
+              description: ID of the contest
+  responses:
+    '200':
+      description: Successfully moved contest to voting phase
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Contest moved to voting phase successfully"
+              contestStatus:
+                type: string
+                enum: [Voting]
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "Contest must have shortlisted participants to start voting"
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

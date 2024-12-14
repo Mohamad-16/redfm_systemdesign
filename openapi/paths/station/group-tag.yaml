@@ -1,9 +1,9 @@
 get:
   tags:
-    - Region
-  summary: List regions
-  description: Get a list of all regions
-  operationId: getAllRegions
+    - Station
+  summary: List group tags
+  description: Get list of all group tags
+  operationId: listGroupTags
   security:
     - cmsAuth: []
   parameters:
@@ -12,16 +12,21 @@ get:
       schema:
         type: boolean
         default: false
-      description: Whether to include inactive regions
+      description: Whether to include inactive group tags
   responses:
     '200':
-      description: List of regions
+      description: List of group tags
       content:
         application/json:
           schema:
-            type: array
-            items:
-              $ref: '../../components/schemas/station/region.yaml'
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/master/group-tag.yaml'
+              totalCount:
+                type: integer
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '500':
@@ -29,10 +34,10 @@ get:
 
 post:
   tags:
-    - Region
-  summary: Create region
-  description: Create a new region (admin only)
-  operationId: createRegion
+    - Station
+  summary: Create group tag
+  description: Create a new group tag (admin only)
+  operationId: createGroupTag
   security:
     - cmsAuth: []
   requestBody:
@@ -41,22 +46,19 @@ post:
       application/json:
         schema:
           type: object
-          properties:
-            regionName:
-              type: string
-              maxLength: 250
-            isActive:
-              type: boolean
-              default: false
           required:
-            - regionName
+            - name
+          properties:
+            name:
+              type: string
+              description: Name of the group tag
   responses:
     '201':
-      description: Region created successfully
+      description: Group tag created successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/region.yaml'
+            $ref: '../../components/schemas/master/group-tag.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

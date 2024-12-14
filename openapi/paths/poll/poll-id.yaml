@@ -28,7 +28,7 @@ put:
   tags:
     - Poll
   summary: Update poll
-  description: Update poll details (admin only)
+  description: Update poll details 
   operationId: updatePoll
   security:
     - cmsAuth: []
@@ -58,7 +58,7 @@ delete:
   tags:
     - Poll
   summary: Delete poll
-  description: Delete a poll (admin only)
+  description: Delete a poll 
   operationId: deletePoll
   security:
     - cmsAuth: []

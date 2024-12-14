@@ -8,8 +8,6 @@ TalentHuntCategory:
   $ref: ./talent-hunt-category.yaml
 BannerPage:
   $ref: ./banner-page.yaml
-Banner:
-  $ref: ./banner.yaml
 Config:
   $ref: ./config.yaml
 SocialPlatform:

@@ -38,6 +38,24 @@ properties:
     type: boolean
     default: true
     description: Whether the episode is active
+  status:
+    type: string
+    enum:
+      - Draft
+      - Active
+    default: Draft
+    description: Status of the episode
+  updatedBy:
+    type: integer
+    format: int64
+    description: ID of the user who last updated the episode
+  updatedByName:
+    type: string
+    description: Name of the user who last updated the episode
+  updatedAt:
+    type: string
+    format: date-time
+    description: Last update timestamp
 required:
   - mediaId
   - title

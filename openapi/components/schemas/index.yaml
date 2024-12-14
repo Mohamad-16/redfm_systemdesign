@@ -31,8 +31,7 @@ StationMapping:
 # Media schemas
 Media:
   $ref: './media/media.yaml'
-MediaCategory:
-  $ref: './media/category.yaml'
+
 MediaTag:
   $ref: './media/tag.yaml'
 Episode:

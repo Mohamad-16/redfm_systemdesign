@@ -1,0 +1,130 @@
+post:
+  tags:
+    - Live Chat
+  summary: Create live chat
+  description: Create a new live chat event
+  operationId: createLiveChat
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - title
+            - startTime
+            - endTime
+            - zoomMeetingLink
+          properties:
+            title:
+              type: string
+            description:
+              type: string
+            showId:
+              type: string
+              description: Optional show ID to associate with
+            rjIds:
+              type: array
+              description: Optional list of RJ IDs to associate with
+              items:
+                type: string
+            startTime:
+              type: string
+              format: date-time
+            endTime:
+              type: string
+              format: date-time
+            zoomMeetingLink:
+              type: string
+              format: uri
+            groupTags:
+              type: array
+              items:
+                type: string
+            stations:
+              type: array
+              items:
+                type: string
+  responses:
+    '201':
+      description: Live chat created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/live-chat/live-chat.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+
+get:
+  tags:
+    - Live Chat
+  summary: List live chats
+  description: Get list of live chats with optional filtering
+  operationId: listLiveChats
+  parameters:
+    - name: showId
+      in: query
+      schema:
+        type: string
+        description: Filter by associated show
+    - name: rjId
+      in: query
+      schema:
+        type: string
+        description: Filter by associated RJ
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [Scheduled, Live, Completed, Cancelled]
+    - name: startDate
+      in: query
+      schema:
+        type: string
+        format: date
+    - name: endDate
+      in: query
+      schema:
+        type: string
+        format: date
+    - name: isActive
+      in: query
+      schema:
+        type: boolean
+    - name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    - name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+  responses:
+    '200':
+      description: List of live chats
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/live-chat/live-chat.yaml'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

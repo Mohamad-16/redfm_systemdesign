@@ -14,17 +14,15 @@ properties:
   desc:
     type: string
     description: Detailed description of the event
-  eventTypeDetails:
+  eventCategoryDetail:
     type: object
     properties:
       uid:
         type: string
-      typeId:
+      categoryId:
         type: integer
         format: int64
-      typeName:
-        type: string
-      rating:
+      categoryName:
         type: string
   languageDetails:
     type: array

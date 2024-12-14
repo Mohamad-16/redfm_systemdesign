@@ -1,0 +1,118 @@
+get:
+  tags:
+    - Live Chat
+  summary: Get live chat details
+  description: Get details of a specific live chat
+  operationId: getLiveChat
+  parameters:
+    - name: liveChatId
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Live chat details
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/live-chat/live-chat.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+put:
+  tags:
+    - Live Chat
+  summary: Update live chat
+  description: Update an existing live chat
+  operationId: updateLiveChat
+  security:
+    - cmsAuth: []
+  parameters:
+    - name: liveChatId
+      in: path
+      required: true
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            title:
+              type: string
+            description:
+              type: string
+            showId:
+              type: string
+            rjIds:
+              type: array
+              items:
+                type: string
+            startTime:
+              type: string
+              format: date-time
+            endTime:
+              type: string
+              format: date-time
+            zoomMeetingLink:
+              type: string
+              format: uri
+            groupTags:
+              type: array
+              items:
+                type: string
+            stations:
+              type: array
+              items:
+                type: string
+            status:
+              type: string
+              enum: [Scheduled, Live, Completed, Cancelled]
+            isActive:
+              type: boolean
+  responses:
+    '200':
+      description: Live chat updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/live-chat/live-chat.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+delete:
+  tags:
+    - Live Chat
+  summary: Delete live chat
+  description: Delete an existing live chat
+  operationId: deleteLiveChat
+  security:
+    - cmsAuth: []
+  parameters:
+    - name: liveChatId
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '204':
+      description: Live chat deleted successfully
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

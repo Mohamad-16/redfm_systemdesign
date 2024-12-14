@@ -67,7 +67,7 @@ post:
   tags:
     - Poll
   summary: Create poll
-  description: Create a new poll (admin only)
+  description: Create a new poll 
   operationId: createPoll
   security:
     - cmsAuth: []

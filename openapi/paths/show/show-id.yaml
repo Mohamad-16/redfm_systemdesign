@@ -28,7 +28,7 @@ put:
   tags:
     - Show
   summary: Update show
-  description: Update show details (admin only)
+  description: Update show details 
   operationId: updateShow
   security:
     - cmsAuth: []
@@ -58,7 +58,7 @@ delete:
   tags:
     - Show
   summary: Delete show
-  description: Delete a show (admin only)
+  description: Delete a show 
   operationId: deleteShow
   security:
     - cmsAuth: []
