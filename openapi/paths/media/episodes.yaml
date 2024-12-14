@@ -10,17 +10,23 @@ get:
   tags:
     - Media
   summary: List episodes
-  description: Get a list of episodes for a media content
+  description: |
+    Get a list of episodes for a media content.
+    If currentEpisodeId is provided:
+    - Returns next N episodes if current episode is not last
+    - Returns last N episodes if current episode is last
+    - N is determined by pageSize parameter
   operationId: listEpisodes
   parameters:
     - $ref: '../../components/parameters/index.yaml#/PageNumber'
     - $ref: '../../components/parameters/index.yaml#/PageSize'
     - $ref: '../../components/parameters/index.yaml#/SortBy'
     - $ref: '../../components/parameters/index.yaml#/SortOrder'
-    - name: episodeId
+    - name: currentEpisodeId
       in: query
       schema:
         type: string
+      description: Optional. If provided, returns smart playlist based on current episode
   responses:
     '200':
       description: List of episodes

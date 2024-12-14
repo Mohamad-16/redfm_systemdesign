@@ -1475,17 +1475,23 @@ paths:
       tags:
         - Media
       summary: List episodes
-      description: Get a list of episodes for a media content
+      description: |
+        Get a list of episodes for a media content.
+        If currentEpisodeId is provided:
+        - Returns next N episodes if current episode is not last
+        - Returns last N episodes if current episode is last
+        - N is determined by pageSize parameter
       operationId: listEpisodes
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/SortBy'
         - $ref: '#/components/parameters/SortOrder'
-        - name: episodeId
+        - name: currentEpisodeId
           in: query
           schema:
             type: string
+          description: Optional. If provided, returns smart playlist based on current episode
       responses:
         '200':
           description: List of episodes
@@ -1614,6 +1620,58 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/episodes/{episodeId}/navigation:
+    get:
+      tags:
+        - Media
+      summary: Get next/previous episode
+      description: Get the next or previous episode in the sequence
+      operationId: getAdjacentEpisode
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: episodeId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: direction
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - next
+              - previous
+          description: Whether to get next or previous episode
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/episode'
+                example:
+                  data:
+                    id: '2'
+                    mediaId: '123'
+                    title: 'Episode 2: Deep Dive'
+                    episodeNumber: 2
+                    sequenceNumber: 2
+                    duration: 1920
+                    audioUrl: https://example.com/audio/ep2.mp3
+                    publishedAt: '2024-01-08T10:00:00Z'
+                    isActive: true
+        '400':
+          description: Invalid request parameters
+        '404':
+          description: Media, episode, or adjacent episode not found
   /v1/event:
     get:
       tags:
@@ -6229,7 +6287,10 @@ components:
           description: Description of the episode
         episodeNumber:
           type: integer
-          description: Episode number in the series
+          description: Display episode number (for user interface)
+        sequenceNumber:
+          type: integer
+          description: Actual sequence number for playlist ordering
         duration:
           type: integer
           description: Duration in seconds
@@ -6253,13 +6314,17 @@ components:
         - mediaId
         - title
         - episodeNumber
+        - sequenceNumber
         - audioUrl
     event:
       type: object
       description: Represents a radio station event
+      required:
+        - name
       properties:
         id:
-          type: string
+          type: integer
+          format: int64
           description: Unique identifier for the event
         name:
           type: string
@@ -6268,62 +6333,70 @@ components:
         desc:
           type: string
           description: Detailed description of the event
-        event_type_details:
+        eventTypeDetails:
           type: object
           properties:
             uid:
               type: string
-            type_id:
+            typeId:
               type: integer
-            type_name:
+              format: int64
+            typeName:
               type: string
             rating:
               type: string
-        language_details:
+        languageDetails:
           type: array
           items:
             type: object
+            required:
+              - languageId
+              - languageName
             properties:
               uid:
                 type: string
-              language_id:
+              languageId:
                 type: integer
-              language_name:
+                format: int64
+              languageName:
                 type: string
-        contact_number:
+        contactNumber:
           type: string
           maxLength: 20
+          pattern: ^\+?[1-9]\d{1,19}$
           description: Contact phone number for the event
-        contact_email:
+        contactEmail:
           type: string
           maxLength: 500
           format: email
           description: Contact email for the event
-        max_participants:
+        maxParticipants:
           type: integer
           minimum: 0
           description: Maximum number of participants allowed
-        registration_deadline:
+        registrationDeadline:
           type: string
           format: date-time
           description: Deadline for event registration
-        start_date:
+        startDate:
           type: string
           format: date
           description: Start date of the event
-        end_date:
+        endDate:
           type: string
           format: date
           description: End date of the event
-        start_time:
+        startTime:
           type: string
           format: time
+          pattern: ^([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$
           description: Start time of the event
-        end_time:
+        endTime:
           type: string
           format: time
+          pattern: ^([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$
           description: End time of the event
-        age_restriction:
+        ageRestriction:
           type: string
           maxLength: 20
           description: Age restriction for the event
@@ -6336,103 +6409,100 @@ components:
               type: string
             latitude:
               type: number
-              format: double
+              format: float
             longitude:
               type: number
-              format: double
-        geo_coordinates:
+              format: float
+        geoCoordinates:
           type: object
           properties:
             lat:
               type: number
+              format: float
             long:
               type: number
-        address_landmark:
+              format: float
+        addressLandmark:
           type: string
           maxLength: 1000
           description: Landmark near the event venue
-        booking_price:
+        bookingPrice:
           type: number
-          format: decimal
+          format: double
           minimum: 0
           description: Price for event booking
-        booking_url:
+        bookingUrl:
           type: string
           format: uri
           description: URL to book event tickets
-        booking_button_text:
+        bookingButtonText:
           type: string
           maxLength: 500
           description: Text to display on booking button
-        promotion_text:
+        promotionText:
           type: string
           maxLength: 30
           description: Promotional text for the event
-        banner_details:
+        artistProfileDetails:
           type: array
           items:
             type: object
+            required:
+              - artistProfileId
+              - artistProfileName
             properties:
               uid:
                 type: string
-              banner_id:
+              artistProfileId:
                 type: integer
-              banner_name:
+                format: int64
+              artistProfileName:
                 type: string
-              banner_image_url:
-                type: string
-        artist_profile_details:
+        faqDetails:
           type: array
           items:
             type: object
+            required:
+              - faqQuestion
+              - faqAnswer
             properties:
               uid:
                 type: string
-              artist_profile_id:
-                type: integer
-              artist_profile_name:
+              faqQuestion:
                 type: string
-        faq_details:
+                maxLength: 1000
+              faqAnswer:
+                type: string
+        flashbackGallery:
           type: array
           items:
             type: object
-            properties:
-              uid:
-                type: string
-              faq_question:
-                type: string
-              faq_answer:
-                type: string
-        flashback_gallery:
-          type: array
-          items:
-            type: object
+            required:
+              - url
             properties:
               uid:
                 type: string
               url:
                 type: string
-        seo_keywords_details:
+                format: uri
+        seoKeywordsDetails:
           type: array
           items:
             type: object
             properties:
               uid:
                 type: string
-              keyword_id:
+              keywordId:
                 type: integer
-              keyword_name:
+                format: int64
+              keywordName:
                 type: string
         linkedEvents:
           type: array
-          description: IDs of previous events that this event is linked to (e.g. previous years' events)
+          description: Array of previous event IDs that this event is linked to
           items:
-            type: string
-            format: uuid
-        previousEventId:
-          type: string
-          format: uuid
-          description: ID of the previous instance of this event
+            type: integer
+            format: int64
         status:
           type: string
           enum:
@@ -6440,44 +6510,50 @@ components:
             - Active
           default: Draft
           description: Current status of the event
-        is_live:
+        isLive:
           type: boolean
           default: false
           description: Whether the event is live
-        is_deleted:
+        isDeleted:
           type: boolean
           default: false
-        created_by:
+          description: Whether the event is deleted
+        createdBy:
           type: integer
-        created_by_name:
+          format: int64
+          description: ID of the user who created the event
+        createdByName:
           type: string
           maxLength: 500
-        created_at:
+          description: Name of the user who created the event
+        createdAt:
           type: string
           format: date-time
-        updated_by:
+          description: Timestamp when the event was created
+        updatedBy:
           type: integer
-        updated_by_name:
+          format: int64
+          description: ID of the user who last updated the event
+        updatedByName:
           type: string
           maxLength: 500
-        updated_at:
+          description: Name of the user who last updated the event
+        updatedAt:
           type: string
           format: date-time
-        deleted_by:
+          description: Timestamp when the event was last updated
+        deletedBy:
           type: integer
-        deleted_by_name:
+          format: int64
+          description: ID of the user who deleted the event
+        deletedByName:
           type: string
           maxLength: 500
-        deleted_at:
+          description: Name of the user who deleted the event
+        deletedAt:
           type: string
           format: date-time
-      required:
-        - name
-        - event_type_details
-        - language_details
-        - start_date
-        - end_date
-        - venue
+          description: Timestamp when the event was deleted
     registration:
       type: object
       description: Represents an event registration

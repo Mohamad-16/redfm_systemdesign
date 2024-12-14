@@ -72,6 +72,10 @@
 /v1/media/{mediaId}/episodes/{episodeId}:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}~1episodes~1{episodeId}'
 
+# Media Episode Navigation paths
+/v1/media/{mediaId}/episodes/{episodeId}/navigation:
+  $ref: './media/episode-navigation.yaml'
+
 # Event paths
 /v1/event:
   $ref: './event/index.yaml#/~1v1~1event'

@@ -154,8 +154,8 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - [ ] Add validation rules for request/response schemas
 - [ ] Document error responses for all endpoints
 - [ ] Add rate limiting specifications
-- [ ] Review Events API payload against DBML schema (07Event.dbml):
-  - [ ] Verify all JSON fields match DBML structure:
+- [x] Review Events API payload against DBML schema (07Event.dbml):
+  - [x] Verify all JSON fields match DBML structure:
     - event_type_details
     - language_details
     - geo_coordinates
@@ -168,20 +168,20 @@ This document tracks the progress of implementing OpenAPI specifications for Red
     - faq_details
     - flashback_gallery
     - linked_events
-  - [ ] Check field constraints (varchar lengths, required fields)
-  - [ ] Validate datetime formats for all date/time fields
-  - [ ] Ensure proper handling of booking_price decimal type
-  - [ ] Verify status enum values match DBML defaults
-- [ ] Update Media Service Episode Playlist:
-  - [ ] Enhance list episodes endpoint with smart playlist logic:
+  - [x] Check field constraints (varchar lengths, required fields)
+  - [x] Validate datetime formats for all date/time fields
+  - [x] Ensure proper handling of booking_price decimal type
+  - [x] Verify status enum values match DBML defaults
+- [x] Update Media Service Episode Playlist:
+  - [x] Enhance list episodes endpoint with smart playlist logic:
     - When current episode is last: Return last N episodes (N = page limit)
     - When current episode is in middle: Return next N episodes (N = page limit)
-  - [ ] Use existing page size parameter as N for consistency
-  - [ ] Update episode ordering to ensure correct sequence
-  - [ ] Add episode sequence tracking in DBML
-  - [ ] Update API documentation for playlist behavior
-  - [ ] Add example responses for different playlist scenarios
-  - [ ] Consider adding previous/next episode navigation endpoints
+  - [x] Use existing page size parameter as N for consistency
+  - [x] Update episode ordering to ensure correct sequence
+  - [x] Add episode sequence tracking in DBML
+  - [x] Update API documentation for playlist behavior
+  - [x] Add example responses for different playlist scenarios
+  - [x] Consider adding previous/next episode navigation endpoints
 - [x] Update Content Service naming:
   - [x] Change content->article to content->redline in schemas and endpoints
   - [x] Update related documentation and references

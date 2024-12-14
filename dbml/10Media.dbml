@@ -86,15 +86,22 @@ Table episodes {
   id bigserial [pk, increment]
   media_id bigint [ref: > media.id] // Reference to the media series
   episode_title varchar(1000) [not null]
-  episode_number int [not null] // To specify the order of episodes
+  episode_number int [not null] // Legacy episode number for display
+  sequence_number int [not null] // Actual sequence number for playlist ordering
   duration int // Duration in seconds
   published_at timestamptz // When the episode was published
   description text
   thumbnail_url text // Optional, if you want to store a thumbnail image for the episode
   episode_media_url text // URL for the episode media
+  is_live boolean [default:false]
+  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    (media_id, sequence_number) [name: 'idx_episodes_media_sequence'] // For efficient playlist queries
+  }
 }
 
 Table episodes_audit {

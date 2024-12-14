@@ -15,7 +15,10 @@ properties:
     description: Description of the episode
   episodeNumber:
     type: integer
-    description: Episode number in the series
+    description: Display episode number (for user interface)
+  sequenceNumber:
+    type: integer
+    description: Actual sequence number for playlist ordering
   duration:
     type: integer
     description: Duration in seconds
@@ -39,4 +42,5 @@ required:
   - mediaId
   - title
   - episodeNumber
+  - sequenceNumber
   - audioUrl

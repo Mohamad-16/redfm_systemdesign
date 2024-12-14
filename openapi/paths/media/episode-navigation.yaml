@@ -1,0 +1,49 @@
+get:
+  tags:
+    - Media
+  summary: Get next/previous episode
+  description: Get the next or previous episode in the sequence
+  operationId: getAdjacentEpisode
+  parameters:
+    - name: mediaId
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: episodeId
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: direction
+      in: query
+      required: true
+      schema:
+        type: string
+        enum: [next, previous]
+      description: Whether to get next or previous episode
+  responses:
+    '200':
+      description: Successful operation
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                $ref: '../../components/schemas/media/episode.yaml'
+            example:
+              data:
+                id: "2"
+                mediaId: "123"
+                title: "Episode 2: Deep Dive"
+                episodeNumber: 2
+                sequenceNumber: 2
+                duration: 1920
+                audioUrl: "https://example.com/audio/ep2.mp3"
+                publishedAt: "2024-01-08T10:00:00Z"
+                isActive: true
+    '400':
+      description: Invalid request parameters
+    '404':
+      description: Media, episode, or adjacent episode not found
