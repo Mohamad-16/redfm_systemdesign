@@ -23,7 +23,7 @@ parameters:
 
 delete:
   tags:
-    - Station Roles
+    - User Station Roles
   summary: Remove a role from a user
   description: Removes a specific role from a user at a station
   operationId: removeUserRole

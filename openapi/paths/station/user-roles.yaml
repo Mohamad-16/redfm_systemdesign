@@ -1,6 +1,6 @@
 post:
   tags:
-    - Station Roles
+    - User Station Roles
   summary: Assign a role to a user
   description: Assigns a specific role to a user at a station
   operationId: assignRole
@@ -38,7 +38,7 @@ post:
 
 get:
   tags:
-    - Station Roles
+    - User Station Roles
   summary: Get all roles at a station
   description: Gets all role assignments at a specific station
   operationId: getStationRoles

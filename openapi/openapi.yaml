@@ -25,6 +25,8 @@ tags:
     description: Operations for subscriber authentication and authorization
   - name: Station
     description: Station management
+  - name: User Station Roles
+    description: User station role management
   - name: Show
     description: Show management
   - name: Media

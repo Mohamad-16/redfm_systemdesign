@@ -16,7 +16,7 @@ parameters:
 
 get:
   tags:
-    - Station Roles
+    - User Station Roles
   summary: Get user's roles at a station
   description: Gets all roles assigned to a user at a specific station
   operationId: getUserRolesByStation
