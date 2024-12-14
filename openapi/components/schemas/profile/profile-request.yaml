@@ -1,0 +1,102 @@
+type: object
+description: Profile creation/update request
+properties:
+  profileImageUrl:
+    type: string
+    format: uri
+    description: URL of the profile image
+  profileThumbnailImageUrl:
+    type: string
+    format: uri
+    description: URL of the thumbnail image
+  profileTypeDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      profileTypeId:
+        type: string
+      profileTypeName:
+        type: string
+  name:
+    type: string
+    maxLength: 500
+    description: Name of the profile
+  stationDetails:
+    type: object
+    properties:
+      uid:
+        type: string
+      stationId:
+        type: string
+      stationName:
+        type: string
+  languageDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        languageId:
+          type: string
+        languageName:
+          type: string
+  contactNumber:
+    type: string
+    maxLength: 20
+    description: Encrypted contact number
+  emailAddress:
+    type: string
+    maxLength: 500
+    description: Encrypted email address
+  bio:
+    type: string
+    description: Profile biography
+  socialMediaLink:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        platformId:
+          type: string
+        platformName:
+          type: string
+        url:
+          type: string
+  interests:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        interestId:
+          type: string
+        interestName:
+          type: string
+  gallery:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        url:
+          type: string
+        mediaType:
+          type: string
+  videos:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        url:
+          type: string
+required:
+  - name
+  - profileTypeDetails

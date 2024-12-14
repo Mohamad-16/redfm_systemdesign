@@ -1,8 +1,8 @@
-Table artist_profile {
+Table profile {
   id bigserial [pk, increment]
-  artist_profile_image_url text
-  artist_profile_thumbnail_image_url text
-  artist_type_details JSON // Obj of { uid, artist_type_id, artist_type_name }
+  profile_image_url text
+  profile_thumbnail_image_url text
+  profile_type_details JSON // Obj of { uid, profile_type_id, profile_type_name }
   name varchar(500) [not null]
   station_details JSON // Obj of { uid, station_id, station_name }
   language_details JSON // Array of { uid, language_id, language_name }
@@ -28,9 +28,9 @@ Table artist_profile {
   deleted_at timestamptz
 }
 
-Table artist_profile_audit {
+Table profile_audit {
   id bigserial [pk, increment]
-  audited_id bigint [ref: > artist_profile.id]
+  audited_id bigint [ref: > profile.id]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz [default: `CURRENT_TIMESTAMP`]

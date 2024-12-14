@@ -4173,16 +4173,16 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/artist-profile:
+  /v1/profile:
     tags:
-      - name: Artist Profile
-        description: Artist Profile management
+      - name: Profile
+        description: Profile management
     get:
-      summary: List artist profiles
-      description: Get a list of artist profiles with optional filtering
-      operationId: listArtistProfiles
+      summary: List profiles
+      description: Get a list of profiles with optional filtering
+      operationId: listProfiles
       tags:
-        - Artist Profile
+        - Profile
       parameters:
         - name: page
           in: query
@@ -4199,34 +4199,27 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-        - name: artistTypeId
-          in: query
-          description: Filter by artist type ID
-          schema:
-            type: string
         - name: stationId
           in: query
           description: Filter by station ID
           schema:
             type: string
-        - name: regionId
+        - name: profileTypeId
           in: query
-          description: Filter by region ID
+          description: Filter by profile type ID
           schema:
             type: string
-        - name: isActive
+        - name: status
           in: query
-          description: Filter by active status
+          description: Filter by status (Draft, Active)
           schema:
-            type: boolean
-        - name: isDraft
-          in: query
-          description: Filter by draft status
-          schema:
-            type: boolean
+            type: string
+            enum:
+              - Draft
+              - Active
       responses:
         '200':
-          description: List of artist profiles
+          description: Successfully retrieved profiles
           content:
             application/json:
               schema:
@@ -4235,7 +4228,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/artist-profile'
+                      $ref: '#/components/schemas/profile-response'
                   pagination:
                     $ref: '#/components/schemas/pagination'
         '400':
@@ -4247,24 +4240,24 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
     post:
-      summary: Create a new artist profile
-      description: Create a new artist profile with the provided details
-      operationId: createArtistProfile
+      summary: Create a new profile
+      description: Create a new profile with the provided details
+      operationId: createProfile
       tags:
-        - Artist Profile
+        - Profile
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/artist-profile'
+              $ref: '#/components/schemas/profile-request'
       responses:
         '201':
-          description: Artist profile created successfully
+          description: Profile created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/artist-profile'
+                $ref: '#/components/schemas/profile-response'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4273,30 +4266,30 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/artist-profile/{artistProfileId}:
+  /v1/profile/{profileId}:
     tags:
-      - name: Artist Profile
-        description: Artist Profile management
+      - name: Profile
+        description: Profile management
     parameters:
-      - name: artistProfileId
+      - name: profileId
         in: path
         required: true
-        description: ID of the artist profile
+        description: ID of the profile
         schema:
           type: string
     get:
-      summary: Get artist profile by ID
-      description: Get detailed information about a specific artist profile
-      operationId: getArtistProfile
+      summary: Get profile by ID
+      description: Get detailed information about a specific profile
+      operationId: getProfile
       tags:
-        - Artist Profile
+        - Profile
       responses:
         '200':
-          description: Artist profile details
+          description: Profile details
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/artist-profile'
+                $ref: '#/components/schemas/profile-response'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4308,24 +4301,24 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
     put:
-      summary: Update artist profile
-      description: Update an existing artist profile with new information
-      operationId: updateArtistProfile
+      summary: Update profile
+      description: Update an existing profile with new information
+      operationId: updateProfile
       tags:
-        - Artist Profile
+        - Profile
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/artist-profile'
+              $ref: '#/components/schemas/profile-request'
       responses:
         '200':
-          description: Artist profile updated successfully
+          description: Profile updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/artist-profile'
+                $ref: '#/components/schemas/profile-response'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4337,14 +4330,14 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
     delete:
-      summary: Delete artist profile
-      description: Mark an artist profile as deleted (soft delete)
-      operationId: deleteArtistProfile
+      summary: Delete profile
+      description: Delete an existing profile
+      operationId: deleteProfile
       tags:
-        - Artist Profile
+        - Profile
       responses:
         '204':
-          description: Artist profile deleted successfully
+          description: Profile deleted successfully
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4355,16 +4348,16 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/artist-type:
+  /v1/profile-type:
     tags:
-      - name: Artist Profile
-        description: Artist Profile management
+      - name: Profile
+        description: Profile management
     get:
-      summary: List artist types
-      description: Get a list of artist types with optional filtering
-      operationId: listArtistTypes
+      summary: List profile types
+      description: Get a list of profile types with optional filtering
+      operationId: listProfileTypes
       tags:
-        - Artist Type
+        - Profile Type
       parameters:
         - name: page
           in: query
@@ -4381,14 +4374,17 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-        - name: isActive
+        - name: status
           in: query
-          description: Filter by active status
+          description: Filter by status (Draft, Active)
           schema:
-            type: boolean
+            type: string
+            enum:
+              - Draft
+              - Active
       responses:
         '200':
-          description: List of artist types
+          description: Successfully retrieved profile types
           content:
             application/json:
               schema:
@@ -4397,7 +4393,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/artist-type'
+                      $ref: '#/components/schemas/profile-type-response'
                   pagination:
                     $ref: '#/components/schemas/pagination'
         '400':
@@ -4409,24 +4405,24 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
     post:
-      summary: Create a new artist type
-      description: Create a new artist type with the provided details
-      operationId: createArtistType
+      summary: Create a new profile type
+      description: Create a new profile type with the provided details
+      operationId: createProfileType
       tags:
-        - Artist Type
+        - Profile Type
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/artist-type'
+              $ref: '#/components/schemas/profile-type-request'
       responses:
         '201':
-          description: Artist type created successfully
+          description: Profile type created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/artist-type'
+                $ref: '#/components/schemas/profile-type-response'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4435,30 +4431,30 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/artist-type/{artistTypeId}:
+  /v1/profile-type/{profileTypeId}:
     tags:
-      - name: Artist Profile
-        description: Artist Profile management
+      - name: Profile
+        description: Profile management
     parameters:
-      - name: artistTypeId
+      - name: profileTypeId
         in: path
         required: true
-        description: ID of the artist type
+        description: ID of the profile type
         schema:
           type: string
     get:
-      summary: Get artist type by ID
-      description: Get detailed information about a specific artist type
-      operationId: getArtistType
+      summary: Get profile type by ID
+      description: Get detailed information about a specific profile type
+      operationId: getProfileType
       tags:
-        - Artist Type
+        - Profile Type
       responses:
         '200':
-          description: Artist type details
+          description: Profile type details
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/artist-type'
+                $ref: '#/components/schemas/profile-type-response'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4470,24 +4466,24 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
     put:
-      summary: Update artist type
-      description: Update an existing artist type with new information
-      operationId: updateArtistType
+      summary: Update profile type
+      description: Update an existing profile type with new information
+      operationId: updateProfileType
       tags:
-        - Artist Type
+        - Profile Type
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/artist-type'
+              $ref: '#/components/schemas/profile-type-request'
       responses:
         '200':
-          description: Artist type updated successfully
+          description: Profile type updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/artist-type'
+                $ref: '#/components/schemas/profile-type-response'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -4499,14 +4495,14 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
     delete:
-      summary: Delete artist type
-      description: Mark an artist type as deleted (soft delete)
-      operationId: deleteArtistType
+      summary: Delete profile type
+      description: Delete an existing profile type
+      operationId: deleteProfileType
       tags:
-        - Artist Type
+        - Profile Type
       responses:
         '204':
-          description: Artist type deleted successfully
+          description: Profile type deleted successfully
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -8421,34 +8417,34 @@ components:
         - userId
         - userName
         - commentText
-    artist-profile:
+    profile:
       type: object
-      description: Artist profile details
+      description: Profile details
       properties:
         id:
           type: string
-          description: Unique identifier for the artist profile
-        artistProfileImageUrl:
+          description: Unique identifier for the profile
+        profileImageUrl:
           type: string
           format: uri
-          description: URL of the artist's profile image
-        artistProfileThumbnailImageUrl:
+          description: URL of the profile image
+        profileThumbnailImageUrl:
           type: string
           format: uri
-          description: URL of the artist's thumbnail image
-        artistTypeDetails:
+          description: URL of the thumbnail image
+        profileTypeDetails:
           type: object
           properties:
             uid:
               type: string
-            artistTypeId:
+            profileTypeId:
               type: string
-            artistTypeName:
+            profileTypeName:
               type: string
         name:
           type: string
           maxLength: 500
-          description: Name of the artist
+          description: Name of the profile
         stationDetails:
           type: object
           properties:
@@ -8500,7 +8496,7 @@ components:
           description: Encrypted email address
         bio:
           type: string
-          description: Artist biography
+          description: Profile biography
         socialMediaLink:
           type: array
           items:
@@ -8584,20 +8580,151 @@ components:
       required:
         - id
         - name
-    artist-type:
+    profile-response:
       type: object
-      description: Artist type details
+      description: Profile response
+      allOf:
+        - $ref: '#/components/schemas/profile'
+        - type: object
+          properties:
+            createdBy:
+              type: string
+            createdByName:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedBy:
+              type: string
+            updatedByName:
+              type: string
+            updatedAt:
+              type: string
+              format: date-time
+            deletedBy:
+              type: string
+            deletedByName:
+              type: string
+            deletedAt:
+              type: string
+              format: date-time
+    profile-request:
+      type: object
+      description: Profile creation/update request
+      properties:
+        profileImageUrl:
+          type: string
+          format: uri
+          description: URL of the profile image
+        profileThumbnailImageUrl:
+          type: string
+          format: uri
+          description: URL of the thumbnail image
+        profileTypeDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            profileTypeId:
+              type: string
+            profileTypeName:
+              type: string
+        name:
+          type: string
+          maxLength: 500
+          description: Name of the profile
+        stationDetails:
+          type: object
+          properties:
+            uid:
+              type: string
+            stationId:
+              type: string
+            stationName:
+              type: string
+        languageDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              languageId:
+                type: string
+              languageName:
+                type: string
+        contactNumber:
+          type: string
+          maxLength: 20
+          description: Encrypted contact number
+        emailAddress:
+          type: string
+          maxLength: 500
+          description: Encrypted email address
+        bio:
+          type: string
+          description: Profile biography
+        socialMediaLink:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platformId:
+                type: string
+              platformName:
+                type: string
+              url:
+                type: string
+        interests:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              interestId:
+                type: string
+              interestName:
+                type: string
+        gallery:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+              mediaType:
+                type: string
+        videos:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              url:
+                type: string
+      required:
+        - name
+        - profileTypeDetails
+    profile-type:
+      type: object
+      description: Profile type details
       properties:
         id:
           type: string
-          description: Unique identifier for the artist type
-        artistTypeName:
+          description: Unique identifier for the profile type
+        profileTypeName:
           type: string
           maxLength: 500
-          description: Name of the artist type
-        artistTypeDesc:
+          description: Name of the profile type
+        profileTypeDesc:
           type: string
-          description: Description of the artist type
+          description: Description of the profile type
         isActive:
           type: boolean
           default: true
@@ -8622,7 +8749,48 @@ components:
           format: date-time
       required:
         - id
-        - artistTypeName
+        - profileTypeName
+    profile-type-response:
+      type: object
+      description: Profile type response
+      allOf:
+        - $ref: '#/components/schemas/profile-type'
+        - type: object
+          properties:
+            createdBy:
+              type: string
+            createdByName:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+            updatedBy:
+              type: string
+            updatedByName:
+              type: string
+            updatedAt:
+              type: string
+              format: date-time
+            deletedBy:
+              type: string
+            deletedByName:
+              type: string
+            deletedAt:
+              type: string
+              format: date-time
+    profile-type-request:
+      type: object
+      description: Profile type creation/update request
+      properties:
+        profileTypeName:
+          type: string
+          maxLength: 500
+          description: Name of the profile type
+        profileTypeDesc:
+          type: string
+          description: Description of the profile type
+      required:
+        - profileTypeName
     favorite:
       type: object
       properties:

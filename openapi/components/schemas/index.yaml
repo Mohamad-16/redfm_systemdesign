@@ -87,11 +87,19 @@ EngagementLike:
 EngagementComment:
   $ref: './engagement/comment.yaml'
 
-# Artist schemas
-ArtistProfile:
-  $ref: './artist/artist-profile.yaml'
-ArtistType:
-  $ref: './artist/artist-type.yaml'
+# Profile schemas
+Profile:
+  $ref: './profile/profile.yaml'
+ProfileType:
+  $ref: './profile/profile-type.yaml'
+ProfileRequest:
+  $ref: './profile/profile-request.yaml'
+ProfileResponse:
+  $ref: './profile/profile-response.yaml'
+ProfileTypeRequest:
+  $ref: './profile/profile-type-request.yaml'
+ProfileTypeResponse:
+  $ref: './profile/profile-type-response.yaml'
 
 # Common schemas
 common:

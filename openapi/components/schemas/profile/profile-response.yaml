@@ -1,0 +1,27 @@
+type: object
+description: Profile response
+allOf:
+  - $ref: './profile.yaml'
+  - type: object
+    properties:
+      createdBy:
+        type: string
+      createdByName:
+        type: string
+      createdAt:
+        type: string
+        format: date-time
+      updatedBy:
+        type: string
+      updatedByName:
+        type: string
+      updatedAt:
+        type: string
+        format: date-time
+      deletedBy:
+        type: string
+      deletedByName:
+        type: string
+      deletedAt:
+        type: string
+        format: date-time

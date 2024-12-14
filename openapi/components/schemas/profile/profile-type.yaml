@@ -1,16 +1,16 @@
 type: object
-description: Artist type details
+description: Profile type details
 properties:
   id:
     type: string
-    description: Unique identifier for the artist type
-  artistTypeName:
+    description: Unique identifier for the profile type
+  profileTypeName:
     type: string
     maxLength: 500
-    description: Name of the artist type
-  artistTypeDesc:
+    description: Name of the profile type
+  profileTypeDesc:
     type: string
-    description: Description of the artist type
+    description: Description of the profile type
   isActive:
     type: boolean
     default: true
@@ -35,4 +35,4 @@ properties:
     format: date-time
 required:
   - id
-  - artistTypeName
+  - profileTypeName

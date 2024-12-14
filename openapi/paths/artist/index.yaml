@@ -1,8 +1,0 @@
-/v1/artist-profile:
-  $ref: './artist-profile.yaml'
-/v1/artist-profile/{artistProfileId}:
-  $ref: './artist-profile-id.yaml'
-/v1/artist-type:
-  $ref: './artist-type.yaml'
-/v1/artist-type/{artistTypeId}:
-  $ref: './artist-type-id.yaml'

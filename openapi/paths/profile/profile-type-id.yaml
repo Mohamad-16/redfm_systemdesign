@@ -1,24 +1,24 @@
 parameters:
-  - name: artistProfileId
+  - name: profileTypeId
     in: path
     required: true
-    description: ID of the artist profile
+    description: ID of the profile type
     schema:
       type: string
 
 get:
-  summary: Get artist profile by ID
-  description: Get detailed information about a specific artist profile
-  operationId: getArtistProfile
+  summary: Get profile type by ID
+  description: Get detailed information about a specific profile type
+  operationId: getProfileType
   tags:
-    - Artist Profile
+    - Profile Type
   responses:
     '200':
-      description: Artist profile details
+      description: Profile type details
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/artist/artist-profile.yaml'
+            $ref: '../../components/schemas/profile/profile-type-response.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
@@ -31,24 +31,24 @@ get:
       $ref: '../../components/responses/internal-server-error.yaml'
 
 put:
-  summary: Update artist profile
-  description: Update an existing artist profile with new information
-  operationId: updateArtistProfile
+  summary: Update profile type
+  description: Update an existing profile type with new information
+  operationId: updateProfileType
   tags:
-    - Artist Profile
+    - Profile Type
   requestBody:
     required: true
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/artist/artist-profile.yaml'
+          $ref: '../../components/schemas/profile/profile-type-request.yaml'
   responses:
     '200':
-      description: Artist profile updated successfully
+      description: Profile type updated successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/artist/artist-profile.yaml'
+            $ref: '../../components/schemas/profile/profile-type-response.yaml'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
@@ -61,14 +61,14 @@ put:
       $ref: '../../components/responses/internal-server-error.yaml'
 
 delete:
-  summary: Delete artist profile
-  description: Mark an artist profile as deleted (soft delete)
-  operationId: deleteArtistProfile
+  summary: Delete profile type
+  description: Delete an existing profile type
+  operationId: deleteProfileType
   tags:
-    - Artist Profile
+    - Profile Type
   responses:
     '204':
-      description: Artist profile deleted successfully
+      description: Profile type deleted successfully
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

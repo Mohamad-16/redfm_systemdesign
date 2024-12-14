@@ -1,0 +1,12 @@
+type: object
+description: Profile type creation/update request
+properties:
+  profileTypeName:
+    type: string
+    maxLength: 500
+    description: Name of the profile type
+  profileTypeDesc:
+    type: string
+    description: Description of the profile type
+required:
+  - profileTypeName

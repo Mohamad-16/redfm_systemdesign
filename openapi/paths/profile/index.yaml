@@ -1,0 +1,8 @@
+/v1/profile:
+  $ref: './profile.yaml'
+/v1/profile/{profileId}:
+  $ref: './profile-id.yaml'
+/v1/profile-type:
+  $ref: './profile-type.yaml'
+/v1/profile-type/{profileTypeId}:
+  $ref: './profile-type-id.yaml'

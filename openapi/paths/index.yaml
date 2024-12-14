@@ -323,27 +323,27 @@
     - name: Engagement
       description: Engagement management
 
-# Artist Profile paths
-/v1/artist-profile:
-  $ref: './artist/index.yaml#/~1v1~1artist-profile'
+# Profile paths
+/v1/profile:
+  $ref: './profile/profile.yaml'
   tags:
-    - name: Artist Profile
-      description: Artist Profile management
-/v1/artist-profile/{artistProfileId}:
-  $ref: './artist/index.yaml#/~1v1~1artist-profile~1{artistProfileId}'
+    - name: Profile
+      description: Profile management
+/v1/profile/{profileId}:
+  $ref: './profile/profile-id.yaml'
   tags:
-    - name: Artist Profile
-      description: Artist Profile management
-/v1/artist-type:
-  $ref: './artist/index.yaml#/~1v1~1artist-type'
+    - name: Profile
+      description: Profile management
+/v1/profile-type:
+  $ref: './profile/profile-type.yaml'
   tags:
-    - name: Artist Profile
-      description: Artist Profile management
-/v1/artist-type/{artistTypeId}:
-  $ref: './artist/index.yaml#/~1v1~1artist-type~1{artistTypeId}'
+    - name: Profile
+      description: Profile management
+/v1/profile-type/{profileTypeId}:
+  $ref: './profile/profile-type-id.yaml'
   tags:
-    - name: Artist Profile
-      description: Artist Profile management
+    - name: Profile
+      description: Profile management
 
 # Subscriber paths
 /v1/subscriber/favorites:
