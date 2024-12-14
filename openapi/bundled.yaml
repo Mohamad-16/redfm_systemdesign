@@ -7653,6 +7653,8 @@ components:
         - title
         - imageUrl
         - bannerPageId
+        - weightage
+        - stationDetails
       properties:
         id:
           type: string
@@ -7670,6 +7672,28 @@ components:
         bannerPageId:
           type: string
           description: ID of the banner page where this banner appears
+        weightage:
+          type: integer
+          minimum: 1
+          description: Priority weightage of the banner (1-n). Higher weightage means higher priority.
+        stationDetails:
+          type: array
+          description: List of stations where this banner appears
+          items:
+            type: object
+            required:
+              - uid
+              - stationId
+            properties:
+              uid:
+                type: string
+                description: Unique identifier for this station-banner mapping
+              stationId:
+                type: string
+                description: ID of the station
+              stationName:
+                type: string
+                description: Name of the station
         redirectUrl:
           type: string
           format: uri
@@ -7682,25 +7706,37 @@ components:
           type: string
           format: date-time
           description: End date and time for banner display
-        isActive:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the banner (Draft or Active)
+        isLive:
           type: boolean
-          default: true
-          description: Whether the banner is active
-        isDraft:
-          type: boolean
-          default: true
-          description: Whether the banner is in draft state
-        sequence:
-          type: integer
-          description: Display sequence of the banner
+          default: false
+          description: Whether the banner is currently live on the site
         createdAt:
           type: string
           format: date-time
           description: Creation timestamp
+        createdBy:
+          type: string
+          description: ID of the user who created the banner
+        createdByName:
+          type: string
+          description: Name of the user who created the banner
         updatedAt:
           type: string
           format: date-time
           description: Last update timestamp
+        updatedBy:
+          type: string
+          description: ID of the user who last updated the banner
+        updatedByName:
+          type: string
+          description: Name of the user who last updated the banner
     banner-create:
       type: object
       description: Banner creation request
@@ -7708,6 +7744,8 @@ components:
         - title
         - imageUrl
         - bannerPageId
+        - weightage
+        - stationDetails
       properties:
         title:
           type: string
@@ -7722,6 +7760,22 @@ components:
         bannerPageId:
           type: string
           description: ID of the banner page where this banner appears
+        weightage:
+          type: integer
+          minimum: 1
+          description: Priority weightage of the banner (1-n). Higher weightage means higher priority.
+        stationDetails:
+          type: array
+          description: List of stations where this banner appears
+          minItems: 1
+          items:
+            type: object
+            required:
+              - stationId
+            properties:
+              stationId:
+                type: string
+                description: ID of the station
         redirectUrl:
           type: string
           format: uri
@@ -7734,17 +7788,17 @@ components:
           type: string
           format: date-time
           description: End date and time for banner display
-        isActive:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the banner (Draft or Active)
+        isLive:
           type: boolean
-          default: true
-          description: Whether the banner is active
-        isDraft:
-          type: boolean
-          default: true
-          description: Whether the banner is in draft state
-        sequence:
-          type: integer
-          description: Display sequence of the banner
+          default: false
+          description: Whether the banner is currently live on the site
     banner-update:
       type: object
       description: Banner update request
@@ -7762,6 +7816,22 @@ components:
         bannerPageId:
           type: string
           description: ID of the banner page where this banner appears
+        weightage:
+          type: integer
+          minimum: 1
+          description: Priority weightage of the banner (1-n). Higher weightage means higher priority.
+        stationDetails:
+          type: array
+          description: List of stations where this banner appears
+          minItems: 1
+          items:
+            type: object
+            required:
+              - stationId
+            properties:
+              stationId:
+                type: string
+                description: ID of the station
         redirectUrl:
           type: string
           format: uri
@@ -7774,15 +7844,15 @@ components:
           type: string
           format: date-time
           description: End date and time for banner display
-        isActive:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          description: Status of the banner (Draft or Active)
+        isLive:
           type: boolean
-          description: Whether the banner is active
-        isDraft:
-          type: boolean
-          description: Whether the banner is in draft state
-        sequence:
-          type: integer
-          description: Display sequence of the banner
+          description: Whether the banner is currently live on the site
     live-chat:
       type: object
       description: Live chat event details
