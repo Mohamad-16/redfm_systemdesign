@@ -14,6 +14,22 @@ properties:
   bannerPageId:
     type: string
     description: ID of the banner page where this banner appears
+  weightage:
+    type: integer
+    minimum: 1
+    description: Priority weightage of the banner (1-n). Higher weightage means higher priority.
+  stationDetails:
+    type: array
+    description: List of stations where this banner appears
+    minItems: 1
+    items:
+      type: object
+      required:
+        - stationId
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
   redirectUrl:
     type: string
     format: uri
@@ -26,12 +42,10 @@ properties:
     type: string
     format: date-time
     description: End date and time for banner display
-  isActive:
+  status:
+    type: string
+    enum: [Draft, Active]
+    description: Status of the banner (Draft or Active)
+  isLive:
     type: boolean
-    description: Whether the banner is active
-  isDraft:
-    type: boolean
-    description: Whether the banner is in draft state
-  sequence:
-    type: integer
-    description: Display sequence of the banner
+    description: Whether the banner is currently live on the site
