@@ -56,6 +56,10 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - ✅ Content management
 - ✅ Content categorization
 - ✅ Content scheduling
+- ✅ Schema and path updates:
+  - Changed article to redline
+  - Updated path to `/v1/redline`
+  - Fixed schema references
 
 ### 10. Engagement Service
 - ✅ Created schemas for engagement, likes, and comments
@@ -178,18 +182,18 @@ This document tracks the progress of implementing OpenAPI specifications for Red
   - [ ] Update API documentation for playlist behavior
   - [ ] Add example responses for different playlist scenarios
   - [ ] Consider adding previous/next episode navigation endpoints
-- [ ] Update Content Service naming:
-  - [ ] Change content->article to content->redline in schemas and endpoints
-  - [ ] Update related documentation and references
-  - [ ] Verify all dependent services still work with new naming
-  - [ ] Review Redlines implementation against UX design:
-    - [ ] Compare all fields in DBML with UX mockups
-    - [ ] Verify required fields match UX form requirements
-    - [ ] Check field types align with UX input components
-    - [ ] Validate enum values match UX dropdowns
-    - [ ] Ensure all UX features have corresponding API endpoints
-    - [ ] Review pagination and sorting requirements
-    - [ ] Check filter options match UX search/filter components
+- [x] Update Content Service naming:
+  - [x] Change content->article to content->redline in schemas and endpoints
+  - [x] Update related documentation and references
+  - [x] Verify all dependent services still work with new naming
+  - [x] Review Redlines implementation against UX design:
+    - [x] Compare all fields in DBML with UX mockups
+    - [x] Verify required fields match UX form requirements
+    - [x] Check field types align with UX input components
+    - [x] Validate enum values match UX dropdowns
+    - [x] Ensure all UX features have corresponding API endpoints
+    - [x] Review pagination and sorting requirements
+    - [x] Check filter options match UX search/filter components
 - [ ] Update Contest Status Management:
   - [ ] Add contest phase status field in DBML:
     - Registration Open
