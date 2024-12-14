@@ -30,7 +30,7 @@ tags:
   - name: Content
     description: Content management
 paths:
-  /v1/auth/cms/login:
+  /v1/cms/login:
     post:
       tags:
         - CMS
@@ -56,7 +56,7 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/auth/cms/validate-token:
+  /v1/cms/validate-token:
     post:
       tags:
         - CMS
@@ -82,13 +82,15 @@ paths:
                     example: true
         '400':
           $ref: '#/components/responses/bad-request'
-  /v1/auth/cms/register:
+        '401':
+          $ref: '#/components/responses/unauthorized'
+  /v1/cms/register:
     post:
       tags:
         - CMS
-      summary: Register new CMS user
+      summary: Register CMS user
       description: Register a new CMS user (admin only)
-      operationId: cmsRegister
+      operationId: registerCmsUser
       security:
         - cmsAuth: []
       requestBody:
@@ -96,49 +98,29 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              required:
-                - email
-                - password
-                - firstName
-              properties:
-                email:
-                  type: string
-                  format: email
-                password:
-                  type: string
-                  format: password
-                  minLength: 8
-                firstName:
-                  type: string
-                lastName:
-                  type: string
-                isAdmin:
-                  type: boolean
-                  default: false
+              $ref: '#/components/schemas/cms-register-request'
       responses:
-        '200':
-          description: CMS user registered successfully
+        '201':
+          description: User registered successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  message:
-                    type: string
+                $ref: '#/components/schemas/cms-user'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/auth/cms/change-password:
+        '409':
+          $ref: '#/components/responses/conflict'
+  /v1/cms/change-password:
     post:
       tags:
         - CMS
-      summary: Change CMS user password
-      description: Change CMS user's password
-      operationId: cmsChangePassword
+      summary: Change password
+      description: Change password for logged in CMS user
+      operationId: changeCmsPassword
       security:
         - cmsAuth: []
       requestBody:
@@ -160,50 +142,73 @@ paths:
       responses:
         '200':
           description: Password changed successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
-  /v1/auth/cms/refresh-token:
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/cms/refresh-token:
     post:
       tags:
         - CMS
-      summary: Refresh CMS token
-      description: Get a new CMS JWT token using a refresh token
-      operationId: cmsRefreshToken
+      summary: Refresh token
+      description: Get a new access token using refresh token
+      operationId: refreshCmsToken
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              type: string
+              type: object
+              required:
+                - refreshToken
+              properties:
+                refreshToken:
+                  type: string
       responses:
         '200':
-          description: New token generated successfully
+          description: Token refreshed successfully
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  token:
-                    type: string
+                $ref: '#/components/schemas/cms-login-response'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
-  /v1/auth/subscriber/login:
+  /v1/subscriber/signup:
+    post:
+      tags:
+        - Subscriber
+      summary: Sign up new subscriber
+      description: Register a new subscriber with email and password
+      operationId: subscriberSignup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/subscriber-signup-request'
+      responses:
+        '201':
+          description: Signup successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/subscriber-login-response'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '409':
+          $ref: '#/components/responses/conflict'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/subscriber/login:
     post:
       tags:
         - Subscriber
       summary: Login for subscribers
-      description: Authenticate subscribers with phone number and OTP
+      description: Authenticate subscribers with email and password
       operationId: subscriberLogin
       requestBody:
         required: true
@@ -224,7 +229,7 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/auth/subscriber/verify:
+  /v1/subscriber/verify:
     get:
       tags:
         - Subscriber
@@ -246,7 +251,7 @@ paths:
                     example: true
         '401':
           $ref: '#/components/responses/unauthorized'
-  /v1/auth/subscriber/social-login:
+  /v1/subscriber/social-login:
     post:
       tags:
         - Subscriber
@@ -274,7 +279,33 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/auth/subscriber/social-link:
+  /v1/subscriber/social-signup:
+    post:
+      tags:
+        - Subscriber
+      summary: Social sign up for subscribers
+      description: Register a new subscriber using social login providers (Google, Facebook, Twitter)
+      operationId: subscriberSocialSignup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/social-signup-request'
+      responses:
+        '201':
+          description: Social signup successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/social-login-response'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '409':
+          $ref: '#/components/responses/conflict'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/subscriber/social-link:
     post:
       tags:
         - Subscriber
@@ -311,7 +342,7 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/auth/subscriber/social-unlink:
+  /v1/subscriber/social-unlink:
     post:
       tags:
         - Subscriber
@@ -3005,300 +3036,6 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/article:
-    get:
-      tags:
-        - Content
-      summary: List articles
-      description: Get a list of articles with optional filtering
-      operationId: listArticles
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - name: featured
-          in: query
-          schema:
-            type: boolean
-        - name: authorName
-          in: query
-          schema:
-            type: string
-        - name: tag
-          in: query
-          schema:
-            type: string
-        - name: countryId
-          in: query
-          schema:
-            type: string
-        - name: stateId
-          in: query
-          schema:
-            type: string
-        - name: cityId
-          in: query
-          schema:
-            type: string
-      responses:
-        '200':
-          description: List of articles
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/article'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
-        '401':
-          $ref: '#/components/responses/unauthorized'
-    post:
-      tags:
-        - Content
-      summary: Create article
-      description: Create a new article (admin only)
-      operationId: createArticle
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/article'
-      responses:
-        '201':
-          description: Article created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/article'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-  /v1/article/{articleId}:
-    parameters:
-      - name: articleId
-        in: path
-        required: true
-        schema:
-          type: string
-        description: ID of the article
-    get:
-      tags:
-        - Content
-      summary: Get article details
-      description: Get details of a specific article
-      operationId: getArticle
-      responses:
-        '200':
-          description: Article details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/article'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-    put:
-      tags:
-        - Content
-      summary: Update article
-      description: Update article details (admin only)
-      operationId: updateArticle
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/article'
-      responses:
-        '200':
-          description: Article updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/article'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-    delete:
-      tags:
-        - Content
-      summary: Delete article
-      description: Delete an article (admin only)
-      operationId: deleteArticle
-      security:
-        - cmsAuth: []
-      responses:
-        '204':
-          description: Article deleted successfully
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-  /v1/web-story:
-    get:
-      tags:
-        - Content
-      summary: List web stories
-      description: Get a list of web stories with optional filtering
-      operationId: listWebStories
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - name: featured
-          in: query
-          schema:
-            type: boolean
-        - name: countryId
-          in: query
-          schema:
-            type: string
-        - name: stateId
-          in: query
-          schema:
-            type: string
-        - name: cityId
-          in: query
-          schema:
-            type: string
-      responses:
-        '200':
-          description: List of web stories
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/web-story'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
-        '401':
-          $ref: '#/components/responses/unauthorized'
-    post:
-      tags:
-        - Content
-      summary: Create web story
-      description: Create a new web story (admin only)
-      operationId: createWebStory
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/web-story'
-      responses:
-        '201':
-          description: Web story created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/web-story'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-  /v1/web-story/{webStoryId}:
-    parameters:
-      - name: webStoryId
-        in: path
-        required: true
-        schema:
-          type: string
-        description: ID of the web story
-    get:
-      tags:
-        - Content
-      summary: Get web story details
-      description: Get details of a specific web story
-      operationId: getWebStory
-      responses:
-        '200':
-          description: Web story details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/web-story'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-    put:
-      tags:
-        - Content
-      summary: Update web story
-      description: Update web story details (admin only)
-      operationId: updateWebStory
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/web-story'
-      responses:
-        '200':
-          description: Web story updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/web-story'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-    delete:
-      tags:
-        - Content
-      summary: Delete web story
-      description: Delete a web story (admin only)
-      operationId: deleteWebStory
-      security:
-        - cmsAuth: []
-      responses:
-        '204':
-          description: Web story deleted successfully
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
   /v1/engagement:
     get:
       tags:
@@ -5034,6 +4771,283 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/redline:
+    get:
+      tags:
+        - Redline
+      summary: List all redlines
+      description: Retrieve a list of redlines with pagination support
+      operationId: listRedlines
+      parameters:
+        - $ref: '#/components/parameters/page-number'
+        - $ref: '#/components/parameters/page-size'
+      responses:
+        '200':
+          description: Successfully retrieved redlines
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/redline'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+    post:
+      tags:
+        - Redline
+      summary: Create a new redline
+      description: Create a new redline content item
+      operationId: createRedline
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/redline'
+      responses:
+        '201':
+          description: Redline created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/redline/{redlineId}:
+    get:
+      tags:
+        - Redline
+      summary: Get redline by ID
+      description: Retrieve a specific redline by its ID
+      operationId: getRedlineById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successfully retrieved redline
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Redline
+      summary: Update redline
+      description: Update an existing redline by ID
+      operationId: updateRedline
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/redline'
+      responses:
+        '200':
+          description: Redline updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Redline
+      summary: Delete redline
+      description: Delete a redline by ID
+      operationId: deleteRedline
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Redline deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/web-story:
+    get:
+      tags:
+        - Content
+      summary: List web stories
+      description: Get a list of web stories with optional filtering
+      operationId: listWebStories
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of web stories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/web-story'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Content
+      summary: Create web story
+      description: Create a new web story (admin only)
+      operationId: createWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/web-story'
+      responses:
+        '201':
+          description: Web story created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/web-story/{webStoryId}:
+    parameters:
+      - name: webStoryId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the web story
+    get:
+      tags:
+        - Content
+      summary: Get web story details
+      description: Get details of a specific web story
+      operationId: getWebStory
+      responses:
+        '200':
+          description: Web story details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Content
+      summary: Update web story
+      description: Update web story details (admin only)
+      operationId: updateWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/web-story'
+      responses:
+        '200':
+          description: Web story updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Content
+      summary: Delete web story
+      description: Delete a web story (admin only)
+      operationId: deleteWebStory
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Web story deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
 components:
   schemas:
     cms-login-request:
@@ -5079,21 +5093,140 @@ components:
       required:
         - token
         - user
-    subscriber-login-request:
+    cms-register-request:
       type: object
-      description: Subscriber login request
+      required:
+        - email
+        - password
+        - firstName
+        - lastName
       properties:
+        email:
+          type: string
+          format: email
+          description: Email address of the CMS user
+          example: john.doe@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          description: Password for the CMS user (min 8 characters)
+          example: StrongP@ss123
+        firstName:
+          type: string
+          minLength: 1
+          description: First name of the CMS user
+          example: John
+        lastName:
+          type: string
+          minLength: 1
+          description: Last name of the CMS user
+          example: Doe
+        isAdmin:
+          type: boolean
+          default: false
+          description: Flag to indicate if the user is an admin
+          example: false
+    cms-user:
+      description: CMS user information
+      type: object
+      required:
+        - id
+        - email
+        - firstName
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the CMS user
+        email:
+          type: string
+          format: email
+          description: Email address of the CMS user
+        firstName:
+          type: string
+          description: First name of the CMS user
+        lastName:
+          type: string
+          description: Last name of the CMS user
+        isAdmin:
+          type: boolean
+          default: false
+          description: Whether the user has admin privileges
+        createdAt:
+          type: string
+          format: date-time
+          description: When the CMS user was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: When the CMS user was last updated
+    subscriber-signup-request:
+      type: object
+      required:
+        - firstName
+        - lastName
+        - email
+        - password
+        - confirmPassword
+      properties:
+        firstName:
+          type: string
+          maxLength: 100
+          description: First name of the subscriber
+          example: John
+        lastName:
+          type: string
+          maxLength: 100
+          description: Last name of the subscriber
+          example: Doe
+        email:
+          type: string
+          format: email
+          maxLength: 255
+          description: Email address (will be used for login)
+          example: john.doe@example.com
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 100
+          description: Password (min 8 characters, must include uppercase, lowercase, number)
+          example: StrongP@ss123
+        confirmPassword:
+          type: string
+          format: password
+          description: Must match the password field
+          example: StrongP@ss123
         phoneNumber:
           type: string
-          description: Subscriber's phone number
-          pattern: ^[0-9]{10}$
-        otp:
+          description: Optional phone number with country code
+          pattern: ^\+[1-9]\d{1,14}$
+          example: '+919876543210'
+        dateOfBirth:
           type: string
-          description: One-time password sent to the phone number
-          pattern: ^[0-9]{6}$
-      required:
-        - phoneNumber
-        - otp
+          format: date
+          description: Date of birth (YYYY-MM-DD)
+          example: '1990-01-01'
+        gender:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+          description: Gender of the subscriber
+        countryId:
+          type: integer
+          format: int64
+          description: ID of the country
+        stateId:
+          type: integer
+          format: int64
+          description: ID of the state
+        cityId:
+          type: integer
+          format: int64
+          description: ID of the city
     subscriber-login-response:
       type: object
       description: Subscriber login response
@@ -5119,6 +5252,23 @@ components:
       required:
         - token
         - subscriber
+    subscriber-login-request:
+      type: object
+      description: Subscriber login request
+      properties:
+        email:
+          type: string
+          format: email
+          description: Email address used during signup
+          example: john.doe@example.com
+        password:
+          type: string
+          format: password
+          description: Account password
+          example: StrongP@ss123
+      required:
+        - email
+        - password
     social-login-request:
       type: object
       description: Social login request
@@ -5183,6 +5333,65 @@ components:
                 profileUrl:
                   type: string
                   format: uri
+    social-signup-request:
+      type: object
+      required:
+        - provider
+        - token
+        - firstName
+        - lastName
+        - email
+      properties:
+        provider:
+          type: string
+          enum:
+            - google
+            - facebook
+            - twitter
+          description: Social login provider
+          example: google
+        token:
+          type: string
+          description: OAuth token from the provider
+          example: ya29.a0AfB_byC...
+        firstName:
+          type: string
+          maxLength: 100
+          description: First name from social profile
+          example: John
+        lastName:
+          type: string
+          maxLength: 100
+          description: Last name from social profile
+          example: Doe
+        email:
+          type: string
+          format: email
+          maxLength: 255
+          description: Email from social profile
+          example: john.doe@example.com
+        phoneNumber:
+          type: string
+          description: Phone number with country code (if available)
+          pattern: ^\+[1-9]\d{1,14}$
+          example: '+919876543210'
+        profilePictureUrl:
+          type: string
+          format: uri
+          description: URL of the social profile picture
+          example: https://example.com/profile.jpg
+        countryId:
+          type: integer
+          format: int64
+          description: ID of the country
+        stateId:
+          type: integer
+          format: int64
+          description: ID of the state
+        cityId:
+          type: integer
+          format: int64
+          description: ID of the city
     audit-fields:
       type: object
       description: Common audit fields with timezone-aware timestamps
@@ -7160,118 +7369,6 @@ components:
         - timeTaken
         - isPassed
         - status
-    article:
-      type: object
-      description: Represents an article content type
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the article
-        title:
-          type: string
-          description: Title of the article
-        subtitle:
-          type: string
-          description: Subtitle or brief description of the article
-        contentBody:
-          type: string
-          description: Main content of the article in HTML format
-        coverImageUrl:
-          type: string
-          format: uri
-          description: URL to the cover image
-        authorName:
-          type: string
-          description: Name of the author
-        publishedAt:
-          type: string
-          format: date-time
-          description: Publication date and time
-        articleTags:
-          type: array
-          description: List of tags associated with the article
-          items:
-            type: string
-        countryDetails:
-          $ref: '#/components/schemas/location-details'
-        stateDetails:
-          $ref: '#/components/schemas/location-details'
-        cityDetails:
-          $ref: '#/components/schemas/location-details'
-        seoKeywords:
-          type: array
-          description: List of SEO keywords for the article
-          items:
-            type: string
-            maxLength: 1000
-        readTimeMinutes:
-          type: integer
-          description: Estimated reading time in minutes
-        isFeatured:
-          type: boolean
-          default: false
-          description: Whether the article is featured
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the article is active
-      required:
-        - title
-        - contentBody
-        - authorName
-    web-story:
-      type: object
-      description: Represents a web story content type
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the web story
-        title:
-          type: string
-          description: Title of the web story
-        contentBody:
-          type: string
-          description: Main content of the web story
-        mediaUrl:
-          type: string
-          format: uri
-          description: URL to the media associated with the web story
-        authorName:
-          type: string
-          description: Name of the author
-        publishedAt:
-          type: string
-          format: date-time
-          description: Publication date and time
-        webStoryTags:
-          type: array
-          description: List of tags associated with the web story
-          items:
-            type: string
-        countryDetails:
-          $ref: '#/components/schemas/location-details'
-        stateDetails:
-          $ref: '#/components/schemas/location-details'
-        cityDetails:
-          $ref: '#/components/schemas/location-details'
-        seoKeywords:
-          type: array
-          description: List of SEO keywords for the web story
-          items:
-            type: string
-            maxLength: 1000
-        isFeatured:
-          type: boolean
-          default: false
-          description: Whether the story is featured
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the story is active
-      required:
-        - title
-        - contentBody
-        - authorName
     engagement:
       type: object
       description: Engagement details for various types of content
@@ -8181,40 +8278,114 @@ components:
         - id
         - countryCode
         - countryName
-    cms-user:
-      description: CMS user information
+    redline:
       type: object
-      required:
-        - id
-        - email
-        - firstName
+      description: Represents a redline content type
       properties:
         id:
+          type: string
+          description: Unique identifier for the redline
+        title:
+          type: string
+          description: Title of the redline
+        subtitle:
+          type: string
+          description: Subtitle or brief description of the redline
+        contentBody:
+          type: string
+          description: Main content of the redline in HTML format
+        coverImageUrl:
+          type: string
+          format: uri
+          description: URL to the cover image
+        authorName:
+          type: string
+          description: Name of the author
+        publishedAt:
+          type: string
+          format: date-time
+          description: Publication date and time
+        redlineTags:
+          type: array
+          description: List of tags associated with the redline
+          items:
+            type: string
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        seoKeywords:
+          type: array
+          description: List of SEO keywords for the redline
+          items:
+            type: string
+            maxLength: 1000
+        readTimeMinutes:
           type: integer
-          format: int64
-          description: Unique identifier for the CMS user
-        email:
-          type: string
-          format: email
-          description: Email address of the CMS user
-        firstName:
-          type: string
-          description: First name of the CMS user
-        lastName:
-          type: string
-          description: Last name of the CMS user
-        isAdmin:
+          description: Estimated reading time in minutes
+        isFeatured:
           type: boolean
           default: false
-          description: Whether the user has admin privileges
-        createdAt:
+          description: Whether the redline is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the redline is active
+    web-story:
+      type: object
+      description: Represents a web story content type
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the web story
+        title:
+          type: string
+          description: Title of the web story
+        contentBody:
+          type: string
+          description: Main content of the web story
+        mediaUrl:
+          type: string
+          format: uri
+          description: URL to the media associated with the web story
+        authorName:
+          type: string
+          description: Name of the author
+        publishedAt:
           type: string
           format: date-time
-          description: When the CMS user was created
-        updatedAt:
-          type: string
-          format: date-time
-          description: When the CMS user was last updated
+          description: Publication date and time
+        webStoryTags:
+          type: array
+          description: List of tags associated with the web story
+          items:
+            type: string
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        seoKeywords:
+          type: array
+          description: List of SEO keywords for the web story
+          items:
+            type: string
+            maxLength: 1000
+        isFeatured:
+          type: boolean
+          default: false
+          description: Whether the story is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the story is active
+      required:
+        - title
+        - contentBody
+        - authorName
     user-role:
       type: object
       description: User role mapping for a station
@@ -8347,6 +8518,22 @@ components:
             required:
               - code
               - message
+    conflict:
+      description: The request conflicts with existing data
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: CONFLICT
+              message:
+                type: string
+                example: The request conflicts with existing data
+            required:
+              - code
+              - message
     internal-server-error:
       description: Internal Server Error
       content:
@@ -8376,22 +8563,6 @@ components:
               message:
                 type: string
                 example: The requested resource was not found
-            required:
-              - code
-              - message
-    conflict:
-      description: The request conflicts with existing data
-      content:
-        application/json:
-          schema:
-            type: object
-            properties:
-              code:
-                type: string
-                example: CONFLICT
-              message:
-                type: string
-                example: The request conflicts with existing data
             required:
               - code
               - message
@@ -8477,6 +8648,25 @@ components:
           - desc
         default: desc
       required: false
+    page-number:
+      name: page
+      in: query
+      description: Page number for pagination
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    page-size:
+      name: size
+      in: query
+      description: Number of items per page
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
   securitySchemes:
     cmsAuth:
       type: http
