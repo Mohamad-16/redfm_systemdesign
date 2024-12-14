@@ -10,6 +10,16 @@ SubscriberLoginResponse:
 cms-user:
   $ref: './auth/cms-user.yaml'
 
+# Subscriber schemas
+SubscriberSignupRequest:
+  $ref: './auth/subscriber-signup-request.yaml'
+Subscriber:
+  $ref: './subscriber/subscriber.yaml'
+SubscriberFavorite:
+  $ref: './subscriber/favorite.yaml'
+SubscriberFavoriteRequest:
+  $ref: './subscriber/favorite-request.yaml'
+
 # Station schemas
 Station:
   $ref: './station/station.yaml'

@@ -426,6 +426,78 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/subscriber:
+    tags:
+      - name: Subscriber
+        description: Subscriber management
+    get:
+      summary: Get list of subscribers
+      description: Get paginated list of subscribers with optional filters
+      tags:
+        - Subscriber
+      security:
+        - cmsAuth: []
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: stationId
+          in: query
+          description: Filter subscribers by station ID
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Filter subscribers by status
+          required: false
+          schema:
+            type: string
+            enum:
+              - Active
+              - Inactive
+              - Blocked
+        - name: search
+          in: query
+          description: Search subscribers by name, email, or phone
+          required: false
+          schema:
+            type: string
+        - name: startDate
+          in: query
+          description: Filter subscribers created after this date
+          required: false
+          schema:
+            type: string
+            format: date-time
+        - name: endDate
+          in: query
+          description: Filter subscribers created before this date
+          required: false
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Successfully retrieved list of subscribers
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/subscriber'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/station:
     tags:
       - name: Station
@@ -6092,6 +6164,101 @@ components:
           type: integer
           format: int64
           description: ID of the city
+    subscriber:
+      type: object
+      description: Subscriber details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the subscriber
+        name:
+          type: string
+          description: Name of the subscriber
+        email:
+          type: string
+          format: email
+          description: Email address of the subscriber
+        phoneNumber:
+          type: string
+          description: Phone number of the subscriber
+        profileImageUrl:
+          type: string
+          format: uri
+          description: URL of subscriber's profile image
+        stationDetails:
+          type: array
+          description: List of stations the subscriber is associated with
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              stationId:
+                type: string
+              stationName:
+                type: string
+        status:
+          type: string
+          enum:
+            - Active
+            - Inactive
+            - Blocked
+          default: Active
+          description: Current status of the subscriber
+        isEmailVerified:
+          type: boolean
+          default: false
+          description: Whether the subscriber's email is verified
+        isPhoneVerified:
+          type: boolean
+          default: false
+          description: Whether the subscriber's phone is verified
+        createdAt:
+          type: string
+          format: date-time
+          description: When the subscriber was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: When the subscriber was last updated
+    sort:
+      type: object
+      properties:
+        sortBy:
+          type: string
+          description: Field name to sort by
+        sortOrder:
+          type: string
+          enum:
+            - asc
+            - desc
+          default: asc
+          description: Sort order (ascending or descending)
+      required:
+        - sortBy
+        - sortOrder
+    pagination:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of items
+        page:
+          type: integer
+          description: Current page number
+        size:
+          type: integer
+          description: Number of items per page
+        pages:
+          type: integer
+          description: Total number of pages
+        sort:
+          $ref: '#/components/schemas/sort'
+      required:
+        - total
+        - page
+        - size
+        - pages
     audit-fields:
       type: object
       description: Common audit fields with timezone-aware timestamps
@@ -7317,44 +7484,6 @@ components:
             - endDate
             - contestType
             - status
-    sort:
-      type: object
-      properties:
-        sortBy:
-          type: string
-          description: Field name to sort by
-        sortOrder:
-          type: string
-          enum:
-            - asc
-            - desc
-          default: asc
-          description: Sort order (ascending or descending)
-      required:
-        - sortBy
-        - sortOrder
-    pagination:
-      type: object
-      properties:
-        total:
-          type: integer
-          description: Total number of items
-        page:
-          type: integer
-          description: Current page number
-        size:
-          type: integer
-          description: Number of items per page
-        pages:
-          type: integer
-          description: Total number of pages
-        sort:
-          $ref: '#/components/schemas/sort'
-      required:
-        - total
-        - page
-        - size
-        - pages
     participant:
       type: object
       description: Represents a contest participant

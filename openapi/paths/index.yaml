@@ -61,6 +61,11 @@
   tags:
     - name: Subscriber
       description: Subscriber authentication and management
+/v1/subscriber:
+  $ref: './subscriber/subscriber.yaml'
+  tags:
+    - name: Subscriber
+      description: Subscriber management
 
 # Station paths
 /v1/station:

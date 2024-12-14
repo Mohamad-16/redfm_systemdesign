@@ -1,0 +1,53 @@
+type: object
+description: Subscriber details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the subscriber
+  name:
+    type: string
+    description: Name of the subscriber
+  email:
+    type: string
+    format: email
+    description: Email address of the subscriber
+  phoneNumber:
+    type: string
+    description: Phone number of the subscriber
+  profileImageUrl:
+    type: string
+    format: uri
+    description: URL of subscriber's profile image
+  stationDetails:
+    type: array
+    description: List of stations the subscriber is associated with
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        stationId:
+          type: string
+        stationName:
+          type: string
+  status:
+    type: string
+    enum: [Active, Inactive, Blocked]
+    default: Active
+    description: Current status of the subscriber
+  isEmailVerified:
+    type: boolean
+    default: false
+    description: Whether the subscriber's email is verified
+  isPhoneVerified:
+    type: boolean
+    default: false
+    description: Whether the subscriber's phone is verified
+  createdAt:
+    type: string
+    format: date-time
+    description: When the subscriber was created
+  updatedAt:
+    type: string
+    format: date-time
+    description: When the subscriber was last updated
