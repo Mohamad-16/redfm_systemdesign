@@ -15,6 +15,8 @@ tags:
     description: Operations for subscriber authentication and authorization
   - name: Station
     description: Station management
+  - name: User Station Roles
+    description: User station role management
   - name: Show
     description: Show management
   - name: Media
@@ -578,7 +580,7 @@ paths:
         description: ID of the user
     get:
       tags:
-        - Station Roles
+        - User Station Roles
       summary: Get user's roles at a station
       description: Gets all roles assigned to a user at a specific station
       operationId: getUserRolesByStation
@@ -622,7 +624,7 @@ paths:
         description: ID of the role to remove
     delete:
       tags:
-        - Station Roles
+        - User Station Roles
       summary: Remove a role from a user
       description: Removes a specific role from a user at a station
       operationId: removeUserRole
@@ -640,7 +642,7 @@ paths:
   /v1/station-role:
     post:
       tags:
-        - Station Roles
+        - User Station Roles
       summary: Assign a role to a user
       description: Assigns a specific role to a user at a station
       operationId: assignRole
@@ -677,7 +679,7 @@ paths:
           $ref: '#/components/responses/internal-server-error'
     get:
       tags:
-        - Station Roles
+        - User Station Roles
       summary: Get all roles at a station
       description: Gets all role assignments at a specific station
       operationId: getStationRoles
@@ -5099,7 +5101,6 @@ components:
         - email
         - password
         - firstName
-        - lastName
       properties:
         email:
           type: string
@@ -5119,7 +5120,6 @@ components:
           example: John
         lastName:
           type: string
-          minLength: 1
           description: Last name of the CMS user
           example: Doe
         isAdmin:
