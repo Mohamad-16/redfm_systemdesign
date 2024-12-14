@@ -1,18 +1,18 @@
 type: object
-description: Represents an article content type
+description: Represents a redline content type
 properties:
   id:
     type: string
-    description: Unique identifier for the article
+    description: Unique identifier for the redline
   title:
     type: string
-    description: Title of the article
+    description: Title of the redline
   subtitle:
     type: string
-    description: Subtitle or brief description of the article
+    description: Subtitle or brief description of the redline
   contentBody:
     type: string
-    description: Main content of the article in HTML format
+    description: Main content of the redline in HTML format
   coverImageUrl:
     type: string
     format: uri
@@ -24,9 +24,9 @@ properties:
     type: string
     format: date-time
     description: Publication date and time
-  articleTags:
+  redlineTags:
     type: array
-    description: List of tags associated with the article
+    description: List of tags associated with the redline
     items:
       type: string
   countryDetails:
@@ -37,7 +37,7 @@ properties:
     $ref: '../common/location-details.yaml'
   seoKeywords:
     type: array
-    description: List of SEO keywords for the article
+    description: List of SEO keywords for the redline
     items:
       type: string
       maxLength: 1000
@@ -47,12 +47,8 @@ properties:
   isFeatured:
     type: boolean
     default: false
-    description: Whether the article is featured
+    description: Whether the redline is featured
   isActive:
     type: boolean
     default: true
-    description: Whether the article is active
-required:
-  - title
-  - contentBody
-  - authorName
+    description: Whether the redline is active

@@ -1,4 +1,4 @@
-/v1/auth/subscriber/social-login:
+/v1/subscriber/social-login:
   post:
     tags:
       - Subscriber
@@ -27,7 +27,7 @@
       '500':
         $ref: '../../components/responses/internal-server-error.yaml'
 
-/v1/auth/subscriber/social-link:
+/v1/subscriber/social-link:
   post:
     tags:
       - Subscriber
@@ -65,7 +65,7 @@
       '500':
         $ref: '../../components/responses/internal-server-error.yaml'
 
-/v1/auth/subscriber/social-unlink:
+/v1/subscriber/social-unlink:
   post:
     tags:
       - Subscriber

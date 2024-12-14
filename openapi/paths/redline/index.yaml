@@ -1,0 +1,55 @@
+get:
+  tags:
+    - Redline
+  summary: List all redlines
+  description: Retrieve a list of redlines with pagination support
+  operationId: listRedlines
+  parameters:
+    - $ref: '../../components/parameters/page-number.yaml'
+    - $ref: '../../components/parameters/page-size.yaml'
+  responses:
+    '200':
+      description: Successfully retrieved redlines
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/content/content-schemas.yaml#/Redline'
+              pagination:
+                $ref: '../../components/schemas/common/pagination.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+
+post:
+  tags:
+    - Redline
+  summary: Create a new redline
+  description: Create a new redline content item
+  operationId: createRedline
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/content/content-schemas.yaml#/Redline'
+  responses:
+    '201':
+      description: Redline created successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/content/content-schemas.yaml#/Redline'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

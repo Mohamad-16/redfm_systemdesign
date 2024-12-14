@@ -1,14 +1,16 @@
 type: object
 description: Subscriber login request
 properties:
-  phoneNumber:
+  email:
     type: string
-    description: Subscriber's phone number
-    pattern: '^[0-9]{10}$'
-  otp:
+    format: email
+    description: Email address used during signup
+    example: 'john.doe@example.com'
+  password:
     type: string
-    description: One-time password sent to the phone number
-    pattern: '^[0-9]{6}$'
+    format: password
+    description: Account password
+    example: 'StrongP@ss123'
 required:
-  - phoneNumber
-  - otp
+  - email
+  - password

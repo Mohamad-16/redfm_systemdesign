@@ -1,9 +1,0 @@
-# Content endpoints
-/v1/content/article:
-  $ref: './article.yaml'
-/v1/content/article/{articleId}:
-  $ref: './article-id.yaml'
-/v1/content/web-story:
-  $ref: './web-story.yaml'
-/v1/content/web-story/{webStoryId}:
-  $ref: './web-story-id.yaml'

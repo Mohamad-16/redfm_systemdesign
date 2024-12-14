@@ -1,0 +1,81 @@
+get:
+  tags:
+    - Redline
+  summary: Get redline by ID
+  description: Retrieve a specific redline by its ID
+  operationId: getRedlineById
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Successfully retrieved redline
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/content/content-schemas.yaml#/Redline'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+
+put:
+  tags:
+    - Redline
+  summary: Update redline
+  description: Update an existing redline by ID
+  operationId: updateRedline
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/content/content-schemas.yaml#/Redline'
+  responses:
+    '200':
+      description: Redline updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/content/content-schemas.yaml#/Redline'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+
+delete:
+  tags:
+    - Redline
+  summary: Delete redline
+  description: Delete a redline by ID
+  operationId: deleteRedline
+  parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    '204':
+      description: Redline deleted successfully
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'

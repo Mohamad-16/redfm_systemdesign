@@ -1,6 +1,4 @@
-Article:
-  $ref: './article.yaml'
+Redline:
+  $ref: './redline.yaml'
 WebStory:
   $ref: './web-story.yaml'
-SEOKeyword:
-  $ref: './seo-keyword.yaml'

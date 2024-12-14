@@ -65,8 +65,8 @@ Attempt:
   $ref: './quiz/attempt.yaml'
 
 # Content schemas
-Article:
-  $ref: './content/article.yaml'
+Redline:
+  $ref: './content/redline.yaml'
 WebStory:
   $ref: './content/web-story.yaml'
 

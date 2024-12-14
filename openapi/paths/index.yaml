@@ -1,24 +1,30 @@
-# Auth paths
-/v1/auth/cms/login:
-  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1login'
-/v1/auth/cms/validate-token:
-  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1validate-token'
-/v1/auth/cms/register:
-  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1register'
-/v1/auth/cms/change-password:
-  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1change-password'
-/v1/auth/cms/refresh-token:
-  $ref: './auth/cms.yaml#/~1v1~1auth~1cms~1refresh-token'
-/v1/auth/subscriber/login:
-  $ref: './auth/subscriber.yaml#/~1v1~1auth~1subscriber~1login'
-/v1/auth/subscriber/verify:
-  $ref: './auth/subscriber.yaml#/~1v1~1auth~1subscriber~1verify'
-/v1/auth/subscriber/social-login:
-  $ref: './auth/social-auth.yaml#/~1v1~1auth~1subscriber~1social-login'
-/v1/auth/subscriber/social-link:
-  $ref: './auth/social-auth.yaml#/~1v1~1auth~1subscriber~1social-link'
-/v1/auth/subscriber/social-unlink:
-  $ref: './auth/social-auth.yaml#/~1v1~1auth~1subscriber~1social-unlink'
+# CMS paths
+/v1/cms/login:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1login'
+/v1/cms/validate-token:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1validate-token'
+/v1/cms/register:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1register'
+/v1/cms/change-password:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1change-password'
+/v1/cms/refresh-token:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1refresh-token'
+
+# Subscriber paths
+/v1/subscriber/signup:
+  $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1signup'
+/v1/subscriber/login:
+  $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1login'
+/v1/subscriber/verify:
+  $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1verify'
+/v1/subscriber/social-login:
+  $ref: './subscriber/social.yaml#/~1v1~1subscriber~1social-login'
+/v1/subscriber/social-signup:
+  $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1social-signup'
+/v1/subscriber/social-link:
+  $ref: './subscriber/social.yaml#/~1v1~1subscriber~1social-link'
+/v1/subscriber/social-unlink:
+  $ref: './subscriber/social.yaml#/~1v1~1subscriber~1social-unlink'
 
 # Station paths
 /v1/station:
@@ -112,16 +118,6 @@
 /v1/quiz/attempt/{attemptId}:
   $ref: './quiz/index.yaml#/~1v1~1quiz~1attempt~1{attemptId}'
 
-# Content paths
-/v1/article:
-  $ref: './content/index.yaml#/~1v1~1content~1article'
-/v1/article/{articleId}:
-  $ref: './content/index.yaml#/~1v1~1content~1article~1{articleId}'
-/v1/web-story:
-  $ref: './content/index.yaml#/~1v1~1content~1web-story'
-/v1/web-story/{webStoryId}:
-  $ref: './content/index.yaml#/~1v1~1content~1web-story~1{webStoryId}'
-
 # Engagement paths
 /v1/engagement:
   $ref: './engagement/index.yaml#/~1v1~1engagement'
@@ -193,3 +189,13 @@
 
 /v1/master/country:
   $ref: './master/country.yaml'
+
+# Content paths
+/v1/redline:
+  $ref: './redline/index.yaml'
+/v1/redline/{redlineId}:
+  $ref: './redline/id.yaml'
+/v1/web-story:
+  $ref: './web-story/index.yaml'
+/v1/web-story/{webStoryId}:
+  $ref: './web-story/id.yaml'

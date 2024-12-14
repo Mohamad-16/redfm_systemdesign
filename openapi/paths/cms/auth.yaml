@@ -1,4 +1,4 @@
-/v1/auth/cms/login:
+/v1/cms/login:
   post:
     tags:
       - CMS
@@ -25,7 +25,7 @@
       '403':
         $ref: '../../components/responses/forbidden.yaml'
 
-/v1/auth/cms/validate-token:
+/v1/cms/validate-token:
   post:
     tags:
       - CMS
@@ -51,14 +51,16 @@
                   example: true
       '400':
         $ref: '../../components/responses/bad-request.yaml'
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'
 
-/v1/auth/cms/register:
+/v1/cms/register:
   post:
     tags:
       - CMS
-    summary: Register new CMS user
+    summary: Register CMS user
     description: Register a new CMS user (admin only)
-    operationId: cmsRegister
+    operationId: registerCmsUser
     security:
       - cmsAuth: []
     requestBody:
@@ -66,50 +68,30 @@
       content:
         application/json:
           schema:
-            type: object
-            required:
-              - email
-              - password
-              - firstName
-            properties:
-              email:
-                type: string
-                format: email
-              password:
-                type: string
-                format: password
-                minLength: 8
-              firstName:
-                type: string
-              lastName:
-                type: string
-              isAdmin:
-                type: boolean
-                default: false
+            $ref: '../../components/schemas/auth/cms-register-request.yaml'
     responses:
-      '200':
-        description: CMS user registered successfully
+      '201':
+        description: User registered successfully
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                message:
-                  type: string
+              $ref: '../../components/schemas/auth/cms-user.yaml'
       '400':
         $ref: '../../components/responses/bad-request.yaml'
       '401':
         $ref: '../../components/responses/unauthorized.yaml'
       '403':
         $ref: '../../components/responses/forbidden.yaml'
+      '409':
+        $ref: '../../components/responses/conflict.yaml'
 
-/v1/auth/cms/change-password:
+/v1/cms/change-password:
   post:
     tags:
       - CMS
-    summary: Change CMS user password
-    description: Change CMS user's password
-    operationId: cmsChangePassword
+    summary: Change password
+    description: Change password for logged in CMS user
+    operationId: changeCmsPassword
     security:
       - cmsAuth: []
     requestBody:
@@ -131,41 +113,38 @@
     responses:
       '200':
         description: Password changed successfully
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                message:
-                  type: string
       '400':
         $ref: '../../components/responses/bad-request.yaml'
       '401':
         $ref: '../../components/responses/unauthorized.yaml'
+      '403':
+        $ref: '../../components/responses/forbidden.yaml'
 
-/v1/auth/cms/refresh-token:
+/v1/cms/refresh-token:
   post:
     tags:
       - CMS
-    summary: Refresh CMS token
-    description: Get a new CMS JWT token using a refresh token
-    operationId: cmsRefreshToken
+    summary: Refresh token
+    description: Get a new access token using refresh token
+    operationId: refreshCmsToken
     requestBody:
       required: true
       content:
         application/json:
           schema:
-            type: string
+            type: object
+            required:
+              - refreshToken
+            properties:
+              refreshToken:
+                type: string
     responses:
       '200':
-        description: New token generated successfully
+        description: Token refreshed successfully
         content:
           application/json:
             schema:
-              type: object
-              properties:
-                token:
-                  type: string
+              $ref: '../../components/schemas/auth/cms-login-response.yaml'
       '400':
         $ref: '../../components/responses/bad-request.yaml'
       '401':

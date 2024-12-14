@@ -1,0 +1,103 @@
+/v1/subscriber/login:
+  post:
+    tags:
+      - Subscriber
+    summary: Login for subscribers
+    description: Authenticate subscribers with email and password
+    operationId: subscriberLogin
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/auth/subscriber-login-request.yaml'
+    responses:
+      '200':
+        description: Login successful
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/auth/subscriber-login-response.yaml'
+      '400':
+        $ref: '../../components/responses/bad-request.yaml'
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'
+      '403':
+        $ref: '../../components/responses/forbidden.yaml'
+
+/v1/subscriber/signup:
+  post:
+    tags:
+      - Subscriber
+    summary: Sign up new subscriber
+    description: Register a new subscriber with email and password
+    operationId: subscriberSignup
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/auth/subscriber-signup-request.yaml'
+    responses:
+      '201':
+        description: Signup successful
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/auth/subscriber-login-response.yaml'
+      '400':
+        $ref: '../../components/responses/bad-request.yaml'
+      '409':
+        $ref: '../../components/responses/conflict.yaml'
+      '500':
+        $ref: '../../components/responses/internal-server-error.yaml'
+
+/v1/subscriber/social-signup:
+  post:
+    tags:
+      - Subscriber
+    summary: Social sign up for subscribers
+    description: Register a new subscriber using social login providers (Google, Facebook, Twitter)
+    operationId: subscriberSocialSignup
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/auth/social-signup-request.yaml'
+    responses:
+      '201':
+        description: Social signup successful
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/auth/social-login-response.yaml'
+      '400':
+        $ref: '../../components/responses/bad-request.yaml'
+      '409':
+        $ref: '../../components/responses/conflict.yaml'
+      '500':
+        $ref: '../../components/responses/internal-server-error.yaml'
+
+/v1/subscriber/verify:
+  get:
+    tags:
+      - Subscriber
+    summary: Verify subscriber token
+    description: Verify if the subscriber's JWT token is valid
+    operationId: verifySubscriberToken
+    security:
+      - subscriberAuth: []
+    responses:
+      '200':
+        description: Token is valid
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                valid:
+                  type: boolean
+                  example: true
+      '401':
+        $ref: '../../components/responses/unauthorized.yaml'

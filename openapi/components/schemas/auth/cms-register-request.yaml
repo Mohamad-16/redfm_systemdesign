@@ -1,0 +1,33 @@
+type: object
+required:
+  - email
+  - password
+  - firstName
+  - lastName
+properties:
+  email:
+    type: string
+    format: email
+    description: Email address of the CMS user
+    example: john.doe@example.com
+  password:
+    type: string
+    format: password
+    minLength: 8
+    description: Password for the CMS user (min 8 characters)
+    example: "StrongP@ss123"
+  firstName:
+    type: string
+    minLength: 1
+    description: First name of the CMS user
+    example: "John"
+  lastName:
+    type: string
+    minLength: 1
+    description: Last name of the CMS user
+    example: "Doe"
+  isAdmin:
+    type: boolean
+    default: false
+    description: Flag to indicate if the user is an admin
+    example: false
