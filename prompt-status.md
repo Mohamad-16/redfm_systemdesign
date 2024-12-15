@@ -18,6 +18,11 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - ✅ Show management endpoints
 - ✅ Show type management
 - ✅ Station mapping
+- ✅ Live chat integration
+  - ✅ Added live chat status check in shows listing
+  - ✅ Optional checkLiveChat parameter for performance
+  - ✅ Show-specific live chat details
+  - ✅ Zoom meeting link integration
 
 ### 3. Media Service (10Media.dbml)
 - ✅ Media management endpoints
@@ -110,6 +115,21 @@ This document tracks the progress of implementing OpenAPI specifications for Red
   - ✅ Event Category (complete)
   - ✅ Talent Hunt Category (complete)
 
+### 13. Profile Service (06Profile.dbml)
+- ✅ Renamed artist_type to profile_type for better clarity
+- ✅ Profile management endpoints
+- ✅ Profile type management
+- ✅ Interests management
+
+### 14. Request Service (New)
+- ✅ Request submission endpoints
+  - ✅ Let's Collab requests
+  - ✅ Studio Visit requests
+  - ✅ Career requests
+  - ✅ Contact Us requests
+- ✅ Request status management
+- ✅ Station and RJ mapping for requests
+
 ## Recent Updates
 - ✅ Standardized language schema across all services
   - Consolidated language schema in Master Data Service
@@ -134,25 +154,27 @@ This document tracks the progress of implementing OpenAPI specifications for Red
   - ✅ Added content type filtering (audio, video, episode)
   - ✅ Integrated pagination and sorting support
   - ✅ Added proper error responses and validation
+- ✅ Banner Schema Updates
+  - ✅ Added global weightage system for banner prioritization
+    - Replaced per-station weightage with global weightage (1-n)
+    - Higher weightage means higher priority
+    - Updated DBML and OpenAPI schemas to be consistent
+  - ✅ Improved banner status management
+    - Using status enum (Draft/Active) instead of separate flags
+    - Kept isLive as separate boolean flag
+    - Updated all related schemas (banner.yaml, banner-create.yaml, banner-update.yaml)
+- ✅ Contest API Improvements
+  - ✅ Made contest status updates more RESTful
+    - Removed non-RESTful `/contest/start-voting` endpoint
+    - Added PATCH `/contest/{id}` endpoint to update contest status
+    - Support all contest status transitions (Draft, Published, Registration, Shortlisting, Voting, Completed)
+    - Updated paths/index.yaml to reflect these changes
 
-## OpenAPI Changes
-
-### Role Management Endpoints
-- Added new endpoint `/v1/station/{stationId}/user/{userId}/roles` to get all roles for a user at a station
-- Removed GET method from `/v1/station/{stationId}/user/{userId}/role/{roleId}` endpoint
-- Updated security requirements to use `cmsAuth`
-
-### SEO Keywords
-- Removed SEO keywords management endpoints:
-  - Removed `/v1/seo-keywords` endpoints
-  - Removed `/v1/seo-keywords/{id}` endpoints
-  - Removed SEO keywords schema definitions
-- SEO keywords are now handled as a simple array of strings in the station schema
-
-### Schema Updates
-- Updated station schema to use `seoKeywords` array of strings instead of `seoKeywordsDetails` object
-- Removed `SeoKeyword` and related schemas
-- Standardized schema property names to use camelCase
+## Database Updates
+- ✅ Standardized timestamp defaults to use now() instead of CURRENT_TIMESTAMP
+- ✅ Renamed customer table to subscriber for consistency
+- ✅ Added session management tables for CMS authentication
+- ✅ Added request_submissions table for handling various request types
 
 ## Next Steps
 - [ ] Review and update authentication/authorization flows
@@ -220,6 +242,31 @@ This document tracks the progress of implementing OpenAPI specifications for Red
 - [ ] Add favorite count tracking
 - [ ] Implement caching for favorite status checks
 - [ ] Add bulk favorite/unfavorite operations
+- [ ] Complete the contest API refactoring
+  - [ ] Review other contest endpoints for RESTful compliance
+  - [ ] Update related documentation and examples
+- [ ] Review and standardize error responses across all APIs
+- [ ] Add validation rules for banner weightage system
+- [ ] Update API documentation with examples for common use cases
+
+## OpenAPI Changes
+
+### Role Management Endpoints
+- Added new endpoint `/v1/station/{stationId}/user/{userId}/roles` to get all roles for a user at a station
+- Removed GET method from `/v1/station/{stationId}/user/{userId}/role/{roleId}` endpoint
+- Updated security requirements to use `cmsAuth`
+
+### SEO Keywords
+- Removed SEO keywords management endpoints:
+  - Removed `/v1/seo-keywords` endpoints
+  - Removed `/v1/seo-keywords/{id}` endpoints
+  - Removed SEO keywords schema definitions
+- SEO keywords are now handled as a simple array of strings in the station schema
+
+### Schema Updates
+- Updated station schema to use `seoKeywords` array of strings instead of `seoKeywordsDetails` object
+- Removed `SeoKeyword` and related schemas
+- Standardized schema property names to use camelCase
 
 ## Schema Alignment Issues
 

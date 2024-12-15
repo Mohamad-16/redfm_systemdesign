@@ -67,6 +67,18 @@
     - name: Subscriber
       description: Subscriber management
 
+# Request paths
+/v1/request:
+  $ref: './request/index.yaml'
+  tags:
+    - name: Request
+      description: Request management
+/v1/request/{id}:
+  $ref: './request/id.yaml'
+  tags:
+    - name: Request
+      description: Request management
+
 # Station paths
 /v1/station:
   $ref: './station/station.yaml'

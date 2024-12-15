@@ -1,0 +1,156 @@
+create-request:
+  type: object
+  required:
+    - requestType
+    - name
+    - contactNumber
+  properties:
+    requestType:
+      type: string
+      enum: [lets_collab, studio_visit, careers, contact_us]
+    name:
+      type: string
+    email:
+      type: string
+      format: email
+    contactNumber:
+      type: string
+    city:
+      type: string
+    state:
+      type: string
+    pinCode:
+      type: string
+    stationDetail:
+      type: object
+      properties:
+        uid:
+          type: string
+        stationId:
+          type: integer
+          description: ID of the station
+        stationName:
+          type: string  
+          description: Name of the station
+    rjDetail:
+      type: object
+      properties:
+        uid:
+          type: string
+        rjId:
+          type: integer
+          description: ID of the RJ
+        rjName:
+          type: string
+          description: Name of the RJ
+    reason:
+      type: string
+    jobCategory:
+      type: string
+    workExperience:
+      type: string
+    briefProfile:
+      type: string
+    mediaFileName:
+      type: string
+    mediaFileSize:
+      type: integer
+
+update-request-status:
+  type: object
+  required:
+    - status
+  properties:
+    status:
+      type: string
+      enum: [Pending, In Progress, Completed]
+
+request:
+  type: object
+  properties:
+    id:
+      type: integer
+      format: int64
+    requestType:
+      type: string
+      enum: [lets_collab, studio_visit, careers, contact_us]
+    name:
+      type: string
+    email:
+      type: string
+    contactNumber:
+      type: string
+    city:
+      type: string
+    state:
+      type: string
+    pinCode:
+      type: string
+    stationDetail:
+      type: object
+      properties:
+        uid:
+          type: string
+        stationId:
+          type: integer
+        stationName:
+          type: string
+    rjDetail:
+      type: object
+      properties:
+        uid:
+          type: string
+        rjId:
+          type: integer
+        rjName:
+          type: string
+    reason:
+      type: string
+    jobCategory:
+      type: string
+    workExperience:
+      type: string
+    briefProfile:
+      type: string
+    mediaFileName:
+      type: string
+    mediaFileSize:
+      type: integer
+    status:
+      type: string
+      enum: [Pending, In Progress, Completed]
+    isActive:
+      type: boolean
+    isDeleted:
+      type: boolean
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+    createdBy:
+      type: integer
+      format: int64
+    updatedBy:
+      type: integer
+      format: int64
+
+request-list:
+  type: object
+  properties:
+    data:
+      type: array
+      items:
+        $ref: '#/request'
+    pagination:
+      type: object
+      properties:
+        currentPage:
+          type: integer
+        pageSize:
+          type: integer
+        totalPages:
+          type: integer
+        totalCount:
+          type: integer

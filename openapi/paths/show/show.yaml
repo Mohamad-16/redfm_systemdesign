@@ -2,7 +2,7 @@ get:
   tags:
     - Show
   summary: List shows
-  description: Get a list of shows with optional filtering
+  description: Get a list of shows with optional filtering and live chat status
   operationId: listShows
   parameters:
     - $ref: '../../components/parameters/index.yaml#/PageNumber'
@@ -33,6 +33,12 @@ get:
       in: query
       schema:
         type: string
+    - name: checkLiveChat
+      in: query
+      schema:
+        type: boolean
+        default: false
+      description: Whether to check and include live chat status for shows
   responses:
     '200':
       description: List of shows

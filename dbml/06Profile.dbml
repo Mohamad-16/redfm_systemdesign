@@ -19,7 +19,7 @@ Table profile {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -33,19 +33,19 @@ Table profile_audit {
   audited_id bigint [ref: > profile.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [default: `now()`]
   changes JSONB  
 }
 
-Table artist_type {
+Table profile_type {
   id bigserial [pk, increment]
-  artist_type_name varchar(500) [not null]
-  artist_type_desc text
+  profile_type_name varchar(500) [not null]
+  profile_type_desc text
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -61,7 +61,7 @@ Table interests {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz

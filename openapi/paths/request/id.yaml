@@ -1,0 +1,48 @@
+parameters:
+  - name: id
+    in: path
+    required: true
+    description: Request ID
+    schema:
+      type: integer
+      format: int64
+
+get:
+  tags:
+    - Subscriber
+  summary: Get request by ID
+  description: Retrieve details of a specific request
+  operationId: getRequest
+  responses:
+    '200':
+      description: Request details retrieved successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/request.yaml#/request'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+
+patch:
+  tags:
+    - Subscriber
+  summary: Update request status
+  description: Update the status of an existing request
+  operationId: updateRequestStatus
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/request.yaml#/update-request-status'
+  responses:
+    '200':
+      description: Request status updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/request.yaml#/request'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'

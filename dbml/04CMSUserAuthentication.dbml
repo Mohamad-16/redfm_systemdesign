@@ -15,7 +15,7 @@ Table cms_user {
   mapped_cities_details JSON // Array of { uid, city_id, city_name }
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -29,6 +29,19 @@ Table cms_user_audit {
   audited_id bigint [ref: > cms_user.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [default: `now()`]
   changes JSONB  
+}
+
+Table session {
+  id bigserial [pk, increment]
+  user_id bigint [ref: > cms_user.id]
+  expires_at timestamptz [not null]
+  created_at timestamptz [default: `now()`]
+}
+Table session_history {
+  id bigserial [pk, increment]
+  user_id bigint [ref: > cms_user.id]
+  expires_at timestamptz [not null]
+  created_at timestamptz [default: `now()`]
 }

@@ -17,7 +17,7 @@ Table engagement {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -32,7 +32,7 @@ Table engagement_like {
   engagement_id bigint [ref: > engagement.id]
   user_id bigint
   user_name varchar(500)
-  like_date timestamptz [default: `CURRENT_TIMESTAMP`]
+  like_date timestamptz [default: `now()`]
 }
 
 Table engagement_comment {
@@ -42,7 +42,7 @@ Table engagement_comment {
   user_name varchar(500)
   parent_comment_id bigint
   comment_text text [not null]
-  comment_date timestamptz [default: `CURRENT_TIMESTAMP`]
+  comment_date timestamptz [default: `now()`]
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
@@ -58,6 +58,6 @@ Table engagement_share {
   engagement_id bigint [ref: > engagement.id]
   user_id bigint
   user_name varchar(500)
-  share_date timestamptz [default: `CURRENT_TIMESTAMP`]
+  share_date timestamptz [default: `now()`]
   shared_to varchar(500) // If Available
 }

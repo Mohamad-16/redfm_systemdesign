@@ -117,5 +117,11 @@ properties:
     type: string
     format: date-time
     description: When the show was deleted
+  hasActiveLiveChat:
+    type: boolean
+    description: Whether the show has an active live chat session (only included when checkLiveChat=true)
+  activeLiveChat:
+    $ref: './show-live-chat.yaml'
+    description: Details of the active live chat if any (only included when checkLiveChat=true and has active chat)
 required:
   - name

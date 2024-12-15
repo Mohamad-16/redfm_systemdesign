@@ -15,7 +15,7 @@ Table competition {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -39,7 +39,7 @@ Table participant {
   vote_count bigint
   is_active boolean [default:false]
   is_deleted boolean [default:false]
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
 }
 
 Table competition_result {
@@ -47,5 +47,5 @@ Table competition_result {
   competition_id bigint [ref: > competition.id]
   participant_id bigint [ref: > participant.id] // Array of { uid, participant_name, participant_email, participant_contact_number }
   position int
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
 }

@@ -498,6 +498,120 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/request:
+    tags:
+      - name: Request
+        description: Request management
+    post:
+      tags:
+        - Subscriber
+      summary: Create a new request
+      description: Submit a new request for Let's Collab, Studio Visit, Careers, or Contact Us
+      operationId: createRequest
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create-request'
+      responses:
+        '201':
+          description: Request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/request'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    get:
+      tags:
+        - Subscriber
+      summary: List all requests
+      description: Get all requests with pagination and filtering options
+      operationId: listRequests
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: requestType
+          in: query
+          description: Filter by request type
+          schema:
+            type: string
+            enum:
+              - lets_collab
+              - studio_visit
+              - careers
+              - contact_us
+        - name: status
+          in: query
+          description: Filter by status
+          schema:
+            type: string
+            enum:
+              - Pending
+              - In Progress
+              - Completed
+      responses:
+        '200':
+          description: List of requests retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/request-list'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+  /v1/request/{id}:
+    tags:
+      - name: Request
+        description: Request management
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Request ID
+        schema:
+          type: integer
+          format: int64
+    get:
+      tags:
+        - Subscriber
+      summary: Get request by ID
+      description: Retrieve details of a specific request
+      operationId: getRequest
+      responses:
+        '200':
+          description: Request details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/request'
+        '404':
+          $ref: '#/components/responses/not-found'
+    patch:
+      tags:
+        - Subscriber
+      summary: Update request status
+      description: Update the status of an existing request
+      operationId: updateRequestStatus
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-request-status'
+      responses:
+        '200':
+          description: Request status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/request'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '404':
+          $ref: '#/components/responses/not-found'
   /v1/station:
     tags:
       - name: Station
@@ -1268,7 +1382,7 @@ paths:
       tags:
         - Show
       summary: List shows
-      description: Get a list of shows with optional filtering
+      description: Get a list of shows with optional filtering and live chat status
       operationId: listShows
       parameters:
         - $ref: '#/components/parameters/PageNumber'
@@ -1309,6 +1423,12 @@ paths:
           in: query
           schema:
             type: string
+        - name: checkLiveChat
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: Whether to check and include live chat status for shows
       responses:
         '200':
           description: List of shows
@@ -6263,6 +6383,173 @@ components:
         - page
         - size
         - pages
+    request:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        requestType:
+          type: string
+          enum:
+            - lets_collab
+            - studio_visit
+            - careers
+            - contact_us
+        name:
+          type: string
+        email:
+          type: string
+        contactNumber:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        pinCode:
+          type: string
+        stationDetail:
+          type: object
+          properties:
+            uid:
+              type: string
+            stationId:
+              type: integer
+            stationName:
+              type: string
+        rjDetail:
+          type: object
+          properties:
+            uid:
+              type: string
+            rjId:
+              type: integer
+            rjName:
+              type: string
+        reason:
+          type: string
+        jobCategory:
+          type: string
+        workExperience:
+          type: string
+        briefProfile:
+          type: string
+        mediaFileName:
+          type: string
+        mediaFileSize:
+          type: integer
+        status:
+          type: string
+          enum:
+            - Pending
+            - In Progress
+            - Completed
+        isActive:
+          type: boolean
+        isDeleted:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        createdBy:
+          type: integer
+          format: int64
+        updatedBy:
+          type: integer
+          format: int64
+    request-list:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/request'
+        pagination:
+          type: object
+          properties:
+            currentPage:
+              type: integer
+            pageSize:
+              type: integer
+            totalPages:
+              type: integer
+            totalCount:
+              type: integer
+    create-request:
+      type: object
+      required:
+        - requestType
+        - name
+        - contactNumber
+      properties:
+        requestType:
+          type: string
+          enum:
+            - lets_collab
+            - studio_visit
+            - careers
+            - contact_us
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        contactNumber:
+          type: string
+        city:
+          type: string
+        state:
+          type: string
+        pinCode:
+          type: string
+        stationDetail:
+          type: object
+          properties:
+            uid:
+              type: string
+            stationId:
+              type: integer
+              description: ID of the station
+            stationName:
+              type: string
+              description: Name of the station
+        rjDetail:
+          type: object
+          properties:
+            uid:
+              type: string
+            rjId:
+              type: integer
+              description: ID of the RJ
+            rjName:
+              type: string
+              description: Name of the RJ
+        reason:
+          type: string
+        jobCategory:
+          type: string
+        workExperience:
+          type: string
+        briefProfile:
+          type: string
+        mediaFileName:
+          type: string
+        mediaFileSize:
+          type: integer
+    update-request-status:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Pending
+            - In Progress
+            - Completed
     audit-fields:
       type: object
       description: Common audit fields with timezone-aware timestamps
@@ -6673,6 +6960,22 @@ components:
           format: date-time
       required:
         - name
+    show-live-chat:
+      type: object
+      description: Live chat details for a show
+      properties:
+        zoomMeetingLink:
+          type: string
+          format: uri
+          description: Zoom meeting link for the live chat
+        startTime:
+          type: string
+          format: date-time
+          description: Start time of the live chat
+        endTime:
+          type: string
+          format: date-time
+          description: End time of the live chat
     show:
       type: object
       description: Radio show details
@@ -6795,6 +7098,12 @@ components:
           type: string
           format: date-time
           description: When the show was deleted
+        hasActiveLiveChat:
+          type: boolean
+          description: Whether the show has an active live chat session (only included when checkLiveChat=true)
+        activeLiveChat:
+          $ref: '#/components/schemas/show-live-chat'
+          description: Details of the active live chat if any (only included when checkLiveChat=true and has active chat)
       required:
         - name
     show-type:

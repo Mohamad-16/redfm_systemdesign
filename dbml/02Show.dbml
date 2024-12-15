@@ -12,7 +12,7 @@ Table show {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -26,7 +26,7 @@ Table show_audit {
   audited_id bigint [ref: > show.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [default: `now()`]
   changes JSONB  
 }
 
@@ -39,7 +39,7 @@ Table show_station_map {
   description text
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -62,7 +62,7 @@ Table live_chat {
   rj_details JSONB // Array of { uid, rj_id, rj_name }
   created_by bigint
   created_by_name varchar(500)
-  created_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
@@ -76,6 +76,6 @@ Table live_chat_audit {
   audited_id bigint [ref: > live_chat.id]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at timestamptz [default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [default: `now()`]
   changes JSONB
 }
