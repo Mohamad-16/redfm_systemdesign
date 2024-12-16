@@ -9,7 +9,7 @@ parameters:
 
 get:
   tags:
-    - Subscriber
+    - Request
   summary: Get request by ID
   description: Retrieve details of a specific request
   operationId: getRequest
@@ -25,7 +25,7 @@ get:
 
 patch:
   tags:
-    - Subscriber
+    - Request
   summary: Update request status
   description: Update the status of an existing request
   operationId: updateRequestStatus

@@ -1,6 +1,6 @@
 post:
   tags:
-    - Subscriber
+    - Request
   summary: Create a new request
   description: Submit a new request for Let's Collab, Studio Visit, Careers, or Contact Us
   operationId: createRequest
@@ -24,7 +24,7 @@ post:
 
 get:
   tags:
-    - Subscriber
+    - Request
   summary: List all requests
   description: Get all requests with pagination and filtering options
   operationId: listRequests

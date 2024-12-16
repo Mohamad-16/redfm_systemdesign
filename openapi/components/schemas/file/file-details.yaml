@@ -1,0 +1,39 @@
+type: object
+properties:
+  fileId:
+    type: string
+  fileName:
+    type: string
+  contentUrl:
+    type: string
+    description: URL to access the file content through our API
+  fileType:
+    type: string
+    enum: [RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL]
+  mimeType:
+    type: string
+  size:
+    type: integer
+  uploadedAt:
+    type: string
+    format: date-time
+  metadata:
+    type: object
+    properties:
+      title:
+        type: string
+      description:
+        type: string
+      tags:
+        type: array
+        items:
+          type: string
+  storageType:
+    type: string
+    enum: [AWS_S3, AZURE_BLOB, LOCAL_STORAGE]
+    description: Storage provider where the file is stored
+  entityId:
+    type: string
+  status:
+    type: string
+    enum: [ACTIVE, DELETED]

@@ -462,3 +462,28 @@
   tags:
     - name: Content
       description: Content management
+
+# File Upload Service paths
+/v1/file/upload:
+  $ref: './file/file.yaml#/paths/~1v1~1file~1upload'
+  tags:
+    - name: File
+      description: File upload and management service
+
+/v1/file/{fileId}:
+  $ref: './file/file.yaml#/paths/~1v1~1file~1{fileId}'
+  tags:
+    - name: File
+      description: File upload and management service
+
+/v1/file/{fileId}/content:
+  $ref: './file/file.yaml#/paths/~1v1~1file~1{fileId}~1content'
+  tags:
+    - name: File
+      description: File upload and management service
+
+/v1/file/batch:
+  $ref: './file/file.yaml#/paths/~1v1~1file~1batch'
+  tags:
+    - name: File
+      description: File upload and management service

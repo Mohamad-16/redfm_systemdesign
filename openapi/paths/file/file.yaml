@@ -1,0 +1,188 @@
+openapi: 3.0.0
+info:
+  title: File Upload Service
+  version: 1.0.0
+  description: Service to handle file uploads for RedFM platform
+
+paths:
+  /v1/file/upload:
+    post:
+      tags:
+        - File
+      summary: Upload a file
+      description: Upload a file (image/video) with metadata
+      operationId: uploadFile
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: The file to upload
+                fileType:
+                  type: string
+                  enum: [RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL]
+                  description: Type of the file being uploaded
+                entityId:
+                  type: string
+                  description: ID of the related entity (RJ ID, Station ID, etc.)
+                metadata:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    description:
+                      type: string
+                    tags:
+                      type: array
+                      items:
+                        type: string
+              required:
+                - file
+                - fileType
+                - entityId
+      responses:
+        '201':
+          description: File uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../../components/schemas/file/file-upload-response.yaml'
+        '400':
+          $ref: '../../components/responses/bad-request.yaml'
+        '413':
+          description: File size exceeds limit
+          content:
+            application/json:
+              schema:
+                $ref: '../../components/responses/bad-request.yaml'
+        '415':
+          description: Unsupported file type
+          content:
+            application/json:
+              schema:
+                $ref: '../../components/responses/bad-request.yaml'
+
+  /v1/file/{fileId}:
+    get:
+      tags:
+        - File
+      summary: Get file details
+      description: Get metadata for a specific file
+      operationId: getFile
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: File details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '../../components/schemas/file/file-details.yaml'
+        '404':
+          $ref: '../../components/responses/not-found.yaml'
+
+    delete:
+      tags:
+        - File
+      summary: Delete a file
+      description: Delete a file and its metadata
+      operationId: deleteFile
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: File deleted successfully
+        '404':
+          $ref: '../../components/responses/not-found.yaml'
+
+  /v1/file/{fileId}/content:
+    get:
+      tags:
+        - File
+      summary: Stream file content
+      description: Stream the actual file content through the API server
+      operationId: getFileContent
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: download
+          in: query
+          required: false
+          description: If true, file will be served as attachment instead of inline
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: File content streamed successfully
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        '404':
+          $ref: '../../components/responses/not-found.yaml'
+        '403':
+          $ref: '../../components/responses/forbidden.yaml'
+
+  /v1/file/batch:
+    post:
+      tags:
+        - File
+      summary: Batch upload files
+      description: Upload multiple files in a single request
+      operationId: batchUploadFiles
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                fileType:
+                  type: string
+                  enum: [RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL]
+                entityId:
+                  type: string
+              required:
+                - files
+                - fileType
+                - entityId
+      responses:
+        '201':
+          description: Files uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../../components/schemas/file/file-upload-response.yaml'
+        '400':
+          $ref: '../../components/responses/bad-request.yaml'
+        '413':
+          description: Total file size exceeds limit
+          content:
+            application/json:
+              schema:
+                $ref: '../../components/responses/bad-request.yaml'

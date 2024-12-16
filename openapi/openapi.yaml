@@ -41,3 +41,14 @@ tags:
     description: Quiz management
   - name: Content
     description: Content management
+  - name: File 
+    description: File upload and management service
+  - name: Banner
+    description: Banner management
+  - name: Live Chat
+    description: Live chat service
+  - name: Profile
+    description: Profile management
+  - name: Request
+    description: Request management
+
