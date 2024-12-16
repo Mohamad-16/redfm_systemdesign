@@ -1,6 +1,7 @@
 apiVersion: v1
 kind: Service
 metadata:
+  namespace: redfm-dev
   name: system-design
   labels:
     app: system-design
@@ -14,6 +15,7 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  namespace: redfm-dev
   name: system-design
 spec:
   replicas: 1
