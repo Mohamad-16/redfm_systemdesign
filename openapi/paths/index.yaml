@@ -1,489 +1,219 @@
 # CMS paths
 /v1/cms/login:
   $ref: './cms/auth.yaml#/~1v1~1cms~1login'
-  tags:
-    - name: CMS
-      description: CMS authentication and management
 /v1/cms/validate-token:
   $ref: './cms/auth.yaml#/~1v1~1cms~1validate-token'
-  tags:
-    - name: CMS
-      description: CMS authentication and management
 /v1/cms/register:
   $ref: './cms/auth.yaml#/~1v1~1cms~1register'
-  tags:
-    - name: CMS
-      description: CMS authentication and management
 /v1/cms/change-password:
   $ref: './cms/auth.yaml#/~1v1~1cms~1change-password'
-  tags:
-    - name: CMS
-      description: CMS authentication and management
 /v1/cms/refresh-token:
   $ref: './cms/auth.yaml#/~1v1~1cms~1refresh-token'
-  tags:
-    - name: CMS
-      description: CMS authentication and management
 
 # Subscriber paths
 /v1/subscriber/signup:
   $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1signup'
-  tags:
-    - name: Subscriber
-      description: Subscriber authentication and management
 /v1/subscriber/login:
   $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1login'
-  tags:
-    - name: Subscriber
-      description: Subscriber authentication and management
 /v1/subscriber/verify:
   $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1verify'
-  tags:
-    - name: Subscriber
-      description: Subscriber authentication and management
 /v1/subscriber/social-login:
   $ref: './subscriber/social.yaml#/~1v1~1subscriber~1social-login'
-  tags:
-    - name: Subscriber
-      description: Subscriber authentication and management
 /v1/subscriber/social-signup:
   $ref: './subscriber/auth.yaml#/~1v1~1subscriber~1social-signup'
-  tags:
-    - name: Subscriber
-      description: Subscriber authentication and management
 /v1/subscriber/social-link:
   $ref: './subscriber/social.yaml#/~1v1~1subscriber~1social-link'
-  tags:
-    - name: Subscriber
-      description: Subscriber authentication and management
 /v1/subscriber/social-unlink:
   $ref: './subscriber/social.yaml#/~1v1~1subscriber~1social-unlink'
-  tags:
-    - name: Subscriber
-      description: Subscriber authentication and management
 /v1/subscriber:
   $ref: './subscriber/subscriber.yaml'
-  tags:
-    - name: Subscriber
-      description: Subscriber management
 
 # Request paths
 /v1/request:
   $ref: './request/index.yaml'
-  tags:
-    - name: Request
-      description: Request management
 /v1/request/{id}:
   $ref: './request/id.yaml'
-  tags:
-    - name: Request
-      description: Request management
 
 # Station paths
 /v1/station:
   $ref: './station/station.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/station/{id}:
   $ref: './station/station-id.yaml'
-  tags:
-    - name: Station
-      description: Station management
 
 # Station Role paths
 /v1/user/{userId}/roles:
   $ref: './station/user-all-roles.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/station/{stationId}/user/{userId}/roles:
   $ref: './station/user-roles-by-station.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/station/{stationId}/user/{userId}/role/{roleId}:
   $ref: './station/user-role-id.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/station-role:
   $ref: './station/user-roles.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/role:
   $ref: './station/roles.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/role-permission:
   $ref: './station/role-permissions.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/user/stations:
   $ref: './station/user-stations.yaml'
-  tags:
-    - name: Station
-      description: Station management
 
 # Group Tag paths
 /v1/station/group-tag:
   $ref: './station/group-tag.yaml'
-  tags:
-    - name: Station
-      description: Station management
 /v1/station/group-tag/{groupTagId}:
   $ref: './station/group-tag-id.yaml'
-  tags:
-    - name: Station
-      description: Station management
 
 # Show paths
 /v1/show:
   $ref: './show/index.yaml#/~1v1~1show'
-  tags:
-    - name: Show
-      description: Show management
 /v1/show/{showId}:
   $ref: './show/index.yaml#/~1v1~1show~1{showId}'
-  tags:
-    - name: Show
-      description: Show management
 /v1/show/type:
   $ref: './show/index.yaml#/~1v1~1show~1type'
-  tags:
-    - name: Show
-      description: Show management
 
 # Media paths
 /v1/media:
   $ref: './media/index.yaml#/~1v1~1media'
-  tags:
-    - name: Media
-      description: Media content management
 /v1/media/{mediaId}:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}'
-  tags:
-    - name: Media
-      description: Media content management
 /v1/media/{mediaId}/episodes:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}~1episodes'
-  tags:
-    - name: Media
-      description: Media content management
 /v1/media/{mediaId}/episodes/{episodeId}:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}~1episodes~1{episodeId}'
-  tags:
-    - name: Media
-      description: Media content management
 
 # Media Episode Navigation paths
 /v1/media/{mediaId}/episodes/{episodeId}/navigation:
   $ref: './media/episode-navigation.yaml'
-  tags:
-    - name: Media
-      description: Media content management
 
 # Event paths
 /v1/event:
   $ref: './event/index.yaml#/~1v1~1event'
-  tags:
-    - name: Event
-      description: Event management
 /v1/event/{eventId}:
   $ref: './event/index.yaml#/~1v1~1event~1{eventId}'
-  tags:
-    - name: Event
-      description: Event management
 /v1/event/registration:
   $ref: './event/index.yaml#/~1v1~1event~1registration'
-  tags:
-    - name: Event
-      description: Event management
 /v1/event/flashback:
   $ref: './event/index.yaml#/~1v1~1event~1flashback'
-  tags:
-    - name: Event
-      description: Event management
 /v1/event/{eventId}/flashback:
   $ref: './event/index.yaml#/~1v1~1event~1{eventId}~1flashback'
-  tags:
-    - name: Event
-      description: Event management
 
 # Contest paths
 /v1/contest:
   $ref: './contest/contest.yaml'
-  tags:
-    - name: Contest
-      description: Contest management
 /v1/contest/{id}:
   $ref: './contest/contest-id.yaml'
-  tags:
-    - name: Contest
-      description: Contest management
 /v1/contest/participant:
   $ref: './contest/participant.yaml'
-  tags:
-    - name: Contest
-      description: Contest management
 /v1/contest/participant/status:
   $ref: './contest/participant-status.yaml'
-  tags:
-    - name: Contest
-      description: Contest management
 /v1/contest/winner:
   $ref: './contest/winner.yaml'
-  tags:
-    - name: Contest
-      description: Contest management
 /v1/contest/vote:
   $ref: './contest/index.yaml#/~1v1~1contest~1vote'
-  tags:
-    - name: Contest
-      description: Contest management
 
 # Banner paths
 /v1/banner:
   $ref: './banner/banner.yaml'
-  tags:
-    - name: Banner
-      description: Banner management
 /v1/banner/{bannerId}:
   $ref: './banner/banner-id.yaml'
-  tags:
-    - name: Banner
-      description: Banner management
 
 # Live Chat paths
 /v1/live-chat:
   $ref: './live-chat/live-chat.yaml'
-  tags:
-    - name: Live Chat
-      description: Live Chat management
 /v1/live-chat/{liveChatId}:
   $ref: './live-chat/live-chat-id.yaml'
-  tags:
-    - name: Live Chat
-      description: Live Chat management
 
 # Poll paths
 /v1/poll:
   $ref: './poll/index.yaml#/~1v1~1poll'
-  tags:
-    - name: Poll
-      description: Poll management
 /v1/poll/{pollId}:
   $ref: './poll/index.yaml#/~1v1~1poll~1{pollId}'
-  tags:
-    - name: Poll
-      description: Poll management
 /v1/poll/vote:
   $ref: './poll/index.yaml#/~1v1~1poll~1vote'
-  tags:
-    - name: Poll
-      description: Poll management
 
 # Quiz paths
 /v1/quiz:
   $ref: './quiz/index.yaml#/~1v1~1quiz'
-  tags:
-    - name: Quiz
-      description: Quiz management
 /v1/quiz/{quizId}:
   $ref: './quiz/index.yaml#/~1v1~1quiz~1{quizId}'
-  tags:
-    - name: Quiz
-      description: Quiz management
 /v1/quiz/attempt:
   $ref: './quiz/index.yaml#/~1v1~1quiz~1attempt'
-  tags:
-    - name: Quiz
-      description: Quiz management
 /v1/quiz/attempt/{attemptId}:
   $ref: './quiz/index.yaml#/~1v1~1quiz~1attempt~1{attemptId}'
-  tags:
-    - name: Quiz
-      description: Quiz management
 
 # Engagement paths
 /v1/engagement:
   $ref: './engagement/index.yaml#/~1v1~1engagement'
-  tags:
-    - name: Engagement
-      description: Engagement management
 /v1/engagement/{engagementId}:
   $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}'
-  tags:
-    - name: Engagement
-      description: Engagement management
 /v1/engagement/{engagementId}/like:
   $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}~1like'
-  tags:
-    - name: Engagement
-      description: Engagement management
 /v1/engagement/{engagementId}/comment:
   $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}~1comment'
-  tags:
-    - name: Engagement
-      description: Engagement management
 
 # Profile paths
 /v1/profile:
   $ref: './profile/profile.yaml'
-  tags:
-    - name: Profile
-      description: Profile management
 /v1/profile/{profileId}:
   $ref: './profile/profile-id.yaml'
-  tags:
-    - name: Profile
-      description: Profile management
 /v1/profile-type:
   $ref: './profile/profile-type.yaml'
-  tags:
-    - name: Profile
-      description: Profile management
 /v1/profile-type/{profileTypeId}:
   $ref: './profile/profile-type-id.yaml'
-  tags:
-    - name: Profile
-      description: Profile management
 
 # Subscriber paths
 /v1/subscriber/favorites:
   $ref: './subscriber/favorites.yaml'
-  tags:
-    - name: Subscriber
-      description: Subscriber management
 /v1/subscriber/favorites/ids:
   $ref: './subscriber/favorites-ids.yaml'
-  tags:
-    - name: Subscriber
-      description: Subscriber management
 /v1/subscriber/favorites/{contentId}:
   $ref: './subscriber/favorite-id.yaml'
-  tags:
-    - name: Subscriber
-      description: Subscriber management
 
 # Master Service paths
 /v1/master/language:
   $ref: './master/language.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/genre:
   $ref: './master/genre.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/genre/{genreId}:
   $ref: './master/genre-id.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/event-category:
   $ref: './master/event-category.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/event-category/{eventCategoryId}:
   $ref: './master/event-category-id.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/talent-hunt-category:
   $ref: './master/talent-hunt-category.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/talent-hunt-category/{talentHuntCategoryId}:
   $ref: './master/talent-hunt-category-id.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/banner-page:
   $ref: './master/banner-page.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/banner-page/{bannerPageId}:
   $ref: './master/banner-page-id.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/config:
   $ref: './master/config.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/platform:
   $ref: './master/platform.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/state:
   $ref: './master/state.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/city:
   $ref: './master/city.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 /v1/master/country:
   $ref: './master/country.yaml'
-  tags:
-    - name: Master Data
-      description: Master data management
 
 # Content paths
 /v1/redline:
   $ref: './redline/index.yaml'
-  tags:
-    - name: Content
-      description: Content management
 /v1/redline/{redlineId}:
   $ref: './redline/id.yaml'
-  tags:
-    - name: Content
-      description: Content management
 /v1/web-story:
   $ref: './web-story/index.yaml'
-  tags:
-    - name: Content
-      description: Content management
 /v1/web-story/{webStoryId}:
   $ref: './web-story/id.yaml'
-  tags:
-    - name: Content
-      description: Content management
 
 # File Upload Service paths
 /v1/file/upload:
   $ref: './file/file.yaml#/paths/~1v1~1file~1upload'
-  tags:
-    - name: File
-      description: File upload and management service
-
 /v1/file/{fileId}:
   $ref: './file/file.yaml#/paths/~1v1~1file~1{fileId}'
-  tags:
-    - name: File
-      description: File upload and management service
-
 /v1/file/{fileId}/content:
   $ref: './file/file.yaml#/paths/~1v1~1file~1{fileId}~1content'
-  tags:
-    - name: File
-      description: File upload and management service
-
 /v1/file/batch:
   $ref: './file/file.yaml#/paths/~1v1~1file~1batch'
-  tags:
-    - name: File
-      description: File upload and management service
