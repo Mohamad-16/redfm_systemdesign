@@ -42,22 +42,93 @@ tags:
   - name: Request
     description: Request management
 paths:
-  /v1/cms/login:
-    tags:
-      - name: CMS
-        description: CMS authentication and management
+  /v1/cms/initialize:
     post:
       tags:
         - CMS
-      summary: Login for CMS users
-      description: Authenticate CMS users with email and password
-      operationId: cmsLogin
+      summary: Initialize CMS user authentication flow
+      description: |
+        First step of authentication process - determine the appropriate authentication flow.
+        Returns the type of authentication flow to use without explicitly confirming email existence.
+      operationId: initializeAuth
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/cms-login-request'
+              $ref: '#/components/schemas/cms-auth-initialize-request'
+      responses:
+        '200':
+          description: Authentication flow determined
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/cms-auth-initialize-response'
+        '400':
+          description: Invalid request format
+        '429':
+          description: Too many requests
+  /v1/cms/verify-otp:
+    post:
+      tags:
+        - CMS
+      summary: Verify OTP for first-time login
+      description: Second step for first-time login - verify OTP to get password set token
+      operationId: verifyOTP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/cms-otp-verify-request'
+      responses:
+        '200':
+          description: OTP verification successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/cms-otp-verify-response'
+        '400':
+          description: Invalid OTP or verification failed
+        '429':
+          description: Too many attempts
+  /v1/cms/set-password:
+    post:
+      tags:
+        - CMS
+      summary: Set password after OTP verification
+      description: Final step for first-time login - set new password
+      operationId: setPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/cms-set-password-request'
+      responses:
+        '200':
+          description: Password set successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/cms-login-response'
+        '400':
+          description: Invalid request or passwords don't match
+        '401':
+          description: Invalid token
+  /v1/cms/login:
+    post:
+      tags:
+        - CMS
+      summary: Regular password-based login
+      description: Login with email and password for users who have already set their password
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/cms-password-login-request'
       responses:
         '200':
           description: Login successful
@@ -66,15 +137,10 @@ paths:
               schema:
                 $ref: '#/components/schemas/cms-login-response'
         '400':
-          $ref: '#/components/responses/bad-request'
+          description: Invalid request
         '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
+          description: Invalid credentials
   /v1/cms/validate-token:
-    tags:
-      - name: CMS
-        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -103,17 +169,17 @@ paths:
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/cms/register:
-    tags:
-      - name: CMS
-        description: CMS authentication and management
     post:
-      tags:
-        - CMS
-      summary: Register CMS user
-      description: Register a new CMS user (admin only)
-      operationId: registerCmsUser
       security:
         - cmsAuth: []
+      tags:
+        - CMS
+      summary: Register new CMS user (Admin only)
+      description: |
+        Create a new CMS user with OTP for first-time login.
+        Only admin can create new users.
+        Users will set their password after OTP verification.
+      operationId: registerUser
       requestBody:
         required: true
         content:
@@ -126,19 +192,22 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/cms-user'
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: User registered successfully. OTP has been set for first-time login.
+                  email:
+                    type: string
+                    format: email
+                    example: john.doe@example.com
         '400':
-          $ref: '#/components/responses/bad-request'
+          description: Invalid request or email already exists
         '401':
-          $ref: '#/components/responses/unauthorized'
+          description: Unauthorized - Only admin can register users
         '403':
-          $ref: '#/components/responses/forbidden'
-        '409':
-          $ref: '#/components/responses/conflict'
+          description: Forbidden - Token is valid but user is not an admin
   /v1/cms/change-password:
-    tags:
-      - name: CMS
-        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -173,9 +242,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/cms/refresh-token:
-    tags:
-      - name: CMS
-        description: CMS authentication and management
     post:
       tags:
         - CMS
@@ -205,9 +271,6 @@ paths:
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/subscriber/signup:
-    tags:
-      - name: Subscriber
-        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -234,9 +297,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/login:
-    tags:
-      - name: Subscriber
-        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -263,9 +323,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/subscriber/verify:
-    tags:
-      - name: Subscriber
-        description: Subscriber authentication and management
     get:
       tags:
         - Subscriber
@@ -288,9 +345,6 @@ paths:
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/subscriber/social-login:
-    tags:
-      - name: Subscriber
-        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -319,9 +373,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/social-signup:
-    tags:
-      - name: Subscriber
-        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -348,9 +399,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/social-link:
-    tags:
-      - name: Subscriber
-        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -388,9 +436,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/social-unlink:
-    tags:
-      - name: Subscriber
-        description: Subscriber authentication and management
     post:
       tags:
         - Subscriber
@@ -437,9 +482,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/subscriber:
-    tags:
-      - name: Subscriber
-        description: Subscriber management
     get:
       summary: Get list of subscribers
       description: Get paginated list of subscribers with optional filters
@@ -509,9 +551,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/request:
-    tags:
-      - name: Request
-        description: Request management
     post:
       tags:
         - Request
@@ -573,9 +612,6 @@ paths:
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/request/{id}:
-    tags:
-      - name: Request
-        description: Request management
     parameters:
       - name: id
         in: path
@@ -623,9 +659,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/station:
-    tags:
-      - name: Station
-        description: Station management
     get:
       tags:
         - Station
@@ -695,9 +728,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/station/{id}:
-    tags:
-      - name: Station
-        description: Station management
     parameters:
       - name: id
         in: path
@@ -801,9 +831,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/user/{userId}/roles:
-    tags:
-      - name: Station
-        description: Station management
     get:
       tags:
         - User Station Roles
@@ -883,9 +910,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station/{stationId}/user/{userId}/roles:
-    tags:
-      - name: Station
-        description: Station management
     parameters:
       - name: stationId
         in: path
@@ -923,9 +947,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station/{stationId}/user/{userId}/role/{roleId}:
-    tags:
-      - name: Station
-        description: Station management
     parameters:
       - name: stationId
         in: path
@@ -966,9 +987,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station-role:
-    tags:
-      - name: Station
-        description: Station management
     post:
       tags:
         - User Station Roles
@@ -1036,9 +1054,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/role:
-    tags:
-      - name: Station
-        description: Station management
     get:
       tags:
         - Station
@@ -1062,9 +1077,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/role-permission:
-    tags:
-      - name: Station
-        description: Station management
     get:
       tags:
         - Station
@@ -1130,9 +1142,6 @@ paths:
         '404':
           description: Role not found
   /v1/user/stations:
-    tags:
-      - name: Station
-        description: Station management
     get:
       tags:
         - User Station Roles
@@ -1173,10 +1182,8 @@ paths:
                         - $ref: '#/components/schemas/station'
                         - type: object
                           properties:
-                            roles:
-                              type: array
-                              items:
-                                $ref: '#/components/schemas/station-role'
+                            role:
+                              $ref: '#/components/schemas/station-role'
                               description: List of roles user has at this station
                   pageNumber:
                     type: integer
@@ -1184,46 +1191,11 @@ paths:
                     type: integer
                   totalCount:
                     type: integer
-                example:
-                  data:
-                    - id: 1
-                      name: RedFM Mumbai
-                      code: RFM-MUM
-                      description: RedFM Mumbai Station
-                      regionId: 1
-                      regionName: Mumbai
-                      isActive: true
-                      roles:
-                        - id: 1
-                          name: Station Manager
-                          code: STATION_MANAGER
-                          permissions:
-                            - MANAGE_SHOWS
-                            - MANAGE_EVENTS
-                    - id: 2
-                      name: RedFM Delhi
-                      code: RFM-DEL
-                      description: RedFM Delhi Station
-                      regionId: 2
-                      regionName: Delhi
-                      isActive: true
-                      roles:
-                        - id: 2
-                          name: Content Manager
-                          code: CONTENT_MANAGER
-                          permissions:
-                            - MANAGE_CONTENT
-                  pageNumber: 1
-                  pageSize: 10
-                  totalCount: 2
         '401':
           $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station/group-tag:
-    tags:
-      - name: Station
-        description: Station management
     get:
       tags:
         - Station
@@ -1293,9 +1265,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/station/group-tag/{groupTagId}:
-    tags:
-      - name: Station
-        description: Station management
     parameters:
       - name: groupTagId
         in: path
@@ -1385,9 +1354,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/show:
-    tags:
-      - name: Show
-        description: Show management
     get:
       tags:
         - Show
@@ -1487,9 +1453,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/show/{showId}:
-    tags:
-      - name: Show
-        description: Show management
     parameters:
       - name: showId
         in: path
@@ -1561,9 +1524,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/show/type:
-    tags:
-      - name: Show
-        description: Show management
     get:
       tags:
         - Show
@@ -1623,9 +1583,6 @@ paths:
         '409':
           $ref: '#/components/responses/conflict'
   /v1/media:
-    tags:
-      - name: Media
-        description: Media content management
     get:
       tags:
         - Media
@@ -1708,9 +1665,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/media/{mediaId}:
-    tags:
-      - name: Media
-        description: Media content management
     parameters:
       - name: mediaId
         in: path
@@ -1782,9 +1736,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/media/{mediaId}/episodes:
-    tags:
-      - name: Media
-        description: Media content management
     parameters:
       - name: mediaId
         in: path
@@ -1873,9 +1824,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/media/{mediaId}/episodes/{episodeId}:
-    tags:
-      - name: Media
-        description: Media content management
     parameters:
       - name: mediaId
         in: path
@@ -1953,9 +1901,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/media/{mediaId}/episodes/{episodeId}/navigation:
-    tags:
-      - name: Media
-        description: Media content management
     get:
       tags:
         - Media
@@ -2008,9 +1953,6 @@ paths:
         '404':
           description: Media, episode, or adjacent episode not found
   /v1/event:
-    tags:
-      - name: Event
-        description: Event management
     get:
       tags:
         - Event
@@ -2123,9 +2065,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/event/{eventId}:
-    tags:
-      - name: Event
-        description: Event management
     parameters:
       - name: eventId
         in: path
@@ -2197,9 +2136,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/event/registration:
-    tags:
-      - name: Event
-        description: Event management
     get:
       tags:
         - Event
@@ -2286,9 +2222,6 @@ paths:
           description: Event is full or user has already registered
           $ref: '#/components/responses/conflict'
   /v1/event/flashback:
-    tags:
-      - name: Event
-        description: Event management
     get:
       tags:
         - Event
@@ -2348,9 +2281,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/event/{eventId}/flashback:
-    tags:
-      - name: Event
-        description: Event management
     get:
       tags:
         - Event
@@ -2417,9 +2347,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/contest:
-    tags:
-      - name: Contest
-        description: Contest management
     get:
       tags:
         - Contest
@@ -2515,9 +2442,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/contest/{id}:
-    tags:
-      - name: Contest
-        description: Contest management
     parameters:
       - name: contestId
         in: path
@@ -2652,9 +2576,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/contest/participant:
-    tags:
-      - name: Contest
-        description: Contest management
     get:
       tags:
         - Contest
@@ -2735,9 +2656,6 @@ paths:
           description: User has already participated in this contest
           $ref: '#/components/responses/conflict'
   /v1/contest/participant/status:
-    tags:
-      - name: Contest
-        description: Contest management
     post:
       tags:
         - Contest
@@ -2822,9 +2740,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/contest/winner:
-    tags:
-      - name: Contest
-        description: Contest management
     get:
       tags:
         - Contest
@@ -2946,9 +2861,6 @@ paths:
                       type: string
                     description: List of participant IDs that are already winners
   /v1/contest/vote:
-    tags:
-      - name: Contest
-        description: Contest management
     post:
       tags:
         - Contest
@@ -3006,9 +2918,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/banner:
-    tags:
-      - name: Banner
-        description: Banner management
     get:
       tags:
         - Banner
@@ -3087,9 +2996,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/banner/{bannerId}:
-    tags:
-      - name: Banner
-        description: Banner management
     put:
       summary: Update a banner
       description: Update an existing banner with the provided details
@@ -3161,9 +3067,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/live-chat:
-    tags:
-      - name: Live Chat
-        description: Live Chat management
     post:
       tags:
         - Live Chat
@@ -3298,9 +3201,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/live-chat/{liveChatId}:
-    tags:
-      - name: Live Chat
-        description: Live Chat management
     get:
       tags:
         - Live Chat
@@ -3422,9 +3322,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/poll:
-    tags:
-      - name: Poll
-        description: Poll management
     get:
       tags:
         - Poll
@@ -3522,9 +3419,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/poll/{pollId}:
-    tags:
-      - name: Poll
-        description: Poll management
     parameters:
       - name: pollId
         in: path
@@ -3596,9 +3490,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/poll/vote:
-    tags:
-      - name: Poll
-        description: Poll management
     get:
       tags:
         - Poll
@@ -3680,9 +3571,6 @@ paths:
           description: User has already voted for this poll
           $ref: '#/components/responses/conflict'
   /v1/quiz:
-    tags:
-      - name: Quiz
-        description: Quiz management
     get:
       tags:
         - Quiz
@@ -3778,9 +3666,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/quiz/{quizId}:
-    tags:
-      - name: Quiz
-        description: Quiz management
     parameters:
       - name: quizId
         in: path
@@ -3853,9 +3738,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/quiz/attempt:
-    tags:
-      - name: Quiz
-        description: Quiz management
     get:
       tags:
         - Quiz
@@ -3944,9 +3826,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/quiz/attempt/{attemptId}:
-    tags:
-      - name: Quiz
-        description: Quiz management
     parameters:
       - name: attemptId
         in: path
@@ -4024,9 +3903,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement:
-    tags:
-      - name: Engagement
-        description: Engagement management
     get:
       tags:
         - Engagement
@@ -4097,9 +3973,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement/{engagementId}:
-    tags:
-      - name: Engagement
-        description: Engagement management
     parameters:
       - name: engagementId
         in: path
@@ -4170,9 +4043,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement/{engagementId}/like:
-    tags:
-      - name: Engagement
-        description: Engagement management
     parameters:
       - name: engagementId
         in: path
@@ -4215,9 +4085,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/engagement/{engagementId}/comment:
-    tags:
-      - name: Engagement
-        description: Engagement management
     parameters:
       - name: engagementId
         in: path
@@ -4312,9 +4179,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/profile:
-    tags:
-      - name: Profile
-        description: Profile management
     get:
       summary: List profiles
       description: Get a list of profiles with optional filtering
@@ -4405,9 +4269,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/profile/{profileId}:
-    tags:
-      - name: Profile
-        description: Profile management
     parameters:
       - name: profileId
         in: path
@@ -4487,9 +4348,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/profile-type:
-    tags:
-      - name: Profile
-        description: Profile management
     get:
       summary: List profile types
       description: Get a list of profile types with optional filtering
@@ -4570,9 +4428,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/profile-type/{profileTypeId}:
-    tags:
-      - name: Profile
-        description: Profile management
     parameters:
       - name: profileTypeId
         in: path
@@ -4651,182 +4506,7 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/subscriber/favorites:
-    tags:
-      - name: Subscriber
-        description: Subscriber management
-    get:
-      tags:
-        - Subscriber
-      summary: List favorites
-      description: Get a list of favorited content
-      operationId: listFavorites
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - $ref: '#/components/parameters/SortBy'
-        - $ref: '#/components/parameters/SortOrder'
-        - name: contentType
-          in: query
-          description: Filter by content type
-          schema:
-            type: string
-            enum:
-              - audio
-              - video
-              - episode
-      responses:
-        '200':
-          description: List of favorites
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  favorites:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/favorite'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      tags:
-        - Subscriber
-      summary: Add to favorites
-      description: Add content to favorites
-      operationId: addToFavorites
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/favorite-request'
-      responses:
-        '201':
-          description: Content added to favorites
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '409':
-          description: Content already in favorites
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/subscriber/favorites/ids:
-    tags:
-      - name: Subscriber
-        description: Subscriber management
-    get:
-      tags:
-        - Subscriber
-      summary: Get favorite status for content IDs
-      description: Check which content IDs are favorited
-      operationId: getFavoriteIds
-      parameters:
-        - name: contentType
-          in: query
-          required: true
-          description: Content type to check
-          schema:
-            type: string
-            enum:
-              - audio
-              - video
-              - episode
-        - name: contentIds
-          in: query
-          required: true
-          description: Comma-separated list of content IDs to check
-          schema:
-            type: string
-      responses:
-        '200':
-          description: List of favorited content IDs
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  favoriteIds:
-                    type: array
-                    items:
-                      type: integer
-                      format: int64
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/subscriber/favorites/{contentId}:
-    tags:
-      - name: Subscriber
-        description: Subscriber management
-    parameters:
-      - name: contentId
-        in: path
-        required: true
-        description: ID of the content
-        schema:
-          type: integer
-          format: int64
-    delete:
-      tags:
-        - Subscriber
-      summary: Remove from favorites
-      description: Remove content from favorites
-      operationId: removeFromFavorites
-      parameters:
-        - name: contentType
-          in: query
-          required: true
-          description: Type of content
-          schema:
-            type: string
-            enum:
-              - audio
-              - video
-              - episode
-      responses:
-        '200':
-          description: Content removed from favorites
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    get:
-      tags:
-        - Subscriber
-      summary: Check if content is favorited
-      description: Check if specific content is in favorites
-      operationId: checkFavoriteStatus
-      parameters:
-        - name: contentType
-          in: query
-          required: true
-          description: Type of content
-          schema:
-            type: string
-            enum:
-              - audio
-              - video
-              - episode
-      responses:
-        '200':
-          description: Favorite status
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  isFavorite:
-                    type: boolean
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/master/language:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List languages
       description: Get a list of supported languages
@@ -4873,9 +4553,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/genre:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List genres
       description: Get a list of genres with optional filtering
@@ -4956,9 +4633,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/genre/{genreId}:
-    tags:
-      - name: Master Data
-        description: Master data management
     put:
       summary: Update a genre
       description: Update an existing genre with the provided details
@@ -4999,9 +4673,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/event-category:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List event categories
       description: Get a list of event categories with optional filtering
@@ -5077,9 +4748,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/event-category/{eventCategoryId}:
-    tags:
-      - name: Master Data
-        description: Master data management
     put:
       summary: Update an event category
       description: Update an existing event category with the provided details
@@ -5120,9 +4788,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/talent-hunt-category:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List talent hunt categories
       description: Get a list of talent hunt categories with optional filtering
@@ -5198,9 +4863,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/talent-hunt-category/{talentHuntCategoryId}:
-    tags:
-      - name: Master Data
-        description: Master data management
     put:
       summary: Update a talent hunt category
       description: Update an existing talent hunt category with the provided details
@@ -5241,9 +4903,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/banner-page:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List banner pages
       description: Get a list of banner pages with optional filtering
@@ -5294,9 +4953,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/banner-page/{bannerPageId}:
-    tags:
-      - name: Master Data
-        description: Master data management
     parameters:
       - name: bannerPage
         in: path
@@ -5376,9 +5032,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/config:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: Get configuration
       description: Get system configuration
@@ -5430,9 +5083,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/platform:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List platforms
       description: Get a list of platforms with optional filtering
@@ -5491,9 +5141,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/state:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List states
       description: Get a list of states with optional filtering
@@ -5550,9 +5197,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/city:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List cities
       description: Get a list of cities with optional filtering
@@ -5615,9 +5259,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/master/country:
-    tags:
-      - name: Master Data
-        description: Master data management
     get:
       summary: List countries
       description: Get a list of countries with optional filtering
@@ -5668,9 +5309,6 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/redline:
-    tags:
-      - name: Content
-        description: Content management
     get:
       tags:
         - Redline
@@ -5726,9 +5364,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/redline/{redlineId}:
-    tags:
-      - name: Content
-        description: Content management
     get:
       tags:
         - Redline
@@ -5809,9 +5444,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/web-story:
-    tags:
-      - name: Content
-        description: Content management
     get:
       tags:
         - Content
@@ -5883,9 +5515,6 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/web-story/{webStoryId}:
-    tags:
-      - name: Content
-        description: Content management
     parameters:
       - name: webStoryId
         in: path
@@ -5957,9 +5586,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/file/upload:
-    tags:
-      - name: File
-        description: File upload and management service
     post:
       tags:
         - File
@@ -6026,9 +5652,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/bad-request'
   /v1/file/{fileId}:
-    tags:
-      - name: File
-        description: File upload and management service
     get:
       tags:
         - File
@@ -6068,9 +5691,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/file/{fileId}/content:
-    tags:
-      - name: File
-        description: File upload and management service
     get:
       tags:
         - File
@@ -6103,9 +5723,6 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/file/batch:
-    tags:
-      - name: File
-        description: File upload and management service
     post:
       tags:
         - File
@@ -6155,23 +5772,298 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/bad-request'
+  /v1/favorites:
+    post:
+      tags:
+        - User Preferences
+      summary: Add content to favorites
+      description: Add a piece of content to the user's favorites
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - contentType
+                - contentId
+              properties:
+                contentType:
+                  type: string
+                  enum:
+                    - audio
+                    - video
+                    - episode
+                    - show
+                contentId:
+                  type: integer
+                  format: int64
+      responses:
+        '201':
+          description: Content added to favorites
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/favorite'
+        '400':
+          description: Invalid request
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '409':
+          description: Content already in favorites
+    get:
+      tags:
+        - User Preferences
+      summary: List user's favorites
+      description: Get paginated list of user's favorite content
+      security:
+        - subscriberAuth: []
+      parameters:
+        - name: contentType
+          in: query
+          description: Filter by content type
+          schema:
+            type: string
+            enum:
+              - audio
+              - video
+              - episode
+              - show
+        - name: pageNumber
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: pageSize
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: List of favorites
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/favorite'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+  /v1/favorites/ids:
+    post:
+      tags:
+        - User Preferences
+      summary: Check favorite status for multiple content IDs
+      description: Batch check if content items are in user's favorites
+      security:
+        - subscriberAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - contentType
+                - contentIds
+              properties:
+                contentType:
+                  type: string
+                  enum:
+                    - audio
+                    - video
+                    - episode
+                    - show
+                contentIds:
+                  type: array
+                  items:
+                    type: integer
+                    format: int64
+      responses:
+        '200':
+          description: List of favorited content IDs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  favoriteIds:
+                    type: array
+                    items:
+                      type: integer
+                      format: int64
+        '400':
+          description: Invalid request
+        '401':
+          $ref: '#/components/responses/unauthorized'
+  /v1/favorites/{contentId}:
+    parameters:
+      - name: contentId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    get:
+      tags:
+        - User Preferences
+      summary: Check if content is favorited
+      description: Check if a specific content is in user's favorites
+      security:
+        - subscriberAuth: []
+      parameters:
+        - name: contentType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - audio
+              - video
+              - episode
+              - show
+      responses:
+        '200':
+          description: Favorite status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isFavorite:
+                    type: boolean
+        '400':
+          description: Invalid request
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    delete:
+      tags:
+        - User Preferences
+      summary: Remove from favorites
+      description: Remove content from user's favorites
+      security:
+        - subscriberAuth: []
+      parameters:
+        - name: contentType
+          in: query
+          required: true
+          schema:
+            type: string
+            enum:
+              - audio
+              - video
+              - episode
+              - show
+      responses:
+        '204':
+          description: Content removed from favorites
+        '400':
+          description: Invalid request
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          description: Content not found in favorites
 components:
   schemas:
-    cms-login-request:
+    cms-auth-initialize-request:
       type: object
-      description: CMS user login request
+      description: Request to initialize CMS user authentication flow
+      required:
+        - email
       properties:
         email:
           type: string
           format: email
-          description: User's email address
-        password:
+          description: Email address of the CMS user
+    cms-auth-initialize-response:
+      type: object
+      description: Response indicating which authentication flow to use
+      required:
+        - status
+        - data
+      properties:
+        status:
           type: string
-          format: password
-          description: User's password
+          enum:
+            - success
+          description: Status of the request
+        data:
+          type: object
+          required:
+            - authFlow
+            - message
+          properties:
+            authFlow:
+              type: string
+              enum:
+                - OTP
+                - PASSWORD
+              description: |
+                Type of authentication flow to use:
+                * OTP - User needs OTP verification
+                * PASSWORD - User should use password login
+            message:
+              type: string
+              description: Generic message for the user
+    cms-otp-verify-request:
+      type: object
+      description: Request to verify OTP for first-time login
       required:
         - email
-        - password
+        - otp
+      properties:
+        email:
+          type: string
+          format: email
+          description: Email address of the CMS user
+        otp:
+          type: string
+          description: One-time password provided by super admin
+          minLength: 6
+          maxLength: 6
+    cms-otp-verify-response:
+      type: object
+      description: Response for OTP verification
+      properties:
+        valid:
+          type: boolean
+          description: Whether the OTP is valid
+        token:
+          type: string
+          description: Secure token for setting password, only provided if OTP is valid
+    cms-set-password-request:
+      type: object
+      description: Request to set password after OTP verification
+      required:
+        - token
+        - newPassword
+        - confirmPassword
+      properties:
+        token:
+          type: string
+          description: Secure token received from OTP verification
+        newPassword:
+          type: string
+          format: password
+          description: New password for the user
+          minLength: 8
+        confirmPassword:
+          type: string
+          format: password
+          description: Confirmation of the new password
+          minLength: 8
     cms-login-response:
       type: object
       description: CMS user login response
@@ -6192,32 +6084,49 @@ components:
             name:
               type: string
               description: User's full name
-            roles:
-              type: array
-              items:
-                type: string
-              description: List of user roles
-      required:
-        - token
-        - user
-    cms-register-request:
+            firstName:
+              type: string
+              description: User's first name
+            lastName:
+              type: string
+              description: User's last name
+            isAdmin:
+              type: boolean
+              description: Whether the user is an admin
+            isSuperAdmin:
+              type: boolean
+              description: Whether the user is a super admin
+    cms-password-login-request:
       type: object
+      description: Request for password-based login
       required:
         - email
         - password
+      properties:
+        email:
+          type: string
+          format: email
+          description: Email address of the CMS user
+        password:
+          type: string
+          format: password
+          description: User's password
+          minLength: 8
+    cms-register-request:
+      type: object
+      description: Request to register a new CMS user by super admin
+      required:
+        - email
         - firstName
+        - lastName
+        - otp
+        - isAdmin
       properties:
         email:
           type: string
           format: email
           description: Email address of the CMS user
           example: john.doe@example.com
-        password:
-          type: string
-          format: password
-          minLength: 8
-          description: Password for the CMS user (min 8 characters)
-          example: StrongP@ss123
         firstName:
           type: string
           minLength: 1
@@ -6225,47 +6134,23 @@ components:
           example: John
         lastName:
           type: string
+          minLength: 1
           description: Last name of the CMS user
           example: Doe
+        otp:
+          type: string
+          minLength: 6
+          maxLength: 6
+          description: One-time password for first-time login
+          example: '123456'
         isAdmin:
           type: boolean
-          default: false
-          description: Flag to indicate if the user is an admin
+          description: Whether the user should have admin privileges
           example: false
-    cms-user:
-      description: CMS user information
-      type: object
-      required:
-        - id
-        - email
-        - firstName
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: Unique identifier for the CMS user
-        email:
+        contactNumber:
           type: string
-          format: email
-          description: Email address of the CMS user
-        firstName:
-          type: string
-          description: First name of the CMS user
-        lastName:
-          type: string
-          description: Last name of the CMS user
-        isAdmin:
-          type: boolean
-          default: false
-          description: Whether the user has admin privileges
-        createdAt:
-          type: string
-          format: date-time
-          description: When the CMS user was created
-        updatedAt:
-          type: string
-          format: date-time
-          description: When the CMS user was last updated
+          description: Contact number of the CMS user (optional)
+          example: +91-9876543210
     subscriber-signup-request:
       type: object
       required:
@@ -6842,19 +6727,19 @@ components:
                 long:
                   type: number
                   format: double
-            artistProfileDetails:
+            RJDetails:
               type: array
-              description: Associated artist profiles
+              description: Radio Jockey (RJ) profiles
               items:
                 type: object
                 properties:
                   uid:
                     type: string
                     format: uuid
-                  artistProfileId:
+                  profileId:
                     type: integer
                     format: int64
-                  artistProfileName:
+                  profileName:
                     type: string
             languageDetails:
               type: array
@@ -7038,6 +6923,26 @@ components:
           type: integer
           format: int64
           description: ID of the role
+        permissionGroups:
+          type: array
+          items:
+            type: object
+            properties:
+              groupName:
+                type: string
+              displayOrder:
+                type: integer
+              permissions:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      description: Unique identifier for the permission
+                    displayName:
+                      type: string
+                      description: Display name of the permission
         createdBy:
           type: integer
           format: int64
@@ -9387,44 +9292,6 @@ components:
           description: Description of the profile type
       required:
         - profileTypeName
-    favorite:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        contentId:
-          type: integer
-          format: int64
-        contentType:
-          type: string
-          enum:
-            - audio
-            - video
-            - episode
-        addedAt:
-          type: string
-          format: date-time
-      required:
-        - id
-        - contentId
-        - contentType
-        - addedAt
-    favorite-request:
-      type: object
-      properties:
-        contentId:
-          type: integer
-          format: int64
-        contentType:
-          type: string
-          enum:
-            - audio
-            - video
-            - episode
-      required:
-        - contentId
-        - contentType
     genre:
       type: object
       properties:
@@ -9962,6 +9829,92 @@ components:
           enum:
             - ACTIVE
             - DELETED
+    favorite:
+      type: object
+      description: Favorite content details
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the favorite
+        subscriberId:
+          type: integer
+          format: int64
+          description: ID of the subscriber
+        contentType:
+          type: string
+          enum:
+            - audio
+            - video
+            - episode
+            - show
+          description: Type of the content
+        contentId:
+          type: integer
+          format: int64
+          description: ID of the content
+        createdAt:
+          type: string
+          format: date-time
+          description: When this favorite was created
+      required:
+        - id
+        - subscriberId
+        - contentType
+        - contentId
+        - createdAt
+    cms-login-request:
+      type: object
+      description: CMS user login request - Step 1
+      properties:
+        email:
+          type: string
+          format: email
+          description: Email address of the CMS user
+        password:
+          type: string
+          format: password
+          description: User's password
+      required:
+        - email
+    cms-user:
+      description: CMS user information
+      type: object
+      required:
+        - id
+        - email
+        - firstName
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the CMS user
+        email:
+          type: string
+          format: email
+          description: Email address of the CMS user
+        firstName:
+          type: string
+          description: First name of the CMS user
+        lastName:
+          type: string
+          description: Last name of the CMS user
+        isAdmin:
+          type: boolean
+          default: false
+          description: Whether the user has admin privileges
+        isSuperAdmin:
+          type: boolean
+          default: false
+          description: Whether the user has super admin privileges
+        createdAt:
+          type: string
+          format: date-time
+          description: When the CMS user was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: When the CMS user was last updated
     user-role:
       type: object
       description: User role mapping for a station
