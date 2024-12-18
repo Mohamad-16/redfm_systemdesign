@@ -1,20 +1,17 @@
 type: object
+description: Request to register a new CMS user by super admin
 required:
   - email
-  - password
   - firstName
+  - lastName
+  - otp
+  - isAdmin
 properties:
   email:
     type: string
     format: email
     description: Email address of the CMS user
     example: john.doe@example.com
-  password:
-    type: string
-    format: password
-    minLength: 8
-    description: Password for the CMS user (min 8 characters)
-    example: "StrongP@ss123"
   firstName:
     type: string
     minLength: 1
@@ -22,10 +19,20 @@ properties:
     example: "John"
   lastName:
     type: string
+    minLength: 1
     description: Last name of the CMS user
     example: "Doe"
+  otp:
+    type: string
+    minLength: 6
+    maxLength: 6
+    description: One-time password for first-time login
+    example: "123456"
   isAdmin:
     type: boolean
-    default: false
-    description: Flag to indicate if the user is an admin
+    description: Whether the user should have admin privileges
     example: false
+  contactNumber:
+    type: string
+    description: Contact number of the CMS user (optional)
+    example: "+91-9876543210"

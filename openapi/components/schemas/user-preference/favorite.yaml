@@ -1,0 +1,29 @@
+type: object
+description: Favorite content details
+properties:
+  id:
+    type: integer
+    format: int64
+    description: Unique identifier for the favorite
+  subscriberId:
+    type: integer
+    format: int64
+    description: ID of the subscriber
+  contentType:
+    type: string
+    enum: [audio, video, episode, show]
+    description: Type of the content
+  contentId:
+    type: integer
+    format: int64
+    description: ID of the content
+  createdAt:
+    type: string
+    format: date-time
+    description: When this favorite was created
+required:
+  - id
+  - subscriberId
+  - contentType
+  - contentId
+  - createdAt

@@ -1,4 +1,10 @@
-# CMS paths
+# CMS paths 
+/v1/cms/initialize:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1initialize'
+/v1/cms/verify-otp:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1verify-otp'
+/v1/cms/set-password:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1set-password'
 /v1/cms/login:
   $ref: './cms/auth.yaml#/~1v1~1cms~1login'
 /v1/cms/validate-token:
@@ -160,13 +166,7 @@
 /v1/profile-type/{profileTypeId}:
   $ref: './profile/profile-type-id.yaml'
 
-# Subscriber paths
-/v1/subscriber/favorites:
-  $ref: './subscriber/favorites.yaml'
-/v1/subscriber/favorites/ids:
-  $ref: './subscriber/favorites-ids.yaml'
-/v1/subscriber/favorites/{contentId}:
-  $ref: './subscriber/favorite-id.yaml'
+
 
 # Master Service paths
 /v1/master/language:
@@ -217,3 +217,11 @@
   $ref: './file/file.yaml#/paths/~1v1~1file~1{fileId}~1content'
 /v1/file/batch:
   $ref: './file/file.yaml#/paths/~1v1~1file~1batch'
+
+# User Preference paths
+/v1/favorites:
+  $ref: './user-preference/favorites.yaml#/~1v1~1favorites'
+/v1/favorites/ids:
+  $ref: './user-preference/favorites.yaml#/~1v1~1favorites~1ids'
+/v1/favorites/{contentId}:
+  $ref: './user-preference/favorites.yaml#/~1v1~1favorites~1{contentId}'

@@ -48,30 +48,6 @@ Table customer_audit {
   changes JSONB  
 }
 
-Table favourite {
-  id bigserial [pk, increment]
-  user_id bigint
-  content_type varchar(100) // For specifying "audio", "video", "playlist"
-  content_id bigint
-  created_at timestamptz [default: `now()`]
-  deleted_at timestamptz
-}
-
-Table watch_history {
-  id bigserial [pk, increment]
-  ip_address varchar(50)
-  geo_coordinates JSON // obj of { lat, long}
-  content_type varchar(100) // For specifying "audio", "video", "playlist"
-  content_id bigint
-  watch_time int // duration in seconds
-  created_at timestamptz [default: `now()`]
-  country_details JSONB // Obj of { uid, country_id, country_name}
-  state_details JSONB // Obj of { uid, state_id, state_name }
-  city_details JSONB // Obj of { uid, city_id, city_name }
-}
-
-
-
 Table request_submissions {
   id bigserial [pk, increment]
   request_type varchar(50) [not null, note: 'enum: lets_collab, studio_visit, careers, contact_us']

@@ -38,10 +38,8 @@ get:
                     - $ref: '../../components/schemas/station/station.yaml'
                     - type: object
                       properties:
-                        roles:
-                          type: array
-                          items:
-                            $ref: '../../components/schemas/station/station-role.yaml'
+                        role: 
+                          $ref: '../../components/schemas/station/station-role.yaml'
                           description: List of roles user has at this station
               pageNumber:
                 type: integer
@@ -49,35 +47,6 @@ get:
                 type: integer
               totalCount:
                 type: integer
-            example:
-              data:
-                - id: 1
-                  name: "RedFM Mumbai"
-                  code: "RFM-MUM"
-                  description: "RedFM Mumbai Station"
-                  regionId: 1
-                  regionName: "Mumbai"
-                  isActive: true
-                  roles:
-                    - id: 1
-                      name: "Station Manager"
-                      code: "STATION_MANAGER"
-                      permissions: ["MANAGE_SHOWS", "MANAGE_EVENTS"]
-                - id: 2
-                  name: "RedFM Delhi"
-                  code: "RFM-DEL"
-                  description: "RedFM Delhi Station"
-                  regionId: 2
-                  regionName: "Delhi"
-                  isActive: true
-                  roles:
-                    - id: 2
-                      name: "Content Manager"
-                      code: "CONTENT_MANAGER"
-                      permissions: ["MANAGE_CONTENT"]
-              pageNumber: 1
-              pageSize: 10
-              totalCount: 2
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '500':

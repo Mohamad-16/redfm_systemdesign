@@ -17,11 +17,15 @@ properties:
       name:
         type: string
         description: User's full name
-      roles:
-        type: array
-        items:
-          type: string
-        description: List of user roles
-required:
-  - token
-  - user
+      firstName:
+        type: string
+        description: User's first name
+      lastName:
+        type: string
+        description: User's last name
+      isAdmin:
+        type: boolean
+        description: Whether the user is an admin
+      isSuperAdmin:
+        type: boolean
+        description: Whether the user is a super admin

@@ -1,0 +1,9 @@
+type: object
+description: Response for OTP verification
+properties:
+  valid:
+    type: boolean
+    description: Whether the OTP is valid
+  token:
+    type: string
+    description: Secure token for setting password, only provided if OTP is valid

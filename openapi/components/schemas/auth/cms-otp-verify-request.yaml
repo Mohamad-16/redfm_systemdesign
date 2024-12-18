@@ -1,0 +1,15 @@
+type: object
+description: Request to verify OTP for first-time login
+required:
+  - email
+  - otp
+properties:
+  email:
+    type: string
+    format: email
+    description: Email address of the CMS user
+  otp:
+    type: string
+    description: One-time password provided by super admin
+    minLength: 6
+    maxLength: 6

@@ -1,0 +1,67 @@
+Table favorites {
+  id bigserial [pk]
+  subscriber_id bigint [not null, note: 'Reference to subscriber']
+  content_type varchar(50) [not null, note: 'Type of content (audio, video, episode, show)']
+  content_id bigint [not null, note: 'ID of the content']
+  created_at timestamp [not null, default: `now()`]
+  created_by bigint [not null]
+  updated_at timestamp [not null, default: `now()`]
+  updated_by bigint [not null]
+  is_deleted boolean [not null, default: false]
+  deleted_at timestamp
+  deleted_by bigint
+
+  indexes {
+    (subscriber_id, content_type, content_id) [unique]
+    content_type
+    content_id
+  }
+}
+
+// Future tables for expansion
+Table watch_history {
+  id bigserial [pk]
+  subscriber_id bigint [not null]
+  content_type varchar(50) [not null]
+  content_id bigint [not null]
+  watch_duration int [not null, default: 0, note: 'Duration watched in seconds']
+  last_watched_at timestamp [not null, default: `now()`]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  is_deleted boolean [not null, default: false]
+
+  indexes {
+    (subscriber_id, content_type, content_id)
+    last_watched_at
+  }
+}
+
+Table likes {
+  id bigserial [pk]
+  subscriber_id bigint [not null]
+  content_type varchar(50) [not null]
+  content_id bigint [not null]
+  created_at timestamp [not null, default: `now()`]
+  is_deleted boolean [not null, default: false]
+
+  indexes {
+    (subscriber_id, content_type, content_id) [unique]
+  }
+}
+
+Table comments {
+  id bigserial [pk]
+  subscriber_id bigint [not null]
+  content_type varchar(50) [not null]
+  content_id bigint [not null]
+  comment_text text [not null]
+  parent_comment_id bigint [note: 'For reply comments']
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  is_deleted boolean [not null, default: false]
+
+  indexes {
+    (content_type, content_id)
+    parent_comment_id
+  }
+}

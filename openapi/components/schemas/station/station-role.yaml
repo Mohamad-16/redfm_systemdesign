@@ -17,6 +17,26 @@ properties:
     type: integer
     format: int64
     description: ID of the role
+  permissionGroups:
+    type: array
+    items:
+      type: object
+      properties:
+        groupName:
+          type: string
+        displayOrder:
+          type: integer
+        permissions:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Unique identifier for the permission
+              displayName:
+                type: string
+                description: Display name of the permission
   createdBy:
     type: integer
     format: int64

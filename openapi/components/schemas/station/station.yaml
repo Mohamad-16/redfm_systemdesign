@@ -58,19 +58,19 @@ allOf:
           long:
             type: number
             format: double
-      artistProfileDetails:
+      RJDetails:
         type: array
-        description: Associated artist profiles
+        description: Radio Jockey (RJ) profiles
         items:
           type: object
           properties:
             uid:
               type: string
               format: uuid
-            artistProfileId:
+            profileId:
               type: integer
               format: int64
-            artistProfileName:
+            profileName:
               type: string
       languageDetails:
         type: array

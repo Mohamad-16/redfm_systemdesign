@@ -1,0 +1,26 @@
+type: object
+description: Response indicating which authentication flow to use
+required:
+  - status
+  - data
+properties:
+  status:
+    type: string
+    enum: [success]
+    description: Status of the request
+  data:
+    type: object
+    required:
+      - authFlow
+      - message
+    properties:
+      authFlow:
+        type: string
+        enum: [OTP, PASSWORD]
+        description: |
+          Type of authentication flow to use:
+          * OTP - User needs OTP verification
+          * PASSWORD - User should use password login
+      message:
+        type: string
+        description: Generic message for the user

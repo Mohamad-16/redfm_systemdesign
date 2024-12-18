@@ -1,14 +1,13 @@
 type: object
-description: CMS user login request
+description: CMS user login request - Step 1
 properties:
   email:
     type: string
     format: email
-    description: User's email address
+    description: Email address of the CMS user
   password:
     type: string
     format: password
     description: User's password
 required:
   - email
-  - password

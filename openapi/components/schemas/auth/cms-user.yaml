@@ -23,6 +23,10 @@ properties:
     type: boolean
     default: false
     description: Whether the user has admin privileges
+  isSuperAdmin:
+    type: boolean
+    default: false
+    description: Whether the user has super admin privileges
   createdAt:
     type: string
     format: date-time
