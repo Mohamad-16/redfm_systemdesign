@@ -1,0 +1,29 @@
+get:
+  tags:
+    - Roles
+  summary: Get role by ID
+  description: Get details of a specific role
+  operationId: getRoleById
+  security:
+    - cmsAuth: []
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: ID of the role
+      schema:
+        type: integer
+        format: int64
+  responses:
+    '200':
+      description: Role details retrieved successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/role/role.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

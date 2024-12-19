@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:01.725Z
+-- Generated at: 2024-12-18T15:19:14.742Z
 
 CREATE TABLE "station" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -26,10 +26,10 @@ CREATE TABLE "station" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_at" timestamptz DEFAULT (now()),
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
   "deleted_at" timestamptz
@@ -40,7 +40,7 @@ CREATE TABLE "station_audit" (
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
 
@@ -51,7 +51,7 @@ CREATE TABLE "seo_keywords" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -67,7 +67,7 @@ CREATE TABLE "user_station_role_map" (
   "role_id" bigint,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -84,7 +84,7 @@ CREATE TABLE "role" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -98,7 +98,7 @@ CREATE TABLE "role_audit" (
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
 
@@ -126,14 +126,14 @@ CREATE TABLE "role_permission" (
   "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "region" (
+CREATE TABLE "group_tag" (
   "id" BIGSERIAL PRIMARY KEY,
-  "region_name" varchar(250) NOT NULL,
+  "name" varchar(250) NOT NULL,
   "is_active" boolean NOT NULL DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -142,19 +142,15 @@ CREATE TABLE "region" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "station_region_map" (
+CREATE TABLE "station_group_tag_map" (
   "id" BIGSERIAL PRIMARY KEY,
-  "region_id" bigint,
   "station_id" bigint,
+  "group_tag_id" bigint,
+  "is_active" boolean DEFAULT true,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
-  "updated_by" bigint,
-  "updated_by_name" varchar(500),
-  "updated_at" timestamptz,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" timestamptz
+  "created_at" timestamptz DEFAULT (now())
 );
 
 ALTER TABLE "station_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "station" ("id");
@@ -171,6 +167,6 @@ ALTER TABLE "role_permission" ADD FOREIGN KEY ("role_id") REFERENCES "role" ("id
 
 ALTER TABLE "role_permission" ADD FOREIGN KEY ("permission_id") REFERENCES "permission" ("id");
 
-ALTER TABLE "station_region_map" ADD FOREIGN KEY ("region_id") REFERENCES "region" ("id");
+ALTER TABLE "station_group_tag_map" ADD FOREIGN KEY ("station_id") REFERENCES "station" ("id");
 
-ALTER TABLE "station_region_map" ADD FOREIGN KEY ("station_id") REFERENCES "station" ("id");
+ALTER TABLE "station_group_tag_map" ADD FOREIGN KEY ("group_tag_id") REFERENCES "group_tag" ("id");

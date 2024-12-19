@@ -1,0 +1,64 @@
+type: object
+description: Permission details
+properties:
+  id:
+    type: string
+    description: Unique identifier for the permission
+  name:
+    type: string
+    maxLength: 100
+    description: Name of the permission
+  displayName:
+    type: string
+    maxLength: 200
+    description: Display name of the permission
+  description:
+    type: string
+    maxLength: 500
+    description: Description of the permission
+  isActive:
+    type: boolean
+    description: Whether the permission is active
+  isDeleted:
+    type: boolean
+    description: Whether the permission is deleted
+  createdBy:
+    type: integer
+    format: int64
+    description: ID of user who created the permission
+  createdByName:
+    type: string
+    maxLength: 500
+    description: Name of user who created the permission
+  createdAt:
+    type: string
+    format: date-time
+    description: Creation timestamp
+  updatedBy:
+    type: integer
+    format: int64
+    description: ID of user who last updated the permission
+  updatedByName:
+    type: string
+    maxLength: 500
+    description: Name of user who last updated the permission
+  updatedAt:
+    type: string
+    format: date-time
+    description: Last update timestamp
+  deletedBy:
+    type: integer
+    format: int64
+    description: ID of user who deleted the permission
+  deletedByName:
+    type: string
+    maxLength: 500
+    description: Name of user who deleted the permission
+  deletedAt:
+    type: string
+    format: date-time
+    description: Deletion timestamp
+required:
+  - id
+  - name
+  - displayName

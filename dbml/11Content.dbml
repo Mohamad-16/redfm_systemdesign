@@ -21,3 +21,29 @@ Table redline {
   deleted_by_name varchar(500)
   deleted_at timestamptz
 }
+
+Table web_story {
+  id bigserial [pk, increment]
+  title varchar(1000) [not null]
+  content_body text // For the main content
+  media_url text // Optional, link to associated media (e.g., image, video)
+  author_name varchar(250) // Author's name
+  published_at datetime // When the content was published
+  web_story_tags JSON // Store tags in JSON format
+  country_details JSON // Obj of { uid, country_id, country_name}
+  state_details JSON // Obj of { uid, state_id, state_name }
+  city_details JSON // Obj of { uid, city_id, city_name }
+  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
+  is_featured boolean [default:false]
+  is_active boolean [default:false]
+  is_deleted boolean [default:false]
+  created_by bigint
+  created_by_name varchar(500)
+  created_at datetime [default: `GETDATE()`]
+  updated_by bigint
+  updated_by_name varchar(500)
+  updated_at datetime
+  deleted_by bigint
+  deleted_by_name varchar(500)
+  deleted_at datetime
+}

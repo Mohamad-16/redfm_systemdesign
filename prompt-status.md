@@ -457,3 +457,15 @@ All enum values now match exactly with what's specified in the DBML comments, en
 - All APIs follow RESTful principles
 - Authentication and authorization implemented
 - Documentation maintained in OpenAPI format
+
+### CMS Authentication Flow Enhancement
+- Updated user registration process:
+  - Super admin creates user with OTP (no initial password)
+  - User verifies email and OTP for first-time login
+  - User sets password after successful OTP verification
+  - Password reset requires admin to set new OTP
+- API endpoints updated:
+  - `/v1/cms/register`: Super admin creates user with OTP
+  - `/v1/cms/verify-email`: User verifies email
+  - `/v1/cms/verify-otp`: User verifies OTP
+  - `/v1/cms/set-password`: User sets password after OTP verification

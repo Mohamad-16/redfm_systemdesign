@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:24.058Z
+-- Generated at: 2024-12-18T15:19:39.277Z
 
 CREATE TABLE "redline" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -17,11 +17,37 @@ CREATE TABLE "redline" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
   "deleted_at" timestamptz
+);
+
+CREATE TABLE "web_story" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "title" varchar(1000) NOT NULL,
+  "content_body" text,
+  "media_url" text,
+  "author_name" varchar(250),
+  "published_at" datetime,
+  "web_story_tags" JSON,
+  "country_details" JSON,
+  "state_details" JSON,
+  "city_details" JSON,
+  "seo_keywords_details" JSON,
+  "is_featured" boolean DEFAULT false,
+  "is_active" boolean DEFAULT false,
+  "is_deleted" boolean DEFAULT false,
+  "created_by" bigint,
+  "created_by_name" varchar(500),
+  "created_at" datetime DEFAULT (GETDATE()),
+  "updated_by" bigint,
+  "updated_by_name" varchar(500),
+  "updated_at" datetime,
+  "deleted_by" bigint,
+  "deleted_by_name" varchar(500),
+  "deleted_at" datetime
 );

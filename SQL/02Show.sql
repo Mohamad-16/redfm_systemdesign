@@ -1,13 +1,13 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:03.845Z
+-- Generated at: 2024-12-18T15:19:16.593Z
 
 CREATE TABLE "show" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(1000) NOT NULL,
   "description" text,
   "timings" JSONB,
-  "show_thumbnail_image_url" text,
+  "thumbnail_image_details" JSON,
   "rj_details" JSON,
   "station_details" JSON,
   "is_station_wise" boolean DEFAULT false,
@@ -16,7 +16,7 @@ CREATE TABLE "show" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -30,7 +30,7 @@ CREATE TABLE "show_audit" (
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
 
@@ -42,7 +42,7 @@ CREATE TABLE "show_station_map" (
   "description" text,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -51,6 +51,44 @@ CREATE TABLE "show_station_map" (
   "deleted_at" timestamptz
 );
 
+CREATE TABLE "live_chat" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "title" varchar(1000) NOT NULL,
+  "description" text,
+  "show_id" bigint,
+  "zoom_meeting_link" text NOT NULL,
+  "start_time" timestamptz NOT NULL,
+  "end_time" timestamptz NOT NULL,
+  "status" varchar(20) DEFAULT 'Draft',
+  "is_active" boolean DEFAULT true,
+  "station_details" JSONB,
+  "rj_details" JSONB,
+  "created_by" bigint,
+  "created_by_name" varchar(500),
+  "created_at" timestamptz DEFAULT (now()),
+  "updated_by" bigint,
+  "updated_by_name" varchar(500),
+  "updated_at" timestamptz,
+  "deleted_by" bigint,
+  "deleted_by_name" varchar(500),
+  "deleted_at" timestamptz
+);
+
+CREATE TABLE "live_chat_audit" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "audited_id" bigint,
+  "updated_by" bigint,
+  "updated_by_name" varchar(500),
+  "updated_at" timestamptz DEFAULT (now()),
+  "changes" JSONB
+);
+
+COMMENT ON COLUMN "live_chat"."show_id" IS 'Optional reference to associated show';
+
 ALTER TABLE "show_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "show" ("id");
 
 ALTER TABLE "show_station_map" ADD FOREIGN KEY ("show_id") REFERENCES "show" ("id");
+
+ALTER TABLE "live_chat" ADD FOREIGN KEY ("show_id") REFERENCES "show" ("id");
+
+ALTER TABLE "live_chat_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "live_chat" ("id");

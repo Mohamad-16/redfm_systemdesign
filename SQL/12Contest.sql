@@ -1,11 +1,11 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:26.025Z
+-- Generated at: 2024-12-18T15:19:42.227Z
 
 CREATE TABLE "competition" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
-  "category_details" JSON,
+  "category_detail" JSON,
   "description" text,
   "terms_and_conditions" text,
   "competition_image_url" text,
@@ -14,11 +14,12 @@ CREATE TABLE "competition" (
   "competition_address_details" JSON,
   "entry_start_date" timestamptz NOT NULL,
   "entry_end_date" timestamptz NOT NULL,
+  "status" varchar(20) DEFAULT 'Draft',
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -42,7 +43,7 @@ CREATE TABLE "participant" (
   "vote_count" bigint,
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "competition_result" (
@@ -50,7 +51,7 @@ CREATE TABLE "competition_result" (
   "competition_id" bigint,
   "participant_id" bigint,
   "position" int,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "created_at" timestamptz DEFAULT (now())
 );
 
 ALTER TABLE "participant" ADD FOREIGN KEY ("competition_id") REFERENCES "competition" ("id");

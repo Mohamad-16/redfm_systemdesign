@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:20.075Z
+-- Generated at: 2024-12-18T15:19:33.856Z
 
 CREATE TABLE "engagement" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -21,7 +21,7 @@ CREATE TABLE "engagement" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -35,7 +35,7 @@ CREATE TABLE "engagement_like" (
   "engagement_id" bigint,
   "user_id" bigint,
   "user_name" varchar(500),
-  "like_date" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "like_date" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "engagement_comment" (
@@ -45,7 +45,7 @@ CREATE TABLE "engagement_comment" (
   "user_name" varchar(500),
   "parent_comment_id" bigint,
   "comment_text" text NOT NULL,
-  "comment_date" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "comment_date" timestamptz DEFAULT (now()),
   "is_active" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
@@ -60,7 +60,7 @@ CREATE TABLE "engagement_share" (
   "engagement_id" bigint,
   "user_id" bigint,
   "user_name" varchar(500),
-  "share_date" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "share_date" timestamptz DEFAULT (now()),
   "shared_to" varchar(500)
 );
 

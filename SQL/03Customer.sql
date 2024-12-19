@@ -1,10 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:05.827Z
+-- Generated at: 2024-12-18T15:19:18.723Z
 
-CREATE TABLE "customer" (
+CREATE TABLE "subscriber" (
   "id" BIGSERIAL PRIMARY KEY,
-  "customer_name" varchar(500) NOT NULL,
+  "name" varchar(500) NOT NULL,
   "contact_number" varchar(500),
   "email" varchar(500) UNIQUE NOT NULL,
   "password_hash" varchar(500),
@@ -34,7 +34,7 @@ CREATE TABLE "customer" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -48,97 +48,38 @@ CREATE TABLE "customer_audit" (
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
 
-CREATE TABLE "refresh_token" (
+CREATE TABLE "request_submissions" (
   "id" BIGSERIAL PRIMARY KEY,
-  "customer_id" bigint,
-  "token" varchar(1000) NOT NULL,
-  "expires_at" timestamptz NOT NULL,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
-  "revoked_on" timestamptz,
-  "is_revoked" boolean DEFAULT false
-);
-
-CREATE TABLE "subscription" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "subscription_type" varchar(100),
-  "user_details" JSON,
-  "user_subscription_details" JSONB,
-  "reminder_date_and_time" timestamptz,
+  "request_type" varchar(50) NOT NULL,
+  "name" varchar(500) NOT NULL,
+  "email" varchar(500),
+  "contact_number" varchar(50) NOT NULL,
+  "city" varchar(100),
+  "state" varchar(100),
+  "pin_code" varchar(20),
+  "station_detail" JSONB,
+  "rj_detail" JSONB,
+  "reason" text,
+  "job_category" varchar(100),
+  "work_experience" varchar(100),
+  "brief_profile" text,
+  "media_file_name" varchar(500),
+  "media_file_size" integer,
+  "created_at" timestamptz DEFAULT (now()),
+  "status" varchar(20) NOT NULL DEFAULT 'Pending',
   "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
-  "deleted_at" timestamptz
-);
-
-CREATE TABLE "feedback_form" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "feedback_type" varchar(1000),
-  "feedback_title" varchar(1000),
-  "feedback_desc" text,
-  "feedback_content" text,
-  "feedback_content_url" text,
-  "feedback_form_content_structure" JSONB,
-  "feedback_image_url" text,
-  "feedback_video_url" text,
-  "feedback_url" text,
-  "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
   "updated_by" bigint,
-  "updated_by_name" varchar(500),
   "updated_at" timestamptz,
   "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "feedback_response" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "feedback_id" bigint,
-  "user_details" JSONB,
-  "feedback_form_response" JSONB,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
-);
+COMMENT ON COLUMN "request_submissions"."request_type" IS 'enum: lets_collab, studio_visit, careers, contact_us';
 
-CREATE TABLE "customer_request" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "customer_request_type" varchar(100),
-  "user_details" JSON,
-  "request_details" JSONB,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" timestamptz
-);
-
-CREATE TABLE "favourite" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "user_id" bigint,
-  "content_type" varchar(100),
-  "content_id" bigint,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
-  "deleted_at" timestamptz
-);
-
-CREATE TABLE "watch_history" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "ip_address" varchar(50),
-  "geo_coordinates" JSON,
-  "content_type" varchar(100),
-  "content_id" bigint,
-  "watch_time" int,
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
-  "country_details" JSONB,
-  "state_details" JSONB,
-  "city_details" JSONB
-);
-
-ALTER TABLE "feedback_response" ADD FOREIGN KEY ("feedback_id") REFERENCES "feedback_form" ("id");
+COMMENT ON COLUMN "request_submissions"."status" IS 'enum: Pending, In Progress, Completed';

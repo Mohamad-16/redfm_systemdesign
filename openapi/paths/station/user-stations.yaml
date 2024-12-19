@@ -1,53 +1,20 @@
 get:
   tags:
-    - User Station Roles
-  summary: Get user's accessible stations
-  description: Get list of stations that the authenticated CMS user has access to
-  operationId: getUserAccessibleStations
+    - Station
+  summary: Get list of stations for a user with their roles
+  operationId: getUserStations
   security:
     - cmsAuth: []
-  parameters:
-    - $ref: '../../components/parameters/index.yaml#/PageNumber'
-    - $ref: '../../components/parameters/index.yaml#/PageSize'
-    - $ref: '../../components/parameters/index.yaml#/SortBy'
-    - $ref: '../../components/parameters/index.yaml#/SortOrder'
-    - name: search
-      in: query
-      required: false
-      schema:
-        type: string
-      description: Search term to filter stations by name 
-    - name: isActive
-      in: query
-      required: false
-      schema:
-        type: boolean
-      description: Filter stations by active status
   responses:
     '200':
-      description: List of stations the user has access to
+      description: Successfully retrieved user's stations with roles
       content:
         application/json:
           schema:
-            type: object
-            properties:
-              data:
-                type: array
-                items:
-                  allOf:
-                    - $ref: '../../components/schemas/station/station.yaml'
-                    - type: object
-                      properties:
-                        role: 
-                          $ref: '../../components/schemas/station/station-role.yaml'
-                          description: List of roles user has at this station
-              pageNumber:
-                type: integer
-              pageSize:
-                type: integer
-              totalCount:
-                type: integer
+            $ref: '../../components/schemas/station/user-stations.yaml#/UserStationResponse'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'

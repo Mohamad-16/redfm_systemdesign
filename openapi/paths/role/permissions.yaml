@@ -1,40 +1,42 @@
 get:
   tags:
-    - Station
-  summary: Get permissions for a role
-  description: Get all permissions for a specific role, including both assigned and available permissions
+    - Roles
+  summary: Get role permissions grouped by permission groups
+  description: Returns all permissions for a role, organized by permission groups
   operationId: getRolePermissions
   parameters:
-    - name: roleId
-      in: query
+    - name: id
+      in: path
       required: true
+      description: Role ID
       schema:
         type: integer
         format: int64
   responses:
     '200':
-      description: Role permissions retrieved successfully
+      description: List of permission groups with their permissions and active status
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/station/role-permission.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
+            type: array
+            items:
+              $ref : '../../components/schemas/role/permission-group.yaml'
     '404':
       description: Role not found
+    '500':
+      description: Internal server error
 
 put:
   tags:
-    - Station
+    - Roles
   summary: Update role permissions
-  description: Enable or disable permissions for a specific role
+  description: Enable or disable permissions for a role
   operationId: updateRolePermissions
   parameters:
-    - name: roleId
-      in: query
+    - name: id
+      in: path
       required: true
+      description: Role ID
       schema:
         type: integer
         format: int64
@@ -51,15 +53,19 @@ put:
                 type: object
                 properties:
                   permissionId:
-                    type: string
-                  enabled:
+                    type: integer
+                    format: int64
+                  isActive:
                     type: boolean
+                required:
+                  - permissionId
+                  - isActive
+          required:
+            - permissions
   responses:
     '200':
       description: Role permissions updated successfully
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
     '404':
       description: Role not found
+    '500':
+      description: Internal server error

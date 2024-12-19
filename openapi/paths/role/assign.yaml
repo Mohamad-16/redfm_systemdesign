@@ -1,0 +1,48 @@
+post:
+  tags:
+    - Roles
+  summary: Assign role to user
+  description: Assign a role to a user for a specific station
+  operationId: assignRole
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - userId
+            - stationId
+            - roleId
+          properties:
+            userId:
+              type: integer
+              format: int64
+              description: ID of the user to assign the role to
+            stationId:
+              type: integer
+              format: int64
+              description: ID of the station
+            roleId:
+              type: integer
+              format: int64
+              description: ID of the role to assign
+            isActive:
+              type: boolean
+              default: true
+              description: Whether the role assignment is active
+  responses:
+    '200':
+      description: Role successfully assigned
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '409':
+      description: User already has a role at this station
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

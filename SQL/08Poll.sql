@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:18.086Z
+-- Generated at: 2024-12-18T15:19:31.242Z
 
 CREATE TABLE "poll" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -8,7 +8,7 @@ CREATE TABLE "poll" (
   "description" text,
   "question_text" varchar(1000) NOT NULL,
   "thumbnail_image_url" text,
-  "poll_start_date" timestamptz NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+  "poll_start_date" timestamptz NOT NULL DEFAULT (now()),
   "poll_end_date" timestamptz NOT NULL,
   "station_details" JSON,
   "language_details" JSON,
@@ -20,7 +20,7 @@ CREATE TABLE "poll" (
   "is_deleted" boolean DEFAULT false,
   "created_by" varchar(100),
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" varchar(100),
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -35,8 +35,8 @@ CREATE TABLE "poll_response" (
   "selected_option_id" int NOT NULL,
   "user_id" varchar(100),
   "user_name" varchar(500),
-  "response_date" timestamptz NOT NULL DEFAULT (CURRENT_TIMESTAMP),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "response_date" timestamptz NOT NULL DEFAULT (now()),
+  "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "topic_type" (
@@ -47,7 +47,7 @@ CREATE TABLE "topic_type" (
   "is_deleted" boolean DEFAULT false,
   "created_by" varchar(100),
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" varchar(100),
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,

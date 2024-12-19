@@ -1,12 +1,12 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:12.107Z
+-- Generated at: 2024-12-18T15:19:25.972Z
 
-CREATE TABLE "artist_profile" (
+CREATE TABLE "profile" (
   "id" BIGSERIAL PRIMARY KEY,
-  "artist_profile_image_url" text,
-  "artist_profile_thumbnail_image_url" text,
-  "artist_type_details" JSON,
+  "profile_image_url" text,
+  "profile_thumbnail_image_url" text,
+  "profile_type_details" JSON,
   "name" varchar(500) NOT NULL,
   "station_details" JSON,
   "language_details" JSON,
@@ -23,7 +23,7 @@ CREATE TABLE "artist_profile" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -32,24 +32,24 @@ CREATE TABLE "artist_profile" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "artist_profile_audit" (
+CREATE TABLE "profile_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
 
-CREATE TABLE "artist_type" (
+CREATE TABLE "profile_type" (
   "id" BIGSERIAL PRIMARY KEY,
-  "artist_type_name" varchar(500) NOT NULL,
-  "artist_type_desc" text,
+  "profile_type_name" varchar(500) NOT NULL,
+  "profile_type_desc" text,
   "is_active" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -65,7 +65,7 @@ CREATE TABLE "interests" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -74,4 +74,4 @@ CREATE TABLE "interests" (
   "deleted_at" timestamptz
 );
 
-ALTER TABLE "artist_profile_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "artist_profile" ("id");
+ALTER TABLE "profile_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "profile" ("id");

@@ -61,6 +61,7 @@ Table user_station_role_map {
   user_id bigint 
   station_id bigint [ref: > station.id]
   role_id bigint [ref: > role.id]
+  is_active boolean [default:true]
   created_by bigint
   created_by_name varchar(500)
   created_at timestamptz [default: `now()`]

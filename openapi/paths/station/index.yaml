@@ -3,7 +3,15 @@
   $ref: './station.yaml'
 /v1/station/{stationId}:
   $ref: './station-id.yaml'
+/v1/station/roles:
+  $ref: './roles.yaml'
 /v1/station/user-roles:
   $ref: './user-roles.yaml'
-/v1/station/language:
-  $ref: './language.yaml'
+/v1/station/user-roles/{userRoleId}:
+  $ref: './user-role-id.yaml'
+/v1/station/user-stations:
+  $ref: './user-stations.yaml'
+/v1/station/group-tag:
+  $ref: './group-tag.yaml'
+/v1/station/group-tag/{groupTagId}:
+  $ref: './group-tag-id.yaml'

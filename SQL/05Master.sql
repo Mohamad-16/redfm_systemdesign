@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:10.118Z
+-- Generated at: 2024-12-18T15:19:23.751Z
 
 CREATE TABLE "country" (
   "id" BIGSERIAL,
@@ -42,27 +42,23 @@ CREATE TABLE "language" (
 
 CREATE TABLE "banner" (
   "id" BIGSERIAL PRIMARY KEY,
-  "banner_name" varchar(1000) NOT NULL,
-  "banner_image_url" text NOT NULL,
-  "banner_video_url" text,
+  "title" varchar(1000) NOT NULL,
+  "description" text,
+  "image_url" text NOT NULL,
   "banner_page_id" bigint,
-  "banner_order" int,
-  "banner_call_to_action_url" text,
+  "weightage" int NOT NULL,
+  "station_details" JSON NOT NULL,
+  "redirect_url" text,
   "start_date" datetime NOT NULL,
   "end_date" datetime NOT NULL,
-  "station_details" JSON,
   "status" varchar(20) DEFAULT 'Draft',
-  "is_deleted" boolean DEFAULT false,
   "is_live" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" datetime DEFAULT (GETDATE()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "updated_at" datetime
 );
 
 CREATE TABLE "banner_page" (
@@ -140,6 +136,10 @@ CREATE TABLE "genre_ranking" (
   "updated_by_name" varchar(500),
   "updated_at" datetime
 );
+
+COMMENT ON COLUMN "banner"."weightage" IS 'Priority weightage (1-n). Higher weightage means higher priority';
+
+COMMENT ON COLUMN "banner"."station_details" IS 'Array of { uid, station_id, station_name }';
 
 ALTER TABLE "state" ADD FOREIGN KEY ("country_id") REFERENCES "country" ("id");
 

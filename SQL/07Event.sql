@@ -1,11 +1,11 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:14.074Z
+-- Generated at: 2024-12-18T15:19:28.578Z
 
 CREATE TABLE "event" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(1000) NOT NULL,
-  "event_type_details" JSON,
+  "event_category_detail" JSON,
   "language_details" JSON,
   "contact_number" varchar(20),
   "contact_email" varchar(500),
@@ -17,28 +17,24 @@ CREATE TABLE "event" (
   "start_time" time,
   "end_time" time,
   "age_restriction" varchar(20),
+  "venue" JSON,
   "geo_coordinates" JSON,
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
-  "location_other" varchar(250),
-  "address" varchar(2000),
   "address_landmark" varchar(1000),
   "booking_price" decimal,
   "booking_url" text,
   "booking_button_text" varchar(500),
   "promotion_text" varchar(30),
-  "banner_details" JSON,
   "artist_profile_details" JSON,
   "faq_details" JSON,
   "flashback_gallery" JSON,
   "seo_keywords_details" JSON,
+  "linked_events" JSON,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
@@ -66,5 +62,7 @@ CREATE TABLE "seo_keywords" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "created_at" timestamptz DEFAULT (now())
 );
+
+COMMENT ON COLUMN "event"."linked_events" IS 'Array of previous event IDs that this event is linked to';

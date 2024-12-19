@@ -1,0 +1,20 @@
+UserStationResponse:
+  type: object
+  properties:
+    stations:
+      type: array
+      items:
+        type: object
+        properties:
+          stationId:
+            type: integer
+            format: int64
+          stationName:
+            type: string
+          roleId:
+            type: integer
+            format: int64
+          roleName:
+            type: string
+          roleDescription:
+            type: string

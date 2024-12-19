@@ -46,27 +46,28 @@
 /v1/station/{id}:
   $ref: './station/station-id.yaml'
 
-# Station Role paths
-/v1/user/{userId}/roles:
-  $ref: './station/user-all-roles.yaml'
-/v1/station/{stationId}/user/{userId}/roles:
-  $ref: './station/user-roles-by-station.yaml'
-/v1/station/{stationId}/user/{userId}/role/{roleId}:
-  $ref: './station/user-role-id.yaml'
-/v1/station-role:
-  $ref: './station/user-roles.yaml'
-/v1/role:
-  $ref: './station/roles.yaml'
-/v1/role-permission:
-  $ref: './station/role-permissions.yaml'
+# User Station paths
 /v1/user/stations:
   $ref: './station/user-stations.yaml'
 
+
 # Group Tag paths
-/v1/station/group-tag:
+/v1/group/tag:
   $ref: './station/group-tag.yaml'
-/v1/station/group-tag/{groupTagId}:
+/v1/group/tag/{id}:
   $ref: './station/group-tag-id.yaml'
+
+# Role paths
+/v1/role:
+  $ref: './role/roles.yaml'
+/v1/role/{id}:
+  $ref: './role/role-id.yaml'
+/v1/role/assign:
+  $ref: './role/assign.yaml'
+/v1/role/remove:
+  $ref: './role/remove.yaml'
+/v1/role/{id}/permission:
+  $ref: './role/permissions.yaml'
 
 # Show paths
 /v1/show:
@@ -166,11 +167,7 @@
 /v1/profile-type/{profileTypeId}:
   $ref: './profile/profile-type-id.yaml'
 
-
-
 # Master Service paths
-/v1/master/language:
-  $ref: './master/language.yaml'
 /v1/master/genre:
   $ref: './master/genre.yaml'
 /v1/master/genre/{genreId}:

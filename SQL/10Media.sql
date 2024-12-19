@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-13T06:15:22.080Z
+-- Generated at: 2024-12-18T15:19:36.444Z
 
 CREATE TABLE "media" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -30,14 +30,14 @@ CREATE TABLE "media" (
   "is_editor_choice" boolean DEFAULT false,
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
-  "primary_region_id" bigint,
-  "primary_region_name" varchar(250),
+  "primary_group_tag_id" bigint,
+  "primary_group_tag_name" varchar(250),
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz,
+  "updated_at" timestamptz DEFAULT (now()),
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
   "deleted_at" timestamptz,
@@ -62,18 +62,7 @@ CREATE TABLE "media_tag" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
-);
-
-CREATE TABLE "media_category" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "category_name" varchar(1000) UNIQUE NOT NULL,
-  "category_description" text,
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "seo_keywords" (
@@ -83,7 +72,7 @@ CREATE TABLE "seo_keywords" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "episodes" (
@@ -91,14 +80,21 @@ CREATE TABLE "episodes" (
   "media_id" bigint,
   "episode_title" varchar(1000) NOT NULL,
   "episode_number" int NOT NULL,
+  "sequence_number" int NOT NULL,
   "duration" int,
   "published_at" timestamptz,
   "description" text,
   "thumbnail_url" text,
   "episode_media_url" text,
+  "status" varchar(20) DEFAULT 'Draft',
+  "is_live" boolean DEFAULT false,
+  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (CURRENT_TIMESTAMP)
+  "created_at" timestamptz DEFAULT (now()),
+  "updated_by" bigint,
+  "updated_by_name" varchar(500),
+  "updated_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "episodes_audit" (
@@ -106,9 +102,11 @@ CREATE TABLE "episodes_audit" (
   "audited_id" bigint,
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" timestamptz DEFAULT (CURRENT_TIMESTAMP),
+  "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
+
+CREATE INDEX "idx_episodes_media_sequence" ON "episodes" ("media_id", "sequence_number");
 
 ALTER TABLE "media_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "media" ("id");
 
