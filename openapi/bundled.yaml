@@ -8,6 +8,11 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
+servers:
+  - url: http://localhost:5000
+    description: Station service
+  - url: http://localhost:5001
+    description: Auth service
 tags:
   - name: CMS
     description: Operations for CMS authentication and user management
@@ -15,8 +20,6 @@ tags:
     description: Operations for subscriber authentication and authorization
   - name: Station
     description: Station management
-  - name: User Station Roles
-    description: User station role management
   - name: Show
     description: Show management
   - name: Media
@@ -830,372 +833,28 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/user/{userId}/roles:
-    get:
-      tags:
-        - User Station Roles
-      summary: Get all roles for a user
-      description: Get all roles assigned to a user across all stations
-      operationId: getUserAllRoles
-      security:
-        - cmsAuth: []
-      parameters:
-        - name: userId
-          in: path
-          required: true
-          schema:
-            type: integer
-            format: int64
-          description: ID of the user
-      responses:
-        '200':
-          description: List of all roles assigned to the user across stations
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        stationId:
-                          type: integer
-                          format: int64
-                          description: ID of the station
-                        stationName:
-                          type: string
-                          description: Name of the station
-                        stationCode:
-                          type: string
-                          description: Code of the station
-                        roles:
-                          type: array
-                          items:
-                            $ref: '#/components/schemas/station-role'
-                          description: List of roles at this station
-                example:
-                  data:
-                    - stationId: 1
-                      stationName: RedFM Mumbai
-                      stationCode: RFM-MUM
-                      roles:
-                        - id: 1
-                          name: Station Manager
-                          code: STATION_MANAGER
-                          permissions:
-                            - MANAGE_SHOWS
-                            - MANAGE_EVENTS
-                        - id: 2
-                          name: Content Manager
-                          code: CONTENT_MANAGER
-                          permissions:
-                            - MANAGE_CONTENT
-                    - stationId: 2
-                      stationName: RedFM Delhi
-                      stationCode: RFM-DEL
-                      roles:
-                        - id: 3
-                          name: Show Manager
-                          code: SHOW_MANAGER
-                          permissions:
-                            - MANAGE_SHOWS
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          description: User not found
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/station/{stationId}/user/{userId}/roles:
-    parameters:
-      - name: stationId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-        description: ID of the station
-      - name: userId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-        description: ID of the user
-    get:
-      tags:
-        - User Station Roles
-      summary: Get user's roles at a station
-      description: Gets all roles assigned to a user at a specific station
-      operationId: getUserRolesByStation
-      security:
-        - cmsAuth: []
-      responses:
-        '200':
-          description: List of roles assigned to the user at the station
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/station-role'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/station/{stationId}/user/{userId}/role/{roleId}:
-    parameters:
-      - name: stationId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-        description: ID of the station
-      - name: userId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-        description: ID of the user
-      - name: roleId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-        description: ID of the role to remove
-    delete:
-      tags:
-        - User Station Roles
-      summary: Remove a role from a user
-      description: Removes a specific role from a user at a station
-      operationId: removeUserRole
-      security:
-        - cmsAuth: []
-      responses:
-        '200':
-          description: Role successfully removed
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/station-role:
-    post:
-      tags:
-        - User Station Roles
-      summary: Assign a role to a user
-      description: Assigns a specific role to a user at a station
-      operationId: assignRole
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                userId:
-                  type: integer
-                  format: int64
-                stationId:
-                  type: integer
-                  format: int64
-                roleId:
-                  type: integer
-                  format: int64
-              required:
-                - userId
-                - stationId
-                - roleId
-      responses:
-        '200':
-          description: Role successfully assigned
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    get:
-      tags:
-        - User Station Roles
-      summary: Get all roles at a station
-      description: Gets all role assignments at a specific station
-      operationId: getStationRoles
-      security:
-        - cmsAuth: []
-      parameters:
-        - name: stationId
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-          description: ID of the station
-      responses:
-        '200':
-          description: List of all role assignments at the station
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/station-role'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/role:
-    get:
-      tags:
-        - Station
-      summary: List all roles
-      description: Get a list of all available roles in the system
-      operationId: listRoles
-      responses:
-        '200':
-          description: List of roles retrieved successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  roles:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/role'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-  /v1/role-permission:
-    get:
-      tags:
-        - Station
-      summary: Get permissions for a role
-      description: Get all permissions for a specific role, including both assigned and available permissions
-      operationId: getRolePermissions
-      parameters:
-        - name: roleId
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-      responses:
-        '200':
-          description: Role permissions retrieved successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/role-permission'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          description: Role not found
-    put:
-      tags:
-        - Station
-      summary: Update role permissions
-      description: Enable or disable permissions for a specific role
-      operationId: updateRolePermissions
-      parameters:
-        - name: roleId
-          in: query
-          required: true
-          schema:
-            type: integer
-            format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                permissions:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      permissionId:
-                        type: string
-                      enabled:
-                        type: boolean
-      responses:
-        '200':
-          description: Role permissions updated successfully
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          description: Role not found
   /v1/user/stations:
     get:
       tags:
-        - User Station Roles
-      summary: Get user's accessible stations
-      description: Get list of stations that the authenticated CMS user has access to
-      operationId: getUserAccessibleStations
+        - Station
+      summary: Get list of stations for a user with their roles
+      operationId: getUserStations
       security:
         - cmsAuth: []
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - $ref: '#/components/parameters/SortBy'
-        - $ref: '#/components/parameters/SortOrder'
-        - name: search
-          in: query
-          required: false
-          schema:
-            type: string
-          description: Search term to filter stations by name
-        - name: isActive
-          in: query
-          required: false
-          schema:
-            type: boolean
-          description: Filter stations by active status
       responses:
         '200':
-          description: List of stations the user has access to
+          description: Successfully retrieved user's stations with roles
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      allOf:
-                        - $ref: '#/components/schemas/station'
-                        - type: object
-                          properties:
-                            role:
-                              $ref: '#/components/schemas/station-role'
-                              description: List of roles user has at this station
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                $ref: '#/components/schemas/UserStationResponse'
         '401':
           $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/station/group-tag:
+  /v1/group/tag:
     get:
       tags:
         - Station
@@ -1264,7 +923,7 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/station/group-tag/{groupTagId}:
+  /v1/group/tag/{id}:
     parameters:
       - name: groupTagId
         in: path
@@ -1353,6 +1012,250 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/role:
+    get:
+      tags:
+        - Roles
+      summary: List all roles
+      description: Get a list of all available roles in the system
+      operationId: listRoles
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: List of roles retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/role'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      tags:
+        - Roles
+      summary: Create a new role
+      description: Create a new role with specified permissions
+      operationId: createRole
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/role'
+      responses:
+        '201':
+          description: Role created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/role'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/role/{id}:
+    get:
+      tags:
+        - Roles
+      summary: Get role by ID
+      description: Get details of a specific role
+      operationId: getRoleById
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the role
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Role details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/role'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/role/assign:
+    post:
+      tags:
+        - Roles
+      summary: Assign role to user
+      description: Assign a role to a user for a specific station
+      operationId: assignRole
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - userId
+                - stationId
+                - roleId
+              properties:
+                userId:
+                  type: integer
+                  format: int64
+                  description: ID of the user to assign the role to
+                stationId:
+                  type: integer
+                  format: int64
+                  description: ID of the station
+                roleId:
+                  type: integer
+                  format: int64
+                  description: ID of the role to assign
+                isActive:
+                  type: boolean
+                  default: true
+                  description: Whether the role assignment is active
+      responses:
+        '200':
+          description: Role successfully assigned
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '409':
+          description: User already has a role at this station
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/role/remove:
+    post:
+      tags:
+        - Roles
+      summary: Remove role from user
+      description: Remove a role assignment from a user at a specific station
+      operationId: removeRole
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - userId
+                - stationId
+                - roleId
+              properties:
+                userId:
+                  type: integer
+                  format: int64
+                  description: ID of the user to remove the role from
+                stationId:
+                  type: integer
+                  format: int64
+                  description: ID of the station
+                roleId:
+                  type: integer
+                  format: int64
+                  description: ID of the role to remove
+      responses:
+        '200':
+          description: Role successfully removed
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/role/{id}/permission:
+    get:
+      tags:
+        - Roles
+      summary: Get role permissions grouped by permission groups
+      description: Returns all permissions for a role, organized by permission groups
+      operationId: getRolePermissions
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Role ID
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: List of permission groups with their permissions and active status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/permission-group'
+        '404':
+          description: Role not found
+        '500':
+          description: Internal server error
+    put:
+      tags:
+        - Roles
+      summary: Update role permissions
+      description: Enable or disable permissions for a role
+      operationId: updateRolePermissions
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Role ID
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                permissions:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      permissionId:
+                        type: integer
+                        format: int64
+                      isActive:
+                        type: boolean
+                    required:
+                      - permissionId
+                      - isActive
+              required:
+                - permissions
+      responses:
+        '200':
+          description: Role permissions updated successfully
+        '404':
+          description: Role not found
+        '500':
+          description: Internal server error
   /v1/show:
     get:
       tags:
@@ -4506,52 +4409,6 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/master/language:
-    get:
-      summary: List languages
-      description: Get a list of supported languages
-      operationId: listLanguages
-      tags:
-        - Master Data
-      parameters:
-        - name: page
-          in: query
-          description: Page number for pagination
-          schema:
-            type: integer
-            minimum: 1
-            default: 1
-        - name: limit
-          in: query
-          description: Number of items per page
-          schema:
-            type: integer
-            minimum: 1
-            maximum: 100
-            default: 10
-        - name: isActive
-          in: query
-          description: Filter by active status
-          schema:
-            type: boolean
-      responses:
-        '200':
-          description: List of languages
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/language'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/master/genre:
     get:
       summary: List genres
@@ -6903,136 +6760,26 @@ components:
             - id
             - name
             - status
-    station-role:
+    UserStationResponse:
       type: object
-      description: Station role details
       properties:
-        id:
-          type: integer
-          format: int64
-          description: Unique identifier for the role assignment
-        userId:
-          type: integer
-          format: int64
-          description: ID of the user
-        stationId:
-          type: integer
-          format: int64
-          description: ID of the station
-        roleId:
-          type: integer
-          format: int64
-          description: ID of the role
-        permissionGroups:
+        stations:
           type: array
           items:
             type: object
             properties:
-              groupName:
-                type: string
-              displayOrder:
+              stationId:
                 type: integer
-              permissions:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                      description: Unique identifier for the permission
-                    displayName:
-                      type: string
-                      description: Display name of the permission
-        createdBy:
-          type: integer
-          format: int64
-          description: ID of user who created the role assignment
-        createdByName:
-          type: string
-          maxLength: 500
-          description: Name of user who created the role assignment
-        createdAt:
-          type: string
-          format: date-time
-          description: Creation timestamp
-        updatedBy:
-          type: integer
-          format: int64
-          description: ID of user who last updated the role assignment
-        updatedByName:
-          type: string
-          maxLength: 500
-          description: Name of user who last updated the role assignment
-        updatedAt:
-          type: string
-          format: date-time
-          description: Last update timestamp
-        deletedBy:
-          type: integer
-          format: int64
-          description: ID of user who deleted the role assignment
-        deletedByName:
-          type: string
-          maxLength: 500
-          description: Name of user who deleted the role assignment
-        deletedAt:
-          type: string
-          format: date-time
-          description: Deletion timestamp
-      required:
-        - userId
-        - stationId
-        - roleId
-    role:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        name:
-          type: string
-        description:
-          type: string
-    role-permission:
-      type: object
-      properties:
-        role:
-          type: object
-          properties:
-            id:
-              type: integer
-              format: int64
-            name:
-              type: string
-            description:
-              type: string
-        permissionGroups:
-          type: array
-          items:
-            type: object
-            properties:
-              groupName:
+                format: int64
+              stationName:
                 type: string
-              displayOrder:
+              roleId:
                 type: integer
-              permissions:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                    displayName:
-                      type: string
-                    description:
-                      type: string
-                    displayOrder:
-                      type: integer
-                    enabled:
-                      type: boolean
-      required:
-        - role
-        - permissionGroups
+                format: int64
+              roleName:
+                type: string
+              roleDescription:
+                type: string
     group-tag:
       type: object
       description: Group tag details
@@ -7072,6 +6819,199 @@ components:
         deletedAt:
           type: string
           format: date-time
+      required:
+        - name
+    permission:
+      type: object
+      description: Permission details
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the permission
+        name:
+          type: string
+          maxLength: 100
+          description: Name of the permission
+        displayName:
+          type: string
+          maxLength: 200
+          description: Display name of the permission
+        description:
+          type: string
+          maxLength: 500
+          description: Description of the permission
+        isActive:
+          type: boolean
+          description: Whether the permission is active
+        isDeleted:
+          type: boolean
+          description: Whether the permission is deleted
+        createdBy:
+          type: integer
+          format: int64
+          description: ID of user who created the permission
+        createdByName:
+          type: string
+          maxLength: 500
+          description: Name of user who created the permission
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedBy:
+          type: integer
+          format: int64
+          description: ID of user who last updated the permission
+        updatedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who last updated the permission
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+        deletedBy:
+          type: integer
+          format: int64
+          description: ID of user who deleted the permission
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who deleted the permission
+        deletedAt:
+          type: string
+          format: date-time
+          description: Deletion timestamp
+      required:
+        - id
+        - name
+        - displayName
+    permission-group:
+      type: object
+      description: Group of permissions
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the permission group
+        name:
+          type: string
+          maxLength: 100
+          description: Name of the permission group
+        displayOrder:
+          type: integer
+          description: Order in which to display this group
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/permission'
+        isActive:
+          type: boolean
+          description: Whether the permission group is active
+        isDeleted:
+          type: boolean
+          description: Whether the permission group is deleted
+        createdBy:
+          type: integer
+          format: int64
+          description: ID of user who created the permission group
+        createdByName:
+          type: string
+          maxLength: 500
+          description: Name of user who created the permission group
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedBy:
+          type: integer
+          format: int64
+          description: ID of user who last updated the permission group
+        updatedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who last updated the permission group
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+        deletedBy:
+          type: integer
+          format: int64
+          description: ID of user who deleted the permission group
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who deleted the permission group
+        deletedAt:
+          type: string
+          format: date-time
+          description: Deletion timestamp
+      required:
+        - name
+        - displayOrder
+    role:
+      type: object
+      description: Role details
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the role
+        name:
+          type: string
+          maxLength: 100
+          description: Name of the role
+        description:
+          type: string
+          maxLength: 500
+          description: Description of the role
+        isActive:
+          type: boolean
+          description: Whether the role is active
+        isDeleted:
+          type: boolean
+          description: Whether the role is deleted
+        permissionGroups:
+          type: array
+          items:
+            $ref: '#/components/schemas/permission-group'
+        createdBy:
+          type: integer
+          format: int64
+          description: ID of user who created the role
+        createdByName:
+          type: string
+          maxLength: 500
+          description: Name of user who created the role
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        updatedBy:
+          type: integer
+          format: int64
+          description: ID of user who last updated the role
+        updatedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who last updated the role
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+        deletedBy:
+          type: integer
+          format: int64
+          description: ID of user who deleted the role
+        deletedByName:
+          type: string
+          maxLength: 500
+          description: Name of user who deleted the role
+        deletedAt:
+          type: string
+          format: date-time
+          description: Deletion timestamp
       required:
         - name
     show-live-chat:
