@@ -13,6 +13,7 @@ Table event {
   start_time time
   end_time time
   age_restriction varchar(20)
+  live_performance varchar(50)
   venue JSON // obj of { name, address, latitude, longitude }
   geo_coordinates JSON // obj of { lat, long}
   address_landmark varchar(1000)
@@ -39,17 +40,6 @@ Table event {
   deleted_at timestamptz
 }
 
-Table faq {
-  id bigserial [pk, increment]
-  faq_question varchar(1000)
-  faq_answer text
-}
-
-Table health_and_safety {
-  id bigserial [pk, increment]
-  health_and_safety_question varchar(1000)
-  health_and_safety_answer text
-}
 
 Table seo_keywords {
   id bigserial [pk, increment]

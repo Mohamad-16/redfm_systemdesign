@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:28.578Z
+-- Generated at: 2024-12-19T14:03:12.561Z
 
 CREATE TABLE "event" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -17,6 +17,7 @@ CREATE TABLE "event" (
   "start_time" time,
   "end_time" time,
   "age_restriction" varchar(20),
+  "live_performance" varchar(50),
   "venue" JSON,
   "geo_coordinates" JSON,
   "address_landmark" varchar(1000),
@@ -41,18 +42,6 @@ CREATE TABLE "event" (
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
   "deleted_at" timestamptz
-);
-
-CREATE TABLE "faq" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "faq_question" varchar(1000),
-  "faq_answer" text
-);
-
-CREATE TABLE "health_and_safety" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "health_and_safety_question" varchar(1000),
-  "health_and_safety_answer" text
 );
 
 CREATE TABLE "seo_keywords" (

@@ -1,0 +1,162 @@
+Tags,OperationId,Summary,Method,Path
+CMS,initializeAuth,Initialize CMS user authentication flow,POST,/v1/cms/initialize
+CMS,verifyOTP,Verify OTP for first-time login,POST,/v1/cms/verify-otp
+CMS,setPassword,Set password after OTP verification,POST,/v1/cms/set-password
+CMS,login,Regular password-based login,POST,/v1/cms/login
+CMS,validateCmsToken,Validate CMS token,POST,/v1/cms/validate-token
+CMS,registerUser,Register new CMS user (Admin only),POST,/v1/cms/register
+CMS,changeCmsPassword,Change password,POST,/v1/cms/change-password
+CMS,refreshCmsToken,Refresh token,POST,/v1/cms/refresh-token
+Subscriber,subscriberSignup,Sign up new subscriber,POST,/v1/subscriber/signup
+Subscriber,subscriberLogin,Login for subscribers,POST,/v1/subscriber/login
+Subscriber,verifySubscriberToken,Verify subscriber token,GET,/v1/subscriber/verify
+Subscriber,subscriberSocialLogin,Social login for subscribers,POST,/v1/subscriber/social-login
+Subscriber,subscriberSocialSignup,Social sign up for subscribers,POST,/v1/subscriber/social-signup
+Subscriber,linkSocialAccount,Link social account,POST,/v1/subscriber/social-link
+Subscriber,unlinkSocialAccount,Unlink social account,POST,/v1/subscriber/social-unlink
+Subscriber,,Get list of subscribers,GET,/v1/subscriber
+Request,createRequest,Create a new request,POST,/v1/request
+Request,listRequests,List all requests,GET,/v1/request
+Request,getRequest,Get request by ID,GET,/v1/request/{id}
+Request,updateRequestStatus,Update request status,PATCH,/v1/request/{id}
+Station,getStations,List stations,GET,/v1/station
+Station,createStation,Create station,POST,/v1/station
+Station,getStation,Get station by ID,GET,/v1/station/{id}
+Station,updateStation,Update station,PUT,/v1/station/{id}
+Station,deleteStation,Delete station,DELETE,/v1/station/{id}
+Station,getUserStations,Get list of stations for a user with their roles,GET,/v1/user/stations
+Station,listGroupTags,List group tags,GET,/v1/group/tag
+Station,createGroupTag,Create group tag,POST,/v1/group/tag
+Station,getGroupTag,Get group tag details,GET,/v1/group/tag/{id}
+Station,updateGroupTag,Update group tag,PUT,/v1/group/tag/{id}
+Station,deleteGroupTag,Delete group tag,DELETE,/v1/group/tag/{id}
+Roles,listRoles,List all roles,GET,/v1/role
+Roles,createRole,Create a new role,POST,/v1/role
+Roles,getRoleById,Get role by ID,GET,/v1/role/{id}
+Roles,assignRole,Assign role to user,POST,/v1/role/assign
+Roles,removeRole,Remove role from user,POST,/v1/role/remove
+Roles,getRolePermissions,Get role permissions grouped by permission groups,GET,/v1/role/{id}/permission
+Roles,updateRolePermissions,Update role permissions,PUT,/v1/role/{id}/permission
+Show,listShows,List shows,GET,/v1/show
+Show,createShow,Create show,POST,/v1/show
+Show,getShow,Get show details,GET,/v1/show/{showId}
+Show,updateShow,Update show,PUT,/v1/show/{showId}
+Show,deleteShow,Delete show,DELETE,/v1/show/{showId}
+Show,listShowTypes,List show types,GET,/v1/show/type
+Show,createShowType,Create show type,POST,/v1/show/type
+Media,listMedia,List media,GET,/v1/media
+Media,createMedia,Create media,POST,/v1/media
+Media,getMedia,Get media details,GET,/v1/media/{mediaId}
+Media,updateMedia,Update media,PUT,/v1/media/{mediaId}
+Media,deleteMedia,Delete media,DELETE,/v1/media/{mediaId}
+Media,listEpisodes,List episodes,GET,/v1/media/{mediaId}/episodes
+Media,createEpisode,Create episode,POST,/v1/media/{mediaId}/episodes
+Media,getEpisode,Get episode details,GET,/v1/media/{mediaId}/episodes/{episodeId}
+Media,updateEpisode,Update episode,PUT,/v1/media/{mediaId}/episodes/{episodeId}
+Media,deleteEpisode,Delete episode,DELETE,/v1/media/{mediaId}/episodes/{episodeId}
+Media,getAdjacentEpisode,Get next/previous episode,GET,/v1/media/{mediaId}/episodes/{episodeId}/navigation
+Event,listEvents,List events,GET,/v1/event
+Event,createEvent,Create event,POST,/v1/event
+Event,getEvent,Get event details,GET,/v1/event/{eventId}
+Event,updateEvent,Update event,PUT,/v1/event/{eventId}
+Event,deleteEvent,Delete event,DELETE,/v1/event/{eventId}
+Event,listRegistrations,List event registrations,GET,/v1/event/registration
+Event,registerForEvent,Register for event,POST,/v1/event/registration
+Event,getRandomFlashbacks,Get random flashback gallery items,GET,/v1/event/flashback
+Event,getEventFlashbacks,Get flashback gallery items,GET,/v1/event/{eventId}/flashback
+Contest,listContests,List contests,GET,/v1/contest
+Contest,createContest,Create a contest,POST,/v1/contest
+Contest,getContest,Get contest details,GET,/v1/contest/{id}
+Contest,updateContest,Update contest,PUT,/v1/contest/{id}
+Contest,updateContestStatus,Update contest status,PATCH,/v1/contest/{id}
+Contest,deleteContest,Delete contest,DELETE,/v1/contest/{id}
+Contest,listParticipants,List contest participants,GET,/v1/contest/participant
+Contest,submitParticipation,Submit contest participation,POST,/v1/contest/participant
+Contest,updateParticipantStatus,Update participant statuses,POST,/v1/contest/participant/status
+Contest,listWinners,List contest winners,GET,/v1/contest/winner
+Contest,declareWinners,Declare contest winners,POST,/v1/contest/winner
+Contest,voteForContestParticipant,Vote for a contest participant,POST,/v1/contest/vote
+Banner,listBanners,List banners,GET,/v1/banner
+Banner,createBanner,Create banner,POST,/v1/banner
+Banner,updateBanner,Update a banner,PUT,/v1/banner/{bannerId}
+Banner,publishBanner,Publish a banner,POST,/v1/banner/{bannerId}
+Live Chat,createLiveChat,Create live chat,POST,/v1/live-chat
+Live Chat,listLiveChats,List live chats,GET,/v1/live-chat
+Live Chat,getLiveChat,Get live chat details,GET,/v1/live-chat/{liveChatId}
+Live Chat,updateLiveChat,Update live chat,PUT,/v1/live-chat/{liveChatId}
+Live Chat,deleteLiveChat,Delete live chat,DELETE,/v1/live-chat/{liveChatId}
+Poll,listPolls,List polls,GET,/v1/poll
+Poll,createPoll,Create poll,POST,/v1/poll
+Poll,getPoll,Get poll details,GET,/v1/poll/{pollId}
+Poll,updatePoll,Update poll,PUT,/v1/poll/{pollId}
+Poll,deletePoll,Delete poll,DELETE,/v1/poll/{pollId}
+Poll,listVotes,List poll votes,GET,/v1/poll/vote
+Poll,submitVote,Submit vote,POST,/v1/poll/vote
+Quiz,,List quizzes,GET,/v1/quiz
+Quiz,,Create a quiz,POST,/v1/quiz
+Quiz,,Get quiz details,GET,/v1/quiz/{quizId}
+Quiz,,Update quiz,PUT,/v1/quiz/{quizId}
+Quiz,,Delete quiz,DELETE,/v1/quiz/{quizId}
+Quiz,,List quiz attempts,GET,/v1/quiz/attempt
+Quiz,,Start quiz attempt,POST,/v1/quiz/attempt
+Quiz,,Get attempt details,GET,/v1/quiz/attempt/{attemptId}
+Quiz,,Submit quiz attempt,PUT,/v1/quiz/attempt/{attemptId}
+Engagement,,List engagements,GET,/v1/engagement
+Engagement,,Create engagement,POST,/v1/engagement
+Engagement,,Get engagement details,GET,/v1/engagement/{engagementId}
+Engagement,,Update engagement,PUT,/v1/engagement/{engagementId}
+Engagement,,Delete engagement,DELETE,/v1/engagement/{engagementId}
+Engagement,,Like engagement,POST,/v1/engagement/{engagementId}/like
+Engagement,,Unlike engagement,DELETE,/v1/engagement/{engagementId}/like
+Engagement,,List comments,GET,/v1/engagement/{engagementId}/comment
+Engagement,,Add comment,POST,/v1/engagement/{engagementId}/comment
+Engagement,,Delete comment,DELETE,/v1/engagement/{engagementId}/comment
+Profile,listProfiles,List profiles,GET,/v1/profile
+Profile,createProfile,Create a new profile,POST,/v1/profile
+Profile,getProfile,Get profile by ID,GET,/v1/profile/{profileId}
+Profile,updateProfile,Update profile,PUT,/v1/profile/{profileId}
+Profile,deleteProfile,Delete profile,DELETE,/v1/profile/{profileId}
+Profile Type,listProfileTypes,List profile types,GET,/v1/profile-type
+Profile Type,createProfileType,Create a new profile type,POST,/v1/profile-type
+Profile Type,getProfileType,Get profile type by ID,GET,/v1/profile-type/{profileTypeId}
+Profile Type,updateProfileType,Update profile type,PUT,/v1/profile-type/{profileTypeId}
+Profile Type,deleteProfileType,Delete profile type,DELETE,/v1/profile-type/{profileTypeId}
+Master Data,listGenres,List genres,GET,/v1/master/genre
+Master Data,createGenre,Create a new genre,POST,/v1/master/genre
+Master Data,updateGenre,Update a genre,PUT,/v1/master/genre/{genreId}
+Master Data,listEventCategories,List event categories,GET,/v1/master/event-category
+Master Data,createEventCategory,Create a new event category,POST,/v1/master/event-category
+Master Data,updateEventCategory,Update an event category,PUT,/v1/master/event-category/{eventCategoryId}
+Master Data,listTalentHuntCategories,List talent hunt categories,GET,/v1/master/talent-hunt-category
+Master Data,createTalentHuntCategory,Create a new talent hunt category,POST,/v1/master/talent-hunt-category
+Master Data,updateTalentHuntCategory,Update a talent hunt category,PUT,/v1/master/talent-hunt-category/{talentHuntCategoryId}
+Master Data,listBannerPages,List banner pages,GET,/v1/master/banner-page
+Master Data,getBannerPage,Get banner page by ID,GET,/v1/master/banner-page/{bannerPageId}
+Master Data,updateBannerPage,Update banner page,PUT,/v1/master/banner-page/{bannerPageId}
+Master Data,deleteBannerPage,Delete banner page,DELETE,/v1/master/banner-page/{bannerPageId}
+Master Data,getConfig,Get configuration,GET,/v1/master/config
+Master Data,updateConfig,Update configuration,PUT,/v1/master/config
+Master Data,listPlatforms,List platforms,GET,/v1/master/platform
+Master Data,listStates,List states,GET,/v1/master/state
+Master Data,listCities,List cities,GET,/v1/master/city
+Master Data,listCountries,List countries,GET,/v1/master/country
+Redline,listRedlines,List all redlines,GET,/v1/redline
+Redline,createRedline,Create a new redline,POST,/v1/redline
+Redline,getRedlineById,Get redline by ID,GET,/v1/redline/{redlineId}
+Redline,updateRedline,Update redline,PUT,/v1/redline/{redlineId}
+Redline,deleteRedline,Delete redline,DELETE,/v1/redline/{redlineId}
+Content,listWebStories,List web stories,GET,/v1/web-story
+Content,createWebStory,Create web story,POST,/v1/web-story
+Content,getWebStory,Get web story details,GET,/v1/web-story/{webStoryId}
+Content,updateWebStory,Update web story,PUT,/v1/web-story/{webStoryId}
+Content,deleteWebStory,Delete web story,DELETE,/v1/web-story/{webStoryId}
+File,uploadFile,Upload a file,POST,/v1/file/upload
+File,getFile,Get file details,GET,/v1/file/{fileId}
+File,deleteFile,Delete a file,DELETE,/v1/file/{fileId}
+File,getFileContent,Stream file content,GET,/v1/file/{fileId}/content
+File,batchUploadFiles,Batch upload files,POST,/v1/file/batch
+User Preferences,,Add content to favorites,POST,/v1/favorites
+User Preferences,,List user's favorites,GET,/v1/favorites
+User Preferences,,Check favorite status for multiple content IDs,POST,/v1/favorites/ids
+User Preferences,,Check if content is favorited,GET,/v1/favorites/{contentId}
+User Preferences,,Remove from favorites,DELETE,/v1/favorites/{contentId}
