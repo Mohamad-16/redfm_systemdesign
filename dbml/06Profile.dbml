@@ -2,7 +2,7 @@ Table profile {
   id bigserial [pk, increment]
   profile_image_url text
   profile_thumbnail_image_url text
-  profile_type_details JSON // Obj of { uid, profile_type_id, profile_type_name }
+  profile_type varchar(20) 
   name varchar(500) [not null]
   station_details JSON // Obj of { uid, station_id, station_name }
   language_details JSON // Array of { uid, language_id, language_name }
@@ -35,23 +35,6 @@ Table profile_audit {
   updated_by_name varchar(500)
   updated_at timestamptz [default: `now()`]
   changes JSONB  
-}
-
-Table profile_type {
-  id bigserial [pk, increment]
-  profile_type_name varchar(500) [not null]
-  profile_type_desc text
-  is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at timestamptz [default: `now()`]
-  updated_by bigint
-  updated_by_name varchar(500)
-  updated_at timestamptz
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at timestamptz
 }
 
 Table interests {
