@@ -5989,17 +5989,17 @@ components:
         email:
           type: string
           format: email
-          description: Email address of the CMS user
+          description: new Email address of the CMS user
           example: john.doe@example.com
         firstName:
           type: string
           minLength: 1
-          description: First name of the CMS user
+          description: new First name of the CMS user
           example: John
         lastName:
           type: string
           minLength: 1
-          description: Last name of the CMS user
+          description: new Last name of the CMS user
           example: Doe
         otp:
           type: string
