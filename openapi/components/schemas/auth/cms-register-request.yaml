@@ -32,7 +32,3 @@ properties:
     type: boolean
     description: Whether the user should have admin privileges
     example: false
-  contactNumber:
-    type: string
-    description: Contact number of the CMS user (optional)
-    example: "+91-9876543210"

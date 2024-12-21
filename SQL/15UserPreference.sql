@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:48.383Z
+-- Generated at: 2024-12-21T05:57:38.906Z
 
 CREATE TABLE "favorites" (
   "id" bigserial PRIMARY KEY,

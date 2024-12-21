@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:39.277Z
+-- Generated at: 2024-12-21T05:57:30.877Z
 
 CREATE TABLE "redline" (
   "id" BIGSERIAL PRIMARY KEY,

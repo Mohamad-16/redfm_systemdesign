@@ -12,17 +12,17 @@
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/auth/cms-auth-initialize-request.yaml'
+            $ref: "../../components/schemas/auth/cms-auth-initialize-request.yaml"
     responses:
-      '200':
+      "200":
         description: Authentication flow determined
         content:
           application/json:
             schema:
-              $ref: '../../components/schemas/auth/cms-auth-initialize-response.yaml'
-      '400':
+              $ref: "../../components/schemas/auth/cms-auth-initialize-response.yaml"
+      "400":
         description: Invalid request format
-      '429':
+      "429":
         description: Too many requests
 
 /v1/cms/verify-otp:
@@ -37,21 +37,23 @@
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/auth/cms-otp-verify-request.yaml'
+            $ref: "../../components/schemas/auth/cms-otp-verify-request.yaml"
     responses:
-      '200':
+      "200":
         description: OTP verification successful
         content:
           application/json:
             schema:
-              $ref: '../../components/schemas/auth/cms-otp-verify-response.yaml'
-      '400':
+              $ref: "../../components/schemas/auth/cms-otp-verify-response.yaml"
+      "400":
         description: Invalid OTP or verification failed
-      '429':
+      "429":
         description: Too many attempts
 
 /v1/cms/set-password:
   post:
+    security:
+      - cmsAuth: []
     tags:
       - CMS
     summary: Set password after OTP verification
@@ -62,17 +64,17 @@
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/auth/cms-set-password-request.yaml'
+            $ref: "../../components/schemas/auth/cms-set-password-request.yaml"
     responses:
-      '200':
+      "200":
         description: Password set successfully
         content:
           application/json:
             schema:
-              $ref: '../../components/schemas/auth/cms-login-response.yaml'
-      '400':
+              $ref: "../../components/schemas/auth/cms-login-response.yaml"
+      "400":
         description: Invalid request or passwords don't match
-      '401':
+      "401":
         description: Invalid token
 
 /v1/cms/login:
@@ -87,21 +89,23 @@
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/auth/cms-password-login-request.yaml'
+            $ref: "../../components/schemas/auth/cms-password-login-request.yaml"
     responses:
-      '200':
+      "200":
         description: Login successful
         content:
           application/json:
             schema:
-              $ref: '../../components/schemas/auth/cms-login-response.yaml'
-      '400':
+              $ref: "../../components/schemas/auth/cms-login-response.yaml"
+      "400":
         description: Invalid request
-      '401':
+      "401":
         description: Invalid credentials
 
 /v1/cms/validate-token:
   post:
+    security:
+      - cmsAuth: []
     tags:
       - CMS
     summary: Validate CMS token
@@ -114,7 +118,7 @@
           schema:
             type: string
     responses:
-      '200':
+      "200":
         description: Token validation result
         content:
           application/json:
@@ -124,10 +128,10 @@
                 isValid:
                   type: boolean
                   example: true
-      '400':
-        $ref: '../../components/responses/bad-request.yaml'
-      '401':
-        $ref: '../../components/responses/unauthorized.yaml'
+      "400":
+        $ref: "../../components/responses/bad-request.yaml"
+      "401":
+        $ref: "../../components/responses/unauthorized.yaml"
 
 /v1/cms/register:
   post:
@@ -146,9 +150,9 @@
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/auth/cms-register-request.yaml'
+            $ref: "../../components/schemas/auth/cms-register-request.yaml"
     responses:
-      '201':
+      "201":
         description: User registered successfully
         content:
           application/json:
@@ -162,11 +166,11 @@
                   type: string
                   format: email
                   example: "john.doe@example.com"
-      '400':
+      "400":
         description: Invalid request or email already exists
-      '401':
+      "401":
         description: Unauthorized - Only admin can register users
-      '403':
+      "403":
         description: Forbidden - Token is valid but user is not an admin
 
 /v1/cms/change-password:
@@ -195,14 +199,14 @@
                 type: string
                 format: password
     responses:
-      '200':
+      "200":
         description: Password changed successfully
-      '400':
-        $ref: '../../components/responses/bad-request.yaml'
-      '401':
-        $ref: '../../components/responses/unauthorized.yaml'
-      '403':
-        $ref: '../../components/responses/forbidden.yaml'
+      "400":
+        $ref: "../../components/responses/bad-request.yaml"
+      "401":
+        $ref: "../../components/responses/unauthorized.yaml"
+      "403":
+        $ref: "../../components/responses/forbidden.yaml"
 
 /v1/cms/refresh-token:
   post:
@@ -223,13 +227,59 @@
               refreshToken:
                 type: string
     responses:
-      '200':
+      "200":
         description: Token refreshed successfully
         content:
           application/json:
             schema:
-              $ref: '../../components/schemas/auth/cms-login-response.yaml'
-      '400':
-        $ref: '../../components/responses/bad-request.yaml'
-      '401':
-        $ref: '../../components/responses/unauthorized.yaml'
+              $ref: "../../components/schemas/auth/cms-login-response.yaml"
+      "400":
+        $ref: "../../components/responses/bad-request.yaml"
+      "401":
+        $ref: "../../components/responses/unauthorized.yaml"
+
+/v1/cms/user/{userId}:
+  parameters:
+    - name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID of the user
+  patch:
+    security:
+      - cmsAuth: []
+    tags:
+      - CMS
+    summary: Update CMS user (Admin only)
+    description: |
+      Update an existing CMS user.
+      Only admin can update users.
+    operationId: updateUser
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/auth/cms-update-user-request.yaml"
+    responses:
+      "201":
+        description: User updated successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  example: "User updated successfully"
+                email:
+                  type: string
+                  format: email
+                  example: "john.doe@example.com"
+      "400":
+        description: Invalid request or email already exists
+      "401":
+        description: Unauthorized - Only admin can register users
+      "403":
+        description: Forbidden - Token is valid but user is not an admin

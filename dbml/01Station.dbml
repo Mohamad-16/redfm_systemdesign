@@ -8,16 +8,16 @@ Table station {
   phone_number varchar(500)  
   contact_number_details JSON // Array of { uid, contact_type, contact_number } contact_type: "Phone" or "Landline"
   geo_coordinates JSON // obj of { lat, long}
-  artist_profile_details JSON // Array of { uid, artist_profile_id, artist_profile_name }
-  language_details JSON // Array of { uid, language_id, language_name }
-  show_details JSON // Array of { uid, show_id, show_name }
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
+  rj_details JSONB // Array of { uid, artist_profile_id, artist_profile_name }
+  language_details JSONB // Array of { uid, language_id, language_name }
+  show_details JSONB // Array of { uid, show_id, show_name }
+  country_details JSONB // Obj of { uid, country_id, country_name}
+  state_details JSONB // Obj of { uid, state_id, state_name }
+  city_details JSONB // Obj of { uid, city_id, city_name }
   address_landmark varchar(1000)
   pin varchar(20)
-  social_media_link JSON // Array of { uid, platform_id, platform_name, url }
-  seo_keywords_details JSON // Array of { uid, keyword_id, keyword_name }
+  social_media_link JSONB // Array of { uid, platform_id, platform_name, url }
+  seo_keywords_details JSONB // Array of { uid, keyword_id, keyword_name }
   is_active boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint

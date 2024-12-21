@@ -15,6 +15,8 @@
   $ref: './cms/auth.yaml#/~1v1~1cms~1change-password'
 /v1/cms/refresh-token:
   $ref: './cms/auth.yaml#/~1v1~1cms~1refresh-token'
+/v1/cms/user/{userId}:
+  $ref: './cms/auth.yaml#/~1v1~1cms~1user~1{userId}'
 
 # Subscriber paths
 /v1/subscriber/signup:
@@ -74,8 +76,6 @@
   $ref: './show/index.yaml#/~1v1~1show'
 /v1/show/{showId}:
   $ref: './show/index.yaml#/~1v1~1show~1{showId}'
-/v1/show/type:
-  $ref: './show/index.yaml#/~1v1~1show~1type'
 
 # Media paths
 /v1/media:

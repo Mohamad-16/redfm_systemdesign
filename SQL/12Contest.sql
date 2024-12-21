@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:42.227Z
+-- Generated at: 2024-12-21T05:57:33.932Z
 
 CREATE TABLE "competition" (
   "id" BIGSERIAL PRIMARY KEY,

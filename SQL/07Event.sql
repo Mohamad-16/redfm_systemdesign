@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-19T14:03:12.561Z
+-- Generated at: 2024-12-21T05:57:19.654Z
 
 CREATE TABLE "event" (
   "id" BIGSERIAL PRIMARY KEY,

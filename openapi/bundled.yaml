@@ -97,6 +97,8 @@ paths:
           description: Too many attempts
   /v1/cms/set-password:
     post:
+      security:
+        - cmsAuth: []
       tags:
         - CMS
       summary: Set password after OTP verification
@@ -145,6 +147,8 @@ paths:
           description: Invalid credentials
   /v1/cms/validate-token:
     post:
+      security:
+        - cmsAuth: []
       tags:
         - CMS
       summary: Validate CMS token
@@ -273,6 +277,51 @@ paths:
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
+  /v1/cms/user/{userId}:
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the user
+    patch:
+      security:
+        - cmsAuth: []
+      tags:
+        - CMS
+      summary: Update CMS user (Admin only)
+      description: |
+        Update an existing CMS user.
+        Only admin can update users.
+      operationId: updateUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/cms-update-user-request'
+      responses:
+        '201':
+          description: User updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: User updated successfully
+                  email:
+                    type: string
+                    format: email
+                    example: john.doe@example.com
+        '400':
+          description: Invalid request or email already exists
+        '401':
+          description: Unauthorized - Only admin can register users
+        '403':
+          description: Forbidden - Token is valid but user is not an admin
   /v1/subscriber/signup:
     post:
       tags:
@@ -1266,14 +1315,6 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
-        - name: showType
-          in: query
-          schema:
-            type: string
-            enum:
-              - LIVE
-              - RECORDED
-              - INTERACTIVE
         - name: stationId
           in: query
           schema:
@@ -1426,65 +1467,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/show/type:
-    get:
-      tags:
-        - Show
-      summary: List show types
-      description: Get a list of show types
-      operationId: listShowTypes
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-      responses:
-        '200':
-          description: List of show types
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/show-type'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
-        '401':
-          $ref: '#/components/responses/unauthorized'
-    post:
-      tags:
-        - Show
-      summary: Create show type
-      description: Create a new show type (admin only)
-      operationId: createShowType
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/show-type'
-      responses:
-        '201':
-          description: Show type created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/show-type'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '409':
-          $ref: '#/components/responses/conflict'
   /v1/media:
     get:
       tags:
@@ -5904,22 +5886,12 @@ components:
       type: object
       description: Request to set password after OTP verification
       required:
-        - token
-        - newPassword
-        - confirmPassword
+        - password
       properties:
-        token:
-          type: string
-          description: Secure token received from OTP verification
-        newPassword:
+        password:
           type: string
           format: password
           description: New password for the user
-          minLength: 8
-        confirmPassword:
-          type: string
-          format: password
-          description: Confirmation of the new password
           minLength: 8
     cms-login-response:
       type: object
@@ -6004,10 +5976,41 @@ components:
           type: boolean
           description: Whether the user should have admin privileges
           example: false
-        contactNumber:
+    cms-update-user-request:
+      type: object
+      description: Request to update a CMS user by super admin
+      required:
+        - email
+        - firstName
+        - lastName
+        - otp
+        - isAdmin
+      properties:
+        email:
           type: string
-          description: Contact number of the CMS user (optional)
-          example: +91-9876543210
+          format: email
+          description: Email address of the CMS user
+          example: john.doe@example.com
+        firstName:
+          type: string
+          minLength: 1
+          description: First name of the CMS user
+          example: John
+        lastName:
+          type: string
+          minLength: 1
+          description: Last name of the CMS user
+          example: Doe
+        otp:
+          type: string
+          minLength: 6
+          maxLength: 6
+          description: One-time password for first-time login
+          example: '123456'
+        isAdmin:
+          type: boolean
+          description: Whether the user should have admin privileges
+          example: false
     subscriber-signup-request:
       type: object
       required:
@@ -7158,25 +7161,6 @@ components:
         activeLiveChat:
           $ref: '#/components/schemas/show-live-chat'
           description: Details of the active live chat if any (only included when checkLiveChat=true and has active chat)
-      required:
-        - name
-    show-type:
-      type: object
-      description: Show type information
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the show type
-        name:
-          type: string
-          description: Name of the show type
-        description:
-          type: string
-          description: Description of the show type
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the show type is active
       required:
         - name
     location-details:

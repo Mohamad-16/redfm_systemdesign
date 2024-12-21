@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:31.242Z
+-- Generated at: 2024-12-21T05:57:22.359Z
 
 CREATE TABLE "poll" (
   "id" BIGSERIAL PRIMARY KEY,

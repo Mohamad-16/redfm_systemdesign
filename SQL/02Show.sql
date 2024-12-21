@@ -1,15 +1,15 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:16.593Z
+-- Generated at: 2024-12-21T05:57:05.895Z
 
 CREATE TABLE "show" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(1000) NOT NULL,
   "description" text,
   "timings" JSONB,
-  "thumbnail_image_details" JSON,
-  "rj_details" JSON,
-  "station_details" JSON,
+  "thumbnail_image_details" JSONB,
+  "rj_details" JSONB,
+  "station_details" JSONB,
   "is_station_wise" boolean DEFAULT false,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,

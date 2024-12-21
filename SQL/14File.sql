@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:45.147Z
+-- Generated at: 2024-12-21T05:57:36.222Z
 
 CREATE TABLE "files" (
   "id" uuid PRIMARY KEY DEFAULT (uuid_generate_v4()),

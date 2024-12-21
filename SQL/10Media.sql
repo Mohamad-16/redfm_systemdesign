@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:36.444Z
+-- Generated at: 2024-12-21T05:57:27.498Z
 
 CREATE TABLE "media" (
   "id" BIGSERIAL PRIMARY KEY,

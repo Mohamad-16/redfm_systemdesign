@@ -28,8 +28,7 @@ Show:
   $ref: './show/show.yaml'
 RJ:
   $ref: './show/rj.yaml'
-ShowType:
-  $ref: './show/show-type.yaml'
+  
 StationMapping:
   $ref: './show/station-mapping.yaml'
 

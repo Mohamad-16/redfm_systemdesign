@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:14.742Z
+-- Generated at: 2024-12-21T05:57:03.467Z
 
 CREATE TABLE "station" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -12,16 +12,16 @@ CREATE TABLE "station" (
   "phone_number" varchar(500),
   "contact_number_details" JSON,
   "geo_coordinates" JSON,
-  "artist_profile_details" JSON,
-  "language_details" JSON,
-  "show_details" JSON,
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
+  "rj_details" JSONB,
+  "language_details" JSONB,
+  "show_details" JSONB,
+  "country_details" JSONB,
+  "state_details" JSONB,
+  "city_details" JSONB,
   "address_landmark" varchar(1000),
   "pin" varchar(20),
-  "social_media_link" JSON,
-  "seo_keywords_details" JSON,
+  "social_media_link" JSONB,
+  "seo_keywords_details" JSONB,
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
@@ -65,6 +65,7 @@ CREATE TABLE "user_station_role_map" (
   "user_id" bigint,
   "station_id" bigint,
   "role_id" bigint,
+  "is_active" boolean DEFAULT true,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" timestamptz DEFAULT (now()),

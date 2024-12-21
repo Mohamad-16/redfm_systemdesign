@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:18.723Z
+-- Generated at: 2024-12-21T05:57:08.865Z
 
 CREATE TABLE "subscriber" (
   "id" BIGSERIAL PRIMARY KEY,

@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:25.972Z
+-- Generated at: 2024-12-21T05:57:16.844Z
 
 CREATE TABLE "profile" (
   "id" BIGSERIAL PRIMARY KEY,

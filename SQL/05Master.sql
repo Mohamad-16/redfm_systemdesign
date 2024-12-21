@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-18T15:19:23.751Z
+-- Generated at: 2024-12-21T05:57:14.400Z
 
 CREATE TABLE "country" (
   "id" BIGSERIAL,
