@@ -1,12 +1,12 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:16.844Z
+-- Generated at: 2024-12-21T08:19:41.385Z
 
 CREATE TABLE "profile" (
   "id" BIGSERIAL PRIMARY KEY,
   "profile_image_url" text,
   "profile_thumbnail_image_url" text,
-  "profile_type_details" JSON,
+  "profile_type" varchar(20),
   "name" varchar(500) NOT NULL,
   "station_details" JSON,
   "language_details" JSON,
@@ -39,23 +39,6 @@ CREATE TABLE "profile_audit" (
   "updated_by_name" varchar(500),
   "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
-);
-
-CREATE TABLE "profile_type" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "profile_type_name" varchar(500) NOT NULL,
-  "profile_type_desc" text,
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (now()),
-  "updated_by" bigint,
-  "updated_by_name" varchar(500),
-  "updated_at" timestamptz,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" timestamptz
 );
 
 CREATE TABLE "interests" (
