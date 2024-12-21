@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:33.932Z
+-- Generated at: 2024-12-21T09:50:56.194Z
 
-CREATE TABLE "competition" (
+CREATE SCHEMA "contest";
+
+CREATE TABLE "contest"."competition" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
   "category_detail" JSON,
@@ -28,7 +30,7 @@ CREATE TABLE "competition" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "participant" (
+CREATE TABLE "contest"."participant" (
   "id" BIGSERIAL PRIMARY KEY,
   "competition_id" bigint,
   "participant_name" varchar(1000) NOT NULL,
@@ -46,7 +48,7 @@ CREATE TABLE "participant" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "competition_result" (
+CREATE TABLE "contest"."competition_result" (
   "id" BIGSERIAL PRIMARY KEY,
   "competition_id" bigint,
   "participant_id" bigint,
@@ -54,8 +56,8 @@ CREATE TABLE "competition_result" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-ALTER TABLE "participant" ADD FOREIGN KEY ("competition_id") REFERENCES "competition" ("id");
+ALTER TABLE "contest"."participant" ADD FOREIGN KEY ("competition_id") REFERENCES "contest"."competition" ("id");
 
-ALTER TABLE "competition_result" ADD FOREIGN KEY ("competition_id") REFERENCES "competition" ("id");
+ALTER TABLE "contest"."competition_result" ADD FOREIGN KEY ("competition_id") REFERENCES "contest"."competition" ("id");
 
-ALTER TABLE "competition_result" ADD FOREIGN KEY ("participant_id") REFERENCES "participant" ("id");
+ALTER TABLE "contest"."competition_result" ADD FOREIGN KEY ("participant_id") REFERENCES "contest"."participant" ("id");

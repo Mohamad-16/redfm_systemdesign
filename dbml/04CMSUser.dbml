@@ -1,4 +1,4 @@
-Table cms_user {
+Table cms.cms_user {
   id bigserial [pk, increment]
   first_name varchar(500) [not null]
   last_name varchar(500)
@@ -26,24 +26,24 @@ Table cms_user {
   deleted_at timestamptz
 }
 
-Table cms_user_audit {
+Table cms.cms_user_audit {
   id bigserial [pk, increment]
-  audited_id bigint [ref: > cms_user.id]
+  audited_id bigint [ref: > cms.cms_user.id]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz [default: `now()`]
   changes JSONB  
 }
 
-Table session {
+Table cms.session {
   id bigserial [pk, increment]
-  user_id bigint [ref: > cms_user.id]
+  user_id bigint [ref: > cms.cms_user.id]
   expires_at timestamptz [not null]
   created_at timestamptz [default: `now()`]
 }
-Table session_history {
+Table cms.session_history {
   id bigserial [pk, increment]
-  user_id bigint [ref: > cms_user.id]
+  user_id bigint [ref: > cms.cms_user.id]
   expires_at timestamptz [not null]
   created_at timestamptz [default: `now()`]
 }

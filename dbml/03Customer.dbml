@@ -1,4 +1,4 @@
-Table subscriber {
+Table customer.subscriber {
   id bigserial [pk, increment]
   name varchar(500) [not null]
   contact_number varchar(500) // Encryption
@@ -39,7 +39,7 @@ Table subscriber {
   deleted_at timestamptz
 }
 
-Table customer_audit {
+Table customer.customer_audit {
   id bigserial [pk, increment]
   audited_id bigint
   updated_by bigint
@@ -48,7 +48,7 @@ Table customer_audit {
   changes JSONB  
 }
 
-Table request_submissions {
+Table customer.request_submissions {
   id bigserial [pk, increment]
   request_type varchar(50) [not null, note: 'enum: lets_collab, studio_visit, careers, contact_us']
   name varchar(500) [not null]

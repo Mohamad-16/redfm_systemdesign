@@ -1,17 +1,19 @@
 -- Generic audit function (if not already created)
-CREATE OR REPLACE FUNCTION audit_changes_generic(table_name text)
+CREATE OR REPLACE FUNCTION audit_changes_generic(schema_name text, table_name text)
 RETURNS TRIGGER AS $$
 DECLARE
     changes JSONB;
 BEGIN
     -- Convert old and new rows to JSONB
     IF OLD IS DISTINCT FROM NEW THEN
-        changes := jsonb_diff(                -- JSON difference function
+        changes := jsonb_diff(                
             row_to_json(OLD)::jsonb, 
             row_to_json(NEW)::jsonb
-        );                                   -- The changes captured
+        );                                   
 
-        EXECUTE format('INSERT INTO %I_audit (audited_id, updated_by, updated_by_name, updated_at, changes) VALUES ($1, $2, $3, NOW(), $4)', table_name)
+        -- Use schema_name for both the table and its audit table
+        EXECUTE format('INSERT INTO %I.%I_audit (audited_id, updated_by, updated_by_name, updated_at, changes) VALUES ($1, $2, $3, NOW(), $4)', 
+            schema_name, table_name)
         USING OLD.id, NEW.updated_by, NEW.updated_by_name, changes;
     END IF;
 
@@ -19,7 +21,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Generic JSON diff function (if not already created)
+-- Keep the jsonb_diff function as is since it's schema-independent
 CREATE OR REPLACE FUNCTION jsonb_diff(val1 JSONB, val2 JSONB)
 RETURNS JSONB AS $$
 BEGIN
@@ -43,58 +45,55 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- 1. Station Microservice Triggers
-DROP TRIGGER IF EXISTS station_audit_trigger ON station;
+DROP TRIGGER IF EXISTS station_audit_trigger ON station.station;
 CREATE TRIGGER station_audit_trigger
-    BEFORE UPDATE ON station
+    BEFORE UPDATE ON station.station
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('station');
+    EXECUTE FUNCTION audit_changes_generic('station', 'station');
 
-DROP TRIGGER IF EXISTS role_audit_trigger ON role;
+DROP TRIGGER IF EXISTS role_audit_trigger ON station.role;
 CREATE TRIGGER role_audit_trigger
-    BEFORE UPDATE ON role
+    BEFORE UPDATE ON station.role
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('role');
+    EXECUTE FUNCTION audit_changes_generic('station', 'role');
 
 -- 2. Show Microservice Triggers
-DROP TRIGGER IF EXISTS show_audit_trigger ON show;
+DROP TRIGGER IF EXISTS show_audit_trigger ON show.show;
 CREATE TRIGGER show_audit_trigger
-    BEFORE UPDATE ON show
+    BEFORE UPDATE ON show.show
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('show');
+    EXECUTE FUNCTION audit_changes_generic('show', 'show');
 
 -- 3. Customer Microservice Triggers
-DROP TRIGGER IF EXISTS customer_audit_trigger ON customer;
+DROP TRIGGER IF EXISTS customer_audit_trigger ON customer.customer;
 CREATE TRIGGER customer_audit_trigger
-    BEFORE UPDATE ON customer
+    BEFORE UPDATE ON customer.customer
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('customer');
+    EXECUTE FUNCTION audit_changes_generic('customer', 'customer');
 
 -- 4. CMS User Authentication Microservice Triggers
-DROP TRIGGER IF EXISTS cms_user_audit_trigger ON cms_user;
+DROP TRIGGER IF EXISTS cms_user_audit_trigger ON cms.cms_user;
 CREATE TRIGGER cms_user_audit_trigger
-    BEFORE UPDATE ON cms_user
+    BEFORE UPDATE ON cms.cms_user
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('cms_user');
+    EXECUTE FUNCTION audit_changes_generic('cms', 'cms_user');
 
 -- 5. Artist Profile Microservice Triggers
-DROP TRIGGER IF EXISTS artist_profile_audit_trigger ON artist_profile;
+DROP TRIGGER IF EXISTS artist_profile_audit_trigger ON profile.artist_profile;
 CREATE TRIGGER artist_profile_audit_trigger
-    BEFORE UPDATE ON artist_profile
+    BEFORE UPDATE ON profile.artist_profile
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('artist_profile');
+    EXECUTE FUNCTION audit_changes_generic('profile', 'artist_profile');
 
 -- 6. Media Microservice Triggers
-DROP TRIGGER IF EXISTS media_audit_trigger ON media;
+DROP TRIGGER IF EXISTS media_audit_trigger ON media.media;
 CREATE TRIGGER media_audit_trigger
-    BEFORE UPDATE ON media
+    BEFORE UPDATE ON media.media
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('media');
+    EXECUTE FUNCTION audit_changes_generic('media', 'media');
 
-DROP TRIGGER IF EXISTS episodes_audit_trigger ON episodes;
+DROP TRIGGER IF EXISTS episodes_audit_trigger ON media.episodes;
 CREATE TRIGGER episodes_audit_trigger
-    BEFORE UPDATE ON episodes
+    BEFORE UPDATE ON media.episodes
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('episodes');
-
--- Note: Each trigger should be executed in its respective database/schema
--- You may need to modify the schema names based on your microservice setup
+    EXECUTE FUNCTION audit_changes_generic('media', 'episodes');

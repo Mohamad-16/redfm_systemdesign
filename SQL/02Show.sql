@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:05.895Z
+-- Generated at: 2024-12-21T09:50:35.364Z
 
-CREATE TABLE "show" (
+CREATE SCHEMA "show";
+
+CREATE TABLE "show"."show" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(1000) NOT NULL,
   "description" text,
@@ -25,7 +27,7 @@ CREATE TABLE "show" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "show_audit" (
+CREATE TABLE "show"."show_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -34,7 +36,7 @@ CREATE TABLE "show_audit" (
   "changes" JSONB
 );
 
-CREATE TABLE "show_station_map" (
+CREATE TABLE "show"."show_station_map" (
   "id" BIGSERIAL PRIMARY KEY,
   "show_id" bigint,
   "station_id" bigint,
@@ -51,7 +53,7 @@ CREATE TABLE "show_station_map" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "live_chat" (
+CREATE TABLE "show"."live_chat" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
   "description" text,
@@ -74,7 +76,7 @@ CREATE TABLE "live_chat" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "live_chat_audit" (
+CREATE TABLE "show"."live_chat_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -83,12 +85,12 @@ CREATE TABLE "live_chat_audit" (
   "changes" JSONB
 );
 
-COMMENT ON COLUMN "live_chat"."show_id" IS 'Optional reference to associated show';
+COMMENT ON COLUMN "show"."live_chat"."show_id" IS 'Optional reference to associated show';
 
-ALTER TABLE "show_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "show" ("id");
+ALTER TABLE "show"."show_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "show"."show" ("id");
 
-ALTER TABLE "show_station_map" ADD FOREIGN KEY ("show_id") REFERENCES "show" ("id");
+ALTER TABLE "show"."show_station_map" ADD FOREIGN KEY ("show_id") REFERENCES "show"."show" ("id");
 
-ALTER TABLE "live_chat" ADD FOREIGN KEY ("show_id") REFERENCES "show" ("id");
+ALTER TABLE "show"."live_chat" ADD FOREIGN KEY ("show_id") REFERENCES "show"."show" ("id");
 
-ALTER TABLE "live_chat_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "live_chat" ("id");
+ALTER TABLE "show"."live_chat_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "show"."live_chat" ("id");

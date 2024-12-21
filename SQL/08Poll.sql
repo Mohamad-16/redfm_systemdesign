@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:22.359Z
+-- Generated at: 2024-12-21T09:50:47.797Z
 
-CREATE TABLE "poll" (
+CREATE SCHEMA "poll";
+
+CREATE TABLE "poll"."poll" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
   "description" text,
@@ -29,7 +31,7 @@ CREATE TABLE "poll" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "poll_response" (
+CREATE TABLE "poll"."poll_response" (
   "id" BIGSERIAL PRIMARY KEY,
   "poll_id" bigint,
   "selected_option_id" int NOT NULL,
@@ -39,7 +41,7 @@ CREATE TABLE "poll_response" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "topic_type" (
+CREATE TABLE "poll"."topic_type" (
   "id" BIGSERIAL PRIMARY KEY,
   "topic_type_name" varchar(100) NOT NULL,
   "description" text,
@@ -56,14 +58,14 @@ CREATE TABLE "topic_type" (
   "deleted_at" timestamptz
 );
 
-CREATE INDEX ON "poll" ("poll_start_date", "poll_end_date");
+CREATE INDEX ON "poll"."poll" ("poll_start_date", "poll_end_date");
 
-CREATE INDEX ON "poll" ("is_live");
+CREATE INDEX ON "poll"."poll" ("is_live");
 
-CREATE INDEX ON "poll" ("station_details", "language_details");
+CREATE INDEX ON "poll"."poll" ("station_details", "language_details");
 
-CREATE INDEX ON "poll_response" ("poll_id", "user_id");
+CREATE INDEX ON "poll"."poll_response" ("poll_id", "user_id");
 
-CREATE INDEX ON "poll_response" ("user_id", "response_date");
+CREATE INDEX ON "poll"."poll_response" ("user_id", "response_date");
 
-ALTER TABLE "poll_response" ADD FOREIGN KEY ("poll_id") REFERENCES "poll" ("id");
+ALTER TABLE "poll"."poll_response" ADD FOREIGN KEY ("poll_id") REFERENCES "poll"."poll" ("id");

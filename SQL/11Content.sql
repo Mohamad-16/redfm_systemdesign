@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:30.877Z
+-- Generated at: 2024-12-21T09:50:54.159Z
 
-CREATE TABLE "redline" (
+CREATE SCHEMA "content";
+
+CREATE TABLE "content"."redline" (
   "id" BIGSERIAL PRIMARY KEY,
   "thumbnail_url" text,
   "title" varchar(1000) NOT NULL,
@@ -26,7 +28,7 @@ CREATE TABLE "redline" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "web_story" (
+CREATE TABLE "content"."web_story" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
   "content_body" text,

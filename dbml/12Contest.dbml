@@ -1,4 +1,4 @@
-Table competition {
+Table contest.competition {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   category_detail JSON // Obj of { uid, category_id, category_name }
@@ -24,9 +24,9 @@ Table competition {
   deleted_at timestamptz
 }
 
-Table participant {
+Table contest.participant {
   id bigserial [pk, increment]
-  competition_id bigint [ref: > competition.id]
+  competition_id bigint [ref: > contest.competition.id]
   participant_name varchar(1000) [not null]
   participant_email varchar(1000)
   participant_contact_number varchar(1000)
@@ -42,10 +42,10 @@ Table participant {
   created_at timestamptz [default: `now()`]
 }
 
-Table competition_result {
+Table contest.competition_result {
   id bigserial [pk, increment]
-  competition_id bigint [ref: > competition.id]
-  participant_id bigint [ref: > participant.id] // Array of { uid, participant_name, participant_email, participant_contact_number }
+  competition_id bigint [ref: > contest.competition.id]
+  participant_id bigint [ref: > contest.participant.id] // Array of { uid, participant_name, participant_email, participant_contact_number }
   position int
   created_at timestamptz [default: `now()`]
 }

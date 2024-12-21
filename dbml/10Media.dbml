@@ -1,4 +1,4 @@
-Table media {
+Table media.media {
   id bigserial [pk, increment]
   media_title varchar(1000) [not null]
   media_url text [not null]
@@ -40,16 +40,16 @@ Table media {
   is_series boolean [default:false] // Indicates if the media is a series
 }
 
-Table media_audit {
+Table media.media_audit {
   id bigserial [pk, increment]
-  audited_id bigint [ref: > media.id]
+  audited_id bigint [ref: > media.media.id]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz
   changes JSONB 
 }
 
-Table media_tag {
+Table media.media_tag {
   id bigserial [pk, increment]
   tag_name varchar(1000)
   tag_description text
@@ -62,7 +62,7 @@ Table media_tag {
 }
 
 
-Table seo_keywords {
+Table media.seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active boolean [default:true]
@@ -72,9 +72,9 @@ Table seo_keywords {
   created_at timestamptz [default: `now()`]
 }
 
-Table episodes {
+Table media.episodes {
   id bigserial [pk, increment]
-  media_id bigint [ref: > media.id] // Reference to the media series
+  media_id bigint [ref: > media.media.id] // Reference to the media series
   episode_title varchar(1000) [not null]
   episode_number int [not null] // Legacy episode number for display
   sequence_number int [not null] // Actual sequence number for playlist ordering
@@ -97,9 +97,9 @@ Table episodes {
   }
 }
 
-Table episodes_audit {
+Table media.episodes_audit {
   id bigserial [pk, increment]
-  audited_id bigint [ref: > episodes.id]
+  audited_id bigint [ref: > media.episodes.id]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz [default: `now()`]

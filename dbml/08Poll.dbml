@@ -1,6 +1,6 @@
 // Poll Management System Tables
 
-Table poll {
+Table poll.poll {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   description text
@@ -33,9 +33,9 @@ Table poll {
   }
 }
 
-Table poll_response {
+Table poll.poll_response {
   id bigserial [pk, increment]
-  poll_id bigint [ref: > poll.id]
+  poll_id bigint [ref: > poll.poll.id]
   selected_option_id int [not null]
   user_id varchar(100)
   user_name varchar(500)
@@ -49,7 +49,7 @@ Table poll_response {
 }
 
 // Reference Tables
-Table topic_type {
+Table poll.topic_type {
   id bigserial [pk, increment]
   topic_type_name varchar(100) [not null]
   description text

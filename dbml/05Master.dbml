@@ -1,4 +1,4 @@
-Table country {
+Table master.country {
   id bigserial [pk, increment]
   country_code varchar(5) [pk]
   country_name varchar(100) [not null]
@@ -6,28 +6,28 @@ Table country {
   is_active boolean [default:true]
 }
 
-Table state {
+Table master.state {
   id bigserial [pk, increment]
   state_name varchar(250) [not null]
-  country_id bigint [ref: > country.id]
+  country_id bigint [ref: > master.country.id]
   is_active boolean [default:true]
 }
 
-Table city {
+Table master.city {
   id bigserial [pk, increment]
   city_name varchar(250) [not null]
-  state_id bigint [ref: > state.id]
-  country_id bigint [ref: > country.id]
+  state_id bigint [ref: > master.state.id]
+  country_id bigint [ref: > master.country.id]
   is_active boolean [default:true]
 }
-Table social_platform {
+Table master.social_platform {
   id bigserial [pk, increment]
   platform_name varchar(500) [not null]
   is_active boolean [default:true]
 }
 
 
-Table language {
+Table master.language {
   id bigserial [pk, increment]
   language_name varchar(250) [not null]
   language_code varchar(5)
@@ -36,12 +36,12 @@ Table language {
 }
 
 
-Table banner {
+Table master.banner {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   description text
   image_url text [not null]
-  banner_page_id bigint [ref: > banner_page.id]
+  banner_page_id bigint [ref: > master.banner_page.id]
   weightage int [not null, note: 'Priority weightage (1-n). Higher weightage means higher priority']
   station_details JSON [not null, note: 'Array of { uid, station_id, station_name }']
   redirect_url text
@@ -57,13 +57,13 @@ Table banner {
   updated_at datetime
 }
 
-Table banner_page {
+Table master.banner_page {
   id bigserial [pk, increment]
   page_name varchar(1000) [not null]
   is_active boolean [default:true]
 }
 
-Table event_category {
+Table master.event_category {
   id bigserial [pk, increment]
   category_name varchar(1000) [not null]
   category_description text
@@ -74,7 +74,7 @@ Table event_category {
   created_at datetime [default: `GETDATE()`]
 }
 
-Table talent_hunt_category {
+Table master.talent_hunt_category {
   id bigserial [pk, increment]
   category_name varchar(1000) [not null]
   category_description text
@@ -84,7 +84,7 @@ Table talent_hunt_category {
   created_by_name varchar(500)
   created_at datetime [default: `GETDATE()`]
 }
-Table seo_keywords {
+Table master.seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active boolean [default:true]
@@ -95,7 +95,7 @@ Table seo_keywords {
 }
 
 
-Table config {
+Table master.config {
   default_station_id bigint 
   international_default_station_id bigint 
   meta_description text [not null]
@@ -103,7 +103,7 @@ Table config {
   updated_at datetime
 }
 
-Table genre {
+Table master.genre {
   id bigserial [pk, increment]
   name varchar(500) [not null]
   description text
@@ -117,9 +117,9 @@ Table genre {
   updated_at datetime
 }
 
-Table genre_ranking {
+Table master.genre_ranking {
   id bigserial [pk, increment]
-  genre_id bigint [ref: > genre.id]
+  genre_id bigint [ref: > master.genre.id]
   station_id bigint
   subscriber_id bigint
   rank int [not null]

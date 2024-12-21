@@ -1,4 +1,4 @@
-Table favorites {
+Table userpreference.favorites {
   id bigserial [pk]
   subscriber_id bigint [not null, note: 'Reference to subscriber']
   content_type varchar(50) [not null, note: 'Type of content (audio, video, episode, show)']
@@ -19,7 +19,7 @@ Table favorites {
 }
 
 // Future tables for expansion
-Table watch_history {
+Table userpreference.watch_history {
   id bigserial [pk]
   subscriber_id bigint [not null]
   content_type varchar(50) [not null]
@@ -36,7 +36,7 @@ Table watch_history {
   }
 }
 
-Table likes {
+Table userpreference.likes {
   id bigserial [pk]
   subscriber_id bigint [not null]
   content_type varchar(50) [not null]
@@ -49,7 +49,7 @@ Table likes {
   }
 }
 
-Table comments {
+Table userpreference.comments {
   id bigserial [pk]
   subscriber_id bigint [not null]
   content_type varchar(50) [not null]

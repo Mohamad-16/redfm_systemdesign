@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:11.900Z
+-- Generated at: 2024-12-21T09:50:39.655Z
 
-CREATE TABLE "cms_user" (
+CREATE SCHEMA "cms";
+
+CREATE TABLE "cms"."cms_user" (
   "id" BIGSERIAL PRIMARY KEY,
   "first_name" varchar(500) NOT NULL,
   "last_name" varchar(500),
@@ -30,7 +32,7 @@ CREATE TABLE "cms_user" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "cms_user_audit" (
+CREATE TABLE "cms"."cms_user_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -39,22 +41,22 @@ CREATE TABLE "cms_user_audit" (
   "changes" JSONB
 );
 
-CREATE TABLE "session" (
+CREATE TABLE "cms"."session" (
   "id" BIGSERIAL PRIMARY KEY,
   "user_id" bigint,
   "expires_at" timestamptz NOT NULL,
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "session_history" (
+CREATE TABLE "cms"."session_history" (
   "id" BIGSERIAL PRIMARY KEY,
   "user_id" bigint,
   "expires_at" timestamptz NOT NULL,
   "created_at" timestamptz DEFAULT (now())
 );
 
-ALTER TABLE "cms_user_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "cms_user" ("id");
+ALTER TABLE "cms"."cms_user_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "cms"."cms_user" ("id");
 
-ALTER TABLE "session" ADD FOREIGN KEY ("user_id") REFERENCES "cms_user" ("id");
+ALTER TABLE "cms"."session" ADD FOREIGN KEY ("user_id") REFERENCES "cms"."cms_user" ("id");
 
-ALTER TABLE "session_history" ADD FOREIGN KEY ("user_id") REFERENCES "cms_user" ("id");
+ALTER TABLE "cms"."session_history" ADD FOREIGN KEY ("user_id") REFERENCES "cms"."cms_user" ("id");

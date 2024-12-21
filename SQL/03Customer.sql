@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:08.865Z
+-- Generated at: 2024-12-21T09:50:37.561Z
 
-CREATE TABLE "subscriber" (
+CREATE SCHEMA "customer";
+
+CREATE TABLE "customer"."subscriber" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(500) NOT NULL,
   "contact_number" varchar(500),
@@ -43,7 +45,7 @@ CREATE TABLE "subscriber" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "customer_audit" (
+CREATE TABLE "customer"."customer_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -52,7 +54,7 @@ CREATE TABLE "customer_audit" (
   "changes" JSONB
 );
 
-CREATE TABLE "request_submissions" (
+CREATE TABLE "customer"."request_submissions" (
   "id" BIGSERIAL PRIMARY KEY,
   "request_type" varchar(50) NOT NULL,
   "name" varchar(500) NOT NULL,
@@ -80,6 +82,6 @@ CREATE TABLE "request_submissions" (
   "deleted_at" timestamptz
 );
 
-COMMENT ON COLUMN "request_submissions"."request_type" IS 'enum: lets_collab, studio_visit, careers, contact_us';
+COMMENT ON COLUMN "customer"."request_submissions"."request_type" IS 'enum: lets_collab, studio_visit, careers, contact_us';
 
-COMMENT ON COLUMN "request_submissions"."status" IS 'enum: Pending, In Progress, Completed';
+COMMENT ON COLUMN "customer"."request_submissions"."status" IS 'enum: Pending, In Progress, Completed';

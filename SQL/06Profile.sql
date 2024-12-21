@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T08:19:41.385Z
+-- Generated at: 2024-12-21T09:50:43.724Z
 
-CREATE TABLE "profile" (
+CREATE SCHEMA "profile";
+
+CREATE TABLE "profile"."profile" (
   "id" BIGSERIAL PRIMARY KEY,
   "profile_image_url" text,
   "profile_thumbnail_image_url" text,
@@ -32,7 +34,7 @@ CREATE TABLE "profile" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "profile_audit" (
+CREATE TABLE "profile"."profile_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -41,7 +43,7 @@ CREATE TABLE "profile_audit" (
   "changes" JSONB
 );
 
-CREATE TABLE "interests" (
+CREATE TABLE "profile"."interests" (
   "id" BIGSERIAL PRIMARY KEY,
   "keyword" varchar(1000) UNIQUE NOT NULL,
   "is_active" boolean DEFAULT true,
@@ -57,4 +59,4 @@ CREATE TABLE "interests" (
   "deleted_at" timestamptz
 );
 
-ALTER TABLE "profile_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "profile" ("id");
+ALTER TABLE "profile"."profile_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "profile"."profile" ("id");

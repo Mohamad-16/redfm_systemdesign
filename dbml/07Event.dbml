@@ -1,4 +1,4 @@
-Table event {
+Table event.event {
   id bigserial [pk, increment]
   name varchar(1000) [not null]
   event_category_detail JSON // Obj of { uid, type_id, type_name, rating }
@@ -41,7 +41,7 @@ Table event {
 }
 
 
-Table seo_keywords {
+Table event.seo_keywords {
   id bigserial [pk, increment]
   keyword varchar(1000) [unique, not null]
   is_active boolean [default:true]

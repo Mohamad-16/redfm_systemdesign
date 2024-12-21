@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:14.400Z
+-- Generated at: 2024-12-21T09:50:41.700Z
 
-CREATE TABLE "country" (
+CREATE SCHEMA "master";
+
+CREATE TABLE "master"."country" (
   "id" BIGSERIAL,
   "country_code" varchar(5),
   "country_name" varchar(100) NOT NULL,
@@ -11,14 +13,14 @@ CREATE TABLE "country" (
   PRIMARY KEY ("id", "country_code")
 );
 
-CREATE TABLE "state" (
+CREATE TABLE "master"."state" (
   "id" BIGSERIAL PRIMARY KEY,
   "state_name" varchar(250) NOT NULL,
   "country_id" bigint,
   "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "city" (
+CREATE TABLE "master"."city" (
   "id" BIGSERIAL PRIMARY KEY,
   "city_name" varchar(250) NOT NULL,
   "state_id" bigint,
@@ -26,13 +28,13 @@ CREATE TABLE "city" (
   "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "social_platform" (
+CREATE TABLE "master"."social_platform" (
   "id" BIGSERIAL PRIMARY KEY,
   "platform_name" varchar(500) NOT NULL,
   "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "language" (
+CREATE TABLE "master"."language" (
   "id" BIGSERIAL PRIMARY KEY,
   "language_name" varchar(250) NOT NULL,
   "language_code" varchar(5),
@@ -40,7 +42,7 @@ CREATE TABLE "language" (
   "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "banner" (
+CREATE TABLE "master"."banner" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
   "description" text,
@@ -61,13 +63,13 @@ CREATE TABLE "banner" (
   "updated_at" datetime
 );
 
-CREATE TABLE "banner_page" (
+CREATE TABLE "master"."banner_page" (
   "id" BIGSERIAL PRIMARY KEY,
   "page_name" varchar(1000) NOT NULL,
   "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "event_category" (
+CREATE TABLE "master"."event_category" (
   "id" BIGSERIAL PRIMARY KEY,
   "category_name" varchar(1000) NOT NULL,
   "category_description" text,
@@ -78,7 +80,7 @@ CREATE TABLE "event_category" (
   "created_at" datetime DEFAULT (GETDATE())
 );
 
-CREATE TABLE "talent_hunt_category" (
+CREATE TABLE "master"."talent_hunt_category" (
   "id" BIGSERIAL PRIMARY KEY,
   "category_name" varchar(1000) NOT NULL,
   "category_description" text,
@@ -89,7 +91,7 @@ CREATE TABLE "talent_hunt_category" (
   "created_at" datetime DEFAULT (GETDATE())
 );
 
-CREATE TABLE "seo_keywords" (
+CREATE TABLE "master"."seo_keywords" (
   "id" BIGSERIAL PRIMARY KEY,
   "keyword" varchar(1000) UNIQUE NOT NULL,
   "is_active" boolean DEFAULT true,
@@ -99,7 +101,7 @@ CREATE TABLE "seo_keywords" (
   "created_at" datetime DEFAULT (GETDATE())
 );
 
-CREATE TABLE "config" (
+CREATE TABLE "master"."config" (
   "default_station_id" bigint,
   "international_default_station_id" bigint,
   "meta_description" text NOT NULL,
@@ -107,7 +109,7 @@ CREATE TABLE "config" (
   "updated_at" datetime
 );
 
-CREATE TABLE "genre" (
+CREATE TABLE "master"."genre" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(500) NOT NULL,
   "description" text,
@@ -121,7 +123,7 @@ CREATE TABLE "genre" (
   "updated_at" datetime
 );
 
-CREATE TABLE "genre_ranking" (
+CREATE TABLE "master"."genre_ranking" (
   "id" BIGSERIAL PRIMARY KEY,
   "genre_id" bigint,
   "station_id" bigint,
@@ -137,16 +139,16 @@ CREATE TABLE "genre_ranking" (
   "updated_at" datetime
 );
 
-COMMENT ON COLUMN "banner"."weightage" IS 'Priority weightage (1-n). Higher weightage means higher priority';
+COMMENT ON COLUMN "master"."banner"."weightage" IS 'Priority weightage (1-n). Higher weightage means higher priority';
 
-COMMENT ON COLUMN "banner"."station_details" IS 'Array of { uid, station_id, station_name }';
+COMMENT ON COLUMN "master"."banner"."station_details" IS 'Array of { uid, station_id, station_name }';
 
-ALTER TABLE "state" ADD FOREIGN KEY ("country_id") REFERENCES "country" ("id");
+ALTER TABLE "master"."state" ADD FOREIGN KEY ("country_id") REFERENCES "master"."country" ("id");
 
-ALTER TABLE "city" ADD FOREIGN KEY ("state_id") REFERENCES "state" ("id");
+ALTER TABLE "master"."city" ADD FOREIGN KEY ("state_id") REFERENCES "master"."state" ("id");
 
-ALTER TABLE "city" ADD FOREIGN KEY ("country_id") REFERENCES "country" ("id");
+ALTER TABLE "master"."city" ADD FOREIGN KEY ("country_id") REFERENCES "master"."country" ("id");
 
-ALTER TABLE "banner" ADD FOREIGN KEY ("banner_page_id") REFERENCES "banner_page" ("id");
+ALTER TABLE "master"."banner" ADD FOREIGN KEY ("banner_page_id") REFERENCES "master"."banner_page" ("id");
 
-ALTER TABLE "genre_ranking" ADD FOREIGN KEY ("genre_id") REFERENCES "genre" ("id");
+ALTER TABLE "master"."genre_ranking" ADD FOREIGN KEY ("genre_id") REFERENCES "master"."genre" ("id");

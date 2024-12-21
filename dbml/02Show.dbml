@@ -1,4 +1,4 @@
-Table show {
+Table show.show {
   id bigserial [pk, increment]
   name varchar(1000) [not null]
   description text
@@ -21,9 +21,9 @@ Table show {
   deleted_at timestamptz
 }
 
-Table show_audit {
+Table show.show_audit {
   id bigserial [pk, increment]
-  audited_id bigint [ref: > show.id]
+  audited_id bigint [ref: > show.show.id]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz [default: `now()`]
@@ -31,9 +31,9 @@ Table show_audit {
 }
 
 
-Table show_station_map {
+Table show.show_station_map {
   id bigserial [pk, increment]
-  show_id bigint [ref: > show.id]
+  show_id bigint [ref: > show.show.id]
   station_id bigint
   show_thumbnail_image_url text
   description text
@@ -48,11 +48,11 @@ Table show_station_map {
   deleted_at timestamptz
 }
 
-Table live_chat {
+Table show.live_chat {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   description text
-  show_id bigint [ref: > show.id, note: 'Optional reference to associated show']
+  show_id bigint [ref: > show.show.id, note: 'Optional reference to associated show']
   zoom_meeting_link text [not null]
   start_time timestamptz [not null]
   end_time timestamptz [not null]
@@ -71,9 +71,9 @@ Table live_chat {
   deleted_at timestamptz
 }
 
-Table live_chat_audit {
+Table show.live_chat_audit {
   id bigserial [pk, increment]
-  audited_id bigint [ref: > live_chat.id]
+  audited_id bigint [ref: > show.live_chat.id]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz [default: `now()`]

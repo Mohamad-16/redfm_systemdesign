@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:27.498Z
+-- Generated at: 2024-12-21T09:50:52.139Z
 
-CREATE TABLE "media" (
+CREATE SCHEMA "media";
+
+CREATE TABLE "media"."media" (
   "id" BIGSERIAL PRIMARY KEY,
   "media_title" varchar(1000) NOT NULL,
   "media_url" text NOT NULL,
@@ -44,7 +46,7 @@ CREATE TABLE "media" (
   "is_series" boolean DEFAULT false
 );
 
-CREATE TABLE "media_audit" (
+CREATE TABLE "media"."media_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -53,7 +55,7 @@ CREATE TABLE "media_audit" (
   "changes" JSONB
 );
 
-CREATE TABLE "media_tag" (
+CREATE TABLE "media"."media_tag" (
   "id" BIGSERIAL PRIMARY KEY,
   "tag_name" varchar(1000),
   "tag_description" text,
@@ -65,7 +67,7 @@ CREATE TABLE "media_tag" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "seo_keywords" (
+CREATE TABLE "media"."seo_keywords" (
   "id" BIGSERIAL PRIMARY KEY,
   "keyword" varchar(1000) UNIQUE NOT NULL,
   "is_active" boolean DEFAULT true,
@@ -75,7 +77,7 @@ CREATE TABLE "seo_keywords" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "episodes" (
+CREATE TABLE "media"."episodes" (
   "id" BIGSERIAL PRIMARY KEY,
   "media_id" bigint,
   "episode_title" varchar(1000) NOT NULL,
@@ -97,7 +99,7 @@ CREATE TABLE "episodes" (
   "updated_at" timestamptz DEFAULT (now())
 );
 
-CREATE TABLE "episodes_audit" (
+CREATE TABLE "media"."episodes_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -106,10 +108,10 @@ CREATE TABLE "episodes_audit" (
   "changes" JSONB
 );
 
-CREATE INDEX "idx_episodes_media_sequence" ON "episodes" ("media_id", "sequence_number");
+CREATE INDEX "idx_episodes_media_sequence" ON "media"."episodes" ("media_id", "sequence_number");
 
-ALTER TABLE "media_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "media" ("id");
+ALTER TABLE "media"."media_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "media"."media" ("id");
 
-ALTER TABLE "episodes" ADD FOREIGN KEY ("media_id") REFERENCES "media" ("id");
+ALTER TABLE "media"."episodes" ADD FOREIGN KEY ("media_id") REFERENCES "media"."media" ("id");
 
-ALTER TABLE "episodes_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "episodes" ("id");
+ALTER TABLE "media"."episodes_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "media"."episodes" ("id");

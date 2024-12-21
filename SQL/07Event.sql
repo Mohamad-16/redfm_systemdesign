@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:19.654Z
+-- Generated at: 2024-12-21T09:50:45.786Z
 
-CREATE TABLE "event" (
+CREATE SCHEMA "event";
+
+CREATE TABLE "event"."event" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(1000) NOT NULL,
   "event_category_detail" JSON,
@@ -44,7 +46,7 @@ CREATE TABLE "event" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "seo_keywords" (
+CREATE TABLE "event"."seo_keywords" (
   "id" BIGSERIAL PRIMARY KEY,
   "keyword" varchar(1000) UNIQUE NOT NULL,
   "is_active" boolean DEFAULT true,
@@ -54,4 +56,4 @@ CREATE TABLE "seo_keywords" (
   "created_at" timestamptz DEFAULT (now())
 );
 
-COMMENT ON COLUMN "event"."linked_events" IS 'Array of previous event IDs that this event is linked to';
+COMMENT ON COLUMN "event"."event"."linked_events" IS 'Array of previous event IDs that this event is linked to';

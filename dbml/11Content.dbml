@@ -1,4 +1,4 @@
-Table redline {
+Table content.redline {
   id bigserial [pk, increment]
   thumbnail_url text // Optional, link to thumbnail image
   title varchar(1000) [not null]
@@ -22,7 +22,7 @@ Table redline {
   deleted_at timestamptz
 }
 
-Table web_story {
+Table content.web_story {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   content_body text // For the main content

@@ -1,4 +1,4 @@
-Table files {
+Table file.files {
   id uuid [pk, default: `uuid_generate_v4()`]
   file_name varchar [not null, note: 'Original name of the file']
   file_url varchar [not null, note: 'URL or path to access the file']
@@ -22,9 +22,9 @@ Table files {
   }
 }
 
-Table file_usage_tracking {
+Table file.file_usage_tracking {
   id uuid [pk, default: `uuid_generate_v4()`]
-  file_id uuid [ref: > files.id]
+  file_id uuid [ref: > file.files.id]
   accessed_at timestamp [not null, default: `now()`]
   accessed_by bigint
   ip_address varchar

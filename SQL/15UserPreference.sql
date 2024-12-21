@@ -1,8 +1,10 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T05:57:38.906Z
+-- Generated at: 2024-12-21T09:51:00.308Z
 
-CREATE TABLE "favorites" (
+CREATE SCHEMA "userpreference";
+
+CREATE TABLE "userpreference"."favorites" (
   "id" bigserial PRIMARY KEY,
   "subscriber_id" bigint NOT NULL,
   "content_type" varchar(50) NOT NULL,
@@ -16,7 +18,7 @@ CREATE TABLE "favorites" (
   "deleted_by" bigint
 );
 
-CREATE TABLE "watch_history" (
+CREATE TABLE "userpreference"."watch_history" (
   "id" bigserial PRIMARY KEY,
   "subscriber_id" bigint NOT NULL,
   "content_type" varchar(50) NOT NULL,
@@ -28,7 +30,7 @@ CREATE TABLE "watch_history" (
   "is_deleted" boolean NOT NULL DEFAULT false
 );
 
-CREATE TABLE "likes" (
+CREATE TABLE "userpreference"."likes" (
   "id" bigserial PRIMARY KEY,
   "subscriber_id" bigint NOT NULL,
   "content_type" varchar(50) NOT NULL,
@@ -37,7 +39,7 @@ CREATE TABLE "likes" (
   "is_deleted" boolean NOT NULL DEFAULT false
 );
 
-CREATE TABLE "comments" (
+CREATE TABLE "userpreference"."comments" (
   "id" bigserial PRIMARY KEY,
   "subscriber_id" bigint NOT NULL,
   "content_type" varchar(50) NOT NULL,
@@ -49,28 +51,28 @@ CREATE TABLE "comments" (
   "is_deleted" boolean NOT NULL DEFAULT false
 );
 
-CREATE UNIQUE INDEX ON "favorites" ("subscriber_id", "content_type", "content_id");
+CREATE UNIQUE INDEX ON "userpreference"."favorites" ("subscriber_id", "content_type", "content_id");
 
-CREATE INDEX ON "favorites" ("content_type");
+CREATE INDEX ON "userpreference"."favorites" ("content_type");
 
-CREATE INDEX ON "favorites" ("content_id");
+CREATE INDEX ON "userpreference"."favorites" ("content_id");
 
-CREATE INDEX ON "watch_history" ("subscriber_id", "content_type", "content_id");
+CREATE INDEX ON "userpreference"."watch_history" ("subscriber_id", "content_type", "content_id");
 
-CREATE INDEX ON "watch_history" ("last_watched_at");
+CREATE INDEX ON "userpreference"."watch_history" ("last_watched_at");
 
-CREATE UNIQUE INDEX ON "likes" ("subscriber_id", "content_type", "content_id");
+CREATE UNIQUE INDEX ON "userpreference"."likes" ("subscriber_id", "content_type", "content_id");
 
-CREATE INDEX ON "comments" ("content_type", "content_id");
+CREATE INDEX ON "userpreference"."comments" ("content_type", "content_id");
 
-CREATE INDEX ON "comments" ("parent_comment_id");
+CREATE INDEX ON "userpreference"."comments" ("parent_comment_id");
 
-COMMENT ON COLUMN "favorites"."subscriber_id" IS 'Reference to subscriber';
+COMMENT ON COLUMN "userpreference"."favorites"."subscriber_id" IS 'Reference to subscriber';
 
-COMMENT ON COLUMN "favorites"."content_type" IS 'Type of content (audio, video, episode, show)';
+COMMENT ON COLUMN "userpreference"."favorites"."content_type" IS 'Type of content (audio, video, episode, show)';
 
-COMMENT ON COLUMN "favorites"."content_id" IS 'ID of the content';
+COMMENT ON COLUMN "userpreference"."favorites"."content_id" IS 'ID of the content';
 
-COMMENT ON COLUMN "watch_history"."watch_duration" IS 'Duration watched in seconds';
+COMMENT ON COLUMN "userpreference"."watch_history"."watch_duration" IS 'Duration watched in seconds';
 
-COMMENT ON COLUMN "comments"."parent_comment_id" IS 'For reply comments';
+COMMENT ON COLUMN "userpreference"."comments"."parent_comment_id" IS 'For reply comments';
