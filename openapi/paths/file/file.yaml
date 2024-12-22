@@ -10,8 +10,12 @@ paths:
       tags:
         - File
       summary: Upload a file
-      description: Upload a file (image/video) with metadata
+      description: |
+        Upload a file (image/video) with metadata. 
+        Requires CMS authentication - any authenticated CMS user can upload files.
       operationId: uploadFile
+      security:
+        - cmsAuth: []
       requestBody:
         required: true
         content:
@@ -25,26 +29,26 @@ paths:
                   description: The file to upload
                 fileType:
                   type: string
-                  enum: [RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL]
-                  description: Type of the file being uploaded
-                entityId:
-                  type: string
-                  description: ID of the related entity (RJ ID, Station ID, etc.)
-                metadata:
-                  type: object
-                  properties:
-                    title:
-                      type: string
-                    description:
-                      type: string
-                    tags:
-                      type: array
-                      items:
-                        type: string
+                  enum: [BANNER,RJ_PROFILE_SILHOUETTE,PROFILE,PROFILE_GALLERY,EVENT_THUMBNAIL,REDLINE_THUMBNAIL,TALENT_HUNT_BANNER,POLL_IMAGE,EVENT_GALLERY,GENERAL]
+                  description: |
+                        Type of the file being uploaded: 
+                        | File Type               | Dimensions |
+                        |-------------------------|------------|
+                        | BANNER                  | 1366x512   |
+                        | RJ_PROFILE_SILHOUETTE   | 364x626    |
+                        | PROFILE                 | 344x344    |
+                        | PROFILE_GALLERY         | 685x772    |
+                        | EVENT_THUMBNAIL         | 344x344    |
+                        | REDLINE_THUMBNAIL       | 350x350    |
+                        | TALENT_HUNT_BANNER      | 1366x528   |
+                        | POLL_IMAGE              | 366x268    |
+                        | EVENT_GALLERY           | 685x772    |
+                        | GENERAL                 | NO RESIZE  |
+                        
+                        Note: Images will be losslessly compressed. Resizing is applied only if the original image is significantly larger than the target dimensions.
               required:
                 - file
                 - fileType
-                - entityId
       responses:
         '201':
           description: File uploaded successfully
@@ -94,8 +98,12 @@ paths:
       tags:
         - File
       summary: Delete a file
-      description: Delete a file and its metadata
+      description: |
+        Delete a file and its metadata. 
+        Requires CMS authentication - any authenticated CMS user can delete files.
       operationId: deleteFile
+      security:
+        - cmsAuth: []
       parameters:
         - name: fileId
           in: path
@@ -163,12 +171,9 @@ paths:
                 fileType:
                   type: string
                   enum: [RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL]
-                entityId:
-                  type: string
               required:
                 - files
                 - fileType
-                - entityId
       responses:
         '201':
           description: Files uploaded successfully

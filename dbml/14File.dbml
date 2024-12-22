@@ -2,11 +2,10 @@ Table file.files {
   id uuid [pk, default: `uuid_generate_v4()`]
   file_name varchar [not null, note: 'Original name of the file']
   file_url varchar [not null, note: 'URL or path to access the file']
-  file_type varchar [not null, note: 'Type of file (RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL)']
+  file_type varchar [not null, note: 'Type of file (RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL,...ETC)']
   mime_type varchar [not null, note: 'MIME type of the file']
   size bigint [not null, note: 'Size in bytes']
   storage_type varchar [not null, note: 'AWS_S3 or LOCAL_STORAGE']
-  entity_id uuid [not null, note: 'ID of related entity (RJ, Station, etc.)']
   metadata jsonb [note: 'Additional metadata like title, description, tags']
   status varchar [not null, default: 'ACTIVE', note: 'ACTIVE or DELETED']
   created_at timestamp [not null, default: `now()`]
@@ -16,7 +15,6 @@ Table file.files {
 
   indexes {
     file_type
-    entity_id
     status
     created_at
   }

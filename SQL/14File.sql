@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:58.235Z
+-- Generated at: 2024-12-21T14:37:22.328Z
 
 CREATE SCHEMA "file";
 
@@ -12,7 +12,6 @@ CREATE TABLE "file"."files" (
   "mime_type" varchar NOT NULL,
   "size" bigint NOT NULL,
   "storage_type" varchar NOT NULL,
-  "entity_id" uuid NOT NULL,
   "metadata" jsonb,
   "status" varchar NOT NULL DEFAULT 'ACTIVE',
   "created_at" timestamp NOT NULL DEFAULT (now()),
@@ -32,8 +31,6 @@ CREATE TABLE "file"."file_usage_tracking" (
 
 CREATE INDEX ON "file"."files" ("file_type");
 
-CREATE INDEX ON "file"."files" ("entity_id");
-
 CREATE INDEX ON "file"."files" ("status");
 
 CREATE INDEX ON "file"."files" ("created_at");
@@ -46,15 +43,13 @@ COMMENT ON COLUMN "file"."files"."file_name" IS 'Original name of the file';
 
 COMMENT ON COLUMN "file"."files"."file_url" IS 'URL or path to access the file';
 
-COMMENT ON COLUMN "file"."files"."file_type" IS 'Type of file (RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL)';
+COMMENT ON COLUMN "file"."files"."file_type" IS 'Type of file (RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL,...ETC)';
 
 COMMENT ON COLUMN "file"."files"."mime_type" IS 'MIME type of the file';
 
 COMMENT ON COLUMN "file"."files"."size" IS 'Size in bytes';
 
 COMMENT ON COLUMN "file"."files"."storage_type" IS 'AWS_S3 or LOCAL_STORAGE';
-
-COMMENT ON COLUMN "file"."files"."entity_id" IS 'ID of related entity (RJ, Station, etc.)';
 
 COMMENT ON COLUMN "file"."files"."metadata" IS 'Additional metadata like title, description, tags';
 
