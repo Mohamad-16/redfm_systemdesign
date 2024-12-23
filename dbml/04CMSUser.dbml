@@ -13,8 +13,8 @@ Table cms.cms_user {
   last_login_device text
   last_login_at timestamptz
   last_login_ip varchar(100)
-  last_login_geo_coordinates JSON // obj of { lat, long}
-  mapped_cities_details JSON // Array of { uid, city_id, city_name }
+  last_login_geo_coordinates JSONB // obj of { lat, long}
+  mapped_cities_details JSONB // Array of { uid, city_id, city_name }
   created_by bigint
   created_by_name varchar(500)
   created_at timestamptz [default: `now()`]

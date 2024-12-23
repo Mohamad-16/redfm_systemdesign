@@ -1,0 +1,38 @@
+post:
+  summary: Update banner live status
+  description: Update whether a banner is live or not
+  operationId: updateBannerLiveStatus
+  security:
+    - cmsAuth: []
+  tags:
+    - Banner
+  parameters:
+    - name: bannerId
+      in: path
+      required: true
+      description: ID of the banner to update
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/banner/banner-live.yaml'
+  responses:
+    '200':
+      description: Banner live status updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/banner/banner.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

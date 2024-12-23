@@ -25,13 +25,10 @@ allOf:
         format: uri
         maxLength: 1000
         description: URL for platform icon
-      status:
-        type: string
-        enum: [Draft, Active]
-        default: Active
-        description: Current status of the platform
+      isActive:
+        type: boolean
+        description: Indicates if the platform is active
     required:
       - id
       - platformName
       - platformType
-      - status

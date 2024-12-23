@@ -779,7 +779,7 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/station/{id}:
+  /v1/station/{stationId}:
     parameters:
       - name: id
         in: path
@@ -882,6 +882,45 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/station/{stationId}/active:
+    post:
+      summary: Update station active status
+      description: Update whether a station is active or not
+      operationId: updateStationActiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Station
+      parameters:
+        - name: stationId
+          in: path
+          required: true
+          description: ID of the station to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/active-status'
+      responses:
+        '200':
+          description: Station active status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/station'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/user/stations:
     get:
       tags:
@@ -1467,88 +1506,93 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/media:
-    get:
-      tags:
-        - Media
-      summary: List media
-      description: Get a list of media content with optional filtering
-      operationId: listMedia
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - $ref: '#/components/parameters/SortBy'
-        - $ref: '#/components/parameters/SortOrder'
-        - name: mediaType
-          in: query
-          schema:
-            type: string
-            enum:
-              - Audio
-              - Video
-        - name: genre
-          in: query
-          schema:
-            type: string
-        - name: isEditorChoice
-          in: query
-          schema:
-            type: boolean
-        - name: languageId
-          in: query
-          schema:
-            type: string
-        - name: search
-          in: query
-          schema:
-            type: string
-      responses:
-        '200':
-          description: List of media content
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/media'
-                  pageNumber:
-                    type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
-        '401':
-          $ref: '#/components/responses/unauthorized'
+  /v1/show/{showId}/live:
     post:
-      tags:
-        - Media
-      summary: Create media
-      description: Create new media content
-      operationId: createMedia
+      summary: Update show live status
+      description: Update whether a show is live or not
+      operationId: updateShowLiveStatus
       security:
         - cmsAuth: []
+      tags:
+        - Show
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          description: ID of the show to update
+          schema:
+            type: string
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/media'
+              $ref: '#/components/schemas/live-status'
       responses:
-        '201':
-          description: Media created successfully
+        '200':
+          description: Show live status updated successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/media'
+                $ref: '#/components/schemas/show'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/show/{showId}/status:
+    post:
+      summary: Update show status
+      description: Update the status of a show (Draft/Active)
+      operationId: updateShowStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Show
+      parameters:
+        - name: showId
+          in: path
+          required: true
+          description: ID of the show to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Show status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/show'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/media:
+    /v1/media:
+      $ref: ./media.yaml
+    /v1/media/{mediaId}:
+      $ref: ./media-id.yaml
+    /v1/media/{mediaId}/episodes:
+      $ref: ./episodes.yaml
+    /v1/media/{mediaId}/episodes/{episodeId}:
+      $ref: ./episode-id.yaml
   /v1/media/{mediaId}:
     parameters:
       - name: mediaId
@@ -1630,7 +1674,7 @@ paths:
         description: ID of the media content
     get:
       tags:
-        - Media
+        - Media Episode
       summary: List episodes
       description: |
         Get a list of episodes for a media content.
@@ -1681,7 +1725,7 @@ paths:
           $ref: '#/components/responses/not-found'
     post:
       tags:
-        - Media
+        - Media Episode
       summary: Create episode
       description: Create a new episode for media content
       operationId: createEpisode
@@ -1724,7 +1768,7 @@ paths:
         description: ID of the episode
     get:
       tags:
-        - Media
+        - Media Episode
       summary: Get episode details
       description: Get details of a specific episode
       operationId: getEpisode
@@ -1741,7 +1785,7 @@ paths:
           $ref: '#/components/responses/not-found'
     put:
       tags:
-        - Media
+        - Media Episode
       summary: Update episode
       description: Update episode details
       operationId: updateEpisode
@@ -1770,7 +1814,7 @@ paths:
           $ref: '#/components/responses/not-found'
     delete:
       tags:
-        - Media
+        - Media Episode
       summary: Delete episode
       description: Delete an episode
       operationId: deleteEpisode
@@ -1785,10 +1829,133 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/episodes/{episodeId}/live:
+    post:
+      summary: Update media episode live status
+      description: Update whether a media episode is live or not
+      operationId: updateMediaEpisodeLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Media Episode
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          description: ID of the media series
+          schema:
+            type: string
+        - name: episodeId
+          in: path
+          required: true
+          description: ID of the episode to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Media episode live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/episode'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/media/{mediaId}/live:
+    post:
+      summary: Update media live status
+      description: Update whether a media item is live or not
+      operationId: updateMediaLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Media
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          description: ID of the media to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Media live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/media/{mediaId}/status:
+    post:
+      summary: Update media status
+      description: Update the status of a media item (Draft/Active)
+      operationId: updateMediaStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Media
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          description: ID of the media to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Media status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/media/{mediaId}/episodes/{episodeId}/navigation:
     get:
       tags:
-        - Media
+        - Media Episode
       summary: Get next/previous episode
       description: Get the next or previous episode in the sequence
       operationId: getAdjacentEpisode
@@ -2227,6 +2394,84 @@ paths:
                               description: Year when this historical event took place
         '400':
           $ref: '#/components/responses/bad-request'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/event/{eventId}/live:
+    post:
+      summary: Update event live status
+      description: Update whether an event is live or not
+      operationId: updateEventLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Event
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          description: ID of the event to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Event live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/event'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/event/{eventId}/status:
+    post:
+      summary: Update event status
+      description: Update the status of an event (Draft/Active)
+      operationId: updateEventStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Event
+      parameters:
+        - name: eventId
+          in: path
+          required: true
+          description: ID of the event to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Event status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/event'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
         '500':
@@ -2802,6 +3047,45 @@ paths:
                   - nextVoteAllowedAt
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/contest/{contestId}/status:
+    post:
+      summary: Update contest status
+      description: Update the status of a contest (Draft/Registration/Voting/Completed)
+      operationId: updateContestStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Contest
+      parameters:
+        - name: contestId
+          in: path
+          required: true
+          description: ID of the contest to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/contest-status'
+      responses:
+        '200':
+          description: Contest status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/contest'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/banner:
     get:
       tags:
@@ -2825,6 +3109,14 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
+        - name: bannerPageId
+          in: query
+          schema:
+            type: integer
+        - name: stationId
+          in: query
+          schema:
+            type: integer
         - name: search
           in: query
           schema:
@@ -2919,10 +3211,10 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-    post:
-      summary: Publish a banner
-      description: Publish an existing banner
-      operationId: publishBanner
+    delete:
+      summary: Delete a banner
+      description: Delete an existing banner
+      operationId: deleteBanner
       security:
         - cmsAuth: []
       tags:
@@ -2931,12 +3223,86 @@ paths:
         - name: bannerId
           in: path
           required: true
-          description: ID of the banner to publish
+          description: ID of the banner to delete
           schema:
             type: string
       responses:
+        '204':
+          description: Banner deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/banner/{bannerId}/live:
+    post:
+      summary: Update banner live status
+      description: Update whether a banner is live or not
+      operationId: updateBannerLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Banner
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/banner-live'
+      responses:
         '200':
-          description: Banner published successfully
+          description: Banner live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/banner/{bannerId}/status:
+    post:
+      summary: Update banner status
+      description: Update the status of a banner (Draft/Active)
+      operationId: updateBannerStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Banner
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Banner status updated successfully
           content:
             application/json:
               schema:
@@ -3206,6 +3572,45 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/live-chat/{liveChatId}/status:
+    post:
+      summary: Update live chat status
+      description: Update the status of a live chat (Draft/Live/Cancelled)
+      operationId: updateLiveChatStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - LiveChat
+      parameters:
+        - name: liveChatId
+          in: path
+          required: true
+          description: ID of the live chat to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-live-cancelled-status'
+      responses:
+        '200':
+          description: Live chat status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/live-chat'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/poll:
     get:
       tags:
@@ -3455,6 +3860,84 @@ paths:
         '409':
           description: User has already voted for this poll
           $ref: '#/components/responses/conflict'
+  /v1/poll/{pollId}/live:
+    post:
+      summary: Update poll live status
+      description: Update whether a poll is live or not
+      operationId: updatePollLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Poll
+      parameters:
+        - name: pollId
+          in: path
+          required: true
+          description: ID of the poll to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Poll live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/poll'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/poll/{pollId}/status:
+    post:
+      summary: Update poll status
+      description: Update the status of a poll (Draft/Active)
+      operationId: updatePollStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Poll
+      parameters:
+        - name: pollId
+          in: path
+          required: true
+          description: ID of the poll to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Poll status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/poll'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/quiz:
     get:
       tags:
@@ -4232,6 +4715,45 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/profile/{profileId}/live:
+    post:
+      summary: Update profile live status
+      description: Update whether a profile is live or not
+      operationId: updateProfileLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Profile
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          description: ID of the profile to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Profile live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/profile-type:
     get:
       summary: List profile types
@@ -4381,6 +4903,45 @@ paths:
       responses:
         '204':
           description: Profile type deleted successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/profile/{profileId}/status:
+    post:
+      summary: Update profile status
+      description: Update the status of a profile (Draft/Active)
+      operationId: updateProfileStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Profile
+      parameters:
+        - name: profileId
+          in: path
+          required: true
+          description: ID of the profile to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Profile status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/profile'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -5282,10 +5843,88 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/redline/{redlineId}/live:
+    post:
+      summary: Update redline live status
+      description: Update whether a redline is live or not
+      operationId: updateRedlineLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Redline
+      parameters:
+        - name: redlineId
+          in: path
+          required: true
+          description: ID of the redline to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Redline live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/redline/{redlineId}/status:
+    post:
+      summary: Update redline status
+      description: Update the status of a redline (Draft/Active)
+      operationId: updateRedlineStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Redline
+      parameters:
+        - name: redlineId
+          in: path
+          required: true
+          description: ID of the redline to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Redline status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/web-story:
     get:
       tags:
-        - Content
+        - Webstory
       summary: List web stories
       description: Get a list of web stories with optional filtering
       operationId: listWebStories
@@ -5330,7 +5969,7 @@ paths:
           $ref: '#/components/responses/unauthorized'
     post:
       tags:
-        - Content
+        - Webstory
       summary: Create web story
       description: Create a new web story
       operationId: createWebStory
@@ -5363,7 +6002,7 @@ paths:
         description: ID of the web story
     get:
       tags:
-        - Content
+        - Webstory
       summary: Get web story details
       description: Get details of a specific web story
       operationId: getWebStory
@@ -5380,7 +6019,7 @@ paths:
           $ref: '#/components/responses/not-found'
     put:
       tags:
-        - Content
+        - Webstory
       summary: Update web story
       description: Update web story details
       operationId: updateWebStory
@@ -5409,7 +6048,7 @@ paths:
           $ref: '#/components/responses/not-found'
     delete:
       tags:
-        - Content
+        - Webstory
       summary: Delete web story
       description: Delete a web story
       operationId: deleteWebStory
@@ -5424,6 +6063,84 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/web-story/{webstoryId}/live:
+    post:
+      summary: Update webstory live status
+      description: Update whether a webstory is live or not
+      operationId: updateWebstoryLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Webstory
+      parameters:
+        - name: webstoryId
+          in: path
+          required: true
+          description: ID of the webstory to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Webstory live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/web-story/{webstoryId}/status:
+    post:
+      summary: Update webstory status
+      description: Update the status of a webstory (Draft/Active)
+      operationId: updateWebstoryStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Webstory
+      parameters:
+        - name: webstoryId
+          in: path
+          required: true
+          description: ID of the webstory to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Webstory status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/file/upload:
     post:
       tags:
@@ -5473,24 +6190,11 @@ paths:
                     | POLL_IMAGE              | 366x268    |
                     | EVENT_GALLERY           | 685x772    |
                     | GENERAL                 | NO RESIZE  |
-                entityId:
-                  type: string
-                  description: ID of the related entity (RJ ID, Station ID, etc.)
-                metadata:
-                  type: object
-                  properties:
-                    title:
-                      type: string
-                    description:
-                      type: string
-                    tags:
-                      type: array
-                      items:
-                        type: string
+
+                    Note: Images will be losslessly compressed. Resizing is applied only if the original image is significantly larger than the target dimensions.
               required:
                 - file
                 - fileType
-                - entityId
       responses:
         '201':
           description: File uploaded successfully
@@ -5614,12 +6318,9 @@ paths:
                     - SHOW_THUMBNAIL
                     - EVENT_BANNER
                     - GENERAL
-                entityId:
-                  type: string
               required:
                 - files
                 - fileType
-                - entityId
       responses:
         '201':
           description: Files uploaded successfully
@@ -6564,45 +7265,30 @@ components:
               type: string
               maxLength: 500
               description: Name of the station
+            tagline:
+              type: string
+              maxLength: 1000
+              description: Tagline for the station
             logoUrl:
               type: string
               format: uri
-              maxLength: 1000
               description: URL for station logo
             logoFooterUrl:
               type: string
               format: uri
-              maxLength: 1000
               description: URL for station footer logo
             thumbnailLogoUrl:
               type: string
               format: uri
-              maxLength: 1000
               description: URL for station thumbnail logo
-            address:
-              type: string
-              maxLength: 2000
-              description: Station address
             phoneNumber:
               type: string
-              maxLength: 500
+              maxLength: 30
               description: Primary phone number
-            contactNumberDetails:
-              type: array
-              description: List of contact numbers with types
-              items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  contactType:
-                    type: string
-                    enum:
-                      - Phone
-                      - Landline
-                  contactNumber:
-                    type: string
+            whatsappNumber:
+              type: string
+              maxLength: 30
+              description: WhatsApp number
             geoCoordinates:
               type: object
               description: Geographic coordinates
@@ -6613,7 +7299,7 @@ components:
                 long:
                   type: number
                   format: double
-            RJDetails:
+            rjDetails:
               type: array
               description: Radio Jockey (RJ) profiles
               items:
@@ -6655,7 +7341,7 @@ components:
                     format: int64
                   showName:
                     type: string
-            countryDetails:
+            countryDetail:
               type: object
               description: Station's country information
               properties:
@@ -6667,7 +7353,7 @@ components:
                   format: int64
                 countryName:
                   type: string
-            stateDetails:
+            stateDetail:
               type: object
               description: Station's state information
               properties:
@@ -6679,7 +7365,7 @@ components:
                   format: int64
                 stateName:
                   type: string
-            cityDetails:
+            cityDetail:
               type: object
               description: Station's city information
               properties:
@@ -6691,6 +7377,10 @@ components:
                   format: int64
                 cityName:
                   type: string
+            address:
+              type: string
+              maxLength: 2000
+              description: Station address
             addressLandmark:
               type: string
               maxLength: 1000
@@ -6699,7 +7389,7 @@ components:
               type: string
               maxLength: 20
               description: PIN/ZIP code
-            socialMediaLinks:
+            socialMediaLink:
               type: array
               description: Social media platform links
               items:
@@ -6716,35 +7406,16 @@ components:
                   url:
                     type: string
                     format: uri
-            seoKeywordsDetails:
-              type: array
-              description: SEO keywords for the station
-              items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  keywordId:
-                    type: integer
-                    format: int64
-                  keywordName:
-                    type: string
-            status:
+            seoDescription:
               type: string
-              enum:
-                - Draft
-                - Active
-              default: Draft
-              description: Current status of the station
-            isLive:
-              type: boolean
-              default: false
-              description: Whether the station is currently live
+              description: SEO description text
+            seoKeywords:
+              type: string
+              description: SEO keywords text
             isActive:
               type: boolean
               default: false
-              description: Whether the station is active
+              description: Whether the station is active or not
             isDeleted:
               type: boolean
               default: false
@@ -6788,7 +7459,15 @@ components:
           required:
             - id
             - name
-            - status
+    active-status:
+      type: object
+      description: Schema for updating active status
+      required:
+        - isActive
+      properties:
+        isActive:
+          type: boolean
+          description: Whether the item is active or not
     UserStationResponse:
       type: object
       properties:
@@ -7189,6 +7868,25 @@ components:
           description: Details of the active live chat if any (only included when checkLiveChat=true and has active chat)
       required:
         - name
+    live-status:
+      type: object
+      required:
+        - isLive
+      properties:
+        isLive:
+          type: boolean
+          description: Whether the item should be live or not
+    draft-active-status:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          description: New status value for the item
     location-details:
       type: object
       description: Represents basic location information
@@ -8026,6 +8724,19 @@ components:
         - success
         - message
         - voteCount
+    contest-status:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Registration
+            - Voting
+            - Completed
+          description: New status value for the item
     banner:
       type: object
       description: Banner object
@@ -8234,6 +8945,14 @@ components:
         isLive:
           type: boolean
           description: Whether the banner is currently live on the site
+    banner-live:
+      type: object
+      required:
+        - isLive
+      properties:
+        isLive:
+          type: boolean
+          description: Whether the banner should be live or not
     live-chat:
       type: object
       description: Live chat event details
@@ -8318,6 +9037,18 @@ components:
           type: string
           format: date-time
           description: Last update timestamp
+    draft-live-cancelled-status:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Live
+            - Cancelled
+          description: New status value for the item
     poll:
       type: object
       description: Represents a poll
@@ -9425,18 +10156,13 @@ components:
               format: uri
               maxLength: 1000
               description: URL for platform icon
-            status:
-              type: string
-              enum:
-                - Draft
-                - Active
-              default: Active
-              description: Current status of the platform
+            isActive:
+              type: boolean
+              description: Indicates if the platform is active
           required:
             - id
             - platformName
             - platformType
-            - status
     state:
       type: object
       description: State details

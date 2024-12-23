@@ -1,19 +1,19 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:56.194Z
+-- Generated at: 2024-12-23T12:33:01.894Z
 
 CREATE SCHEMA "contest";
 
 CREATE TABLE "contest"."competition" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
-  "category_detail" JSON,
+  "category_detail" JSONB,
   "description" text,
   "terms_and_conditions" text,
   "competition_image_url" text,
   "competition_video_url" text,
   "competition_url" text,
-  "competition_address_details" JSON,
+  "competition_address_details" JSONB,
   "entry_start_date" timestamptz NOT NULL,
   "entry_end_date" timestamptz NOT NULL,
   "status" varchar(20) DEFAULT 'Draft',
@@ -36,9 +36,9 @@ CREATE TABLE "contest"."participant" (
   "participant_name" varchar(1000) NOT NULL,
   "participant_email" varchar(1000),
   "participant_contact_number" varchar(1000),
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
+  "country_details" JSONB,
+  "state_details" JSONB,
+  "city_details" JSONB,
   "submission_url" text,
   "submission_comment" text,
   "status" varchar(20) DEFAULT 'Pending',
@@ -55,6 +55,10 @@ CREATE TABLE "contest"."competition_result" (
   "position" int,
   "created_at" timestamptz DEFAULT (now())
 );
+
+COMMENT ON COLUMN "contest"."competition"."status" IS 'Draft, Registration, Voting, Completed';
+
+COMMENT ON COLUMN "contest"."participant"."status" IS 'For specifying "Pending", "Shortlisted", "Rejected"';
 
 ALTER TABLE "contest"."participant" ADD FOREIGN KEY ("competition_id") REFERENCES "contest"."competition" ("id");
 

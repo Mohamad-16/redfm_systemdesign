@@ -1,16 +1,15 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:41.700Z
+-- Generated at: 2024-12-23T12:32:47.547Z
 
 CREATE SCHEMA "master";
 
 CREATE TABLE "master"."country" (
-  "id" BIGSERIAL,
+  "id" BIGSERIAL PRIMARY KEY,
   "country_code" varchar(5),
   "country_name" varchar(100) NOT NULL,
   "mobile_number_prefix" varchar(5),
-  "is_active" boolean DEFAULT true,
-  PRIMARY KEY ("id", "country_code")
+  "is_active" boolean DEFAULT true
 );
 
 CREATE TABLE "master"."state" (
@@ -28,9 +27,12 @@ CREATE TABLE "master"."city" (
   "is_active" boolean DEFAULT true
 );
 
-CREATE TABLE "master"."social_platform" (
+CREATE TABLE "master"."platform" (
   "id" BIGSERIAL PRIMARY KEY,
   "platform_name" varchar(500) NOT NULL,
+  "platform_type" varchar(500),
+  "platform_url" text,
+  "icon_url" text,
   "is_active" boolean DEFAULT true
 );
 
@@ -49,18 +51,18 @@ CREATE TABLE "master"."banner" (
   "image_url" text NOT NULL,
   "banner_page_id" bigint,
   "weightage" int NOT NULL,
-  "station_details" JSON NOT NULL,
+  "station_details" JSONB NOT NULL,
   "redirect_url" text,
-  "start_date" datetime NOT NULL,
-  "end_date" datetime NOT NULL,
+  "start_date" timestamptz NOT NULL,
+  "end_date" timestamptz NOT NULL,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime
+  "updated_at" timestamptz
 );
 
 CREATE TABLE "master"."banner_page" (
@@ -77,7 +79,7 @@ CREATE TABLE "master"."event_category" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "master"."talent_hunt_category" (
@@ -88,17 +90,7 @@ CREATE TABLE "master"."talent_hunt_category" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
-);
-
-CREATE TABLE "master"."seo_keywords" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "keyword" varchar(1000) UNIQUE NOT NULL,
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE())
+  "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "master"."config" (
@@ -106,7 +98,7 @@ CREATE TABLE "master"."config" (
   "international_default_station_id" bigint,
   "meta_description" text NOT NULL,
   "meta_keywords" text NOT NULL,
-  "updated_at" datetime
+  "updated_at" timestamptz
 );
 
 CREATE TABLE "master"."genre" (
@@ -117,10 +109,10 @@ CREATE TABLE "master"."genre" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime
+  "updated_at" timestamptz
 );
 
 CREATE TABLE "master"."genre_ranking" (
@@ -133,15 +125,19 @@ CREATE TABLE "master"."genre_ranking" (
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime
+  "updated_at" timestamptz
 );
+
+CREATE INDEX ON "master"."country" ("country_code");
 
 COMMENT ON COLUMN "master"."banner"."weightage" IS 'Priority weightage (1-n). Higher weightage means higher priority';
 
 COMMENT ON COLUMN "master"."banner"."station_details" IS 'Array of { uid, station_id, station_name }';
+
+COMMENT ON COLUMN "master"."banner"."status" IS 'For specifying "Draft", "Active"';
 
 ALTER TABLE "master"."state" ADD FOREIGN KEY ("country_id") REFERENCES "master"."country" ("id");
 

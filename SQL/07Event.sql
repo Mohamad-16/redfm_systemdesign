@@ -1,14 +1,14 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:45.786Z
+-- Generated at: 2024-12-23T12:32:51.281Z
 
 CREATE SCHEMA "event";
 
 CREATE TABLE "event"."event" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(1000) NOT NULL,
-  "event_category_detail" JSON,
-  "language_details" JSON,
+  "event_category_detail" JSONB,
+  "language_details" JSONB,
   "contact_number" varchar(20),
   "contact_email" varchar(500),
   "max_participants" int,
@@ -20,18 +20,18 @@ CREATE TABLE "event"."event" (
   "end_time" time,
   "age_restriction" varchar(20),
   "live_performance" varchar(50),
-  "venue" JSON,
-  "geo_coordinates" JSON,
+  "venue" JSONB,
+  "geo_coordinates" JSONB,
   "address_landmark" varchar(1000),
   "booking_price" decimal,
   "booking_url" text,
   "booking_button_text" varchar(500),
   "promotion_text" varchar(30),
-  "artist_profile_details" JSON,
-  "faq_details" JSON,
-  "flashback_gallery" JSON,
-  "seo_keywords_details" JSON,
-  "linked_events" JSON,
+  "artist_profile_details" JSONB,
+  "faq_details" JSONB,
+  "flashback_gallery" JSONB,
+  "seo_keywords_details" JSONB,
+  "linked_events" JSONB,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
@@ -57,3 +57,5 @@ CREATE TABLE "event"."seo_keywords" (
 );
 
 COMMENT ON COLUMN "event"."event"."linked_events" IS 'Array of previous event IDs that this event is linked to';
+
+COMMENT ON COLUMN "event"."event"."status" IS 'For specifying "Draft", "Active"';

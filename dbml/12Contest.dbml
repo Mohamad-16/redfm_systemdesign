@@ -1,16 +1,16 @@
 Table contest.competition {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
-  category_detail JSON // Obj of { uid, category_id, category_name }
+  category_detail JSONB // Obj of { uid, category_id, category_name }
   description text
   terms_and_conditions text
   competition_image_url text
   competition_video_url text
   competition_url text // For Sharing
-  competition_address_details JSON // Array of { uid, address_id }
+  competition_address_details JSONB // Array of { uid, address_id }
   entry_start_date timestamptz [not null]
   entry_end_date timestamptz [not null]
-  status varchar(20) [default: 'Draft'] // For specifying "Draft", "Registration", "Voting", "Completed"
+  status varchar(20) [default: 'Draft',note : 'Draft, Registration, Voting, Completed'] // For specifying "Draft", "Registration", "Voting", "Completed"
   is_active boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint
@@ -30,12 +30,12 @@ Table contest.participant {
   participant_name varchar(1000) [not null]
   participant_email varchar(1000)
   participant_contact_number varchar(1000)
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
+  country_details JSONB // Obj of { uid, country_id, country_name}
+  state_details JSONB // Obj of { uid, state_id, state_name }
+  city_details JSONB // Obj of { uid, city_id, city_name }
   submission_url text // Link to the participant's submission (video, image)
   submission_comment text
-  status varchar(20) [default: 'Pending'] // For specifying "Pending", "Shortlisted", "Rejected"
+  status varchar(20) [default: 'Pending', note: 'For specifying "Pending", "Shortlisted", "Rejected"'] // For specifying "Pending", "Shortlisted", "Rejected"
   vote_count bigint
   is_active boolean [default:false]
   is_deleted boolean [default:false]

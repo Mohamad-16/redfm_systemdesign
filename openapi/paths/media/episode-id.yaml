@@ -14,7 +14,7 @@ parameters:
 
 get:
   tags:
-    - Media
+    - Media Episode
   summary: Get episode details
   description: Get details of a specific episode
   operationId: getEpisode
@@ -32,7 +32,7 @@ get:
 
 put:
   tags:
-    - Media
+    - Media Episode
   summary: Update episode
   description: Update episode details
   operationId: updateEpisode
@@ -62,7 +62,7 @@ put:
 
 delete:
   tags:
-    - Media
+    - Media Episode
   summary: Delete episode
   description: Delete an episode 
   operationId: deleteEpisode

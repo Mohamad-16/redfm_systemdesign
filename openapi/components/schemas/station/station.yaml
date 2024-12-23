@@ -11,43 +11,30 @@ allOf:
         type: string
         maxLength: 500
         description: Name of the station
+      tagline:
+        type: string
+        maxLength: 1000
+        description: Tagline for the station
       logoUrl:
         type: string
         format: uri
-        maxLength: 1000
         description: URL for station logo
       logoFooterUrl:
         type: string
         format: uri
-        maxLength: 1000
         description: URL for station footer logo
       thumbnailLogoUrl:
         type: string
         format: uri
-        maxLength: 1000
         description: URL for station thumbnail logo
-      address:
-        type: string
-        maxLength: 2000
-        description: Station address
       phoneNumber:
         type: string
-        maxLength: 500
+        maxLength: 30
         description: Primary phone number
-      contactNumberDetails:
-        type: array
-        description: List of contact numbers with types
-        items:
-          type: object
-          properties:
-            uid:
-              type: string
-              format: uuid
-            contactType:
-              type: string
-              enum: [Phone, Landline]
-            contactNumber:
-              type: string
+      whatsappNumber:
+        type: string
+        maxLength: 30
+        description: WhatsApp number
       geoCoordinates:
         type: object
         description: Geographic coordinates
@@ -58,7 +45,7 @@ allOf:
           long:
             type: number
             format: double
-      RJDetails:
+      rjDetails:
         type: array
         description: Radio Jockey (RJ) profiles
         items:
@@ -100,7 +87,7 @@ allOf:
               format: int64
             showName:
               type: string
-      countryDetails:
+      countryDetail:
         type: object
         description: Station's country information
         properties:
@@ -112,7 +99,7 @@ allOf:
             format: int64
           countryName:
             type: string
-      stateDetails:
+      stateDetail:
         type: object
         description: Station's state information
         properties:
@@ -124,7 +111,7 @@ allOf:
             format: int64
           stateName:
             type: string
-      cityDetails:
+      cityDetail:
         type: object
         description: Station's city information
         properties:
@@ -136,6 +123,10 @@ allOf:
             format: int64
           cityName:
             type: string
+      address:
+        type: string
+        maxLength: 2000
+        description: Station address
       addressLandmark:
         type: string
         maxLength: 1000
@@ -144,7 +135,7 @@ allOf:
         type: string
         maxLength: 20
         description: PIN/ZIP code
-      socialMediaLinks:
+      socialMediaLink:
         type: array
         description: Social media platform links
         items:
@@ -161,33 +152,16 @@ allOf:
             url:
               type: string
               format: uri
-      seoKeywordsDetails:
-        type: array
-        description: SEO keywords for the station
-        items:
-          type: object
-          properties:
-            uid:
-              type: string
-              format: uuid
-            keywordId:
-              type: integer
-              format: int64
-            keywordName:
-              type: string
-      status:
+      seoDescription:
         type: string
-        enum: [Draft, Active]
-        default: Draft
-        description: Current status of the station
-      isLive:
-        type: boolean
-        default: false
-        description: Whether the station is currently live
+        description: SEO description text
+      seoKeywords:
+        type: string
+        description: SEO keywords text
       isActive:
         type: boolean
         default: false
-        description: Whether the station is active
+        description: Whether the station is active or not
       isDeleted:
         type: boolean
         default: false
@@ -231,4 +205,3 @@ allOf:
     required:
       - id
       - name
-      - status

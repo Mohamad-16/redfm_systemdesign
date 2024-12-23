@@ -1,6 +1,6 @@
 get:
   tags:
-    - Media
+    - Media Episode
   summary: Get next/previous episode
   description: Get the next or previous episode in the sequence
   operationId: getAdjacentEpisode

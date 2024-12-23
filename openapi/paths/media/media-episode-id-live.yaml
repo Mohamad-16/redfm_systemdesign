@@ -1,0 +1,44 @@
+post:
+  summary: Update media episode live status
+  description: Update whether a media episode is live or not
+  operationId: updateMediaEpisodeLiveStatus
+  security:
+    - cmsAuth: []
+  tags:
+    - Media Episode
+  parameters:
+    - name: mediaId
+      in: path
+      required: true
+      description: ID of the media series
+      schema:
+        type: string
+    - name: episodeId
+      in: path
+      required: true
+      description: ID of the episode to update
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/common/live-status.yaml'
+  responses:
+    '200':
+      description: Media episode live status updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/media/episode.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

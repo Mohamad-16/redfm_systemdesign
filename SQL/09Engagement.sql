@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:50.088Z
+-- Generated at: 2024-12-23T05:40:36.199Z
 
 CREATE TABLE "engagement" (
   "id" BIGSERIAL PRIMARY KEY,
@@ -14,9 +14,9 @@ CREATE TABLE "engagement" (
   "engagement_current_like_count" int,
   "engagement_current_comment_count" int,
   "engagement_current_share_count" int,
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
+  "country_details" JSONB,
+  "state_details" JSONB,
+  "city_details" JSONB,
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,

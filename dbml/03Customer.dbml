@@ -21,11 +21,11 @@ Table customer.subscriber {
   email_verified_at timestamptz
   is_subscription_active boolean [default:false]
   subscription_expiry_date timestamptz
-  subscription_details JSON // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
-  geo_coordinates JSON // obj of { lat, long}
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
+  subscription_details JSONB // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
+  geo_coordinates JSONB // obj of { lat, long}
+  country_details JSONB // Obj of { uid, country_id, country_name}
+  state_details JSONB // Obj of { uid, state_id, state_name }
+  city_details JSONB // Obj of { uid, city_id, city_name }
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint

@@ -45,8 +45,10 @@
 # Station paths
 /v1/station:
   $ref: './station/station.yaml'
-/v1/station/{id}:
+/v1/station/{stationId}:
   $ref: './station/station-id.yaml'
+/v1/station/{stationId}/active:
+  $ref: './station/station-id-active.yaml'
 
 # User Station paths
 /v1/user/stations:
@@ -76,16 +78,26 @@
   $ref: './show/index.yaml#/~1v1~1show'
 /v1/show/{showId}:
   $ref: './show/index.yaml#/~1v1~1show~1{showId}'
+/v1/show/{showId}/live:
+  $ref: './show/show-id-live.yaml'
+/v1/show/{showId}/status:
+  $ref: './show/show-id-status.yaml'
 
 # Media paths
 /v1/media:
-  $ref: './media/index.yaml#/~1v1~1media'
+  $ref: './media/index.yaml'
 /v1/media/{mediaId}:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}'
 /v1/media/{mediaId}/episodes:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}~1episodes'
 /v1/media/{mediaId}/episodes/{episodeId}:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}~1episodes~1{episodeId}'
+/v1/media/{mediaId}/episodes/{episodeId}/live:
+  $ref: './media/media-episode-id-live.yaml'
+/v1/media/{mediaId}/live:
+  $ref: './media/media-id-live.yaml'
+/v1/media/{mediaId}/status:
+  $ref: './media/media-id-status.yaml'
 
 # Media Episode Navigation paths
 /v1/media/{mediaId}/episodes/{episodeId}/navigation:
@@ -102,7 +114,11 @@
   $ref: './event/index.yaml#/~1v1~1event~1flashback'
 /v1/event/{eventId}/flashback:
   $ref: './event/index.yaml#/~1v1~1event~1{eventId}~1flashback'
-
+/v1/event/{eventId}/live:
+  $ref: './event/event-id-live.yaml'
+/v1/event/{eventId}/status:
+  $ref: './event/event-id-status.yaml'
+  
 # Contest paths
 /v1/contest:
   $ref: './contest/contest.yaml'
@@ -116,18 +132,25 @@
   $ref: './contest/winner.yaml'
 /v1/contest/vote:
   $ref: './contest/index.yaml#/~1v1~1contest~1vote'
-
+/v1/contest/{contestId}/status:
+  $ref: './contest/contest-id-status.yaml'
 # Banner paths
 /v1/banner:
   $ref: './banner/banner.yaml'
 /v1/banner/{bannerId}:
   $ref: './banner/banner-id.yaml'
+/v1/banner/{bannerId}/live:
+  $ref: './banner/banner-id-live.yaml'
+/v1/banner/{bannerId}/status:
+  $ref: './banner/banner-id-status.yaml'
 
 # Live Chat paths
 /v1/live-chat:
   $ref: './live-chat/live-chat.yaml'
 /v1/live-chat/{liveChatId}:
   $ref: './live-chat/live-chat-id.yaml'
+/v1/live-chat/{liveChatId}/status:
+  $ref: './live-chat/live-chat-id-status.yaml'
 
 # Poll paths
 /v1/poll:
@@ -136,6 +159,10 @@
   $ref: './poll/index.yaml#/~1v1~1poll~1{pollId}'
 /v1/poll/vote:
   $ref: './poll/index.yaml#/~1v1~1poll~1vote'
+/v1/poll/{pollId}/live:
+  $ref: './poll/poll-id-live.yaml'
+/v1/poll/{pollId}/status:
+  $ref: './poll/poll-id-status.yaml'
 
 # Quiz paths
 /v1/quiz:
@@ -162,10 +189,14 @@
   $ref: './profile/profile.yaml'
 /v1/profile/{profileId}:
   $ref: './profile/profile-id.yaml'
+/v1/profile/{profileId}/live:
+  $ref: './profile/profile-id-live.yaml'
 /v1/profile-type:
   $ref: './profile/profile-type.yaml'
 /v1/profile-type/{profileTypeId}:
   $ref: './profile/profile-type-id.yaml'
+/v1/profile/{profileId}/status:
+  $ref: './profile/profile-id-status.yaml'
 
 # Master Service paths
 /v1/master/genre:
@@ -200,10 +231,19 @@
   $ref: './redline/index.yaml'
 /v1/redline/{redlineId}:
   $ref: './redline/id.yaml'
+/v1/redline/{redlineId}/live:
+  $ref: './redline/redline-id-live.yaml'
+/v1/redline/{redlineId}/status:
+  $ref: './redline/redline-id-status.yaml'
+
 /v1/web-story:
   $ref: './web-story/index.yaml'
 /v1/web-story/{webStoryId}:
   $ref: './web-story/id.yaml'
+/v1/web-story/{webstoryId}/live:
+  $ref: './web-story/webstory-id-live.yaml'
+/v1/web-story/{webstoryId}/status:
+  $ref: './web-story/webstory-id-status.yaml'
 
 # File Upload Service paths
 /v1/file/upload:

@@ -7,7 +7,7 @@ Table show.show {
   rj_details JSONB // Array of { uid, rj_id, rj_name }
   station_details JSONB // Array of { uid, station_id, station_name }
   is_station_wise boolean [default:false]
-  status varchar(20) [default: 'Draft']// For specifying "Draft", "Active"
+  status varchar(20) [default: 'Draft', note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_live boolean [default:false] // Controls whether show is visible to end users
   is_deleted boolean [default:false]
   created_by bigint
@@ -56,7 +56,7 @@ Table show.live_chat {
   zoom_meeting_link text [not null]
   start_time timestamptz [not null]
   end_time timestamptz [not null]
-  status varchar(20) [default: 'Draft'] // Draft, Live, Completed, Cancelled
+  status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Live", "Cancelled"'] // Draft, Live, Cancelled
   is_active boolean [default: true]
   station_details JSONB // Array of { uid, station_id, station_name }
   rj_details JSONB // Array of { uid, rj_id, rj_name }

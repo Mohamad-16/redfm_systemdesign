@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:54.159Z
+-- Generated at: 2024-12-23T12:32:59.848Z
 
 CREATE SCHEMA "content";
 
@@ -10,7 +10,7 @@ CREATE TABLE "content"."redline" (
   "title" varchar(1000) NOT NULL,
   "description" text,
   "category" varchar(1000),
-  "station_details" JSON,
+  "station_details" JSONB,
   "published_at" timestamptz,
   "redirect_url" text,
   "status" varchar(20) DEFAULT 'Draft',
@@ -31,25 +31,20 @@ CREATE TABLE "content"."redline" (
 CREATE TABLE "content"."web_story" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
-  "content_body" text,
   "media_url" text,
-  "author_name" varchar(250),
-  "published_at" datetime,
-  "web_story_tags" JSON,
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
-  "seo_keywords_details" JSON,
-  "is_featured" boolean DEFAULT false,
+  "station_details" JSONB,
+  "group_tag_details" JSONB,
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
-  "created_at" datetime DEFAULT (GETDATE()),
+  "created_at" timestamptz DEFAULT (now()),
   "updated_by" bigint,
   "updated_by_name" varchar(500),
-  "updated_at" datetime,
+  "updated_at" timestamptz,
   "deleted_by" bigint,
   "deleted_by_name" varchar(500),
-  "deleted_at" datetime
+  "deleted_at" timestamptz
 );
+
+COMMENT ON COLUMN "content"."redline"."status" IS 'For specifying "Draft", "Active"';

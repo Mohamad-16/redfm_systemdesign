@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:39.655Z
+-- Generated at: 2024-12-23T05:40:26.994Z
 
 CREATE SCHEMA "cms";
 
@@ -19,8 +19,8 @@ CREATE TABLE "cms"."cms_user" (
   "last_login_device" text,
   "last_login_at" timestamptz,
   "last_login_ip" varchar(100),
-  "last_login_geo_coordinates" JSON,
-  "mapped_cities_details" JSON,
+  "last_login_geo_coordinates" JSONB,
+  "mapped_cities_details" JSONB,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" timestamptz DEFAULT (now()),

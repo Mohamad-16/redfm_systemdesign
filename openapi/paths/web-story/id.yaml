@@ -8,7 +8,7 @@ parameters:
 
 get:
   tags:
-    - Content
+    - Webstory
   summary: Get web story details
   description: Get details of a specific web story
   operationId: getWebStory
@@ -26,7 +26,7 @@ get:
 
 put:
   tags:
-    - Content
+    - Webstory
   summary: Update web story
   description: Update web story details 
   operationId: updateWebStory
@@ -56,7 +56,7 @@ put:
 
 delete:
   tags:
-    - Content
+    - Webstory
   summary: Delete web story
   description: Delete a web story 
   operationId: deleteWebStory

@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:37.561Z
+-- Generated at: 2024-12-23T05:40:25.087Z
 
 CREATE SCHEMA "customer";
 
@@ -27,11 +27,11 @@ CREATE TABLE "customer"."subscriber" (
   "email_verified_at" timestamptz,
   "is_subscription_active" boolean DEFAULT false,
   "subscription_expiry_date" timestamptz,
-  "subscription_details" JSON,
-  "geo_coordinates" JSON,
-  "country_details" JSON,
-  "state_details" JSON,
-  "city_details" JSON,
+  "subscription_details" JSONB,
+  "geo_coordinates" JSONB,
+  "country_details" JSONB,
+  "state_details" JSONB,
+  "city_details" JSONB,
   "is_active" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,

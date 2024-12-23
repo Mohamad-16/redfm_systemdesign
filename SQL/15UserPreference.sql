@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:51:00.308Z
+-- Generated at: 2024-12-23T05:40:45.454Z
 
 CREATE SCHEMA "userpreference";
 

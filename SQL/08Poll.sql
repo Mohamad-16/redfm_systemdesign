@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:47.797Z
+-- Generated at: 2024-12-23T12:32:53.205Z
 
 CREATE SCHEMA "poll";
 
@@ -12,10 +12,10 @@ CREATE TABLE "poll"."poll" (
   "thumbnail_image_url" text,
   "poll_start_date" timestamptz NOT NULL DEFAULT (now()),
   "poll_end_date" timestamptz NOT NULL,
-  "station_details" JSON,
-  "language_details" JSON,
-  "options" JSON,
-  "topic_type_details" JSON,
+  "station_details" JSONB,
+  "language_details" JSONB,
+  "options" JSONB,
+  "topic_type_details" JSONB,
   "topic_url" text,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
@@ -67,5 +67,7 @@ CREATE INDEX ON "poll"."poll" ("station_details", "language_details");
 CREATE INDEX ON "poll"."poll_response" ("poll_id", "user_id");
 
 CREATE INDEX ON "poll"."poll_response" ("user_id", "response_date");
+
+COMMENT ON COLUMN "poll"."poll"."status" IS 'For specifying "Draft", "Active"';
 
 ALTER TABLE "poll"."poll_response" ADD FOREIGN KEY ("poll_id") REFERENCES "poll"."poll" ("id");

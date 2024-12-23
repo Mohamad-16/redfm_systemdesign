@@ -10,9 +10,9 @@ Table engagement {
   engagement_current_like_count int
   engagement_current_comment_count int
   engagement_current_share_count int 
-  country_details JSON // Obj of { uid, country_id, country_name}
-  state_details JSON // Obj of { uid, state_id, state_name }
-  city_details JSON // Obj of { uid, city_id, city_name }
+  country_details JSONB // Obj of { uid, country_id, country_name}
+  state_details JSONB // Obj of { uid, state_id, state_name }
+  city_details JSONB // Obj of { uid, city_id, city_name }
   is_active boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint

@@ -8,7 +8,7 @@ parameters:
 
 get:
   tags:
-    - Media
+    - Media Episode
   summary: List episodes
   description: |
     Get a list of episodes for a media content.
@@ -58,7 +58,7 @@ get:
 
 post:
   tags:
-    - Media
+    - Media Episode
   summary: Create episode
   description: Create a new episode for media content 
   operationId: createEpisode

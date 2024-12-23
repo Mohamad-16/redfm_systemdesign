@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:35.364Z
+-- Generated at: 2024-12-23T12:32:41.796Z
 
 CREATE SCHEMA "show";
 
@@ -85,7 +85,11 @@ CREATE TABLE "show"."live_chat_audit" (
   "changes" JSONB
 );
 
+COMMENT ON COLUMN "show"."show"."status" IS 'For specifying "Draft", "Active"';
+
 COMMENT ON COLUMN "show"."live_chat"."show_id" IS 'Optional reference to associated show';
+
+COMMENT ON COLUMN "show"."live_chat"."status" IS 'For specifying "Draft", "Live", "Cancelled"';
 
 ALTER TABLE "show"."show_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "show"."show" ("id");
 

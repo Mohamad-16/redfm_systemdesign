@@ -1,0 +1,38 @@
+post:
+  summary: Update live chat status
+  description: Update the status of a live chat (Draft/Live/Cancelled)
+  operationId: updateLiveChatStatus
+  security:
+    - cmsAuth: []
+  tags:
+    - LiveChat
+  parameters:
+    - name: liveChatId
+      in: path
+      required: true
+      description: ID of the live chat to update
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/common/draft-live-cancelled-status.yaml'
+  responses:
+    '200':
+      description: Live chat status updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/live-chat/live-chat.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

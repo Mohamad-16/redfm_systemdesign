@@ -1,9 +1,12 @@
 Table master.country {
   id bigserial [pk, increment]
-  country_code varchar(5) [pk]
+  country_code varchar(5)
   country_name varchar(100) [not null]
   mobile_number_prefix varchar(5)
   is_active boolean [default:true]
+  indexes {
+    (country_code)
+  }
 }
 
 Table master.state {
@@ -20,12 +23,14 @@ Table master.city {
   country_id bigint [ref: > master.country.id]
   is_active boolean [default:true]
 }
-Table master.social_platform {
+Table master.platform {
   id bigserial [pk, increment]
   platform_name varchar(500) [not null]
+  platform_type varchar(500)
+  platform_url text
+  icon_url text
   is_active boolean [default:true]
 }
-
 
 Table master.language {
   id bigserial [pk, increment]
@@ -43,18 +48,18 @@ Table master.banner {
   image_url text [not null]
   banner_page_id bigint [ref: > master.banner_page.id]
   weightage int [not null, note: 'Priority weightage (1-n). Higher weightage means higher priority']
-  station_details JSON [not null, note: 'Array of { uid, station_id, station_name }']
+  station_details JSONB [not null, note: 'Array of { uid, station_id, station_name }']
   redirect_url text
-  start_date datetime [not null]
-  end_date datetime [not null]
-  status varchar(20) [default: 'Draft'] // For specifying "Draft", "Active"
+  start_date timestamptz [not null]
+  end_date timestamptz [not null]
+  status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_live boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
 }
 
 Table master.banner_page {
@@ -71,7 +76,7 @@ Table master.event_category {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `now()`]
 }
 
 Table master.talent_hunt_category {
@@ -82,16 +87,7 @@ Table master.talent_hunt_category {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
-}
-Table master.seo_keywords {
-  id bigserial [pk, increment]
-  keyword varchar(1000) [unique, not null]
-  is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `now()`]
 }
 
 
@@ -100,7 +96,7 @@ Table master.config {
   international_default_station_id bigint 
   meta_description text [not null]
   meta_keywords text [not null]
-  updated_at datetime
+  updated_at timestamptz
 }
 
 Table master.genre {
@@ -111,10 +107,10 @@ Table master.genre {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
 }
 
 Table master.genre_ranking {
@@ -127,8 +123,8 @@ Table master.genre_ranking {
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
-  created_at datetime [default: `GETDATE()`]
+  created_at timestamptz [default: `now()`]
   updated_by bigint
   updated_by_name varchar(500)
-  updated_at datetime
+  updated_at timestamptz
 }

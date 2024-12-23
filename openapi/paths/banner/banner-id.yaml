@@ -37,10 +37,10 @@ put:
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'
 
-post:
-  summary: Publish a banner
-  description: Publish an existing banner
-  operationId: publishBanner
+delete:
+  summary: Delete a banner
+  description: Delete an existing banner
+  operationId: deleteBanner
   security:
     - cmsAuth: []
   tags:
@@ -49,16 +49,12 @@ post:
     - name: bannerId
       in: path
       required: true
-      description: ID of the banner to publish
+      description: ID of the banner to delete
       schema:
         type: string
   responses:
-    '200':
-      description: Banner published successfully
-      content:
-        application/json:
-          schema:
-            $ref: '../../components/schemas/banner/banner.yaml'
+    '204':
+      description: Banner deleted successfully
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':

@@ -1,6 +1,6 @@
 get:
   tags:
-    - Content
+    - Webstory
   summary: List web stories
   description: Get a list of web stories with optional filtering
   operationId: listWebStories
@@ -46,7 +46,7 @@ get:
 
 post:
   tags:
-    - Content
+    - Webstory
   summary: Create web story
   description: Create a new web story 
   operationId: createWebStory

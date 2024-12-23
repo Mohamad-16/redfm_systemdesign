@@ -1,0 +1,8 @@
+type: object
+required:
+  - status
+properties:
+  status:
+    type: string
+    enum: [Draft, Registration, Voting, Completed]
+    description: New status value for the item

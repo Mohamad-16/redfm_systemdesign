@@ -1,0 +1,38 @@
+post:
+  summary: Update webstory live status
+  description: Update whether a webstory is live or not
+  operationId: updateWebstoryLiveStatus
+  security:
+    - cmsAuth: []
+  tags:
+    - Webstory
+  parameters:
+    - name: webstoryId
+      in: path
+      required: true
+      description: ID of the webstory to update
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/common/live-status.yaml'
+  responses:
+    '200':
+      description: Webstory live status updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/content/web-story.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

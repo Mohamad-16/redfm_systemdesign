@@ -1,0 +1,8 @@
+type: object
+description: Schema for updating active status
+required:
+  - isActive
+properties:
+  isActive:
+    type: boolean
+    description: Whether the item is active or not

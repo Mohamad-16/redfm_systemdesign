@@ -1,0 +1,38 @@
+post:
+  summary: Update redline live status
+  description: Update whether a redline is live or not
+  operationId: updateRedlineLiveStatus
+  security:
+    - cmsAuth: []
+  tags:
+    - Redline
+  parameters:
+    - name: redlineId
+      in: path
+      required: true
+      description: ID of the redline to update
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/common/live-status.yaml'
+  responses:
+    '200':
+      description: Redline live status updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/content/redline.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

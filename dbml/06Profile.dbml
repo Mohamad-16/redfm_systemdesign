@@ -4,17 +4,17 @@ Table profile.profile {
   profile_thumbnail_image_url text
   profile_type varchar(20) 
   name varchar(500) [not null]
-  station_details JSON // Obj of { uid, station_id, station_name }
-  language_details JSON // Array of { uid, language_id, language_name }
-  show_details JSON // Array of { uid, show_id, show_name }
+  station_details JSONB // Obj of { uid, station_id, station_name }
+  language_details JSONB // Array of { uid, language_id, language_name }
+  show_details JSONB // Array of { uid, show_id, show_name }
   contact_number varchar(20) // Encryption
   email_address varchar(500) // Encryption
   bio text
-  social_media_link JSON // Array of { uid, platform_id, platform_name, url }
-  interests JSON // Array of { uid, interest_id, interest_name }
-  gallery JSON // Array of { uid, url, media_type }
-  videos JSON // Array of { uid, url }
-  status varchar(20) [default: 'Draft']// For specifying "Draft", "Active"
+  social_media_link JSONB // Array of { uid, platform_id, platform_name, url }
+  interests JSONB // Array of { uid, interest_id, interest_name }
+  gallery JSONB // Array of { uid, url, media_type }
+  videos JSONB // Array of { uid, url }
+  status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"']// For specifying "Draft", "Active"
   is_live boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint

@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-21T09:50:43.724Z
+-- Generated at: 2024-12-23T12:32:49.390Z
 
 CREATE SCHEMA "profile";
 
@@ -10,16 +10,16 @@ CREATE TABLE "profile"."profile" (
   "profile_thumbnail_image_url" text,
   "profile_type" varchar(20),
   "name" varchar(500) NOT NULL,
-  "station_details" JSON,
-  "language_details" JSON,
-  "show_details" JSON,
+  "station_details" JSONB,
+  "language_details" JSONB,
+  "show_details" JSONB,
   "contact_number" varchar(20),
   "email_address" varchar(500),
   "bio" text,
-  "social_media_link" JSON,
-  "interests" JSON,
-  "gallery" JSON,
-  "videos" JSON,
+  "social_media_link" JSONB,
+  "interests" JSONB,
+  "gallery" JSONB,
+  "videos" JSONB,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
@@ -58,5 +58,7 @@ CREATE TABLE "profile"."interests" (
   "deleted_by_name" varchar(500),
   "deleted_at" timestamptz
 );
+
+COMMENT ON COLUMN "profile"."profile"."status" IS 'For specifying "Draft", "Active"';
 
 ALTER TABLE "profile"."profile_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "profile"."profile" ("id");
