@@ -79,11 +79,11 @@ CREATE TRIGGER cms_user_audit_trigger
     EXECUTE FUNCTION audit_changes_generic('cms', 'cms_user');
 
 -- 5. Artist Profile Microservice Triggers
-DROP TRIGGER IF EXISTS artist_profile_audit_trigger ON profile.artist_profile;
-CREATE TRIGGER artist_profile_audit_trigger
-    BEFORE UPDATE ON profile.artist_profile
+DROP TRIGGER IF EXISTS profile_audit_trigger ON profile.profile;
+CREATE TRIGGER profile_audit_trigger
+    BEFORE UPDATE ON profile.profile
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('profile', 'artist_profile');
+    EXECUTE FUNCTION audit_changes_generic('profile', 'profile');
 
 -- 6. Media Microservice Triggers
 DROP TRIGGER IF EXISTS media_audit_trigger ON media.media;

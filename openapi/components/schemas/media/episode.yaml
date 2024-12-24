@@ -1,64 +1,57 @@
 type: object
-description: Media episode details
+description: Episode details for a media series
 properties:
   id:
     type: string
     description: Unique identifier for the episode
   mediaId:
     type: string
-    description: ID of the parent media
+    description: ID of the parent media series
   title:
     type: string
+    maxLength: 1000
     description: Title of the episode
-  description:
+  url:
     type: string
-    description: Description of the episode
+    format: uri
+    description: URL for the episode content
   episodeNumber:
     type: integer
-    description: Display episode number (for user interface)
+    description: Episode number in the series
   sequenceNumber:
     type: integer
-    description: Actual sequence number for playlist ordering
+    description: Sequence number for playlist ordering
   duration:
     type: integer
     description: Duration in seconds
-  audioUrl:
+  publishedAt:
     type: string
-    format: uri
-    description: URL to the audio file
+    format: date-time
+    description: When the episode was published
+  description:
+    type: string
+    description: Description of the episode
   thumbnailUrl:
     type: string
     format: uri
     description: URL for episode thumbnail
-  publishedAt:
-    type: string
-    format: date-time
-    description: Publication date and time
-  isActive:
-    type: boolean
-    default: true
-    description: Whether the episode is active
   status:
     type: string
     enum:
       - Draft
       - Active
     default: Draft
-    description: Status of the episode
-  updatedBy:
-    type: integer
-    format: int64
-    description: ID of the user who last updated the episode
-  updatedByName:
-    type: string
-    description: Name of the user who last updated the episode
-  updatedAt:
-    type: string
-    format: date-time
-    description: Last update timestamp
+    description: Current status of the episode
+  isLive:
+    type: boolean
+    default: false
+    description: Indicates if the episode is currently live
+  isDeleted:
+    type: boolean
+    default: false
+    description: Indicates if the episode is deleted
 required:
-  - mediaId
   - title
+  - url
   - episodeNumber
   - sequenceNumber
-  - audioUrl

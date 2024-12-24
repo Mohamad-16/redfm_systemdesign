@@ -1,30 +1,24 @@
 Table media.media {
   id bigserial [pk, increment]
-  media_title varchar(1000) [not null]
+  title varchar(1000) [not null]
   media_url text [not null, note: 'if not a series, this will be the main media url']
   media_type varchar(100) // For Specifying "Audio", "Video"
-  media_category JSONB // Obj of { uid, category_id, category_name }
-  media_genre JSONB // Obj of { uid, tag_id, tag_name }
-  media_subgenre JSONB // Array of { uid, tag_id, tag_name }
+  genre_details JSONB // Array of { uid, genre_id, genre_name }
+  station_details JSONB // array of { uid, station_id, station_name }
+  language_details JSONB // array of { uid, language_id, language_name, language_code }
   artist_profile_details JSONB // Array of { uid, artist_profile_id, artist_profile_name }
   rj_profile_details JSONB // Array of { uid, artist_profile_id, artist_profile_name }
   published_at timestamptz // When the content was published
   thumbnail_url text // Optional, if you want to store a thumbnail image for the media
   duration int // Duration in seconds
   description text
-  production_company_details JSONB // Obj of { uid, company_name }
-  country_details JSONB // Obj of { uid, country_id, country_name}
-  state_details JSONB // Obj of { uid, state_id, state_name }
-  city_details JSONB // Obj of { uid, city_id, city_name }
-  social_media_link JSONB // Array of { uid, platform_id, platform_name, url }
-  seo_keywords_details JSONB // Array of { uid, keyword_id, keyword_name }
-  status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
+  social_media_links JSONB // Array of { uid, platform_id, platform_name, url }
+  seo_keywords text // comma separated keywords
   is_series boolean [default:false] // Indicates if the media is a series
   is_editor_choice boolean [default:false]
+  status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_live boolean [default:false]
   is_deleted boolean [default:false]
-  primary_group_tag_id bigint
-  primary_group_tag_name varchar(250)
   created_by bigint
   created_by_name varchar(500)
   updated_by_name varchar(500)
@@ -45,29 +39,17 @@ Table media.media_audit {
   changes JSONB 
 }
 
-Table media.media_tag {
-  id bigserial [pk, increment]
-  tag_name varchar(1000)
-  tag_description text
-  tag_popularity int
-  is_active boolean [default:true]
-  is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
-  created_at timestamptz [default: `now()`]
-}
-
 Table media.episodes {
   id bigserial [pk, increment]
   media_id bigint [ref: > media.media.id] // Reference to the media series
-  episode_title varchar(1000) [not null]
+  title varchar(1000) [not null]
+  url text // URL for the episode media
   episode_number int [not null] // Legacy episode number for display
   sequence_number int [not null] // Actual sequence number for playlist ordering
   duration int // Duration in seconds
   published_at timestamptz // When the episode was published
   description text
   thumbnail_url text // Optional, if you want to store a thumbnail image for the episode
-  episode_media_url text // URL for the episode media
   status varchar(20) [default: 'Active' , note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_live boolean [default:false]
   is_deleted boolean [default:false]
@@ -77,6 +59,9 @@ Table media.episodes {
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz [default: `now()`]
+  deleted_by bigint
+  deleted_by_name varchar(500)
+  deleted_at timestamptz
   indexes {
     (media_id, sequence_number) [name: 'idx_episodes_media_sequence'] // For efficient playlist queries
   }

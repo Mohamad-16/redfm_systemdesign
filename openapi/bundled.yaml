@@ -7887,19 +7887,19 @@ components:
             - Draft
             - Active
           description: New status value for the item
-    location-details:
+    station-basic:
       type: object
-      description: Represents basic location information
+      description: Basic station details
       properties:
         uid:
           type: string
-          description: Unique identifier for the location
-        name:
+          description: Unique identifier for this station reference
+        stationId:
           type: string
-          description: Name of the location
-      required:
-        - uid
-        - name
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     language:
       type: object
       description: Language details
@@ -7977,127 +7977,175 @@ components:
           description: Unique identifier for the media
         title:
           type: string
+          maxLength: 1000
           description: Title of the media content
-        description:
+        mediaUrl:
           type: string
-          description: Description of the media content
+          format: uri
+          description: URL for the media content, main media URL if not a series
         mediaType:
           type: string
           enum:
             - Audio
             - Video
           description: Type of media content
-        genreDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            genreId:
-              type: integer
-              format: int64
-            genreName:
-              type: string
+        genreDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              genreId:
+                type: string
+              genreName:
+                type: string
+        stationDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/station-basic'
+        languageDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/language'
+        artistProfileDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artistProfileId:
+                type: string
+              artistProfileName:
+                type: string
+        rjProfileDetails:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              artistProfileId:
+                type: string
+              artistProfileName:
+                type: string
+        publishedAt:
+          type: string
+          format: date-time
+          description: When the content was published
         thumbnailUrl:
           type: string
           format: uri
           description: URL for media thumbnail
-        countryDetails:
-          $ref: '#/components/schemas/location-details'
-        stateDetails:
-          $ref: '#/components/schemas/location-details'
-        cityDetails:
-          $ref: '#/components/schemas/location-details'
-        languageDetails:
-          $ref: '#/components/schemas/language'
-        isFeatured:
+        duration:
+          type: integer
+          description: Duration in seconds
+        description:
+          type: string
+          description: Description of the media content
+        socialMediaLinks:
+          type: array
+          items:
+            type: object
+            properties:
+              uid:
+                type: string
+              platformId:
+                type: string
+              platformName:
+                type: string
+              url:
+                type: string
+                format: uri
+        seoKeywords:
+          type: string
+          description: Comma separated SEO keywords
+        isSeries:
           type: boolean
           default: false
-          description: Whether the media is featured
+          description: Indicates if the media is a series
         isEditorChoice:
           type: boolean
           default: false
-          description: Whether the media is editor's choice
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the media is active
+          description: Indicates if this is an editor's choice
         status:
           type: string
           enum:
             - Draft
             - Active
           default: Draft
-          description: Current status of the media content
+          description: Current status of the media
+        isLive:
+          type: boolean
+          default: false
+          description: Indicates if the media is currently live
+        isDeleted:
+          type: boolean
+          default: false
+          description: Indicates if the media is deleted
       required:
         - title
+        - mediaUrl
         - mediaType
-        - categoryDetails
-        - languageDetails
     episode:
       type: object
-      description: Media episode details
+      description: Episode details for a media series
       properties:
         id:
           type: string
           description: Unique identifier for the episode
         mediaId:
           type: string
-          description: ID of the parent media
+          description: ID of the parent media series
         title:
           type: string
+          maxLength: 1000
           description: Title of the episode
-        description:
+        url:
           type: string
-          description: Description of the episode
+          format: uri
+          description: URL for the episode content
         episodeNumber:
           type: integer
-          description: Display episode number (for user interface)
+          description: Episode number in the series
         sequenceNumber:
           type: integer
-          description: Actual sequence number for playlist ordering
+          description: Sequence number for playlist ordering
         duration:
           type: integer
           description: Duration in seconds
-        audioUrl:
+        publishedAt:
           type: string
-          format: uri
-          description: URL to the audio file
+          format: date-time
+          description: When the episode was published
+        description:
+          type: string
+          description: Description of the episode
         thumbnailUrl:
           type: string
           format: uri
           description: URL for episode thumbnail
-        publishedAt:
-          type: string
-          format: date-time
-          description: Publication date and time
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the episode is active
         status:
           type: string
           enum:
             - Draft
             - Active
           default: Draft
-          description: Status of the episode
-        updatedBy:
-          type: integer
-          format: int64
-          description: ID of the user who last updated the episode
-        updatedByName:
-          type: string
-          description: Name of the user who last updated the episode
-        updatedAt:
-          type: string
-          format: date-time
-          description: Last update timestamp
+          description: Current status of the episode
+        isLive:
+          type: boolean
+          default: false
+          description: Indicates if the episode is currently live
+        isDeleted:
+          type: boolean
+          default: false
+          description: Indicates if the episode is deleted
       required:
-        - mediaId
         - title
+        - url
         - episodeNumber
         - sequenceNumber
-        - audioUrl
     event:
       type: object
       description: Represents a radio station event
@@ -8459,6 +8507,19 @@ components:
         - thumbnailUrl
         - mediaType
         - takenAt
+    location-details:
+      type: object
+      description: Represents basic location information
+      properties:
+        uid:
+          type: string
+          description: Unique identifier for the location
+        name:
+          type: string
+          description: Name of the location
+      required:
+        - uid
+        - name
     contest:
       type: object
       description: Represents a contest

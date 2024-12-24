@@ -101,7 +101,7 @@ INSERT INTO station.permission (group_id, permission_id, display_name, descripti
 ((SELECT id FROM station.permission_group WHERE group_name = 'Live Chat'), 
  'live_chat.add', 'Add/Edit Live Chats', 'Can add new live chats and edit existing ones', 1),
 ((SELECT id FROM station.permission_group WHERE group_name = 'Live Chat'), 
- 'live_chat.publish', 'Publish Live Chats', 'Can publish or unpublish live chats', 2)
+ 'live_chat.publish', 'Publish Live Chats', 'Can publish or unpublish live chats', 2),
 
 -- Contact Us permissions
 ((SELECT id FROM station.permission_group WHERE group_name = 'Contact Us'), 

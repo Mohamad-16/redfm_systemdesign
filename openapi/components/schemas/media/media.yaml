@@ -6,55 +6,110 @@ properties:
     description: Unique identifier for the media
   title:
     type: string
+    maxLength: 1000
     description: Title of the media content
-  description:
+  mediaUrl:
     type: string
-    description: Description of the media content
+    format: uri
+    description: URL for the media content, main media URL if not a series
   mediaType:
     type: string
     enum: [Audio, Video]
     description: Type of media content
-  genreDetail:
-    type: object
-    properties:
-      uid:
-        type: string
-      genreId:
-        type: integer
-        format: int64
-      genreName:
-        type: string
+  genreDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        genreId:
+          type: string
+        genreName:
+          type: string
+  stationDetails:
+    type: array
+    items:
+      $ref: '../station/station-basic.yaml'
+  languageDetails:
+    type: array
+    items:
+      $ref: '../master/language.yaml'
+  artistProfileDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        artistProfileId:
+          type: string
+        artistProfileName:
+          type: string
+  rjProfileDetails:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        artistProfileId:
+          type: string
+        artistProfileName:
+          type: string
+  publishedAt:
+    type: string
+    format: date-time
+    description: When the content was published
   thumbnailUrl:
     type: string
     format: uri
     description: URL for media thumbnail
-  countryDetails:
-    $ref: '../common/location-details.yaml'
-  stateDetails:
-    $ref: '../common/location-details.yaml'
-  cityDetails:
-    $ref: '../common/location-details.yaml'
-  languageDetails:
-    $ref: '../master/language.yaml'
-  isFeatured:
+  duration:
+    type: integer
+    description: Duration in seconds
+  description:
+    type: string
+    description: Description of the media content
+  socialMediaLinks:
+    type: array
+    items:
+      type: object
+      properties:
+        uid:
+          type: string
+        platformId:
+          type: string
+        platformName:
+          type: string
+        url:
+          type: string
+          format: uri
+  seoKeywords:
+    type: string
+    description: Comma separated SEO keywords
+  isSeries:
     type: boolean
     default: false
-    description: Whether the media is featured
+    description: Indicates if the media is a series
   isEditorChoice:
     type: boolean
     default: false
-    description: Whether the media is editor's choice
-  isActive:
-    type: boolean
-    default: true
-    description: Whether the media is active
+    description: Indicates if this is an editor's choice
   status:
     type: string
     enum: [Draft, Active]
     default: Draft
-    description: Current status of the media content
+    description: Current status of the media
+  isLive:
+    type: boolean
+    default: false
+    description: Indicates if the media is currently live
+  isDeleted:
+    type: boolean
+    default: false
+    description: Indicates if the media is deleted
 required:
   - title
+  - mediaUrl
   - mediaType
-  - categoryDetails
-  - languageDetails

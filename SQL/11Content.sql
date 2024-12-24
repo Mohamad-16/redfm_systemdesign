@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T12:32:59.848Z
+-- Generated at: 2024-12-24T05:34:17.780Z
 
 CREATE SCHEMA "content";
 
@@ -31,9 +31,12 @@ CREATE TABLE "content"."redline" (
 CREATE TABLE "content"."web_story" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
-  "media_url" text,
+  "video_url" text,
   "station_details" JSONB,
   "group_tag_details" JSONB,
+  "language_details" JSONB,
+  "published_at" timestamptz,
+  "status" varchar(20) DEFAULT 'Draft',
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
@@ -48,3 +51,5 @@ CREATE TABLE "content"."web_story" (
 );
 
 COMMENT ON COLUMN "content"."redline"."status" IS 'For specifying "Draft", "Active"';
+
+COMMENT ON COLUMN "content"."web_story"."status" IS 'For specifying "Draft", "Active"';
