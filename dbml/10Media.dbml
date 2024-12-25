@@ -39,7 +39,7 @@ Table media.media_audit {
   changes JSONB 
 }
 
-Table media.episodes {
+Table media.episode {
   id bigserial [pk, increment]
   media_id bigint [ref: > media.media.id] // Reference to the media series
   title varchar(1000) [not null]
@@ -67,9 +67,9 @@ Table media.episodes {
   }
 }
 
-Table media.episodes_audit {
+Table media.episode_audit {
   id bigserial [pk, increment]
-  audited_id bigint [ref: > media.episodes.id]
+  audited_id bigint [ref: > media.episode.id]
   updated_by bigint
   updated_by_name varchar(500)
   updated_at timestamptz [default: `now()`]

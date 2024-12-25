@@ -24,25 +24,146 @@ VALUES
     'live music, concerts, performances', '{"youtube": "https://youtube.com/liveconcerts", "facebook": "https://fb.com/liveconcerts"}', 'Active', true,  1, 1, NOW(), NOW());
 
 -- Insert Episodes for Morning Show
-INSERT INTO episodes (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
+INSERT INTO episode (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
 VALUES
     (1, 'Monday Motivation', 'Kickstart your week with positivity', 'https://redfm.com/episodes/morning-show/ep1.mp3', 1,1,
       'Active', true,  1, 1, NOW(), NOW()),
     
     (1, 'Wellness Wednesday', 'Health tips and energetic music', 'https://redfm.com/episodes/morning-show/ep2.mp3', 2,2,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep3.mp3', 3,3,
+      'Active', true,  1, 1, NOW(), NOW()),
+
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep4.mp3', 4,4,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep5.mp3', 5,5,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep6.mp3', 6,6,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep7.mp3', 7,7,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep8.mp3', 8,8,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep9.mp3', 9,9,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep10.mp3', 10,10,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep11.mp3', 11,11,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep12.mp3', 12,12,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep13.mp3', 13,13,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep14.mp3', 14,14,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep15.mp3', 15,15,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep16.mp3', 16,16,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep17.mp3', 17,17,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep18.mp3', 18,18,
+      'Active', true,  1, 1, NOW(), NOW()), 
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep19.mp3', 19,19,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep20.mp3', 20,20,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep21.mp3', 21,21,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep22.mp3', 22,22,
+      'Active', true,  1, 1, NOW(), NOW()), 
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep23.mp3', 23,23,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep24.mp3', 24,24,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep25.mp3', 25,25,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep26.mp3', 26,26,
+      'Active', true,  1, 1, NOW(), NOW()), 
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep27.mp3', 27,27,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep28.mp3', 28,28,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/morning-show/ep29.mp3', 29,29,
+      'Active', true,  1, 1, NOW(), NOW()),
+    
+    (1, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/morning-show/ep30.mp3', 30,30,
       'Active', true,  1, 1, NOW(), NOW());
 
 -- Insert Episodes for Evening Drive
-INSERT INTO episodes (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
+INSERT INTO episode (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
 VALUES
     (2, 'Traffic Time Fun', 'Making traffic jams enjoyable', 'https://redfm.com/episodes/evening-drive/ep1.mp3', 1,1,
       'Active', true,  1, 1, NOW(), NOW()),
     
     (2, 'Weekend Special', 'Special weekend edition', 'https://redfm.com/episodes/evening-drive/ep2.mp3', 2,2,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep3.mp3', 3,3,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep4.mp3', 4,4,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep5.mp3', 5,5,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep6.mp3', 6,6,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep7.mp3', 7,7,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep8.mp3', 8,8,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep9.mp3', 9,9,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep10.mp3', 10,10,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep11.mp3', 11,11,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep12.mp3', 12,12,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep13.mp3', 13,13,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep14.mp3', 14,14,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep15.mp3', 15,15,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep16.mp3', 16,16,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep17.mp3', 17,17,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep18.mp3', 18,18,
+     'Active', true,  1, 1, NOW(), NOW()),      
+    (2, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/evening-drive/ep19.mp3', 19,19,
+     'Active', true,  1, 1, NOW(), NOW()),
+    (2, 'RJ Priya Interview', 'Get to know RJ Priya', 'https://redfm.com/episodes/evening-drive/ep20.mp3', 20,20,
      'Active', true,  1, 1, NOW(), NOW());
 
+
 -- Insert Episodes for Behind the Mic (Video)
-INSERT INTO episodes (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
+INSERT INTO episode (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
 VALUES
     (4, 'RJ Karan Interview', 'Get to know RJ Karan', 'https://redfm.com/episodes/behind-the-mic/ep1.mp4', 1,1,
     'Active', true,  1, 1, NOW(), NOW()),
@@ -51,7 +172,7 @@ VALUES
      'Active', true,  1, 1, NOW(), NOW());
 
 -- Insert Episodes for Live Concert Series
-INSERT INTO episodes (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
+INSERT INTO episode (media_id, title, description, episode_url, sequence_number,episode_number,  status, is_live, created_by, updated_by, created_at, updated_at)
 VALUES
     (5, 'Arijit Singh Live', 'Exclusive performance by Arijit Singh', 'https://redfm.com/episodes/live-concert/ep1.mp4', 1,1,
       'Active', true,  1, 1, NOW(), NOW()),

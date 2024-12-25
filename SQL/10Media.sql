@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-25T10:46:24.704Z
+-- Generated at: 2024-12-25T15:43:05.686Z
 
 CREATE SCHEMA "media";
 
@@ -45,7 +45,7 @@ CREATE TABLE "media"."media_audit" (
   "changes" JSONB
 );
 
-CREATE TABLE "media"."episodes" (
+CREATE TABLE "media"."episode" (
   "id" BIGSERIAL PRIMARY KEY,
   "media_id" bigint,
   "title" varchar(1000) NOT NULL,
@@ -70,7 +70,7 @@ CREATE TABLE "media"."episodes" (
   "deleted_at" timestamptz
 );
 
-CREATE TABLE "media"."episodes_audit" (
+CREATE TABLE "media"."episode_audit" (
   "id" BIGSERIAL PRIMARY KEY,
   "audited_id" bigint,
   "updated_by" bigint,
@@ -79,16 +79,16 @@ CREATE TABLE "media"."episodes_audit" (
   "changes" JSONB
 );
 
-CREATE INDEX "idx_episodes_media_sequence" ON "media"."episodes" ("media_id", "sequence_number");
+CREATE INDEX "idx_episodes_media_sequence" ON "media"."episode" ("media_id", "sequence_number");
 
 COMMENT ON COLUMN "media"."media"."media_url" IS 'if not a series, this will be the main media url';
 
 COMMENT ON COLUMN "media"."media"."status" IS 'For specifying "Draft", "Active"';
 
-COMMENT ON COLUMN "media"."episodes"."status" IS 'For specifying "Draft", "Active"';
+COMMENT ON COLUMN "media"."episode"."status" IS 'For specifying "Draft", "Active"';
 
 ALTER TABLE "media"."media_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "media"."media" ("id");
 
-ALTER TABLE "media"."episodes" ADD FOREIGN KEY ("media_id") REFERENCES "media"."media" ("id");
+ALTER TABLE "media"."episode" ADD FOREIGN KEY ("media_id") REFERENCES "media"."media" ("id");
 
-ALTER TABLE "media"."episodes_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "media"."episodes" ("id");
+ALTER TABLE "media"."episode_audit" ADD FOREIGN KEY ("audited_id") REFERENCES "media"."episode" ("id");
