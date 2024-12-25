@@ -1,11 +1,10 @@
 Table cms.cms_user {
   id bigserial [pk, increment]
-  first_name varchar(500) [not null]
-  last_name varchar(500)
+  name varchar(500) [not null]
   contact_number varchar(500) 
   email varchar(500) [unique, not null] 
   otp varchar(500)
-  password varchar(500) 
+  password_hash varchar(500) 
   is_active boolean [default:true]
   is_deleted boolean [default:false]
   is_admin boolean [default:false]

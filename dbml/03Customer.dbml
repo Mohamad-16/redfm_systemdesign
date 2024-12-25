@@ -1,42 +1,35 @@
 Table customer.subscriber {
   id bigserial [pk, increment]
   name varchar(500) [not null]
-  contact_number varchar(500) // Encryption
   email varchar(500) [unique, not null] // Encryption
   password_hash varchar(500) // Hashed password bycrypt (optional if SSO is used)
-  sso_provider varchar(100) // SSO provider name (e.g., Google, Facebook)
+  sso_provider varchar(100) [note: 'SSO provider name (e.g., Google, Facebook,X(Twitter))'] 
   sso_user_id varchar(500) // User ID from the SSO provider
+  sso_access_token varchar(500) // Access token from the SSO provider
+  sso_id_token varchar(500) // ID token from the SSO provider
+  sso_refresh_token varchar(500) // Refresh token from the SSO provider
   last_login_device text
   last_login_at timestamptz
   last_login_ip varchar(100)
   password_reset_url text
   password_reset_token varchar(1000) // Encryption
   password_reset_expiration timestamptz // Configurable
-  profile_picture_url text
-  is_contact_number_verified boolean [default:false]
-  contact_verification_otp varchar(20) // Encryption
-  contact_verified_at timestamptz
   is_email_verified boolean [default:false]
   email_verification_url text
   email_verified_at timestamptz
-  is_subscription_active boolean [default:false]
-  subscription_expiry_date timestamptz
-  subscription_details JSONB // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
   geo_coordinates JSONB // obj of { lat, long}
-  country_details JSONB // Obj of { uid, country_id, country_name}
-  state_details JSONB // Obj of { uid, state_id, state_name }
-  city_details JSONB // Obj of { uid, city_id, city_name }
+  station_detail JSONB  // Obj of { uid, station_id, station_name }
   is_active boolean [default:true]
   is_deleted boolean [default:false]
-  created_by bigint
-  created_by_name varchar(500)
   created_at timestamptz [default: `now()`]
-  updated_by bigint
-  updated_by_name varchar(500)
   updated_at timestamptz
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at timestamptz
+  // contact_number varchar(500) // Encryption
+  // is_contact_number_verified boolean [default:false]
+  // contact_verification_otp varchar(20) // Encryption
+  // contact_verified_at timestamptz
+  // is_subscription_active boolean [default:false]
+  // subscription_expiry_date timestamptz
+  // subscription_details JSONB // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
 }
 
 Table customer.customer_audit {
@@ -50,6 +43,7 @@ Table customer.customer_audit {
 
 Table customer.request_submissions {
   id bigserial [pk, increment]
+  subscriber_id bigint [ref: > customer.subscriber.id]
   request_type varchar(50) [not null, note: 'enum: lets_collab, studio_visit, careers, contact_us']
   name varchar(500) [not null]
   email varchar(500)
@@ -57,14 +51,13 @@ Table customer.request_submissions {
   city varchar(100)
   state varchar(100)
   pin_code varchar(20)
-  station_detail JSONB  // Array of { uid, station_id, station_name }
+  station_detail JSONB  // Obj of { uid, station_id, station_name }
   rj_detail JSONB  // Array of { uid, rj_id, rj_name }
   reason text
   job_category varchar(100)
   work_experience varchar(100)
   brief_profile text
-  media_file_name varchar(500)
-  media_file_size integer
+  file_url text
   created_at timestamptz [default: `now()`]
   status varchar(20) [not null,default: 'Pending', note: 'enum: Pending, In Progress, Completed']
   is_active boolean [default: true]

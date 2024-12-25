@@ -1,7 +1,7 @@
 Table media.media {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
-  media_url text [not null, note: 'if not a series, this will be the main media url']
+  media_url text [note: 'if not a series, this will be the main media url']
   media_type varchar(100) // For Specifying "Audio", "Video"
   genre_details JSONB // Array of { uid, genre_id, genre_name }
   station_details JSONB // array of { uid, station_id, station_name }
@@ -43,7 +43,7 @@ Table media.episodes {
   id bigserial [pk, increment]
   media_id bigint [ref: > media.media.id] // Reference to the media series
   title varchar(1000) [not null]
-  url text // URL for the episode media
+  episode_url text // URL for the episode media
   episode_number int [not null] // Legacy episode number for display
   sequence_number int [not null] // Actual sequence number for playlist ordering
   duration int // Duration in seconds

@@ -1,8 +1,0 @@
-CMSLoginRequest:
-  $ref: './cms-login-request.yaml'
-CMSLoginResponse:
-  $ref: './cms-login-response.yaml'
-SubscriberLoginRequest:
-  $ref: './subscriber-login-request.yaml'
-SubscriberLoginResponse:
-  $ref: './subscriber-login-response.yaml'

@@ -10,9 +10,6 @@ properties:
       id:
         type: string
         description: Subscriber's unique identifier
-      phoneNumber:
-        type: string
-        description: Subscriber's phone number
       name:
         type: string
         description: Subscriber's full name

@@ -17,12 +17,6 @@ properties:
       name:
         type: string
         description: User's full name
-      firstName:
-        type: string
-        description: User's first name
-      lastName:
-        type: string
-        description: User's last name
       isAdmin:
         type: boolean
         description: Whether the user is an admin

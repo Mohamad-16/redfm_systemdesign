@@ -85,7 +85,7 @@
 
 # Media paths
 /v1/media:
-  $ref: './media/index.yaml'
+  $ref: './media/index.yaml#/~1v1~1media'
 /v1/media/{mediaId}:
   $ref: './media/index.yaml#/~1v1~1media~1{mediaId}'
 /v1/media/{mediaId}/episodes:
@@ -174,15 +174,6 @@
 /v1/quiz/attempt/{attemptId}:
   $ref: './quiz/index.yaml#/~1v1~1quiz~1attempt~1{attemptId}'
 
-# Engagement paths
-/v1/engagement:
-  $ref: './engagement/index.yaml#/~1v1~1engagement'
-/v1/engagement/{engagementId}:
-  $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}'
-/v1/engagement/{engagementId}/like:
-  $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}~1like'
-/v1/engagement/{engagementId}/comment:
-  $ref: './engagement/index.yaml#/~1v1~1engagement~1{engagementId}~1comment'
 
 # Profile paths
 /v1/profile:

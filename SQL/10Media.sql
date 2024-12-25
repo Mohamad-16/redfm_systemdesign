@@ -1,13 +1,13 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-24T06:00:14.674Z
+-- Generated at: 2024-12-25T10:46:24.704Z
 
 CREATE SCHEMA "media";
 
 CREATE TABLE "media"."media" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
-  "media_url" text NOT NULL,
+  "media_url" text,
   "media_type" varchar(100),
   "genre_details" JSONB,
   "station_details" JSONB,
@@ -49,7 +49,7 @@ CREATE TABLE "media"."episodes" (
   "id" BIGSERIAL PRIMARY KEY,
   "media_id" bigint,
   "title" varchar(1000) NOT NULL,
-  "url" text,
+  "episode_url" text,
   "episode_number" int NOT NULL,
   "sequence_number" int NOT NULL,
   "duration" int,

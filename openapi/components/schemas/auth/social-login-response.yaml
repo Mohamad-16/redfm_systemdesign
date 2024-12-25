@@ -20,21 +20,8 @@ properties:
         type: string
       email:
         type: string
-      profilePicture:
-        type: string
-        format: uri
       isEmailVerified:
         type: boolean
       provider:
         type: string
         enum: [Google, Facebook, Twitter]
-      socialProfile:
-        type: object
-        properties:
-          providerId:
-            type: string
-          providerEmail:
-            type: string
-          profileUrl:
-            type: string
-            format: uri

@@ -12,16 +12,11 @@ properties:
     format: email
     description: Email address of the CMS user
     example: john.doe@example.com
-  firstName:
+  name:
     type: string
     minLength: 1
-    description: First name of the CMS user
+    description: Name of the CMS user
     example: "John"
-  lastName:
-    type: string
-    minLength: 1
-    description: Last name of the CMS user
-    example: "Doe"
   otp:
     type: string
     minLength: 6

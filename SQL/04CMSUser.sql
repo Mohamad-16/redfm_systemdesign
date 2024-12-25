@@ -1,17 +1,16 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T05:40:26.994Z
+-- Generated at: 2024-12-25T04:50:00.173Z
 
 CREATE SCHEMA "cms";
 
 CREATE TABLE "cms"."cms_user" (
   "id" BIGSERIAL PRIMARY KEY,
-  "first_name" varchar(500) NOT NULL,
-  "last_name" varchar(500),
+  "name" varchar(500) NOT NULL,
   "contact_number" varchar(500),
   "email" varchar(500) UNIQUE NOT NULL,
   "otp" varchar(500),
-  "password" varchar(500),
+  "password_hash" varchar(500),
   "is_active" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
   "is_admin" boolean DEFAULT false,

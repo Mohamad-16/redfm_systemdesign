@@ -1585,14 +1585,91 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/media:
-    /v1/media:
-      $ref: ./media.yaml
-    /v1/media/{mediaId}:
-      $ref: ./media-id.yaml
-    /v1/media/{mediaId}/episodes:
-      $ref: ./episodes.yaml
-    /v1/media/{mediaId}/episodes/{episodeId}:
-      $ref: ./episode-id.yaml
+    get:
+      tags:
+        - Media
+      summary: List media
+      description: Get a list of media content with optional filtering
+      operationId: listMedia
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/SortBy'
+        - $ref: '#/components/parameters/SortOrder'
+        - name: mediaType
+          in: query
+          schema:
+            type: string
+            enum:
+              - Audio
+              - Video
+        - name: genre
+          in: query
+          schema:
+            type: string
+        - name: isEditorChoice
+          in: query
+          schema:
+            type: boolean
+        - name: languageId
+          in: query
+          schema:
+            type: string
+        - name: stationId
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of media content
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/media'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Media
+      summary: Create media
+      description: Create new media content
+      operationId: createMedia
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/media'
+      responses:
+        '201':
+          description: Media created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
   /v1/media/{mediaId}:
     parameters:
       - name: mediaId
@@ -4270,282 +4347,6 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/engagement:
-    get:
-      tags:
-        - Engagement
-      summary: List engagements
-      description: Get a paginated list of engagements with optional filters
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - name: type
-          in: query
-          description: Filter by engagement type
-          schema:
-            type: string
-            enum:
-              - EVENT_ENGAGEMENT
-              - IMAGE_ENGAGEMENT
-              - URL_ENGAGEMENT
-              - CONTENT_ENGAGEMENT
-        - name: cityId
-          in: query
-          description: Filter by city ID
-          schema:
-            type: string
-      responses:
-        '200':
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/engagement'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      tags:
-        - Engagement
-      summary: Create engagement
-      description: Create a new engagement
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/engagement'
-      responses:
-        '201':
-          description: Engagement created successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/engagement'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/engagement/{engagementId}:
-    parameters:
-      - name: engagementId
-        in: path
-        required: true
-        description: ID of the engagement
-        schema:
-          type: string
-    get:
-      tags:
-        - Engagement
-      summary: Get engagement details
-      description: Get details of a specific engagement
-      responses:
-        '200':
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/engagement'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    put:
-      tags:
-        - Engagement
-      summary: Update engagement
-      description: Update an existing engagement
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/engagement'
-      responses:
-        '200':
-          description: Engagement updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/engagement'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      tags:
-        - Engagement
-      summary: Delete engagement
-      description: Delete an engagement (soft delete)
-      responses:
-        '204':
-          description: Engagement deleted successfully
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/engagement/{engagementId}/like:
-    parameters:
-      - name: engagementId
-        in: path
-        required: true
-        description: ID of the engagement
-        schema:
-          type: string
-    post:
-      tags:
-        - Engagement
-      summary: Like engagement
-      description: Add a like to an engagement
-      responses:
-        '201':
-          description: Like added successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/like'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '409':
-          description: User has already liked this engagement
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      tags:
-        - Engagement
-      summary: Unlike engagement
-      description: Remove a like from an engagement
-      responses:
-        '204':
-          description: Like removed successfully
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/engagement/{engagementId}/comment:
-    parameters:
-      - name: engagementId
-        in: path
-        required: true
-        description: ID of the engagement
-        schema:
-          type: string
-    get:
-      tags:
-        - Engagement
-      summary: List comments
-      description: Get a paginated list of comments for an engagement
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-      responses:
-        '200':
-          description: Successful operation
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/comment'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    post:
-      tags:
-        - Engagement
-      summary: Add comment
-      description: Add a comment to an engagement
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                parentCommentId:
-                  type: string
-                  description: ID of parent comment (for replies)
-                commentText:
-                  type: string
-                  description: The comment text
-              required:
-                - commentText
-      responses:
-        '201':
-          description: Comment added successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/comment'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-    delete:
-      tags:
-        - Engagement
-      summary: Delete comment
-      description: Delete a comment from an engagement
-      parameters:
-        - name: commentId
-          in: query
-          required: true
-          description: ID of the comment to delete
-          schema:
-            type: string
-      responses:
-        '204':
-          description: Comment deleted successfully
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/profile:
     get:
       summary: List profiles
@@ -6640,12 +6441,6 @@ components:
             name:
               type: string
               description: User's full name
-            firstName:
-              type: string
-              description: User's first name
-            lastName:
-              type: string
-              description: User's last name
             isAdmin:
               type: boolean
               description: Whether the user is an admin
@@ -6683,16 +6478,11 @@ components:
           format: email
           description: Email address of the CMS user
           example: john.doe@example.com
-        firstName:
+        name:
           type: string
           minLength: 1
-          description: First name of the CMS user
+          description: Name of the CMS user
           example: John
-        lastName:
-          type: string
-          minLength: 1
-          description: Last name of the CMS user
-          example: Doe
         otp:
           type: string
           minLength: 6
@@ -6741,69 +6531,27 @@ components:
     subscriber-signup-request:
       type: object
       required:
-        - firstName
-        - lastName
+        - name
         - email
         - password
-        - confirmPassword
       properties:
-        firstName:
+        name:
           type: string
-          maxLength: 100
-          description: First name of the subscriber
-          example: John
-        lastName:
-          type: string
-          maxLength: 100
-          description: Last name of the subscriber
-          example: Doe
+          description: Full name of the subscriber
         email:
           type: string
           format: email
-          maxLength: 255
-          description: Email address (will be used for login)
-          example: john.doe@example.com
+          description: Email address of the subscriber
         password:
           type: string
           format: password
-          minLength: 8
-          maxLength: 100
-          description: Password (min 8 characters, must include uppercase, lowercase, number)
-          example: StrongP@ss123
-        confirmPassword:
-          type: string
-          format: password
-          description: Must match the password field
-          example: StrongP@ss123
-        phoneNumber:
-          type: string
-          description: Optional phone number with country code
-          pattern: ^\+[1-9]\d{1,14}$
-          example: '+919876543210'
-        dateOfBirth:
-          type: string
-          format: date
-          description: Date of birth (YYYY-MM-DD)
-          example: '1990-01-01'
-        gender:
-          type: string
-          enum:
-            - male
-            - female
-            - other
-          description: Gender of the subscriber
-        countryId:
-          type: integer
-          format: int64
-          description: ID of the country
-        stateId:
-          type: integer
-          format: int64
-          description: ID of the state
-        cityId:
-          type: integer
-          format: int64
-          description: ID of the city
+          description: Password for the subscriber account
+        stationDetail:
+          type: object
+          description: Object of { uid, station_id, station_name }
+        geoCoordinates:
+          type: object
+          description: Object of { lat, long }
     subscriber-login-response:
       type: object
       description: Subscriber login response
@@ -6817,9 +6565,6 @@ components:
             id:
               type: string
               description: Subscriber's unique identifier
-            phoneNumber:
-              type: string
-              description: Subscriber's phone number
             name:
               type: string
               description: Subscriber's full name
@@ -6889,9 +6634,6 @@ components:
               type: string
             email:
               type: string
-            profilePicture:
-              type: string
-              format: uri
             isEmailVerified:
               type: boolean
             provider:
@@ -6900,16 +6642,6 @@ components:
                 - Google
                 - Facebook
                 - Twitter
-            socialProfile:
-              type: object
-              properties:
-                providerId:
-                  type: string
-                providerEmail:
-                  type: string
-                profileUrl:
-                  type: string
-                  format: uri
     social-signup-request:
       type: object
       required:
@@ -6931,44 +6663,21 @@ components:
           type: string
           description: OAuth token from the provider
           example: ya29.a0AfB_byC...
-        firstName:
-          type: string
-          maxLength: 100
-          description: First name from social profile
-          example: John
-        lastName:
-          type: string
-          maxLength: 100
-          description: Last name from social profile
-          example: Doe
         email:
           type: string
           format: email
           maxLength: 255
           description: Email from social profile
           example: john.doe@example.com
-        phoneNumber:
+        name:
           type: string
-          description: Phone number with country code (if available)
-          pattern: ^\+[1-9]\d{1,14}$
-          example: '+919876543210'
-        profilePictureUrl:
-          type: string
-          format: uri
-          description: URL of the social profile picture
-          example: https://example.com/profile.jpg
-        countryId:
-          type: integer
-          format: int64
-          description: ID of the country
-        stateId:
-          type: integer
-          format: int64
-          description: ID of the state
-        cityId:
-          type: integer
-          format: int64
-          description: ID of the city
+          description: Full name of the subscriber
+        stationDetail:
+          type: object
+          description: Object of { uid, station_id, station_name }
+        geoCoordinates:
+          type: object
+          description: Object of { lat, long }
     subscriber:
       type: object
       description: Subscriber details
@@ -6983,13 +6692,6 @@ components:
           type: string
           format: email
           description: Email address of the subscriber
-        phoneNumber:
-          type: string
-          description: Phone number of the subscriber
-        profileImageUrl:
-          type: string
-          format: uri
-          description: URL of subscriber's profile image
         stationDetails:
           type: array
           description: List of stations the subscriber is associated with
@@ -7014,10 +6716,6 @@ components:
           type: boolean
           default: false
           description: Whether the subscriber's email is verified
-        isPhoneVerified:
-          type: boolean
-          default: false
-          description: Whether the subscriber's phone is verified
         createdAt:
           type: string
           format: date-time
@@ -9473,193 +9171,6 @@ components:
         - timeTaken
         - isPassed
         - status
-    engagement:
-      type: object
-      description: Engagement details for various types of content
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the engagement
-        engagementType:
-          type: string
-          enum:
-            - EventEngagement
-            - ImageEngagement
-            - UrlEngagement
-            - ContentEngagement
-          description: Type of engagement
-        engagementTitle:
-          type: string
-          maxLength: 1000
-          description: Title of the engagement
-        engagementDesc:
-          type: string
-          description: Description of the engagement
-        engagementContent:
-          type: string
-          description: Content of the engagement
-        engagementImageUrl:
-          type: string
-          format: uri
-          description: URL of the engagement image
-        engagementVideoUrl:
-          type: string
-          format: uri
-          description: URL of the engagement video
-        engagementUrl:
-          type: string
-          format: uri
-          description: URL for attaching to other content (e.g., Event, Contest)
-        engagementCurrentLikeCount:
-          type: integer
-          minimum: 0
-          description: Current number of likes
-        engagementCurrentCommentCount:
-          type: integer
-          minimum: 0
-          description: Current number of comments
-        engagementCurrentShareCount:
-          type: integer
-          minimum: 0
-          description: Current number of shares
-        countryDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            countryId:
-              type: string
-            countryName:
-              type: string
-        stateDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            stateId:
-              type: string
-            stateName:
-              type: string
-        cityDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            cityId:
-              type: string
-            cityName:
-              type: string
-        isActive:
-          type: boolean
-          default: false
-        isDeleted:
-          type: boolean
-          default: false
-        createdBy:
-          type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
-        updatedBy:
-          type: string
-        updatedByName:
-          type: string
-          maxLength: 500
-        updatedAt:
-          type: string
-          format: date-time
-        deletedBy:
-          type: string
-        deletedByName:
-          type: string
-          maxLength: 500
-        deletedAt:
-          type: string
-          format: date-time
-      required:
-        - id
-        - engagementType
-        - engagementTitle
-    like:
-      type: object
-      description: Like details for an engagement
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the like
-        engagementId:
-          type: string
-          description: ID of the engagement being liked
-        userId:
-          type: string
-          description: ID of the user who liked
-        userName:
-          type: string
-          maxLength: 500
-          description: Name of the user who liked
-        likeDate:
-          type: string
-          format: date-time
-          description: Date when the like was made
-      required:
-        - id
-        - engagementId
-        - userId
-        - userName
-    comment:
-      type: object
-      description: Comment details for an engagement
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the comment
-        engagementId:
-          type: string
-          description: ID of the engagement being commented on
-        userId:
-          type: string
-          description: ID of the user who commented
-        userName:
-          type: string
-          maxLength: 500
-          description: Name of the user who commented
-        parentCommentId:
-          type: string
-          description: ID of the parent comment (for replies)
-        commentText:
-          type: string
-          description: The comment text
-        commentDate:
-          type: string
-          format: date-time
-          description: Date when the comment was made
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the comment is active
-        isDeleted:
-          type: boolean
-          default: false
-          description: Whether the comment is deleted
-        createdBy:
-          type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        deletedBy:
-          type: string
-        deletedByName:
-          type: string
-          maxLength: 500
-      required:
-        - id
-        - engagementId
-        - userId
-        - userName
-        - commentText
     profile:
       type: object
       description: Profile details
@@ -10600,157 +10111,6 @@ components:
         - contentType
         - contentId
         - createdAt
-    cms-login-request:
-      type: object
-      description: CMS user login request - Step 1
-      properties:
-        email:
-          type: string
-          format: email
-          description: Email address of the CMS user
-        password:
-          type: string
-          format: password
-          description: User's password
-      required:
-        - email
-    cms-user:
-      description: CMS user information
-      type: object
-      required:
-        - id
-        - email
-        - firstName
-      properties:
-        id:
-          type: integer
-          format: int64
-          description: Unique identifier for the CMS user
-        email:
-          type: string
-          format: email
-          description: Email address of the CMS user
-        firstName:
-          type: string
-          description: First name of the CMS user
-        lastName:
-          type: string
-          description: Last name of the CMS user
-        isAdmin:
-          type: boolean
-          default: false
-          description: Whether the user has admin privileges
-        isSuperAdmin:
-          type: boolean
-          default: false
-          description: Whether the user has super admin privileges
-        createdAt:
-          type: string
-          format: date-time
-          description: When the CMS user was created
-        updatedAt:
-          type: string
-          format: date-time
-          description: When the CMS user was last updated
-    user-role:
-      type: object
-      description: User role mapping for a station
-      properties:
-        userId:
-          type: string
-          description: ID of the user
-        stationId:
-          type: string
-          description: ID of the station
-        role:
-          type: string
-          enum:
-            - Admin
-            - Editor
-            - Viewer
-          description: Role of the user for this station
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the role mapping is active
-      required:
-        - userId
-        - stationId
-        - role
-    rj:
-      type: object
-      description: Radio Jockey (RJ) information
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the RJ
-        name:
-          type: string
-          description: Name of the RJ
-        bio:
-          type: string
-          description: Biography of the RJ
-        profileImageUrl:
-          type: string
-          format: uri
-          description: URL for RJ's profile image
-        socialMediaLinks:
-          type: object
-          properties:
-            facebook:
-              type: string
-              format: uri
-            twitter:
-              type: string
-              format: uri
-            instagram:
-              type: string
-              format: uri
-          description: Social media links for the RJ
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the RJ is active
-      required:
-        - name
-    station-mapping:
-      type: object
-      description: Show to station mapping
-      properties:
-        showId:
-          type: string
-          description: ID of the show
-        stationId:
-          type: string
-          description: ID of the station
-        startTime:
-          type: string
-          format: time
-          description: Show start time for this station (HH:mm:ss)
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the mapping is active
-      required:
-        - showId
-        - stationId
-        - startTime
-    tag:
-      type: object
-      description: Media tag information
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the tag
-        name:
-          type: string
-          description: Name of the tag
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the tag is active
-      required:
-        - name
   responses:
     bad-request:
       description: The request was invalid or malformed
