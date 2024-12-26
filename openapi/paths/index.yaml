@@ -182,10 +182,6 @@
   $ref: './profile/profile-id.yaml'
 /v1/profile/{profileId}/live:
   $ref: './profile/profile-id-live.yaml'
-/v1/profile-type:
-  $ref: './profile/profile-type.yaml'
-/v1/profile-type/{profileTypeId}:
-  $ref: './profile/profile-type-id.yaml'
 /v1/profile/{profileId}/status:
   $ref: './profile/profile-id-status.yaml'
 

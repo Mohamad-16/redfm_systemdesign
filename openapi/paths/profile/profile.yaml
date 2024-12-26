@@ -25,11 +25,12 @@ get:
       description: Filter by station ID
       schema:
         type: string
-    - name: profileTypeId
+    - name: profileType
       in: query
       description: Filter by profile type ID
       schema:
-        type: string
+        type: string 
+        enum: ["RJ","Artist"] 
     - name: status
       in: query
       description: Filter by status (Draft, Active)
