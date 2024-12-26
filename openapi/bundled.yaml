@@ -6692,18 +6692,16 @@ components:
           type: string
           format: email
           description: Email address of the subscriber
-        stationDetails:
-          type: array
-          description: List of stations the subscriber is associated with
-          items:
-            type: object
-            properties:
-              uid:
-                type: string
-              stationId:
-                type: string
-              stationName:
-                type: string
+        station_detail:
+          description: station the subscriber is associated with
+          type: object
+          properties:
+            uid:
+              type: string
+            stationId:
+              type: string
+            stationName:
+              type: string
         status:
           type: string
           enum:
