@@ -44,27 +44,30 @@ properties:
     type: string
     format: date-time
     description: End date and time of the poll
-  allowMultipleVotes:
-    type: boolean
-    default: false
-    description: Whether users can vote for multiple options
-  maxVotesPerUser:
-    type: integer
-    minimum: 1
-    default: 1
-    description: Maximum number of votes allowed per user
-  stationId:
-    type: string
-    description: ID of the station running this poll
-  showId:
-    type: string
-    description: ID of the show associated with this poll (optional)
-  countryDetails:
-    $ref: '../common/location-details.yaml'
-  stateDetails:
-    $ref: '../common/location-details.yaml'
-  cityDetails:
-    $ref: '../common/location-details.yaml'
+  stationDetails:
+    type: array
+    description: List of stations where this poll appears
+    items:
+      type: object
+      required:
+        - stationId
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+  languageDetails:
+    type: array
+    items:
+      type: object
+      required: [languageId]
+      properties:
+        uid:
+          type: string
+        languageId:
+          type: integer
+          format: int64
+        languageName:
+          type: string
   totalVotes:
     type: integer
     minimum: 0
@@ -76,13 +79,12 @@ properties:
     enum: [Draft, Scheduled, Active, Completed, Cancelled]
     default: Draft
     description: Current status of the poll
-  isActive:
+  isLive:
     type: boolean
     default: true
-    description: Whether the poll is active
+    description: Whether the poll is Live or not
 required:
   - title
   - options
   - startDateTime
   - endDateTime
-  - stationId

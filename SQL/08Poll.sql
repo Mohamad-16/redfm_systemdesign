@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T12:32:53.205Z
+-- Generated at: 2024-12-27T06:02:22.502Z
 
 CREATE SCHEMA "poll";
 
@@ -37,7 +37,6 @@ CREATE TABLE "poll"."poll_response" (
   "selected_option_id" int NOT NULL,
   "user_id" varchar(100),
   "user_name" varchar(500),
-  "response_date" timestamptz NOT NULL DEFAULT (now()),
   "created_at" timestamptz DEFAULT (now())
 );
 
@@ -66,7 +65,7 @@ CREATE INDEX ON "poll"."poll" ("station_details", "language_details");
 
 CREATE INDEX ON "poll"."poll_response" ("poll_id", "user_id");
 
-CREATE INDEX ON "poll"."poll_response" ("user_id", "response_date");
+CREATE INDEX ON "poll"."poll_response" ("user_id", "created_at");
 
 COMMENT ON COLUMN "poll"."poll"."status" IS 'For specifying "Draft", "Active"';
 

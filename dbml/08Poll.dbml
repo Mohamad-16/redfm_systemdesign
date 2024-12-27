@@ -39,12 +39,11 @@ Table poll.poll_response {
   selected_option_id int [not null]
   user_id varchar(100)
   user_name varchar(500)
-  response_date timestamptz [not null, default: `now()`]
   created_at timestamptz [default: `now()`]
 
   indexes {
     (poll_id, user_id) // Index for user's poll responses
-    (user_id, response_date) // Index for user response history
+    (user_id, created_at) // Index for user response history
   }
 }
 
@@ -65,3 +64,48 @@ Table poll.topic_type {
   deleted_by_name varchar(500)
   deleted_at timestamptz
 }
+
+
+// -- Create Poll table
+// CREATE TABLE IF NOT EXISTS poll (
+//     id SERIAL PRIMARY KEY,
+//     title VARCHAR(255) NOT NULL,
+//     description TEXT,
+//     question_text TEXT NOT NULL,
+//     thumbnail_image_url TEXT,
+//     poll_start_date TIMESTAMP,
+//     poll_end_date TIMESTAMP,
+//     station_details JSONB,
+//     language_details JSONB,
+//     options JSONB NOT NULL,
+//     is_active BOOLEAN DEFAULT true,
+//     is_deleted BOOLEAN DEFAULT false,
+//     created_by VARCHAR(50),
+//     created_by_name VARCHAR(100),
+//     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+//     updated_by VARCHAR(50),
+//     updated_by_name VARCHAR(100),
+//     updated_at TIMESTAMP,
+//     deleted_by VARCHAR(50),
+//     deleted_by_name VARCHAR(100),
+//     deleted_at TIMESTAMP
+// );
+
+// -- Create indexes
+// CREATE INDEX IF NOT EXISTS idx_poll_is_active ON poll(is_active);
+// CREATE INDEX IF NOT EXISTS idx_poll_is_deleted ON poll(is_deleted);
+// CREATE INDEX IF NOT EXISTS idx_poll_dates ON poll(poll_start_date, poll_end_date);
+
+// -- Create User Response table
+// CREATE TABLE IF NOT EXISTS user_response (
+//     id SERIAL PRIMARY KEY,
+//     poll_id BIGINT REFERENCES poll(id),
+//     user_id VARCHAR(50) NOT NULL,
+//     user_name VARCHAR(100),
+//     option_id INTEGER NOT NULL,
+//     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+// );
+
+// -- Create indexes
+// CREATE INDEX IF NOT EXISTS idx_user_response_poll_id ON user_response(poll_id);
+// CREATE INDEX IF NOT EXISTS idx_user_response_user_id ON user_response(user_id);

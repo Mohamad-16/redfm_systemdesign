@@ -16,19 +16,7 @@ get:
       in: query
       schema:
         type: string
-    - name: showId
-      in: query
-      schema:
-        type: string
-    - name: countryId
-      in: query
-      schema:
-        type: string
-    - name: stateId
-      in: query
-      schema:
-        type: string
-    - name: cityId
+    - name: languageId
       in: query
       schema:
         type: string

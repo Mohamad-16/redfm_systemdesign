@@ -19,7 +19,7 @@ INSERT INTO station.permission_group (group_name, display_order) VALUES
 ('Contact Us', 11),-- Contact Us - view
 ('Career', 12),-- Career - view
 ('Let''s Collab', 13),-- Let''s Collab - view
-('Studio Visit', 14)-- Studio Visit - view;
+('Studio Visit', 14);-- Studio Visit - view;
 
 -- Insert permissions
 INSERT INTO station.permission (group_id, permission_id, display_name, description, display_order) VALUES

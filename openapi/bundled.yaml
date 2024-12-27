@@ -3712,19 +3712,7 @@ paths:
           in: query
           schema:
             type: string
-        - name: showId
-          in: query
-          schema:
-            type: string
-        - name: countryId
-          in: query
-          schema:
-            type: string
-        - name: stateId
-          in: query
-          schema:
-            type: string
-        - name: cityId
+        - name: languageId
           in: query
           schema:
             type: string
@@ -8697,27 +8685,31 @@ components:
           type: string
           format: date-time
           description: End date and time of the poll
-        allowMultipleVotes:
-          type: boolean
-          default: false
-          description: Whether users can vote for multiple options
-        maxVotesPerUser:
-          type: integer
-          minimum: 1
-          default: 1
-          description: Maximum number of votes allowed per user
-        stationId:
-          type: string
-          description: ID of the station running this poll
-        showId:
-          type: string
-          description: ID of the show associated with this poll (optional)
-        countryDetails:
-          $ref: '#/components/schemas/location-details'
-        stateDetails:
-          $ref: '#/components/schemas/location-details'
-        cityDetails:
-          $ref: '#/components/schemas/location-details'
+        stationDetails:
+          type: array
+          description: List of stations where this poll appears
+          items:
+            type: object
+            required:
+              - stationId
+            properties:
+              stationId:
+                type: string
+                description: ID of the station
+        languageDetails:
+          type: array
+          items:
+            type: object
+            required:
+              - languageId
+            properties:
+              uid:
+                type: string
+              languageId:
+                type: integer
+                format: int64
+              languageName:
+                type: string
         totalVotes:
           type: integer
           minimum: 0
@@ -8734,16 +8726,15 @@ components:
             - Cancelled
           default: Draft
           description: Current status of the poll
-        isActive:
+        isLive:
           type: boolean
           default: true
-          description: Whether the poll is active
+          description: Whether the poll is Live or not
       required:
         - title
         - options
         - startDateTime
         - endDateTime
-        - stationId
     vote:
       type: object
       description: Represents a poll vote
