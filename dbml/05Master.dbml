@@ -50,8 +50,6 @@ Table master.banner {
   weightage int [not null, note: 'Priority weightage (1-n). Higher weightage means higher priority']
   station_details JSONB [not null, note: 'Array of { uid, station_id, station_name }']
   redirect_url text
-  start_date timestamptz [not null]
-  end_date timestamptz [not null]
   status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_live boolean [default:false]
   created_by bigint

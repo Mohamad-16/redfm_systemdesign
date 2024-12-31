@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T12:32:47.547Z
+-- Generated at: 2024-12-31T13:15:35.774Z
 
 CREATE SCHEMA "master";
 
@@ -53,8 +53,6 @@ CREATE TABLE "master"."banner" (
   "weightage" int NOT NULL,
   "station_details" JSONB NOT NULL,
   "redirect_url" text,
-  "start_date" timestamptz NOT NULL,
-  "end_date" timestamptz NOT NULL,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "created_by" bigint,

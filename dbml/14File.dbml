@@ -2,6 +2,7 @@ Table file.files {
   id uuid [pk, default: `uuid_generate_v4()`]
   file_name varchar [not null, note: 'Original name of the file']
   file_url varchar [not null, note: 'URL or path to access the file']
+  file_path varchar [not null, note: 'Path to access the file']
   file_type varchar [not null, note: 'Type of file (RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL,...ETC)']
   mime_type varchar [not null, note: 'MIME type of the file']
   size bigint [not null, note: 'Size in bytes']

@@ -3186,10 +3186,10 @@ paths:
             minimum: 1
             maximum: 100
             default: 10
-        - name: bannerPageId
+        - name: bannerPage
           in: query
           schema:
-            type: integer
+            type: string
         - name: stationId
           in: query
           schema:
@@ -8350,9 +8350,9 @@ components:
           type: string
           format: uri
           description: URL of the banner image
-        bannerPageId:
+        bannerPageName:
           type: string
-          description: ID of the banner page where this banner appears
+          description: Name of the banner page where this banner appears
         weightage:
           type: integer
           minimum: 1

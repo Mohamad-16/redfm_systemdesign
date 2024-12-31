@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T05:40:43.622Z
+-- Generated at: 2024-12-31T13:16:23.141Z
 
 CREATE SCHEMA "file";
 
@@ -8,6 +8,7 @@ CREATE TABLE "file"."files" (
   "id" uuid PRIMARY KEY DEFAULT (uuid_generate_v4()),
   "file_name" varchar NOT NULL,
   "file_url" varchar NOT NULL,
+  "file_path" varchar NOT NULL,
   "file_type" varchar NOT NULL,
   "mime_type" varchar NOT NULL,
   "size" bigint NOT NULL,
@@ -42,6 +43,8 @@ CREATE INDEX ON "file"."file_usage_tracking" ("accessed_at");
 COMMENT ON COLUMN "file"."files"."file_name" IS 'Original name of the file';
 
 COMMENT ON COLUMN "file"."files"."file_url" IS 'URL or path to access the file';
+
+COMMENT ON COLUMN "file"."files"."file_path" IS 'Path to access the file';
 
 COMMENT ON COLUMN "file"."files"."file_type" IS 'Type of file (RJ_PHOTO, STATION_LOGO, SHOW_THUMBNAIL, EVENT_BANNER, GENERAL,...ETC)';
 

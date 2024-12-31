@@ -21,9 +21,9 @@ properties:
     type: string
     format: uri
     description: URL of the banner image
-  bannerPageId:
+  bannerPageName:
     type: string
-    description: ID of the banner page where this banner appears
+    description: Name of the banner page where this banner appears
   weightage:
     type: integer
     minimum: 1
