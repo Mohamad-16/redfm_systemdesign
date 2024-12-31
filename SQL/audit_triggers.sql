@@ -1,5 +1,5 @@
 -- Generic audit function (if not already created)
-CREATE OR REPLACE FUNCTION audit_changes_generic(schema_name text, table_name text)
+CREATE OR REPLACE FUNCTION audit_changes_generic()
 RETURNS TRIGGER AS $$
 DECLARE
     changes JSONB;
@@ -65,11 +65,11 @@ CREATE TRIGGER show_audit_trigger
     EXECUTE FUNCTION audit_changes_generic('show', 'show');
 
 -- 3. Customer Microservice Triggers
-DROP TRIGGER IF EXISTS customer_audit_trigger ON customer.customer;
+DROP TRIGGER IF EXISTS customer_audit_trigger ON customer.subscriber;
 CREATE TRIGGER customer_audit_trigger
-    BEFORE UPDATE ON customer.customer
+    BEFORE UPDATE ON customer.subscriber
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('customer', 'customer');
+    EXECUTE FUNCTION audit_changes_generic('customer', 'subscriber');
 
 -- 4. CMS User Authentication Microservice Triggers
 DROP TRIGGER IF EXISTS cms_user_audit_trigger ON cms.cms_user;
@@ -92,8 +92,8 @@ CREATE TRIGGER media_audit_trigger
     FOR EACH ROW
     EXECUTE FUNCTION audit_changes_generic('media', 'media');
 
-DROP TRIGGER IF EXISTS episodes_audit_trigger ON media.episodes;
+DROP TRIGGER IF EXISTS episodes_audit_trigger ON media.episode;
 CREATE TRIGGER episodes_audit_trigger
-    BEFORE UPDATE ON media.episodes
+    BEFORE UPDATE ON media.episode
     FOR EACH ROW
-    EXECUTE FUNCTION audit_changes_generic('media', 'episodes');
+    EXECUTE FUNCTION audit_changes_generic('media', 'episode');
