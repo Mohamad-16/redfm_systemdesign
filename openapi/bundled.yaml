@@ -9203,15 +9203,11 @@ components:
           type: string
           format: uri
           description: URL of the thumbnail image
-        profileTypeDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            profileTypeId:
-              type: string
-            profileTypeName:
-              type: string
+        profileType:
+          type: string
+          enum:
+            - RJ
+            - Artist
         name:
           type: string
           maxLength: 500
@@ -9293,7 +9289,6 @@ components:
                 type: string
       required:
         - name
-        - profileTypeDetails
     genre:
       type: object
       properties:
