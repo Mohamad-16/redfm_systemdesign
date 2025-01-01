@@ -921,6 +921,35 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/station/nearest:
+    get:
+      tags:
+        - Station
+      summary: Get nearest station
+      description: Get nearest station
+      operationId: getNearestStation
+      parameters:
+        - name: latitude
+          in: query
+          required: true
+          schema:
+            type: number
+        - name: longitude
+          in: query
+          required: true
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Nearest station
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/station'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/user/stations:
     get:
       tags:

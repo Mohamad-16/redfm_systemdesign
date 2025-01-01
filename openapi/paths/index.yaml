@@ -49,6 +49,8 @@
   $ref: './station/station-id.yaml'
 /v1/station/{stationId}/active:
   $ref: './station/station-id-active.yaml'
+/v1/station/nearest:
+  $ref: './station/nearest-station.yaml'
 
 # User Station paths
 /v1/user/stations:
