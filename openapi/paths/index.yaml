@@ -165,6 +165,8 @@
   $ref: './poll/poll-id-live.yaml'
 /v1/poll/{pollId}/status:
   $ref: './poll/poll-id-status.yaml'
+/v1/poll/{pollId}/results:
+  $ref: './poll/poll-id-results.yaml'
 
 # Quiz paths
 /v1/quiz:

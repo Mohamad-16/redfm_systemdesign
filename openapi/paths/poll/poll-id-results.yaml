@@ -1,0 +1,26 @@
+get:
+  summary: get poll results
+  description: get poll results
+  operationId: getPollResults
+  security:
+    - cmsAuth: []
+  tags:
+    - Poll
+  parameters:
+    - name: pollId
+      in: path
+      required: true
+      description: ID of the poll to get results
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Poll results retrieved successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/poll/poll-results.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

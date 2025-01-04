@@ -1,0 +1,20 @@
+type: object
+description: Represents a poll results
+properties:
+  totalResponses:
+    type: integer
+    description: Total number of responses
+  results:
+    type: array
+    items:
+      type: object
+      properties:
+        optionId:
+          type: string
+          description: Unique identifier for the option
+        count:
+          type: integer
+          description: Number of votes for this option
+        percentage:
+          type: number
+          description: Percentage of votes for this option

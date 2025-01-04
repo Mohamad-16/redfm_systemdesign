@@ -9,7 +9,7 @@ Table media.media {
   artist_profile_details JSONB // Array of { uid, artist_profile_id, artist_profile_name }
   rj_profile_details JSONB // Array of { uid, artist_profile_id, artist_profile_name }
   published_at timestamptz // When the content was published
-  thumbnail_url text // Optional, if you want to store a thumbnail image for the media
+  thumbnail_urls text[] // Optional, if you want to store a thumbnail image for the media
   duration int // Duration in seconds
   description text
   social_media_links JSONB // Array of { uid, platform_id, platform_name, url }

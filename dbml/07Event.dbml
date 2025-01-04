@@ -4,6 +4,7 @@ Table event.event {
   event_category_detail JSONB // Obj of { uid, type_id, type_name, rating }
   language_details JSONB // Array of { uid, language_id, language_name }
   station_details JSONB // Array of { uid, station_id, station_name }
+  image_url varchar(1000)
   contact_number varchar(20)
   contact_email varchar(500)
   max_participants int

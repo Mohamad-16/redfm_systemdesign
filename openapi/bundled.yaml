@@ -8,11 +8,6 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
-servers:
-  - url: http://localhost:5000
-    description: Station service
-  - url: http://localhost:5001
-    description: Auth service
 tags:
   - name: CMS
     description: Operations for CMS authentication and user management
@@ -4032,6 +4027,33 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/poll/{pollId}/results:
+    get:
+      summary: get poll results
+      description: get poll results
+      operationId: getPollResults
+      security:
+        - cmsAuth: []
+      tags:
+        - Poll
+      parameters:
+        - name: pollId
+          in: path
+          required: true
+          description: ID of the poll to get results
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Poll results retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/poll-results'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/quiz:
     get:
       tags:
@@ -4642,9 +4664,9 @@ paths:
           description: Filter by active status
           schema:
             type: boolean
-        - name: station
+        - name: stationId
           in: query
-          description: Filter by station
+          description: Filter by station Id
           schema:
             type: string
       responses:
@@ -8695,12 +8717,18 @@ components:
                 type: string
                 format: uri
                 description: Optional image URL for the option
-              voteCount:
+              count:
                 type: integer
                 minimum: 0
                 default: 0
                 description: Number of votes for this option
                 readOnly: true
+              percentage:
+                type: number
+                minimum: 0
+                maximum: 100
+                default: 0
+                description: Percentage of votes for this option
             required:
               - id
               - text
@@ -8801,6 +8829,27 @@ components:
         - userId
         - optionId
         - votedAt
+    poll-results:
+      type: object
+      description: Represents a poll results
+      properties:
+        totalResponses:
+          type: integer
+          description: Total number of responses
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              optionId:
+                type: string
+                description: Unique identifier for the option
+              count:
+                type: integer
+                description: Number of votes for this option
+              percentage:
+                type: number
+                description: Percentage of votes for this option
     quiz:
       type: object
       description: Represents a quiz

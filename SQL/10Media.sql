@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-25T15:43:05.686Z
+-- Generated at: 2025-01-04T15:45:38.221Z
 
 CREATE SCHEMA "media";
 
@@ -15,7 +15,7 @@ CREATE TABLE "media"."media" (
   "artist_profile_details" JSONB,
   "rj_profile_details" JSONB,
   "published_at" timestamptz,
-  "thumbnail_url" text,
+  "thumbnail_urls" text[],
   "duration" int,
   "description" text,
   "social_media_links" JSONB,

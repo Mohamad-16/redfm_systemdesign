@@ -3,7 +3,7 @@ Table show.show {
   name varchar(1000) [not null]
   description text
   timings JSONB // Array of { days:[1,2,3], start_time, end_time } // recurring show : day is week day 1(Sun)-7(Sat) and time is in 24 hour format 
-  thumbnail_image_details JSONB // Array of { uid, url }
+  thumbnail_image_url text
   rj_details JSONB // Array of { uid, rj_id, rj_name }
   station_details JSONB // Array of { uid, station_id, station_name }
   is_station_wise boolean [default:false]

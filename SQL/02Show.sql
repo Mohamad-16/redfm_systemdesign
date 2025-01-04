@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T12:32:41.796Z
+-- Generated at: 2025-01-04T15:45:04.297Z
 
 CREATE SCHEMA "show";
 
@@ -9,7 +9,7 @@ CREATE TABLE "show"."show" (
   "name" varchar(1000) NOT NULL,
   "description" text,
   "timings" JSONB,
-  "thumbnail_image_details" JSONB,
+  "thumbnail_image_url" text,
   "rj_details" JSONB,
   "station_details" JSONB,
   "is_station_wise" boolean DEFAULT false,

@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-26T08:25:48.311Z
+-- Generated at: 2025-01-04T15:45:25.594Z
 
 CREATE SCHEMA "event";
 
@@ -10,6 +10,7 @@ CREATE TABLE "event"."event" (
   "event_category_detail" JSONB,
   "language_details" JSONB,
   "station_details" JSONB,
+  "image_url" varchar(1000),
   "contact_number" varchar(20),
   "contact_email" varchar(500),
   "max_participants" int,

@@ -25,9 +25,9 @@ get:
       description: Filter by active status
       schema:
         type: boolean
-    - name: station
+    - name: stationId
       in: query
-      description: Filter by station
+      description: Filter by station Id
       schema:
         type: string
   responses:

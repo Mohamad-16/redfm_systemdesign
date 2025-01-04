@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-27T06:02:22.502Z
+-- Generated at: 2025-01-04T15:47:56.562Z
 
 CREATE SCHEMA "poll";
 
@@ -20,13 +20,13 @@ CREATE TABLE "poll"."poll" (
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
-  "created_by" varchar(100),
+  "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" timestamptz DEFAULT (now()),
-  "updated_by" varchar(100),
+  "updated_by" bigint,
   "updated_by_name" varchar(500),
   "updated_at" timestamptz,
-  "deleted_by" varchar(100),
+  "deleted_by" bigint,
   "deleted_by_name" varchar(500),
   "deleted_at" timestamptz
 );
@@ -34,27 +34,10 @@ CREATE TABLE "poll"."poll" (
 CREATE TABLE "poll"."poll_response" (
   "id" BIGSERIAL PRIMARY KEY,
   "poll_id" bigint,
-  "selected_option_id" int NOT NULL,
-  "user_id" varchar(100),
+  "option_id" bigint NOT NULL,
+  "user_id" bigint,
   "user_name" varchar(500),
   "created_at" timestamptz DEFAULT (now())
-);
-
-CREATE TABLE "poll"."topic_type" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "topic_type_name" varchar(100) NOT NULL,
-  "description" text,
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "created_by" varchar(100),
-  "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (now()),
-  "updated_by" varchar(100),
-  "updated_by_name" varchar(500),
-  "updated_at" timestamptz,
-  "deleted_by" varchar(100),
-  "deleted_by_name" varchar(500),
-  "deleted_at" timestamptz
 );
 
 CREATE INDEX ON "poll"."poll" ("poll_start_date", "poll_end_date");

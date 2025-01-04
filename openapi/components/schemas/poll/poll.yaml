@@ -25,12 +25,18 @@ properties:
           type: string
           format: uri
           description: Optional image URL for the option
-        voteCount:
+        count:
           type: integer
           minimum: 0
           default: 0
           description: Number of votes for this option
           readOnly: true
+        percentage:
+          type: number
+          minimum: 0
+          maximum: 100
+          default: 0
+          description: Percentage of votes for this option
       required:
         - id
         - text
