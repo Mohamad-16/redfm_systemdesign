@@ -2726,69 +2726,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-    patch:
-      tags:
-        - Contest
-      summary: Update contest status
-      description: Update contest status (e.g., move to voting phase)
-      operationId: updateContestStatus
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - status
-              properties:
-                status:
-                  type: string
-                  enum:
-                    - Draft
-                    - Published
-                    - Registration
-                    - Shortlisting
-                    - Voting
-                    - Completed
-                  description: New status for the contest
-      responses:
-        '200':
-          description: Contest status updated successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: Contest status updated successfully
-                  contestStatus:
-                    type: string
-                    enum:
-                      - Draft
-                      - Published
-                      - Registration
-                      - Shortlisting
-                      - Voting
-                      - Completed
-        '400':
-          description: Bad request
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Invalid status transition or contest requirements not met
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
     delete:
       tags:
         - Contest
@@ -2806,7 +2743,30 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/contest/participant:
+  /v1/contest/status:
+    get:
+      tags:
+        - Contest
+      summary: Get status of all contest phases
+      description: Returns information about registration, voting, and completed contests
+      operationId: getContestStatus
+      responses:
+        '200':
+          description: Contest status information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  registration:
+                    $ref: '#/components/schemas/contest'
+                  voting:
+                    $ref: '#/components/schemas/contest'
+                  completed:
+                    $ref: '#/components/schemas/contest'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/contest/{id}/participant:
     get:
       tags:
         - Contest
@@ -2816,10 +2776,6 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
-        - name: contestId
-          in: query
-          schema:
-            type: string
         - name: userId
           in: query
           schema:
@@ -2832,6 +2788,7 @@ paths:
               - Pending
               - Shortlisted
               - Rejected
+              - Winner
         - name: isWinner
           in: query
           schema:
@@ -2886,7 +2843,7 @@ paths:
         '409':
           description: User has already participated in this contest
           $ref: '#/components/responses/conflict'
-  /v1/contest/participant/status:
+  /v1/contest/{id}/participant/status:
     post:
       tags:
         - Contest
@@ -2902,12 +2859,8 @@ paths:
             schema:
               type: object
               required:
-                - contestId
                 - participants
               properties:
-                contestId:
-                  type: string
-                  description: ID of the contest
                 participants:
                   type: array
                   items:
@@ -2942,18 +2895,6 @@ paths:
                   rejectedCount:
                     type: integer
                     description: Number of participants rejected
-                  participants:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        participantId:
-                          type: string
-                        status:
-                          type: string
-                          enum:
-                            - Shortlisted
-                            - Rejected
         '400':
           description: Bad request
           content:
@@ -2970,7 +2911,7 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/contest/winner:
+  /v1/contest/{id}/winner:
     get:
       tags:
         - Contest
@@ -2980,24 +2921,6 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
-        - name: contestId
-          in: query
-          schema:
-            type: string
-        - name: participantId
-          in: query
-          schema:
-            type: string
-        - name: status
-          in: query
-          schema:
-            type: string
-            enum:
-              - PENDING
-              - CONTACTED
-              - CONFIRMED
-              - PRIZE_DELIVERED
-              - DECLINED
       responses:
         '200':
           description: List of winners
@@ -3018,80 +2941,7 @@ paths:
                     type: integer
         '401':
           $ref: '#/components/responses/unauthorized'
-    post:
-      tags:
-        - Contest
-      summary: Declare contest winners
-      description: |
-        Declare multiple participants as winners .
-        If rank is not specified, it will be determined by voting count.
-      operationId: declareWinners
-      security:
-        - cmsAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - contestId
-                - winners
-              properties:
-                contestId:
-                  type: string
-                  description: ID of the contest
-                winners:
-                  type: array
-                  items:
-                    type: object
-                    required:
-                      - participantId
-                    properties:
-                      participantId:
-                        type: string
-                        description: ID of the winning participant
-                      rank:
-                        type: integer
-                        minimum: 1
-                        description: Optional winner's rank. If not specified, will be determined by voting count
-      responses:
-        '201':
-          description: Winners declared successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: Successfully declared 3 winners
-                  winners:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/winner'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '409':
-          description: One or more winners already declared
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  error:
-                    type: string
-                    example: Some participants are already declared as winners
-                  conflictingParticipantIds:
-                    type: array
-                    items:
-                      type: string
-                    description: List of participant IDs that are already winners
-  /v1/contest/vote:
+  /v1/contest/{id}/vote:
     post:
       tags:
         - Contest
@@ -3148,7 +2998,7 @@ paths:
                   - nextVoteAllowedAt
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/contest/{contestId}/status:
+  /v1/contest/{id}/status:
     post:
       summary: Update contest status
       description: Update the status of a contest (Draft/Registration/Voting/Completed)
@@ -8086,19 +7936,6 @@ components:
         - thumbnailUrl
         - mediaType
         - takenAt
-    location-details:
-      type: object
-      description: Represents basic location information
-      properties:
-        uid:
-          type: string
-          description: Unique identifier for the location
-        name:
-          type: string
-          description: Name of the location
-      required:
-        - uid
-        - name
     contest:
       type: object
       description: Represents a contest
@@ -8109,46 +7946,31 @@ components:
             id:
               type: string
               description: Unique identifier for the contest
+            coverImageUrl:
+              type: string
+              format: uri
+              description: URL to the contest cover image
             title:
               type: string
               description: Title of the contest
             description:
               type: string
               description: Detailed description of the contest
-            rules:
-              type: string
-              description: Contest rules and guidelines
-            startDate:
+            entryStartDate:
               type: string
               format: date-time
               description: Start date and time of the contest (stored as timestamptz)
-            endDate:
+            entryEndDate:
               type: string
               format: date-time
               description: End date and time of the contest (stored as timestamptz)
-            prizeDescription:
+            contestEndDate:
               type: string
-              description: Description of the contest prizes
-            coverImageUrl:
+              format: date-time
+              description: End date and time of the contest (stored as timestamptz)
+            termsAndConditions:
               type: string
-              format: uri
-              description: URL to the contest cover image
-            termsAndConditionsUrl:
-              type: string
-              format: uri
-              description: URL to terms and conditions document
-            maxParticipants:
-              type: integer
-              minimum: 1
-              description: Maximum number of participants allowed
-            participantCount:
-              type: integer
-              description: Current number of participants
-              readOnly: true
-            winnerCount:
-              type: integer
-              minimum: 1
-              description: Number of winners to be selected
+              description: Terms and conditions of the contest
             status:
               type: string
               enum:
@@ -8170,17 +7992,19 @@ components:
             isLive:
               type: boolean
               description: Indicates if the contest is currently live
-            stations:
+            stationDetails:
               type: array
               items:
-                $ref: '#/components/schemas/station'
+                type: object
+                properties:
+                  uid:
+                    type: string
+                  stationId:
+                    type: integer
+                    format: int64
+                  stationName:
+                    type: string
               description: List of stations where this contest is available
-            countryDetails:
-              $ref: '#/components/schemas/location-details'
-            stateDetails:
-              $ref: '#/components/schemas/location-details'
-            cityDetails:
-              $ref: '#/components/schemas/location-details'
             createdBy:
               type: integer
               format: int64
@@ -8212,22 +8036,15 @@ components:
             - Registered
             - Shortlisted
             - Rejected
+            - Winner
           default: Registered
           description: Current status of the participant
-        competitionId:
+        name:
           type: string
-          description: ID of the competition
-        participantDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            participantName:
-              type: string
-            participantEmail:
-              type: string
-            participantContactNumber:
-              type: string
+        email:
+          type: string
+        contact_number:
+          type: string
         countryDetails:
           type: object
           properties:
@@ -8255,14 +8072,14 @@ components:
               type: string
             cityName:
               type: string
-        competitionCategoryDetails:
+        categoryDetails:
           type: object
           properties:
             uid:
               type: string
-            competitionCategoryId:
+            categoryId:
               type: string
-            competitionCategoryName:
+            categoryName:
               type: string
         submissionUrl:
           type: string
@@ -8271,10 +8088,6 @@ components:
         submissionComment:
           type: string
           description: Comment about the submission
-        isShortlisted:
-          type: boolean
-          default: false
-          description: Whether this participant is shortlisted
         isActive:
           type: boolean
           default: false
@@ -8285,8 +8098,14 @@ components:
           type: string
           format: date-time
       required:
-        - competitionId
-        - participantDetails
+        - name
+        - email
+        - contact_number
+        - countryDetails
+        - stateDetails
+        - cityDetails
+        - submissionUrl
+        - submissionComment
     winner:
       type: object
       description: Represents a contest winner
@@ -8300,33 +8119,13 @@ components:
         participantId:
           type: string
           description: ID of the winning participant
+        name:
+          type: string
+          description: Name of the winning participant
         rank:
           type: integer
           minimum: 1
           description: Winner's rank (1st, 2nd, 3rd, etc.)
-        status:
-          type: string
-          enum:
-            - Pending
-            - Contacted
-            - Confirmed
-            - PrizeDelivered
-            - Declined
-          default: Pending
-          description: Current status of the winner
-        contactDetails:
-          type: object
-          properties:
-            phone:
-              type: string
-            email:
-              type: string
-            address:
-              type: string
-          description: Contact details for prize delivery
-      required:
-        - contestId
-        - participantId
     ContestVote:
       type: object
       description: Schema for contest participant voting
@@ -8850,6 +8649,19 @@ components:
               percentage:
                 type: number
                 description: Percentage of votes for this option
+    location-details:
+      type: object
+      description: Represents basic location information
+      properties:
+        uid:
+          type: string
+          description: Unique identifier for the location
+        name:
+          type: string
+          description: Name of the location
+      required:
+        - uid
+        - name
     quiz:
       type: object
       description: Represents a quiz

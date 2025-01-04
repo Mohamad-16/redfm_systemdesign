@@ -13,12 +13,8 @@ post:
         schema:
           type: object
           required:
-            - contestId
             - participants
           properties:
-            contestId:
-              type: string
-              description: ID of the contest
             participants:
               type: array
               items:
@@ -51,16 +47,6 @@ post:
               rejectedCount:
                 type: integer
                 description: Number of participants rejected
-              participants:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    participantId:
-                      type: string
-                    status:
-                      type: string
-                      enum: [Shortlisted, Rejected]
     '400':
       description: Bad request
       content:

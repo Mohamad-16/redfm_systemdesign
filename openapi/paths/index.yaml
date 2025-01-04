@@ -126,16 +126,20 @@
   $ref: './contest/contest.yaml'
 /v1/contest/{id}:
   $ref: './contest/contest-id.yaml'
-/v1/contest/participant:
+/v1/contest/status:
+  $ref: './contest/contests-status.yaml'
+/v1/contest/{id}/participant:
   $ref: './contest/participant.yaml'
-/v1/contest/participant/status:
+/v1/contest/{id}/participant/status:
   $ref: './contest/participant-status.yaml'
-/v1/contest/winner:
+/v1/contest/{id}/winner:
   $ref: './contest/winner.yaml'
-/v1/contest/vote:
+/v1/contest/{id}/vote:
   $ref: './contest/index.yaml#/~1v1~1contest~1vote'
-/v1/contest/{contestId}/status:
+/v1/contest/{id}/status:
   $ref: './contest/contest-id-status.yaml'
+
+
 # Banner paths
 /v1/banner:
   $ref: './banner/banner.yaml'

@@ -7,46 +7,31 @@ allOf:
       id:
         type: string
         description: Unique identifier for the contest
+      coverImageUrl:
+        type: string
+        format: uri
+        description: URL to the contest cover image
       title:
         type: string
         description: Title of the contest
       description:
         type: string
         description: Detailed description of the contest
-      rules:
-        type: string
-        description: Contest rules and guidelines
-      startDate:
+      entryStartDate:
         type: string
         format: date-time
         description: Start date and time of the contest (stored as timestamptz)
-      endDate:
+      entryEndDate:
         type: string
         format: date-time
         description: End date and time of the contest (stored as timestamptz)
-      prizeDescription:
+      contestEndDate:
         type: string
-        description: Description of the contest prizes
-      coverImageUrl:
+        format: date-time
+        description: End date and time of the contest (stored as timestamptz)
+      termsAndConditions:
         type: string
-        format: uri
-        description: URL to the contest cover image
-      termsAndConditionsUrl:
-        type: string
-        format: uri
-        description: URL to terms and conditions document
-      maxParticipants:
-        type: integer
-        minimum: 1
-        description: Maximum number of participants allowed
-      participantCount:
-        type: integer
-        description: Current number of participants
-        readOnly: true
-      winnerCount:
-        type: integer
-        minimum: 1
-        description: Number of winners to be selected
+        description: Terms and conditions of the contest
       status:
         type: string
         enum:
@@ -68,17 +53,19 @@ allOf:
       isLive:
         type: boolean
         description: Indicates if the contest is currently live
-      stations:
+      stationDetails:
         type: array
         items:
-          $ref: '../station/station.yaml'
+          type: object
+          properties:
+            uid:
+              type: string
+            stationId:
+              type: integer
+              format: int64
+            stationName:
+              type: string
         description: List of stations where this contest is available
-      countryDetails:
-        $ref: '../common/location-details.yaml'
-      stateDetails:
-        $ref: '../common/location-details.yaml'
-      cityDetails:
-        $ref: '../common/location-details.yaml'
       createdBy:
         type: integer
         format: int64

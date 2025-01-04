@@ -10,6 +10,15 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/contest/contest-status.yaml'
+            type: object
+            properties:
+              registration:
+                $ref: '../../components/schemas/contest/contest.yaml'
+              voting:
+                $ref: '../../components/schemas/contest/contest.yaml'
+              completed:
+                $ref: '../../components/schemas/contest/contest.yaml'
+
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'
+

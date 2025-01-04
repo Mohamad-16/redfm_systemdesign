@@ -7,10 +7,6 @@ get:
   parameters:
     - $ref: '../../components/parameters/index.yaml#/PageNumber'
     - $ref: '../../components/parameters/index.yaml#/PageSize'
-    - name: contestId
-      in: query
-      schema:
-        type: string
     - name: userId
       in: query
       schema:
@@ -19,7 +15,7 @@ get:
       in: query
       schema:
         type: string
-        enum: ["Pending", "Shortlisted", "Rejected"]
+        enum: ["Pending", "Shortlisted", "Rejected","Winner"]
     - name: isWinner
       in: query
       schema:

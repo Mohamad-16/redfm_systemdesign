@@ -6,23 +6,15 @@ properties:
     description: Unique identifier for the participant entry
   status:
     type: string
-    enum: [Registered, Shortlisted, Rejected]
+    enum: [Registered, Shortlisted, Rejected, Winner]
     default: Registered
     description: Current status of the participant
-  competitionId:
+  name:
     type: string
-    description: ID of the competition
-  participantDetails:
-    type: object
-    properties:
-      uid:
-        type: string
-      participantName:
-        type: string
-      participantEmail:
-        type: string
-      participantContactNumber:
-        type: string
+  email:
+    type: string
+  contact_number:
+    type: string
   countryDetails:
     type: object
     properties:
@@ -45,19 +37,19 @@ properties:
     type: object
     properties:
       uid:
-        type: string
+        type: string  
       cityId:
         type: string
       cityName:
         type: string
-  competitionCategoryDetails:
+  categoryDetails:
     type: object
     properties:
       uid:
         type: string
-      competitionCategoryId:
+      categoryId:
         type: string
-      competitionCategoryName:
+      categoryName:
         type: string
   submissionUrl:
     type: string
@@ -66,10 +58,6 @@ properties:
   submissionComment:
     type: string
     description: Comment about the submission
-  isShortlisted:
-    type: boolean
-    default: false
-    description: Whether this participant is shortlisted
   isActive:
     type: boolean
     default: false
@@ -80,5 +68,11 @@ properties:
     type: string
     format: date-time
 required:
-  - competitionId
-  - participantDetails
+  - name
+  - email
+  - contact_number
+  - countryDetails
+  - stateDetails
+  - cityDetails
+  - submissionUrl
+  - submissionComment

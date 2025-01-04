@@ -10,25 +10,10 @@ properties:
   participantId:
     type: string
     description: ID of the winning participant
+  name:
+    type: string
+    description: Name of the winning participant
   rank:
     type: integer
     minimum: 1
     description: Winner's rank (1st, 2nd, 3rd, etc.)
-  status:
-    type: string
-    enum: [Pending, Contacted, Confirmed, PrizeDelivered, Declined]
-    default: Pending
-    description: Current status of the winner
-  contactDetails:
-    type: object
-    properties:
-      phone:
-        type: string
-      email:
-        type: string
-      address:
-        type: string
-    description: Contact details for prize delivery
-required:
-  - contestId
-  - participantId

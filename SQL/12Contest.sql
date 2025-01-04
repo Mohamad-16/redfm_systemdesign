@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T12:33:01.894Z
+-- Generated at: 2025-01-04T19:10:35.387Z
 
 CREATE SCHEMA "contest";
 
@@ -10,12 +10,11 @@ CREATE TABLE "contest"."competition" (
   "category_detail" JSONB,
   "description" text,
   "terms_and_conditions" text,
-  "competition_image_url" text,
-  "competition_video_url" text,
-  "competition_url" text,
-  "competition_address_details" JSONB,
   "entry_start_date" timestamptz NOT NULL,
   "entry_end_date" timestamptz NOT NULL,
+  "contest_end_date" timestamptz NOT NULL,
+  "station_details" JSONB,
+  "cover_image_url" text,
   "status" varchar(20) DEFAULT 'Draft',
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
@@ -33,9 +32,9 @@ CREATE TABLE "contest"."competition" (
 CREATE TABLE "contest"."participant" (
   "id" BIGSERIAL PRIMARY KEY,
   "competition_id" bigint,
-  "participant_name" varchar(1000) NOT NULL,
-  "participant_email" varchar(1000),
-  "participant_contact_number" varchar(1000),
+  "name" varchar(1000) NOT NULL,
+  "email" varchar(1000),
+  "contact_number" varchar(1000),
   "country_details" JSONB,
   "state_details" JSONB,
   "city_details" JSONB,
@@ -45,23 +44,13 @@ CREATE TABLE "contest"."participant" (
   "vote_count" bigint,
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
-  "created_at" timestamptz DEFAULT (now())
+  "created_at" timestamptz DEFAULT (now()),
+  "updated_at" timestamptz,
+  "deleted_at" timestamptz
 );
 
-CREATE TABLE "contest"."competition_result" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "competition_id" bigint,
-  "participant_id" bigint,
-  "position" int,
-  "created_at" timestamptz DEFAULT (now())
-);
+COMMENT ON COLUMN "contest"."competition"."status" IS 'For specifying "Draft", "Registration", "Voting", "Completed"';
 
-COMMENT ON COLUMN "contest"."competition"."status" IS 'Draft, Registration, Voting, Completed';
-
-COMMENT ON COLUMN "contest"."participant"."status" IS 'For specifying "Pending", "Shortlisted", "Rejected"';
+COMMENT ON COLUMN "contest"."participant"."status" IS 'For specifying "Pending", "Shortlisted", "Rejected","Winner';
 
 ALTER TABLE "contest"."participant" ADD FOREIGN KEY ("competition_id") REFERENCES "contest"."competition" ("id");
-
-ALTER TABLE "contest"."competition_result" ADD FOREIGN KEY ("competition_id") REFERENCES "contest"."competition" ("id");
-
-ALTER TABLE "contest"."competition_result" ADD FOREIGN KEY ("participant_id") REFERENCES "contest"."participant" ("id");
