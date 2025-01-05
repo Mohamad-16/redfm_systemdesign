@@ -13,7 +13,7 @@ properties:
     type: string
   email:
     type: string
-  contact_number:
+  contactNumber:
     type: string
   countryDetails:
     type: object
@@ -70,7 +70,7 @@ properties:
 required:
   - name
   - email
-  - contact_number
+  - contactNumber
   - countryDetails
   - stateDetails
   - cityDetails

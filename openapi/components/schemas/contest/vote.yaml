@@ -2,12 +2,8 @@ ContestVote:
   type: object
   description: Schema for contest participant voting
   properties:
-    contestId:
-      type: string
-      description: ID of the contest
     participantId:
       type: string
       description: ID of the participant being voted for
   required:
-    - contestId
     - participantId

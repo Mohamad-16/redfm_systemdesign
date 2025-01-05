@@ -2587,34 +2587,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
-        - name: isActive
-          in: query
-          schema:
-            type: boolean
-            description: Filter by active status
-        - name: contestType
-          in: query
-          schema:
-            type: string
-            enum:
-              - QUIZ
-              - POLL
-              - SOCIAL_MEDIA
-              - CALL_IN
-              - OTHER
-            description: Filter by contest type
         - name: stationId
           in: query
           schema:
             type: integer
             format: int64
             description: Filter by station ID
-        - name: countryId
-          in: query
-          schema:
-            type: integer
-            format: int64
-            description: Filter by country ID
         - name: stateId
           in: query
           schema:
@@ -7463,9 +7441,11 @@ components:
           type: string
           format: date-time
           description: When the content was published
-        thumbnailUrl:
-          type: string
-          format: uri
+        thumbnailUrls:
+          type: array
+          items:
+            type: string
+            format: uri
           description: URL for media thumbnail
         duration:
           type: integer
@@ -8043,7 +8023,7 @@ components:
           type: string
         email:
           type: string
-        contact_number:
+        contactNumber:
           type: string
         countryDetails:
           type: object
@@ -8100,7 +8080,7 @@ components:
       required:
         - name
         - email
-        - contact_number
+        - contactNumber
         - countryDetails
         - stateDetails
         - cityDetails
@@ -8130,14 +8110,10 @@ components:
       type: object
       description: Schema for contest participant voting
       properties:
-        contestId:
-          type: string
-          description: ID of the contest
         participantId:
           type: string
           description: ID of the participant being voted for
       required:
-        - contestId
         - participantId
     ContestVoteResponse:
       type: object
@@ -8152,13 +8128,6 @@ components:
         voteCount:
           type: integer
           description: Current vote count for the participant
-        remainingVotes:
-          type: integer
-          description: Number of votes remaining for the subscriber
-        nextVoteAllowedAt:
-          type: string
-          format: date-time
-          description: Timestamp when the subscriber can vote again
       required:
         - success
         - message

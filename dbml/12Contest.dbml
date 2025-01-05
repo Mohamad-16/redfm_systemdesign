@@ -1,12 +1,12 @@
-Table contest.competition {
+Table contest.talent_hunt {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   category_detail JSONB // Obj of { uid, category_id, category_name }
   description text
   terms_and_conditions text
-  entry_start_date timestamptz [not null]
-  entry_end_date timestamptz [not null]
-  contest_end_date timestamptz [not null]
+  entry_start_date timestamptz 
+  entry_end_date timestamptz 
+  contest_end_date timestamptz 
   station_details JSONB // Array of { uid, station_id, station_name }
   cover_image_url text
   status varchar(20) [default: 'Draft',note : 'For specifying "Draft", "Registration", "Voting", "Completed"'] // For specifying "Draft", "Registration", "Voting", "Completed"
@@ -25,7 +25,7 @@ Table contest.competition {
 
 Table contest.participant {
   id bigserial [pk, increment]
-  competition_id bigint [ref: > contest.competition.id]
+  talent_hunt_id bigint [ref: > contest.talent_hunt.id]
   name varchar(1000) [not null]
   email varchar(1000)
   contact_number varchar(1000)

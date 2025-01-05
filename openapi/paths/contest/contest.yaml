@@ -7,29 +7,12 @@ get:
   parameters:
     - $ref: '../../components/parameters/index.yaml#/PageNumber'
     - $ref: '../../components/parameters/index.yaml#/PageSize'
-    - name: isActive
-      in: query
-      schema:
-        type: boolean
-        description: Filter by active status
-    - name: contestType
-      in: query
-      schema:
-        type: string
-        enum: [QUIZ, POLL, SOCIAL_MEDIA, CALL_IN, OTHER]
-        description: Filter by contest type
     - name: stationId
       in: query
       schema:
         type: integer
         format: int64
         description: Filter by station ID
-    - name: countryId
-      in: query
-      schema:
-        type: integer
-        format: int64
-        description: Filter by country ID
     - name: stateId
       in: query
       schema:

@@ -61,9 +61,11 @@ properties:
     type: string
     format: date-time
     description: When the content was published
-  thumbnailUrl:
-    type: string
-    format: uri
+  thumbnailUrls:
+    type: array
+    items:
+      type: string
+      format: uri
     description: URL for media thumbnail
   duration:
     type: integer

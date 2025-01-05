@@ -11,13 +11,6 @@ ContestVoteResponse:
     voteCount:
       type: integer
       description: Current vote count for the participant
-    remainingVotes:
-      type: integer
-      description: Number of votes remaining for the subscriber
-    nextVoteAllowedAt:
-      type: string
-      format: date-time
-      description: Timestamp when the subscriber can vote again
   required:
     - success
     - message
