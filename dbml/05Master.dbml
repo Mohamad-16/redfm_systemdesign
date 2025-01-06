@@ -45,7 +45,8 @@ Table master.banner {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   description text
-  image_url text [not null]
+  media_url text [not null]
+  media_type varchar(500)
   banner_page_id bigint [ref: > master.banner_page.id]
   weightage int [not null, note: 'Priority weightage (1-n). Higher weightage means higher priority']
   station_details JSONB [not null, note: 'Array of { uid, station_id, station_name }']
