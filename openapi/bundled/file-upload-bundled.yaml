@@ -1,0 +1,497 @@
+openapi: 3.1.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com
+paths:
+  /v1/file/upload:
+    post:
+      tags:
+        - File
+      summary: Upload a file
+      description: |
+        Upload a file (image/video) with metadata. 
+        Requires CMS authentication - any authenticated CMS user can upload files.
+      operationId: uploadFile
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: The file to upload
+                fileType:
+                  type: string
+                  enum:
+                    - BANNER
+                    - RJ_PROFILE_SILHOUETTE
+                    - PROFILE
+                    - PROFILE_GALLERY
+                    - EVENT_THUMBNAIL
+                    - REDLINE_THUMBNAIL
+                    - TALENT_HUNT_BANNER
+                    - POLL_IMAGE
+                    - EVENT_GALLERY
+                    - GENERAL
+                  description: |
+                    Type of the file being uploaded: 
+                    | File Type               | Dimensions |
+                    |-------------------------|------------|
+                    | BANNER                  | 1366x512   |
+                    | RJ_PROFILE_SILHOUETTE   | 364x626    |
+                    | PROFILE                 | 344x344    |
+                    | PROFILE_GALLERY         | 685x772    |
+                    | EVENT_THUMBNAIL         | 344x344    |
+                    | REDLINE_THUMBNAIL       | 350x350    |
+                    | TALENT_HUNT_BANNER      | 1366x528   |
+                    | POLL_IMAGE              | 366x268    |
+                    | EVENT_GALLERY           | 685x772    |
+                    | GENERAL                 | NO RESIZE  |
+
+                    Note: Images will be losslessly compressed. Resizing is applied only if the original image is significantly larger than the target dimensions.
+              required:
+                - file
+                - fileType
+      responses:
+        '201':
+          description: File uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/file-upload-response'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '413':
+          description: File size exceeds limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/bad-request'
+        '415':
+          description: Unsupported file type
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/bad-request'
+  /v1/file/{fileId}:
+    get:
+      tags:
+        - File
+      summary: Get file details
+      description: Get metadata for a specific file
+      operationId: getFile
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: File details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/file-details'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - File
+      summary: Delete a file
+      description: |
+        Delete a file and its metadata. 
+        Requires CMS authentication - any authenticated CMS user can delete files.
+      operationId: deleteFile
+      security:
+        - cmsAuth: []
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: File deleted successfully
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/file/{fileId}/content:
+    get:
+      tags:
+        - File
+      summary: Stream file content
+      description: Stream the actual file content through the API server
+      operationId: getFileContent
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: download
+          in: query
+          required: false
+          description: If true, file will be served as attachment instead of inline
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: File content streamed successfully
+          content:
+            '*/*':
+              schema:
+                type: string
+                format: binary
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/file/batch:
+    post:
+      tags:
+        - File
+      summary: Batch upload files
+      description: Upload multiple files in a single request
+      operationId: batchUploadFiles
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                fileType:
+                  type: string
+                  enum:
+                    - RJ_PHOTO
+                    - STATION_LOGO
+                    - SHOW_THUMBNAIL
+                    - EVENT_BANNER
+                    - GENERAL
+              required:
+                - files
+                - fileType
+      responses:
+        '201':
+          description: Files uploaded successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/file-upload-response'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '413':
+          description: Total file size exceeds limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/bad-request'
+components:
+  schemas:
+    file-upload-response:
+      type: object
+      properties:
+        fileId:
+          type: string
+          description: Unique identifier for the uploaded file
+        fileName:
+          type: string
+          description: Original name of the file
+        contentUrl:
+          type: string
+          description: URL to access the file content through our API
+        fileType:
+          type: string
+          enum:
+            - RJ_PHOTO
+            - STATION_LOGO
+            - SHOW_THUMBNAIL
+            - EVENT_BANNER
+            - GENERAL
+        mimeType:
+          type: string
+          description: MIME type of the file
+        size:
+          type: integer
+          description: Size of the file in bytes
+        uploadedAt:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          properties:
+            title:
+              type: string
+            description:
+              type: string
+            tags:
+              type: array
+              items:
+                type: string
+        storageType:
+          type: string
+          enum:
+            - AWS_S3
+            - AZURE_BLOB
+            - LOCAL_STORAGE
+          description: Storage provider where the file is stored
+    bad-request:
+      description: The request was invalid or malformed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: BAD_REQUEST
+              message:
+                type: string
+                example: The request was invalid or malformed
+            required:
+              - code
+              - message
+    file-details:
+      type: object
+      properties:
+        fileId:
+          type: string
+        fileName:
+          type: string
+        contentUrl:
+          type: string
+          description: URL to access the file content through our API
+        fileType:
+          type: string
+          enum:
+            - RJ_PHOTO
+            - STATION_LOGO
+            - SHOW_THUMBNAIL
+            - EVENT_BANNER
+            - GENERAL
+        mimeType:
+          type: string
+        size:
+          type: integer
+        uploadedAt:
+          type: string
+          format: date-time
+        metadata:
+          type: object
+          properties:
+            title:
+              type: string
+            description:
+              type: string
+            tags:
+              type: array
+              items:
+                type: string
+        storageType:
+          type: string
+          enum:
+            - AWS_S3
+            - AZURE_BLOB
+            - LOCAL_STORAGE
+          description: Storage provider where the file is stored
+        entityId:
+          type: string
+        status:
+          type: string
+          enum:
+            - ACTIVE
+            - DELETED
+  responses:
+    bad-request:
+      description: The request was invalid or malformed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: BAD_REQUEST
+              message:
+                type: string
+                example: The request was invalid or malformed
+            required:
+              - code
+              - message
+    not-found:
+      description: The requested resource was not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: NOT_FOUND
+              message:
+                type: string
+                example: The requested resource was not found
+            required:
+              - code
+              - message
+    forbidden:
+      description: User does not have permission to access the resource
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: FORBIDDEN
+              message:
+                type: string
+                example: You do not have permission to access this resource
+            required:
+              - code
+              - message
+    unauthorized:
+      description: Authentication information is missing or invalid
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: UNAUTHORIZED
+              message:
+                type: string
+                example: Authentication information is missing or invalid
+            required:
+              - code
+              - message
+    validation:
+      description: The request failed validation
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: VALIDATION_ERROR
+              message:
+                type: string
+                example: The request failed validation
+              errors:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    field:
+                      type: string
+                      example: email
+                    message:
+                      type: string
+                      example: Must be a valid email address
+            required:
+              - code
+              - message
+              - errors
+    conflict:
+      description: The request conflicts with existing data
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: CONFLICT
+              message:
+                type: string
+                example: The request conflicts with existing data
+            required:
+              - code
+              - message
+    server:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: SERVER_ERROR
+              message:
+                type: string
+                example: An unexpected error occurred
+            required:
+              - code
+              - message
+  parameters:
+    PageNumber:
+      name: pageNumber
+      in: query
+      description: Page number for pagination (1-based)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+      required: false
+    PageSize:
+      name: pageSize
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      required: false
+    SortBy:
+      name: sortBy
+      in: query
+      description: Field to sort by
+      schema:
+        type: string
+      required: false
+    SortOrder:
+      name: sortOrder
+      in: query
+      description: Sort order (asc or desc)
+      schema:
+        type: string
+        enum:
+          - asc
+          - desc
+        default: desc
+      required: false
+  securitySchemes:
+    cmsAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for CMS user authentication
+    subscriberAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for subscriber authentication

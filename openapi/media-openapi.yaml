@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com 
+
+# Reference to components
+components:
+  $ref: './components/index.yaml'
+
+# Reference to paths
+paths:
+  # Media paths
+  /v1/media:
+    $ref: './paths/media/index.yaml#/~1v1~1media'
+  /v1/media/{mediaId}:
+    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}'
+  /v1/media/{mediaId}/episodes:
+    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}~1episodes'
+  /v1/media/{mediaId}/episodes/{episodeId}:
+    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}~1episodes~1{episodeId}'
+  /v1/media/{mediaId}/episodes/{episodeId}/live:
+    $ref: './paths/media/media-episode-id-live.yaml'
+  /v1/media/{mediaId}/live:
+    $ref: './paths/media/media-id-live.yaml'
+  /v1/media/{mediaId}/status:
+    $ref: './paths/media/media-id-status.yaml'
+  # Media Episode Navigation paths
+  /v1/media/{mediaId}/episodes/{episodeId}/navigation:
+    $ref: './paths/media/episode-navigation.yaml'
+

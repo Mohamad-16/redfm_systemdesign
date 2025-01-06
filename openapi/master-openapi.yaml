@@ -1,0 +1,53 @@
+openapi: 3.1.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com 
+
+# Reference to components
+components:
+  $ref: './components/index.yaml'
+
+# Reference to paths
+paths:
+# Master Service paths
+  /v1/master/genre:
+    $ref: './paths/master/genre.yaml'
+  /v1/master/genre/{genreId}:
+    $ref: './paths/master/genre-id.yaml'
+  /v1/master/event-category:
+    $ref: './paths/master/event-category.yaml'
+  /v1/master/event-category/{eventCategoryId}:
+    $ref: './paths/master/event-category-id.yaml'
+  /v1/master/talent-hunt-category:
+    $ref: './paths/master/talent-hunt-category.yaml'
+  /v1/master/talent-hunt-category/{talentHuntCategoryId}:
+    $ref: './paths/master/talent-hunt-category-id.yaml'
+  /v1/master/banner-page:
+    $ref: './paths/master/banner-page.yaml'
+  /v1/master/banner-page/{bannerPageId}:
+    $ref: './paths/master/banner-page-id.yaml'
+  /v1/master/config:
+    $ref: './paths/master/config.yaml'
+  /v1/master/platform:
+    $ref: './paths/master/platform.yaml'
+  /v1/master/state:
+    $ref: './paths/master/state.yaml'
+  /v1/master/city:
+    $ref: './paths/master/city.yaml'
+  /v1/master/country:
+    $ref: './paths/master/country.yaml'
+# Banner paths
+  /v1/banner:
+    $ref: './paths/banner/banner.yaml'
+  /v1/banner/{bannerId}:
+    $ref: './paths/banner/banner-id.yaml'
+  /v1/banner/{bannerId}/live:
+    $ref: './paths/banner/banner-id-live.yaml'
+  /v1/banner/{bannerId}/status:
+    $ref: './paths/banner/banner-id-status.yaml'

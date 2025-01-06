@@ -1,0 +1,815 @@
+openapi: 3.1.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com
+paths:
+  /v1/redline:
+    get:
+      tags:
+        - Redline
+      summary: List all redlines
+      description: Retrieve a list of redlines with pagination support
+      operationId: listRedlines
+      parameters:
+        - $ref: '#/components/parameters/page-number'
+        - $ref: '#/components/parameters/page-size'
+      responses:
+        '200':
+          description: Successfully retrieved redlines
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/redline'
+                  pagination:
+                    $ref: '#/components/schemas/pagination'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+    post:
+      tags:
+        - Redline
+      summary: Create a new redline
+      description: Create a new redline content item
+      operationId: createRedline
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/redline'
+      responses:
+        '201':
+          description: Redline created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/redline/{redlineId}:
+    get:
+      tags:
+        - Redline
+      summary: Get redline by ID
+      description: Retrieve a specific redline by its ID
+      operationId: getRedlineById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successfully retrieved redline
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Redline
+      summary: Update redline
+      description: Update an existing redline by ID
+      operationId: updateRedline
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/redline'
+      responses:
+        '200':
+          description: Redline updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Redline
+      summary: Delete redline
+      description: Delete a redline by ID
+      operationId: deleteRedline
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Redline deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/redline/{redlineId}/live:
+    post:
+      summary: Update redline live status
+      description: Update whether a redline is live or not
+      operationId: updateRedlineLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Redline
+      parameters:
+        - name: redlineId
+          in: path
+          required: true
+          description: ID of the redline to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Redline live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/redline/{redlineId}/status:
+    post:
+      summary: Update redline status
+      description: Update the status of a redline (Draft/Active)
+      operationId: updateRedlineStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Redline
+      parameters:
+        - name: redlineId
+          in: path
+          required: true
+          description: ID of the redline to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Redline status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/redline'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/web-story:
+    get:
+      tags:
+        - Webstory
+      summary: List web stories
+      description: Get a list of web stories with optional filtering
+      operationId: listWebStories
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+        - name: countryId
+          in: query
+          schema:
+            type: string
+        - name: stateId
+          in: query
+          schema:
+            type: string
+        - name: cityId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of web stories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/web-story'
+                  pageNumber:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  totalCount:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/unauthorized'
+    post:
+      tags:
+        - Webstory
+      summary: Create web story
+      description: Create a new web story
+      operationId: createWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/web-story'
+      responses:
+        '201':
+          description: Web story created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+  /v1/web-story/{webStoryId}:
+    parameters:
+      - name: webStoryId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the web story
+    get:
+      tags:
+        - Webstory
+      summary: Get web story details
+      description: Get details of a specific web story
+      operationId: getWebStory
+      responses:
+        '200':
+          description: Web story details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not-found'
+    put:
+      tags:
+        - Webstory
+      summary: Update web story
+      description: Update web story details
+      operationId: updateWebStory
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/web-story'
+      responses:
+        '200':
+          description: Web story updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+    delete:
+      tags:
+        - Webstory
+      summary: Delete web story
+      description: Delete a web story
+      operationId: deleteWebStory
+      security:
+        - cmsAuth: []
+      responses:
+        '204':
+          description: Web story deleted successfully
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/web-story/{webstoryId}/live:
+    post:
+      summary: Update webstory live status
+      description: Update whether a webstory is live or not
+      operationId: updateWebstoryLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Webstory
+      parameters:
+        - name: webstoryId
+          in: path
+          required: true
+          description: ID of the webstory to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Webstory live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/web-story/{webstoryId}/status:
+    post:
+      summary: Update webstory status
+      description: Update the status of a webstory (Draft/Active)
+      operationId: updateWebstoryStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Webstory
+      parameters:
+        - name: webstoryId
+          in: path
+          required: true
+          description: ID of the webstory to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Webstory status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+components:
+  parameters:
+    page-number:
+      name: page
+      in: query
+      description: Page number for pagination
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    page-size:
+      name: size
+      in: query
+      description: Number of items per page
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    PageNumber:
+      name: pageNumber
+      in: query
+      description: Page number for pagination (1-based)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+      required: false
+    PageSize:
+      name: pageSize
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      required: false
+  schemas:
+    location-details:
+      type: object
+      description: Represents basic location information
+      properties:
+        uid:
+          type: string
+          description: Unique identifier for the location
+        name:
+          type: string
+          description: Name of the location
+      required:
+        - uid
+        - name
+    redline:
+      type: object
+      description: Represents a redline content type
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the redline
+        title:
+          type: string
+          description: Title of the redline
+        subtitle:
+          type: string
+          description: Subtitle or brief description of the redline
+        contentBody:
+          type: string
+          description: Main content of the redline in HTML format
+        coverImageUrl:
+          type: string
+          format: uri
+          description: URL to the cover image
+        authorName:
+          type: string
+          description: Name of the author
+        publishedAt:
+          type: string
+          format: date-time
+          description: Publication date and time
+        redlineTags:
+          type: array
+          description: List of tags associated with the redline
+          items:
+            type: string
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        seoKeywords:
+          type: array
+          description: List of SEO keywords for the redline
+          items:
+            type: string
+            maxLength: 1000
+        readTimeMinutes:
+          type: integer
+          description: Estimated reading time in minutes
+        isFeatured:
+          type: boolean
+          default: false
+          description: Whether the redline is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the redline is active
+    sort:
+      type: object
+      properties:
+        sortBy:
+          type: string
+          description: Field name to sort by
+        sortOrder:
+          type: string
+          enum:
+            - asc
+            - desc
+          default: asc
+          description: Sort order (ascending or descending)
+      required:
+        - sortBy
+        - sortOrder
+    pagination:
+      type: object
+      properties:
+        total:
+          type: integer
+          description: Total number of items
+        page:
+          type: integer
+          description: Current page number
+        size:
+          type: integer
+          description: Number of items per page
+        pages:
+          type: integer
+          description: Total number of pages
+        sort:
+          $ref: '#/components/schemas/sort'
+      required:
+        - total
+        - page
+        - size
+        - pages
+    live-status:
+      type: object
+      required:
+        - isLive
+      properties:
+        isLive:
+          type: boolean
+          description: Whether the item should be live or not
+    draft-active-status:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          description: New status value for the item
+    web-story:
+      type: object
+      description: Represents a web story content type
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the web story
+        title:
+          type: string
+          description: Title of the web story
+        contentBody:
+          type: string
+          description: Main content of the web story
+        mediaUrl:
+          type: string
+          format: uri
+          description: URL to the media associated with the web story
+        authorName:
+          type: string
+          description: Name of the author
+        publishedAt:
+          type: string
+          format: date-time
+          description: Publication date and time
+        webStoryTags:
+          type: array
+          description: List of tags associated with the web story
+          items:
+            type: string
+        countryDetails:
+          $ref: '#/components/schemas/location-details'
+        stateDetails:
+          $ref: '#/components/schemas/location-details'
+        cityDetails:
+          $ref: '#/components/schemas/location-details'
+        seoKeywords:
+          type: array
+          description: List of SEO keywords for the web story
+          items:
+            type: string
+            maxLength: 1000
+        isFeatured:
+          type: boolean
+          default: false
+          description: Whether the story is featured
+        isActive:
+          type: boolean
+          default: true
+          description: Whether the story is active
+      required:
+        - title
+        - contentBody
+        - authorName
+  responses:
+    bad-request:
+      description: The request was invalid or malformed
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: BAD_REQUEST
+              message:
+                type: string
+                example: The request was invalid or malformed
+            required:
+              - code
+              - message
+    unauthorized:
+      description: Authentication information is missing or invalid
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: UNAUTHORIZED
+              message:
+                type: string
+                example: Authentication information is missing or invalid
+            required:
+              - code
+              - message
+    forbidden:
+      description: User does not have permission to access the resource
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: FORBIDDEN
+              message:
+                type: string
+                example: You do not have permission to access this resource
+            required:
+              - code
+              - message
+    not-found:
+      description: The requested resource was not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: NOT_FOUND
+              message:
+                type: string
+                example: The requested resource was not found
+            required:
+              - code
+              - message
+    internal-server-error:
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: INTERNAL_SERVER_ERROR
+              message:
+                type: string
+                example: An unexpected error occurred
+            required:
+              - code
+              - message
+    validation:
+      description: The request failed validation
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: VALIDATION_ERROR
+              message:
+                type: string
+                example: The request failed validation
+              errors:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    field:
+                      type: string
+                      example: email
+                    message:
+                      type: string
+                      example: Must be a valid email address
+            required:
+              - code
+              - message
+              - errors
+    conflict:
+      description: The request conflicts with existing data
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: CONFLICT
+              message:
+                type: string
+                example: The request conflicts with existing data
+            required:
+              - code
+              - message
+    server:
+      description: Internal server error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: SERVER_ERROR
+              message:
+                type: string
+                example: An unexpected error occurred
+            required:
+              - code
+              - message
+  securitySchemes:
+    cmsAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for CMS user authentication
+    subscriberAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for subscriber authentication

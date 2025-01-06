@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com 
+
+# Reference to components
+components:
+  $ref: './components/index.yaml'
+
+# Reference to paths
+paths:
+ # CMS paths 
+  /v1/cms/initialize:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1initialize'
+  /v1/cms/verify-otp:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1verify-otp'
+  /v1/cms/set-password:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1set-password'
+  /v1/cms/login:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1login'
+  /v1/cms/validate-token:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1validate-token'
+  /v1/cms/register:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1register'
+  /v1/cms/change-password:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1change-password'
+  /v1/cms/refresh-token:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1refresh-token'
+  /v1/cms/user/{userId}:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user~1{userId}'

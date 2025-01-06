@@ -1,0 +1,40 @@
+openapi: 3.1.0
+info:
+  title: RedFM API
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com 
+
+# Reference to components
+components:
+  $ref: './components/index.yaml'
+
+# Reference to paths
+paths:
+  # Subscriber paths
+  /v1/subscriber/signup:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1signup'
+  /v1/subscriber/login:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1login'
+  /v1/subscriber/verify:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1verify'
+  /v1/subscriber/social-login:
+    $ref: './paths/subscriber/social.yaml#/~1v1~1subscriber~1social-login'
+  /v1/subscriber/social-signup:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1social-signup'
+  /v1/subscriber/social-link:
+    $ref: './paths/subscriber/social.yaml#/~1v1~1subscriber~1social-link'
+  /v1/subscriber/social-unlink:
+    $ref: './paths/subscriber/social.yaml#/~1v1~1subscriber~1social-unlink'
+  /v1/subscriber:
+    $ref: './paths/subscriber/subscriber.yaml'
+  /v1/request:
+    $ref: './paths/request/index.yaml'
+  /v1/request/{id}:
+    $ref: './paths/request/id.yaml'
+
+
