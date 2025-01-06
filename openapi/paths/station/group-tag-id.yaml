@@ -8,7 +8,7 @@ parameters:
 
 get:
   tags:
-    - Station
+    - Group Tag
   summary: Get group tag details
   description: Get details of a specific group tag
   operationId: getGroupTag
@@ -30,7 +30,7 @@ get:
 
 put:
   tags:
-    - Station
+    - Group Tag
   summary: Update group tag
   description: Update group tag details (admin only)
   operationId: updateGroupTag
@@ -72,7 +72,7 @@ put:
 
 delete:
   tags:
-    - Station
+    - Group Tag
   summary: Delete group tag
   description: Delete a group tag (admin only)
   operationId: deleteGroupTag

@@ -5,7 +5,7 @@ post:
   security:
     - cmsAuth: []
   tags:
-    - LiveChat
+    - Live Chat
   parameters:
     - name: liveChatId
       in: path

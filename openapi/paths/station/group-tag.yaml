@@ -1,6 +1,6 @@
 get:
   tags:
-    - Station
+    - Group Tag
   summary: List group tags
   description: Get list of all group tags
   operationId: listGroupTags
@@ -34,7 +34,7 @@ get:
 
 post:
   tags:
-    - Station
+    - Group Tag
   summary: Create group tag
   description: Create a new group tag (admin only)
   operationId: createGroupTag
