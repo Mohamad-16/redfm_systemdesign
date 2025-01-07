@@ -9,7 +9,9 @@ info:
     name: RedFM Development Team
     email: dev@redfm.com 
 
-# Reference to components
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/contestsvc
+# # Reference to components
 components:
   $ref: './components/index.yaml'
 
@@ -18,17 +20,29 @@ paths:
 # Contest paths
   /v1/contest:
     $ref: './paths/contest/contest.yaml'
-  /v1/contest/{id}:
+  /v1/contest/{contestId}:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
     $ref: './paths/contest/contest-id.yaml'
   /v1/contest/status:
     $ref: './paths/contest/contests-status.yaml'
-  /v1/contest/{id}/participant:
+  /v1/contest/{contestId}/participant:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
     $ref: './paths/contest/participant.yaml'
-  /v1/contest/{id}/participant/status:
+  /v1/contest/{contestId}/participant/status:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
     $ref: './paths/contest/participant-status.yaml'
-  /v1/contest/{id}/winner:
+  /v1/contest/{contestId}/winner:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
     $ref: './paths/contest/winner.yaml'
-  /v1/contest/{id}/vote:
-    $ref: './paths/contest/index.yaml#/~1v1~1contest~1vote'
-  /v1/contest/{id}/status:
+  /v1/contest/{contestId}/vote:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+    $ref: './paths/contest/vote.yaml'
+  /v1/contest/{contestId}/status:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
     $ref: './paths/contest/contest-id-status.yaml'

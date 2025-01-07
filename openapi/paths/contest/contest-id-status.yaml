@@ -7,7 +7,7 @@ post:
   tags:
     - Contest
   parameters:
-    - name: contestId
+    - name: id
       in: path
       required: true
       description: ID of the contest to update

@@ -6,13 +6,6 @@ post:
     - cmsAuth: []
   tags:
     - Redline
-  parameters:
-    - name: redlineId
-      in: path
-      required: true
-      description: ID of the redline to update
-      schema:
-        type: string
   requestBody:
     required: true
     content:

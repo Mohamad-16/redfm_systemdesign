@@ -3,6 +3,6 @@ parameters:
 responses:
   $ref: './responses/index.yaml'
 # schemas:
-#   $ref: './schemas/index.yaml'
+#    $ref: './schemas/index.yaml'
 securitySchemes:
   $ref: './securitySchemes/index.yaml'

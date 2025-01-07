@@ -71,6 +71,16 @@ properties:
     type: boolean
     default: false
     description: Whether the show is station-specific
+  stationWiseDetails:
+    type: object
+    description: "Object of {  stationId: { title, description } }"
+    example:
+      "1":
+        title: "Morning Chennai"
+        description: "Morning Chennai..."
+      "2":
+        title: "Morning Delhi"
+        description: "Morning Delhi..."
   status:
     type: string
     enum: [Draft, Active]

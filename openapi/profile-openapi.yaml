@@ -9,6 +9,8 @@ info:
     name: RedFM Development Team
     email: dev@redfm.com 
 
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/profilesvc
 # Reference to components
 components:
   $ref: './components/index.yaml'

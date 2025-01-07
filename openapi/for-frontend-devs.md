@@ -23,12 +23,7 @@ Response format:
 ```json
 {
   "data": [...],
-  "pagination": {
-    "pageNumber": 2,
-    "pageSize": 10,
-    "totalCount": 45,
-    "totalPages": 5
-  }
+ "total": 45
 }
 ```
 
@@ -97,12 +92,7 @@ All list endpoints follow this response structure:
 ```typescript
 interface ListResponse<T> {
   data: T[];
-  pagination: {
-    pageNumber: number;
-    pageSize: number;
-    totalCount: number;
-    totalPages: number;
-  };
+  total: number;
 }
 ```
 
@@ -118,12 +108,7 @@ Example response:
       "isFeatured": false
     }
   ],
-  "pagination": {
-    "pageNumber": 2,
-    "pageSize": 10,
-    "totalCount": 45,
-    "totalPages": 5
-  }
+  "total": 45
 }
 ```
 

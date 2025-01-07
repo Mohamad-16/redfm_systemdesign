@@ -8,6 +8,8 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/contentsvc
 paths:
   /v1/redline:
     get:
@@ -65,18 +67,14 @@ paths:
         '403':
           $ref: '#/components/responses/forbidden'
   /v1/redline/{redlineId}:
+    parameters:
+      - $ref: '#/components/parameters/redline-id'
     get:
       tags:
         - Redline
       summary: Get redline by ID
       description: Retrieve a specific redline by its ID
       operationId: getRedlineById
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
       responses:
         '200':
           description: Successfully retrieved redline
@@ -96,12 +94,6 @@ paths:
       summary: Update redline
       description: Update an existing redline by ID
       operationId: updateRedline
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -129,12 +121,6 @@ paths:
       summary: Delete redline
       description: Delete a redline by ID
       operationId: deleteRedline
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
       responses:
         '204':
           description: Redline deleted successfully
@@ -145,6 +131,8 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/redline/{redlineId}/live:
+    parameters:
+      - $ref: '#/components/parameters/redline-id'
     post:
       summary: Update redline live status
       description: Update whether a redline is live or not
@@ -153,13 +141,6 @@ paths:
         - cmsAuth: []
       tags:
         - Redline
-      parameters:
-        - name: redlineId
-          in: path
-          required: true
-          description: ID of the redline to update
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -184,6 +165,8 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/redline/{redlineId}/status:
+    parameters:
+      - $ref: '#/components/parameters/redline-id'
     post:
       summary: Update redline status
       description: Update the status of a redline (Draft/Active)
@@ -192,13 +175,6 @@ paths:
         - cmsAuth: []
       tags:
         - Redline
-      parameters:
-        - name: redlineId
-          in: path
-          required: true
-          description: ID of the redline to update
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -293,14 +269,50 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
-  /v1/web-story/{webStoryId}:
+  /v1/web-story/{webstoryId}/live:
     parameters:
-      - name: webStoryId
-        in: path
+      - $ref: '#/components/parameters/web-story-id'
+    post:
+      summary: Update webstory live status
+      description: Update whether a webstory is live or not
+      operationId: updateWebstoryLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Webstory
+      parameters:
+        - name: webstoryId
+          in: path
+          required: true
+          description: ID of the webstory to update
+          schema:
+            type: string
+      requestBody:
         required: true
-        schema:
-          type: string
-        description: ID of the web story
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Webstory live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/web-story'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/web-story/{webstoryId}:
+    parameters:
+      - $ref: '#/components/parameters/web-story-id'
     get:
       tags:
         - Webstory
@@ -364,46 +376,9 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/web-story/{webstoryId}/live:
-    post:
-      summary: Update webstory live status
-      description: Update whether a webstory is live or not
-      operationId: updateWebstoryLiveStatus
-      security:
-        - cmsAuth: []
-      tags:
-        - Webstory
-      parameters:
-        - name: webstoryId
-          in: path
-          required: true
-          description: ID of the webstory to update
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/live-status'
-      responses:
-        '200':
-          description: Webstory live status updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/web-story'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/web-story/{webstoryId}/status:
+    parameters:
+      - $ref: '#/components/parameters/web-story-id'
     post:
       summary: Update webstory status
       description: Update the status of a webstory (Draft/Active)
@@ -463,6 +438,13 @@ components:
         minimum: 1
         maximum: 100
         default: 10
+    redline-id:
+      name: redlineId
+      in: path
+      required: true
+      description: ID of the redline to update
+      schema:
+        type: string
     PageNumber:
       name: pageNumber
       in: query
@@ -482,6 +464,13 @@ components:
         maximum: 100
         default: 20
       required: false
+    web-story-id:
+      name: webstoryId
+      in: path
+      required: true
+      description: ID of the web story to update
+      schema:
+        type: string
   schemas:
     location-details:
       type: object

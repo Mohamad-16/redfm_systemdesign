@@ -8,6 +8,8 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/stationsvc
 paths:
   /v1/station:
     get:
@@ -18,12 +20,6 @@ paths:
       operationId: getStations
       security:
         - cmsAuth: []
-      parameters:
-        - name: language
-          in: query
-          schema:
-            type: string
-          description: Optional language filter
       responses:
         '200':
           description: List of stations
@@ -80,13 +76,7 @@ paths:
           $ref: '#/components/responses/forbidden'
   /v1/station/{stationId}:
     parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-        description: ID of the station
+      - $ref: '#/components/parameters/station-id'
     get:
       tags:
         - Station
@@ -182,6 +172,8 @@ paths:
         '404':
           $ref: '#/components/responses/not-found'
   /v1/station/{stationId}/active:
+    parameters:
+      - $ref: '#/components/parameters/station-id'
     post:
       summary: Update station active status
       description: Update whether a station is active or not
@@ -190,13 +182,6 @@ paths:
         - cmsAuth: []
       tags:
         - Station
-      parameters:
-        - name: stationId
-          in: path
-          required: true
-          description: ID of the station to update
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -318,14 +303,9 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/group/tag/{id}:
+  /v1/group/tag/{groupTagId}:
     parameters:
-      - name: groupTagId
-        in: path
-        required: true
-        schema:
-          type: string
-        description: ID of the group tag
+      - $ref: '#/components/parameters/group-tag-id'
     get:
       tags:
         - Group Tag
@@ -477,7 +457,9 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/role/{id}:
+  /v1/role/{roleId}:
+    parameters:
+      - $ref: '#/components/parameters/role-id'
     get:
       tags:
         - Roles
@@ -486,14 +468,6 @@ paths:
       operationId: getRoleById
       security:
         - cmsAuth: []
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: ID of the role
-          schema:
-            type: integer
-            format: int64
       responses:
         '200':
           description: Role details retrieved successfully
@@ -601,21 +575,15 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/role/{id}/permission:
+  /v1/role/{roleId}/permission:
+    parameters:
+      - $ref: '#/components/parameters/role-id'
     get:
       tags:
         - Roles
       summary: Get role permissions grouped by permission groups
       description: Returns all permissions for a role, organized by permission groups
       operationId: getRolePermissions
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: Role ID
-          schema:
-            type: integer
-            format: int64
       responses:
         '200':
           description: List of permission groups with their permissions and active status
@@ -635,14 +603,6 @@ paths:
       summary: Update role permissions
       description: Enable or disable permissions for a role
       operationId: updateRolePermissions
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: Role ID
-          schema:
-            type: integer
-            format: int64
       requestBody:
         required: true
         content:
@@ -1307,43 +1267,29 @@ components:
               - code
               - message
   parameters:
-    PageNumber:
-      name: pageNumber
-      in: query
-      description: Page number for pagination (1-based)
+    station-id:
+      name: stationId
+      in: path
+      required: true
       schema:
         type: integer
-        minimum: 1
-        default: 1
-      required: false
-    PageSize:
-      name: pageSize
-      in: query
-      description: Number of items per page
+        format: int64
+      description: ID of the station
+    group-tag-id:
+      name: groupTagId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID of the group tag
+    role-id:
+      name: roleId
+      in: path
+      required: true
+      description: ID of the role
       schema:
         type: integer
-        minimum: 1
-        maximum: 100
-        default: 20
-      required: false
-    SortBy:
-      name: sortBy
-      in: query
-      description: Field to sort by
-      schema:
-        type: string
-      required: false
-    SortOrder:
-      name: sortOrder
-      in: query
-      description: Sort order (asc or desc)
-      schema:
-        type: string
-        enum:
-          - asc
-          - desc
-        default: desc
-      required: false
+        format: int64
   securitySchemes:
     cmsAuth:
       type: http

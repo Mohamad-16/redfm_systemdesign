@@ -8,6 +8,8 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/mstrsvc
 paths:
   /v1/master/genre:
     get:
@@ -411,7 +413,7 @@ paths:
           $ref: '#/components/responses/internal-server-error'
   /v1/master/banner-page/{bannerPageId}:
     parameters:
-      - name: bannerPage
+      - name: bannerPageId
         in: path
         required: true
         description: Name of the banner page

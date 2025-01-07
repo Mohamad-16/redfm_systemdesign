@@ -1,0 +1,6 @@
+name: redlineId
+in: path
+required: true
+description: ID of the redline to update
+schema:
+  type: string

@@ -9,6 +9,10 @@ info:
     name: RedFM Development Team
     email: dev@redfm.com 
 
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/contentsvc
+
+
 # Reference to components
 components:
   $ref: './components/index.yaml'
@@ -19,17 +23,30 @@ paths:
   /v1/redline:
     $ref: './paths/redline/index.yaml'
   /v1/redline/{redlineId}:
+    parameters:
+      - $ref: './components/parameters/redline-id.yaml'
     $ref: './paths/redline/id.yaml'
   /v1/redline/{redlineId}/live:
+    parameters:
+      - $ref: './components/parameters/redline-id.yaml'
     $ref: './paths/redline/redline-id-live.yaml'
   /v1/redline/{redlineId}/status:
+    parameters:
+      - $ref: './components/parameters/redline-id.yaml'
     $ref: './paths/redline/redline-id-status.yaml'
   /v1/web-story:
     $ref: './paths/web-story/index.yaml'
-  /v1/web-story/{webStoryId}:
-    $ref: './paths/web-story/id.yaml'
+  
   /v1/web-story/{webstoryId}/live:
+    parameters:
+      - $ref: './components/parameters/web-story-id.yaml'
     $ref: './paths/web-story/webstory-id-live.yaml'
+  /v1/web-story/{webstoryId}:
+    parameters:
+      - $ref: './components/parameters/web-story-id.yaml'
+    $ref: './paths/web-story/id.yaml'
   /v1/web-story/{webstoryId}/status:
+    parameters:
+      - $ref: './components/parameters/web-story-id.yaml'
     $ref: './paths/web-story/webstory-id-status.yaml'
 

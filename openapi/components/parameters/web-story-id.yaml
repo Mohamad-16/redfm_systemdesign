@@ -1,0 +1,6 @@
+name: webstoryId
+in: path
+required: true
+description: ID of the web story to update
+schema:
+  type: string

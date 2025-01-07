@@ -4,12 +4,6 @@ get:
   summary: Get redline by ID
   description: Retrieve a specific redline by its ID
   operationId: getRedlineById
-  parameters:
-    - name: id
-      in: path
-      required: true
-      schema:
-        type: string
   responses:
     '200':
       description: Successfully retrieved redline
@@ -30,12 +24,6 @@ put:
   summary: Update redline
   description: Update an existing redline by ID
   operationId: updateRedline
-  parameters:
-    - name: id
-      in: path
-      required: true
-      schema:
-        type: string
   requestBody:
     required: true
     content:
@@ -64,12 +52,6 @@ delete:
   summary: Delete redline
   description: Delete a redline by ID
   operationId: deleteRedline
-  parameters:
-    - name: id
-      in: path
-      required: true
-      schema:
-        type: string
   responses:
     '204':
       description: Redline deleted successfully

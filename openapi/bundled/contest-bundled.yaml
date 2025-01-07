@@ -8,6 +8,8 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/contestsvc
 paths:
   /v1/contest:
     get:
@@ -82,14 +84,9 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/contest/{id}:
+  /v1/contest/{contestId}:
     parameters:
-      - name: contestId
-        in: path
-        required: true
-        schema:
-          type: string
-        description: ID of the contest
+      - $ref: '#/components/parameters/contest-id'
     get:
       tags:
         - Contest
@@ -176,7 +173,9 @@ paths:
                     $ref: '#/components/schemas/contest'
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/contest/{id}/participant:
+  /v1/contest/{contestId}/participant:
+    parameters:
+      - $ref: '#/components/parameters/contest-id'
     get:
       tags:
         - Contest
@@ -253,7 +252,9 @@ paths:
         '409':
           description: User has already participated in this contest
           $ref: '#/components/responses/conflict'
-  /v1/contest/{id}/participant/status:
+  /v1/contest/{contestId}/participant/status:
+    parameters:
+      - $ref: '#/components/parameters/contest-id'
     post:
       tags:
         - Contest
@@ -321,7 +322,9 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/contest/{id}/winner:
+  /v1/contest/{contestId}/winner:
+    parameters:
+      - $ref: '#/components/parameters/contest-id'
     get:
       tags:
         - Contest
@@ -351,7 +354,9 @@ paths:
                     type: integer
         '401':
           $ref: '#/components/responses/unauthorized'
-  /v1/contest/{id}/vote:
+  /v1/contest/{contestId}/vote:
+    parameters:
+      - $ref: '#/components/parameters/contest-id'
     post:
       tags:
         - Contest
@@ -408,7 +413,9 @@ paths:
                   - nextVoteAllowedAt
         '500':
           $ref: '#/components/responses/internal-server-error'
-  /v1/contest/{id}/status:
+  /v1/contest/{contestId}/status:
+    parameters:
+      - $ref: '#/components/parameters/contest-id'
     post:
       summary: Update contest status
       description: Update the status of a contest (Draft/Registration/Voting/Completed)
@@ -418,7 +425,7 @@ paths:
       tags:
         - Contest
       parameters:
-        - name: contestId
+        - name: id
           in: path
           required: true
           description: ID of the contest to update
@@ -468,6 +475,13 @@ components:
         maximum: 100
         default: 20
       required: false
+    contest-id:
+      name: contestId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID of the contest 1
   schemas:
     audit-fields:
       type: object
@@ -706,7 +720,7 @@ components:
           description: Unique identifier for the winner entry
         contestId:
           type: string
-          description: ID of the contest
+          description: ID of the contest 2
         participantId:
           type: string
           description: ID of the winning participant

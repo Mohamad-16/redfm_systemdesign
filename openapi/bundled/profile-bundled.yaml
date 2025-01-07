@@ -8,6 +8,8 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/profilesvc
 paths:
   /v1/profile:
     get:

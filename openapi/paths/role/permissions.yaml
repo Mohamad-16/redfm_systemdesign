@@ -4,14 +4,6 @@ get:
   summary: Get role permissions grouped by permission groups
   description: Returns all permissions for a role, organized by permission groups
   operationId: getRolePermissions
-  parameters:
-    - name: id
-      in: path
-      required: true
-      description: Role ID
-      schema:
-        type: integer
-        format: int64
   responses:
     '200':
       description: List of permission groups with their permissions and active status
@@ -32,14 +24,6 @@ put:
   summary: Update role permissions
   description: Enable or disable permissions for a role
   operationId: updateRolePermissions
-  parameters:
-    - name: id
-      in: path
-      required: true
-      description: Role ID
-      schema:
-        type: integer
-        format: int64
   requestBody:
     required: true
     content:

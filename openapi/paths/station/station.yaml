@@ -6,12 +6,6 @@ get:
   operationId: getStations
   security:
     - cmsAuth: []
-  parameters:
-    - name: language
-      in: query
-      schema:
-        type: string
-      description: Optional language filter
   responses:
     '200':
       description: List of stations

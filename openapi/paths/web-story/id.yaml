@@ -1,11 +1,3 @@
-parameters:
-  - name: webStoryId
-    in: path
-    required: true
-    schema:
-      type: string
-    description: ID of the web story
-
 get:
   tags:
     - Webstory

@@ -9,6 +9,8 @@ info:
     name: RedFM Development Team
     email: dev@redfm.com 
 
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/stationsvc
 # Reference to components
 components:
   $ref: './components/index.yaml'
@@ -19,26 +21,35 @@ paths:
   /v1/station:
     $ref: './paths/station/station.yaml'
   /v1/station/{stationId}:
+    parameters:
+      - $ref: './components/parameters/station-id.yaml' 
     $ref: './paths/station/station-id.yaml'
   /v1/station/{stationId}/active:
+    parameters:
+      - $ref: './components/parameters/station-id.yaml'
     $ref: './paths/station/station-id-active.yaml'
   /v1/station/nearest:
     $ref: './paths/station/nearest-station.yaml'
   /v1/group/tag:
     $ref: './paths/station/group-tag.yaml'
-  /v1/group/tag/{id}:
+  /v1/group/tag/{groupTagId}:
+    parameters:
+      - $ref: './components/parameters/group-tag-id.yaml'
     $ref: './paths/station/group-tag-id.yaml'
   /v1/user/stations:
     $ref: './paths/station/user-stations.yaml'
   /v1/role:
     $ref: './paths/role/roles.yaml'
-  /v1/role/{id}:
+  /v1/role/{roleId}:
+    parameters:
+      - $ref: './components/parameters/role-id.yaml'
     $ref: './paths/role/role-id.yaml'
   /v1/role/assign:
     $ref: './paths/role/assign.yaml'
   /v1/role/remove:
     $ref: './paths/role/remove.yaml'
-  /v1/role/{id}/permission:
+  /v1/role/{roleId}/permission:
+    parameters: 
+      - $ref: './components/parameters/role-id.yaml'
     $ref: './paths/role/permissions.yaml'
-
 

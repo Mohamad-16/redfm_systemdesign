@@ -1,12 +1,3 @@
-parameters:
-  - name: id
-    in: path
-    required: true
-    schema:
-      type: integer
-      format: int64
-    description: ID of the station
-
 get:
   tags:
     - Station

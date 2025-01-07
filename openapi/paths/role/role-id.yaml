@@ -6,14 +6,6 @@ get:
   operationId: getRoleById
   security:
     - cmsAuth: []
-  parameters:
-    - name: id
-      in: path
-      required: true
-      description: ID of the role
-      schema:
-        type: integer
-        format: int64
   responses:
     '200':
       description: Role details retrieved successfully

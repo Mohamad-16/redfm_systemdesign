@@ -1,0 +1,7 @@
+name: roleId
+in: path
+required: true
+description: ID of the role
+schema:
+  type: integer
+  format: int64

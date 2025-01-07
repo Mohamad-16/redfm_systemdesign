@@ -1,11 +1,3 @@
-parameters:
-  - name: contestId
-    in: path
-    required: true
-    schema:
-      type: string
-    description: ID of the contest
-
 get:
   tags:
     - Contest

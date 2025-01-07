@@ -6,13 +6,6 @@ post:
     - cmsAuth: []
   tags:
     - Station
-  parameters:
-    - name: stationId
-      in: path
-      required: true
-      description: ID of the station to update
-      schema:
-        type: string
   requestBody:
     required: true
     content:

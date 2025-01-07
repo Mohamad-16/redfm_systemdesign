@@ -8,6 +8,8 @@ info:
   contact:
     name: RedFM Development Team
     email: dev@redfm.com
+servers:
+  - url: https://redfmapi.hakunamatatatech.io/showsvc
 paths:
   /v1/show:
     get:
@@ -655,6 +657,16 @@ components:
           type: boolean
           default: false
           description: Whether the show is station-specific
+        stationWiseDetails:
+          type: object
+          description: 'Object of {  stationId: { title, description } }'
+          example:
+            '1':
+              title: Morning Chennai
+              description: Morning Chennai...
+            '2':
+              title: Morning Delhi
+              description: Morning Delhi...
         status:
           type: string
           enum:

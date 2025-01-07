@@ -6,7 +6,7 @@ properties:
     description: Unique identifier for the winner entry
   contestId:
     type: string
-    description: ID of the contest
+    description: ID of the contest 2
   participantId:
     type: string
     description: ID of the winning participant

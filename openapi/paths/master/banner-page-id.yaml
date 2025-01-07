@@ -1,5 +1,5 @@
 parameters:
-  - name: bannerPage
+  - name: bannerPageId
     in: path
     required: true
     description: Name of the banner page

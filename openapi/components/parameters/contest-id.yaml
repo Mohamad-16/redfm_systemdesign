@@ -1,0 +1,6 @@
+name: contestId
+in: path
+required: true
+schema:
+  type: string
+description: ID of the contest 1
