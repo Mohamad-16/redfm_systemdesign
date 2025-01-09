@@ -1,0 +1,38 @@
+post:
+  summary: Update live chat live status
+  description: Update whether a live chat is live or not
+  operationId: updateLiveChatLiveStatus
+  security:
+    - cmsAuth: []
+  tags:
+    - Show
+  parameters:
+    - name: liveChatId
+      in: path
+      required: true
+      description: ID of the live chat to update
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/common/live-status.yaml'
+  responses:
+    '200':
+      description: Live chat live status updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/live-chat/live-chat.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '404':
+      $ref: '../../components/responses/not-found.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

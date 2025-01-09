@@ -1,7 +1,7 @@
 type: object
 description: Live chat details for a show
 properties:
-  zoomMeetingLink:
+  meetingLink:
     type: string
     format: uri
     description: Zoom meeting link for the live chat

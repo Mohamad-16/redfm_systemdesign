@@ -1,0 +1,33 @@
+get:
+  summary: get profiles by ids
+  description: get profiles by ids
+  operationId: getProfilesByIds
+  tags:
+    - Profile
+  parameters:
+    - name: profileIds
+      in: query
+      description: profile ids (comma separated)
+      required: true
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Profiles
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/profile/profile.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

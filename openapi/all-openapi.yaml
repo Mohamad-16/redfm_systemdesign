@@ -1,0 +1,315 @@
+openapi: 3.1.0
+info:
+  title: RedFM API All services
+  description: |
+    RedFM Radio Management System API Documentation
+    A comprehensive media platform supporting radio stations, podcasts, and user engagement features.
+  version: 1.0.0
+  contact:
+    name: RedFM Development Team
+    email: dev@redfm.com 
+
+servers:
+  - url: https://redfmapi.hakunamatatatech.io
+
+  # Reference to components
+components:
+  $ref: './components/index.yaml'
+
+# Reference to paths
+paths:
+ # CMS paths 
+  /v1/cms/initialize:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1initialize'
+  /v1/cms/verify-otp:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1verify-otp'
+  /v1/cms/set-password:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1set-password'
+  /v1/cms/login:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1login'
+  /v1/cms/validate-token:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1validate-token'
+  /v1/cms/register:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1register'
+  /v1/cms/change-password:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1change-password'
+  /v1/cms/refresh-token:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1refresh-token'
+  /v1/cms/user/{userId}:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user~1{userId}'
+  /v1/cms/user:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user'
+  
+
+# Content paths
+  /v1/redline:
+    $ref: './paths/redline/index.yaml'
+  /v1/redline/{redlineId}:
+    parameters:
+      - $ref: './components/parameters/redline-id.yaml'
+    $ref: './paths/redline/id.yaml'
+  /v1/redline/{redlineId}/live:
+    parameters:
+      - $ref: './components/parameters/redline-id.yaml'
+    $ref: './paths/redline/redline-id-live.yaml'
+  /v1/redline/{redlineId}/status:
+    parameters:
+      - $ref: './components/parameters/redline-id.yaml'
+    $ref: './paths/redline/redline-id-status.yaml'
+  /v1/web-story:
+    $ref: './paths/web-story/index.yaml'
+  
+  /v1/web-story/{webstoryId}/live:
+    parameters:
+      - $ref: './components/parameters/web-story-id.yaml'
+    $ref: './paths/web-story/webstory-id-live.yaml'
+  /v1/web-story/{webstoryId}:
+    parameters:
+      - $ref: './components/parameters/web-story-id.yaml'
+    $ref: './paths/web-story/id.yaml'
+  /v1/web-story/{webstoryId}/status:
+    parameters:
+      - $ref: './components/parameters/web-story-id.yaml'
+    $ref: './paths/web-story/webstory-id-status.yaml'
+
+
+
+# Contest paths
+  /v1/contest:
+    $ref: './paths/contest/contest.yaml'
+  /v1/contest/{contestId}:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+    $ref: './paths/contest/contest-id.yaml'
+  /v1/contest/status:
+    $ref: './paths/contest/contests-status.yaml'
+  /v1/contest/{contestId}/participant:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+    $ref: './paths/contest/participant.yaml'
+  /v1/contest/{contestId}/participant/status:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+    $ref: './paths/contest/participant-status.yaml'
+  /v1/contest/{contestId}/winner:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+    $ref: './paths/contest/winner.yaml'
+  /v1/contest/{contestId}/vote:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+    $ref: './paths/contest/vote.yaml'
+  /v1/contest/{contestId}/status:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+    $ref: './paths/contest/contest-id-status.yaml'
+
+
+ # Subscriber paths
+  /v1/subscriber/signup:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1signup'
+  /v1/subscriber/login:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1login'
+  /v1/subscriber/verify:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1verify'
+  /v1/subscriber/social-login:
+    $ref: './paths/subscriber/social.yaml#/~1v1~1subscriber~1social-login'
+  /v1/subscriber/social-signup:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1social-signup'
+  /v1/subscriber/social-link:
+    $ref: './paths/subscriber/social.yaml#/~1v1~1subscriber~1social-link'
+  /v1/subscriber/social-unlink:
+    $ref: './paths/subscriber/social.yaml#/~1v1~1subscriber~1social-unlink'
+  /v1/subscriber:
+    $ref: './paths/subscriber/subscriber.yaml'
+  /v1/request:
+    $ref: './paths/request/index.yaml'
+  /v1/request/{id}:
+    $ref: './paths/request/id.yaml'
+
+
+
+# Event paths
+  /v1/event:
+    $ref: './paths/event/index.yaml#/~1v1~1event'
+  /v1/event/{eventId}:
+    $ref: './paths/event/index.yaml#/~1v1~1event~1{eventId}'
+  /v1/event/registration:
+    $ref: './paths/event/index.yaml#/~1v1~1event~1registration'
+  /v1/event/flashback:
+    $ref: './paths/event/index.yaml#/~1v1~1event~1flashback'
+  /v1/event/{eventId}/flashback:
+    $ref: './paths/event/index.yaml#/~1v1~1event~1{eventId}~1flashback'
+  /v1/event/{eventId}/live:
+    $ref: './paths/event/event-id-live.yaml'
+  /v1/event/{eventId}/status:
+    $ref: './paths/event/event-id-status.yaml'
+
+
+# File Upload Service paths
+  /v1/file/upload:
+    $ref: './paths/file/file.yaml#/paths/~1v1~1file~1upload'
+  /v1/file/{fileId}:
+    $ref: './paths/file/file.yaml#/paths/~1v1~1file~1{fileId}'
+  /v1/file/{fileId}/content:
+    $ref: './paths/file/file.yaml#/paths/~1v1~1file~1{fileId}~1content'
+  /v1/file/batch:
+    $ref: './paths/file/file.yaml#/paths/~1v1~1file~1batch'
+
+
+# Master Service paths
+  /v1/master/genre:
+    $ref: './paths/master/genre.yaml'
+  /v1/master/genre/{genreId}:
+    $ref: './paths/master/genre-id.yaml'
+  /v1/master/event-category:
+    $ref: './paths/master/event-category.yaml'
+  /v1/master/event-category/{eventCategoryId}:
+    $ref: './paths/master/event-category-id.yaml'
+  /v1/master/talent-hunt-category:
+    $ref: './paths/master/talent-hunt-category.yaml'
+  /v1/master/talent-hunt-category/{talentHuntCategoryId}:
+    $ref: './paths/master/talent-hunt-category-id.yaml'
+  /v1/master/banner-page:
+    $ref: './paths/master/banner-page.yaml'
+  /v1/master/banner-page/{bannerPageId}:
+    $ref: './paths/master/banner-page-id.yaml'
+  /v1/master/config:
+    $ref: './paths/master/config.yaml'
+  /v1/master/platform:
+    $ref: './paths/master/platform.yaml'
+  /v1/master/state:
+    $ref: './paths/master/state.yaml'
+  /v1/master/city:
+    $ref: './paths/master/city.yaml'
+  /v1/master/country:
+    $ref: './paths/master/country.yaml'
+  /v1/master/language:
+    $ref: './paths/master/language.yaml'
+# Banner paths
+  /v1/banner:
+    $ref: './paths/banner/banner.yaml'
+  /v1/banner/{bannerId}:
+    $ref: './paths/banner/banner-id.yaml'
+  /v1/banner/{bannerId}/live:
+    $ref: './paths/banner/banner-id-live.yaml'
+  /v1/banner/{bannerId}/status:
+    $ref: './paths/banner/banner-id-status.yaml'
+
+
+ # Media paths
+  /v1/media:
+    $ref: './paths/media/index.yaml#/~1v1~1media'
+  /v1/media/{mediaId}:
+    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}'
+  /v1/media/{mediaId}/episodes:
+    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}~1episodes'
+  /v1/media/{mediaId}/episodes/{episodeId}:
+    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}~1episodes~1{episodeId}'
+  /v1/media/{mediaId}/episodes/{episodeId}/live:
+    $ref: './paths/media/media-episode-id-live.yaml'
+  /v1/media/{mediaId}/live:
+    $ref: './paths/media/media-id-live.yaml'
+  /v1/media/{mediaId}/status:
+    $ref: './paths/media/media-id-status.yaml'
+  # Media Episode Navigation paths
+  /v1/media/{mediaId}/episodes/{episodeId}/navigation:
+    $ref: './paths/media/episode-navigation.yaml'
+
+
+
+# Poll paths
+  /v1/poll:
+    $ref: './paths/poll/index.yaml#/~1v1~1poll'
+  /v1/poll/{pollId}:
+    $ref: './paths/poll/index.yaml#/~1v1~1poll~1{pollId}'
+  /v1/poll/vote:
+    $ref: './paths/poll/index.yaml#/~1v1~1poll~1vote'
+  /v1/poll/{pollId}/live:
+    $ref: './paths/poll/poll-id-live.yaml'
+  /v1/poll/{pollId}/status:
+    $ref: './paths/poll/poll-id-status.yaml'
+  /v1/poll/{pollId}/results:
+    $ref: './paths/poll/poll-id-results.yaml'
+
+# Profile paths
+  /v1/profile:
+    $ref: './paths/profile/profile.yaml'
+  /v1/profile/{profileId}:
+    $ref: './paths/profile/profile-id.yaml'
+  /v1/profile/{profileId}/live:
+    $ref: './paths/profile/profile-id-live.yaml'
+  /v1/profile/{profileId}/status:
+    $ref: './paths/profile/profile-id-status.yaml'
+  /v1/profile/profiles:
+    $ref: './paths/profile/profiles.yaml'
+# Show paths
+  /v1/show:
+    $ref: './paths/show/index.yaml#/~1v1~1show'
+  /v1/show/{showId}:
+    $ref: './paths/show/index.yaml#/~1v1~1show~1{showId}'
+  /v1/show/{showId}/live:
+    $ref: './paths/show/show-id-live.yaml'
+  /v1/show/{showId}/status:
+    $ref: './paths/show/show-id-status.yaml'
+  /v1/live-chat:
+    $ref: './paths/live-chat/live-chat.yaml'
+  /v1/live-chat/{liveChatId}:
+    $ref: './paths/live-chat/live-chat-id.yaml'
+  /v1/live-chat/{liveChatId}/status:
+    $ref: './paths/live-chat/live-chat-id-status.yaml'
+  /v1/live-chat/{liveChatId}/live:
+    $ref: './paths/live-chat/live-chat-id-live.yaml'
+
+
+# Station paths
+  /v1/station:
+    $ref: './paths/station/station.yaml'
+  /v1/station/{stationId}:
+    parameters:
+      - $ref: './components/parameters/station-id.yaml' 
+    $ref: './paths/station/station-id.yaml'
+  /v1/station/{stationId}/active:
+    parameters:
+      - $ref: './components/parameters/station-id.yaml'
+    $ref: './paths/station/station-id-active.yaml'
+  /v1/station/nearest:
+    $ref: './paths/station/nearest-station.yaml'
+  /v1/group/tag:
+    $ref: './paths/station/group-tag.yaml'
+  /v1/group/tag/{groupTagId}:
+    parameters:
+      - $ref: './components/parameters/group-tag-id.yaml'
+    $ref: './paths/station/group-tag-id.yaml'
+  /v1/group/tag/{groupTagId}/stations:
+    parameters:
+      - $ref: './components/parameters/group-tag-id.yaml'
+    $ref: './paths/station/group-tag-stations.yaml'
+  /v1/user/stations:
+    $ref: './paths/station/user-stations.yaml'
+  /v1/role:
+    $ref: './paths/role/roles.yaml'
+  /v1/role/{roleId}:
+    parameters:
+      - $ref: './components/parameters/role-id.yaml'
+    $ref: './paths/role/role-id.yaml'
+  /v1/role/assign:
+    $ref: './paths/role/assign.yaml'
+  /v1/role/remove:
+    $ref: './paths/role/remove.yaml'
+  /v1/role/{roleId}/permission:
+    parameters: 
+      - $ref: './components/parameters/role-id.yaml'
+    $ref: './paths/role/permissions.yaml'
+
+
+# User Preference paths
+  /v1/favorites:
+    $ref: './paths/user-preference/favorites.yaml#/~1v1~1favorites'
+  /v1/favorites/ids:
+    $ref: './paths/user-preference/favorites.yaml#/~1v1~1favorites~1ids'
+  /v1/favorites/{contentId}:
+    $ref: './paths/user-preference/favorites.yaml#/~1v1~1favorites~1{contentId}'
+
+
+

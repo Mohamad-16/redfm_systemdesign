@@ -62,12 +62,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/media'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
     post:
@@ -217,12 +215,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/episode'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
         '404':
@@ -554,7 +550,7 @@ components:
       properties:
         uid:
           type: string
-          description: Unique identifier for this station reference
+          description: Unique identifier for this local reference
         stationId:
           type: string
           description: ID of the station

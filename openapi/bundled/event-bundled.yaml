@@ -88,12 +88,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/event'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
     post:
@@ -242,12 +240,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/registration'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
     post:

@@ -283,3 +283,43 @@
         description: Unauthorized - Only admin can register users
       "403":
         description: Forbidden - Token is valid but user is not an admin
+/v1/cms/user:
+  get:
+    tags:
+      - CMS
+    summary: Get all CMS users
+    description: Get all CMS users
+    operationId: getCmsUsers
+    parameters: 
+      - $ref: '../../components/parameters/index.yaml#/PageNumber'
+      - $ref: '../../components/parameters/index.yaml#/PageSize'
+      - $ref: '../../components/parameters/index.yaml#/SortBy'
+      - $ref: '../../components/parameters/index.yaml#/SortOrder'
+      - name: stationId
+        in: query
+        schema:
+          type: integer
+          format: int64
+          description: Filter by station ID
+    responses:
+      "200":
+        description: List of CMS users
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: "../../components/schemas/auth/cms-user-list.yaml"
+                total:
+                  type: integer
+                  format: int64
+                  description: Total number of items
+
+      "401":
+        $ref: "../../components/responses/unauthorized.yaml"
+      "403":
+        $ref: "../../components/responses/forbidden.yaml"
+      

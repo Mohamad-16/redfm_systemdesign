@@ -17,14 +17,9 @@ properties:
     maxLength: 500
     description: Name of the profile
   stationDetails:
-    type: object
-    properties:
-      uid:
-        type: string
-      stationId:
-        type: string
-      stationName:
-        type: string
+    type: array
+    items:
+      $ref: '../station/station-basic.yaml'
   languageDetails:
     type: array
     items:

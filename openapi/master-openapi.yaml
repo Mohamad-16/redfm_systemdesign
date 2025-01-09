@@ -44,6 +44,8 @@ paths:
     $ref: './paths/master/city.yaml'
   /v1/master/country:
     $ref: './paths/master/country.yaml'
+  /v1/master/language:
+    $ref: './paths/master/language.yaml'
 # Banner paths
   /v1/banner:
     $ref: './paths/banner/banner.yaml'

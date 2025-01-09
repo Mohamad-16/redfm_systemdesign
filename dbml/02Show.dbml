@@ -6,6 +6,7 @@ Table show.show {
   thumbnail_image_url text
   rj_details JSONB // Array of { uid, rj_id, rj_name }
   station_details JSONB // Array of { uid, station_id, station_name }
+  language_details JSONB // Array of { uid, language_id, language_name }
   is_station_wise boolean [default:false]
   station_wise_details JSONB  [ note: 'Object of {  stationId: { title, description } }']
   status varchar(20) [default: 'Draft', note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
@@ -31,24 +32,6 @@ Table show.show_audit {
   changes JSONB  
 }
 
-
-Table show.show_station_map {
-  id bigserial [pk, increment]
-  show_id bigint [ref: > show.show.id]
-  station_id bigint
-  show_thumbnail_image_url text
-  description text
-  created_by bigint
-  created_by_name varchar(500)
-  created_at timestamptz [default: `now()`]
-  updated_by bigint
-  updated_by_name varchar(500)
-  updated_at timestamptz
-  deleted_by bigint
-  deleted_by_name varchar(500)
-  deleted_at timestamptz
-}
-
 Table show.live_chat {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
@@ -58,7 +41,7 @@ Table show.live_chat {
   start_time timestamptz [not null]
   end_time timestamptz [not null]
   status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Live", "Cancelled"'] // Draft, Live, Cancelled
-  is_active boolean [default: true]
+  is_live boolean [default: false]
   station_details JSONB // Array of { uid, station_id, station_name }
   rj_details JSONB // Array of { uid, rj_id, rj_name }
   created_by bigint
@@ -70,6 +53,7 @@ Table show.live_chat {
   deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at timestamptz
+  is_deleted boolean [default:false]
 }
 
 Table show.live_chat_audit {

@@ -118,39 +118,15 @@ properties:
         url:
           type: string
           format: uri
-  isDraft:
-    type: boolean
-    default: false
-  isActive:
-    type: boolean
-    default: false
   isDeleted:
     type: boolean
     default: false
-  createdBy:
+  status:
     type: string
-  createdByName:
-    type: string
-    maxLength: 500
-  createdAt:
-    type: string
-    format: date-time
-  updatedBy:
-    type: string
-  updatedByName:
-    type: string
-    maxLength: 500
-  updatedAt:
-    type: string
-    format: date-time
-  deletedBy:
-    type: string
-  deletedByName:
-    type: string
-    maxLength: 500
-  deletedAt:
-    type: string
-    format: date-time
+    enum: ["Draft", "Live"]
+  isLive:
+    type: boolean
+    default: false
 required:
   - id
   - name

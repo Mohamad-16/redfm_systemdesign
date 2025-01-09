@@ -33,8 +33,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/redline'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
+                  total:
+                    type: integer
+                    format: int64
+                    description: Total number of items
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -236,12 +238,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/web-story'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
     post:
@@ -540,44 +540,6 @@ components:
           type: boolean
           default: true
           description: Whether the redline is active
-    sort:
-      type: object
-      properties:
-        sortBy:
-          type: string
-          description: Field name to sort by
-        sortOrder:
-          type: string
-          enum:
-            - asc
-            - desc
-          default: asc
-          description: Sort order (ascending or descending)
-      required:
-        - sortBy
-        - sortOrder
-    pagination:
-      type: object
-      properties:
-        total:
-          type: integer
-          description: Total number of items
-        page:
-          type: integer
-          description: Current page number
-        size:
-          type: integer
-          description: Number of items per page
-        pages:
-          type: integer
-          description: Total number of pages
-        sort:
-          $ref: '#/components/schemas/sort'
-      required:
-        - total
-        - page
-        - size
-        - pages
     live-status:
       type: object
       required:

@@ -71,12 +71,10 @@
                   type: array
                   items:
                     $ref: '../../components/schemas/user-preference/favorite.yaml'
-                pageNumber:
+                total:
                   type: integer
-                pageSize:
-                  type: integer
-                totalCount:
-                  type: integer
+                  format: int64
+                  description: Total number of items
       '401':
         $ref: '../../components/responses/unauthorized.yaml'
 

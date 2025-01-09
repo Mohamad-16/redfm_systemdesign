@@ -61,7 +61,7 @@ put:
             endTime:
               type: string
               format: date-time
-            zoomMeetingLink:
+            meetingLink:
               type: string
               format: uri
             groupTags:

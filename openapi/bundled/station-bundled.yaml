@@ -387,6 +387,91 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/group/tag/{groupTagId}/stations:
+    parameters:
+      - $ref: '#/components/parameters/group-tag-id'
+    get:
+      tags:
+        - Group Tag
+      summary: Get stations assigned to group tag
+      description: Get stations assigned to a specific group tag
+      operationId: getStationsAssignedToGroupTag
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: Stations assigned to group tag
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/station-basic'
+        '404':
+          description: Group tag not found
+        '500':
+          description: Internal server error
+    post:
+      tags:
+        - Group Tag
+      summary: Assign stations to group tag
+      description: Assign stations to a specific group tag
+      operationId: assignStationsToGroupTag
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                stationIds:
+                  type: array
+                  items:
+                    type: integer
+                    format: int64
+      responses:
+        '200':
+          description: Stations assigned successfully
+        '400':
+          description: Invalid station IDs
+        '404':
+          description: Group tag not found
+        '500':
+          description: Internal server error
+    delete:
+      tags:
+        - Group Tag
+      summary: Unassign stations from group tag
+      description: Unassign stations from a specific group tag
+      operationId: unassignStationsFromGroupTag
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                stationIds:
+                  type: array
+                  items:
+                    type: integer
+                    format: int64
+      responses:
+        '200':
+          description: Stations unassigned successfully
+        '400':
+          description: Invalid station IDs
+        '404':
+          description: Group tag not found
+        '500':
+          description: Internal server error
   /v1/user/stations:
     get:
       tags:
@@ -912,6 +997,19 @@ components:
           format: date-time
       required:
         - name
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        uid:
+          type: string
+          description: Unique identifier for this local reference
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     UserStationResponse:
       type: object
       properties:

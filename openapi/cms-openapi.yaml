@@ -37,3 +37,5 @@ paths:
     $ref: './paths/cms/auth.yaml#/~1v1~1cms~1refresh-token'
   /v1/cms/user/{userId}:
     $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user~1{userId}'
+  /v1/cms/user:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user'

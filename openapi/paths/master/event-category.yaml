@@ -5,21 +5,8 @@ get:
   tags:
     - Master Data
   parameters:
-    - name: page
-      in: query
-      description: Page number for pagination
-      schema:
-        type: integer
-        minimum: 1
-        default: 1
-    - name: limit
-      in: query
-      description: Number of items per page
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 10
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
     - name: isActive
       in: query
       description: Filter by active status
@@ -37,8 +24,11 @@ get:
                 type: array
                 items:
                   $ref: '../../components/schemas/master/event-category.yaml'
-              pagination:
-                $ref: '../../components/schemas/common/pagination.yaml'
+              total:
+                type: integer
+                format: int64
+                description: Total number of items
+
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '500':

@@ -92,12 +92,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/favorite'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
   /v1/favorites/ids:

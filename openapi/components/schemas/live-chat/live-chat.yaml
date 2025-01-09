@@ -5,7 +5,7 @@ required:
   - title
   - startTime
   - endTime
-  - zoomMeetingLink
+  - meetingLink
 properties:
   id:
     type: string
@@ -16,16 +16,9 @@ properties:
   description:
     type: string
     description: Description of the live chat
-  showDetails:
-    type: object
-    description: Optional associated show details
-    properties:
-      id:
-        type: string
-        description: ID of the show
-      title:
-        type: string
-        description: Title of the show
+  showId:
+    type: string
+    description: ID of the show
   rjDetails:
     type: array
     description: Optional list of RJs participating in the live chat
@@ -46,20 +39,15 @@ properties:
     type: string
     format: date-time
     description: End time of the live chat
-  zoomMeetingLink:
+  meetingLink:
     type: string
     format: uri
-    description: Zoom meeting link for the live chat
-  groupTags:
+    description: Meeting link for the live chat
+  stationDetails:
     type: array
     items:
-      type: string
-    description: List of group tag IDs for targeting specific audiences
-  stations:
-    type: array
-    items:
-      type: string
-    description: List of station IDs where this live chat is available
+      $ref: '../station/station-basic.yaml'
+    description: List of station details where this live chat is available
   status:
     type: string
     enum: [Scheduled, Live, Completed, Cancelled]

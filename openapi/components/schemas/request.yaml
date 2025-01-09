@@ -143,14 +143,7 @@ request-list:
       type: array
       items:
         $ref: '#/request'
-    pagination:
-      type: object
-      properties:
-        currentPage:
-          type: integer
-        pageSize:
-          type: integer
-        totalPages:
-          type: integer
-        totalCount:
-          type: integer
+    total:
+      type: integer
+      format: int64
+      description: Total number of items

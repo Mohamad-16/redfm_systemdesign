@@ -19,21 +19,8 @@ paths:
       tags:
         - Profile
       parameters:
-        - name: page
-          in: query
-          description: Page number for pagination
-          schema:
-            type: integer
-            minimum: 1
-            default: 1
-        - name: limit
-          in: query
-          description: Number of items per page
-          schema:
-            type: integer
-            minimum: 1
-            maximum: 100
-            default: 10
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
         - name: stationId
           in: query
           description: Filter by station ID
@@ -67,8 +54,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/profile-response'
-                  pagination:
-                    $ref: '#/components/schemas/pagination'
+                  total:
+                    type: integer
+                    format: int64
+                    description: Total number of items
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -261,7 +250,61 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/profile/profiles:
+    get:
+      summary: get profiles by ids
+      description: get profiles by ids
+      operationId: getProfilesByIds
+      tags:
+        - Profile
+      parameters:
+        - name: profileIds
+          in: query
+          description: profile ids (comma separated)
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Profiles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/profile'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
 components:
+  parameters:
+    PageNumber:
+      name: pageNumber
+      in: query
+      description: Page number for pagination (1-based)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+      required: false
+    PageSize:
+      name: pageSize
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      required: false
   schemas:
     profile:
       type: object
@@ -386,39 +429,17 @@ components:
               url:
                 type: string
                 format: uri
-        isDraft:
-          type: boolean
-          default: false
-        isActive:
-          type: boolean
-          default: false
         isDeleted:
           type: boolean
           default: false
-        createdBy:
+        status:
           type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
-        updatedBy:
-          type: string
-        updatedByName:
-          type: string
-          maxLength: 500
-        updatedAt:
-          type: string
-          format: date-time
-        deletedBy:
-          type: string
-        deletedByName:
-          type: string
-          maxLength: 500
-        deletedAt:
-          type: string
-          format: date-time
+          enum:
+            - Draft
+            - Live
+        isLive:
+          type: boolean
+          default: false
       required:
         - id
         - name
@@ -450,44 +471,19 @@ components:
             deletedAt:
               type: string
               format: date-time
-    sort:
+    station-basic:
       type: object
+      description: Basic station details
       properties:
-        sortBy:
+        uid:
           type: string
-          description: Field name to sort by
-        sortOrder:
+          description: Unique identifier for this local reference
+        stationId:
           type: string
-          enum:
-            - asc
-            - desc
-          default: asc
-          description: Sort order (ascending or descending)
-      required:
-        - sortBy
-        - sortOrder
-    pagination:
-      type: object
-      properties:
-        total:
-          type: integer
-          description: Total number of items
-        page:
-          type: integer
-          description: Current page number
-        size:
-          type: integer
-          description: Number of items per page
-        pages:
-          type: integer
-          description: Total number of pages
-        sort:
-          $ref: '#/components/schemas/sort'
-      required:
-        - total
-        - page
-        - size
-        - pages
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     profile-request:
       type: object
       description: Profile creation/update request
@@ -510,14 +506,9 @@ components:
           maxLength: 500
           description: Name of the profile
         stationDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: string
-            stationName:
-              type: string
+          type: array
+          items:
+            $ref: '#/components/schemas/station-basic'
         languageDetails:
           type: array
           items:
@@ -746,44 +737,6 @@ components:
             required:
               - code
               - message
-  parameters:
-    PageNumber:
-      name: pageNumber
-      in: query
-      description: Page number for pagination (1-based)
-      schema:
-        type: integer
-        minimum: 1
-        default: 1
-      required: false
-    PageSize:
-      name: pageSize
-      in: query
-      description: Number of items per page
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 20
-      required: false
-    SortBy:
-      name: sortBy
-      in: query
-      description: Field to sort by
-      schema:
-        type: string
-      required: false
-    SortOrder:
-      name: sortOrder
-      in: query
-      description: Sort order (asc or desc)
-      schema:
-        type: string
-        enum:
-          - asc
-          - desc
-        default: desc
-      required: false
   securitySchemes:
     cmsAuth:
       type: http

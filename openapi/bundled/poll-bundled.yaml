@@ -61,12 +61,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/poll'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
     post:
@@ -207,12 +205,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/vote'
-                  pageNumber:
+                  total:
                     type: integer
-                  pageSize:
-                    type: integer
-                  totalCount:
-                    type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
         '403':

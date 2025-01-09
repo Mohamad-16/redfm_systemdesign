@@ -26,3 +26,5 @@ paths:
     $ref: './paths/profile/profile-id-live.yaml'
   /v1/profile/{profileId}/status:
     $ref: './paths/profile/profile-id-status.yaml'
+  /v1/profile/profiles:
+    $ref: './paths/profile/profiles.yaml'

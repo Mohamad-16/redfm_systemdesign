@@ -32,3 +32,5 @@ paths:
     $ref: './paths/live-chat/live-chat-id.yaml'
   /v1/live-chat/{liveChatId}/status:
     $ref: './paths/live-chat/live-chat-id-status.yaml'
+  /v1/live-chat/{liveChatId}/live:
+    $ref: './paths/live-chat/live-chat-id-live.yaml'
