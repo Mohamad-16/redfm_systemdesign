@@ -276,6 +276,9 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/profile'
+                  total:
+                    type: integer
+                    description: Total number of profiles
         '400':
           $ref: '#/components/responses/bad-request'
         '401':

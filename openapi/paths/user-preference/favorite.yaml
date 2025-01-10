@@ -1,0 +1,82 @@
+
+post:
+  tags:
+    - User Preferences
+  summary: Add content to favorites
+  description: Add a piece of content to the user's favorites
+  security:
+    - subscriberAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - contentType
+            - contentId
+          properties:
+            contentType:
+              type: string
+              enum: [audio, video, episode, show]
+            contentId:
+              type: integer
+              format: int64
+  responses:
+    '201':
+      description: Content added to favorites
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                $ref: '../../components/schemas/user-preference/favorite.yaml'
+    '400':
+      description: Invalid request
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '409':
+      description: Content already in favorites
+get:
+  tags:
+    - User Preferences
+  summary: List user's favorites
+  description: Get paginated list of user's favorite content
+  security:
+    - subscriberAuth: []
+  parameters:
+    - name: contentType
+      in: query
+      description: Filter by content type
+      schema:
+        type: string
+        enum: [audio, video, episode, show]
+    - name: pageNumber
+      in: query
+      schema:
+        type: integer
+        default: 1
+    - name: pageSize
+      in: query
+      schema:
+        type: integer
+        default: 10
+  responses:
+    '200':
+      description: List of favorites
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/user-preference/favorite.yaml'
+              total:
+                type: integer
+                format: int64
+                description: Total number of items
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'

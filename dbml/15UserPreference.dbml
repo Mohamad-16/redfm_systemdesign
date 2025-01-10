@@ -1,23 +1,14 @@
-Table userpreference.favorites {
-  id bigserial [pk]
+Table userpreference.favorite {
   subscriber_id bigint [not null, note: 'Reference to subscriber']
   content_type varchar(50) [not null, note: 'Type of content (audio, video, episode, show)']
   content_id bigint [not null, note: 'ID of the content']
   created_at timestamp [not null, default: `now()`]
-  created_by bigint [not null]
-  updated_at timestamp [not null, default: `now()`]
-  updated_by bigint [not null]
-  is_deleted boolean [not null, default: false]
-  deleted_at timestamp
-  deleted_by bigint
-
   indexes {
-    (subscriber_id, content_type, content_id) [unique]
+    (subscriber_id, content_type, content_id) [pk]
     content_type
     content_id
   }
 }
-
 // Future tables for expansion
 Table userpreference.watch_history {
   id bigserial [pk]
@@ -36,7 +27,7 @@ Table userpreference.watch_history {
   }
 }
 
-Table userpreference.likes {
+Table userpreference.like {
   id bigserial [pk]
   subscriber_id bigint [not null]
   content_type varchar(50) [not null]
@@ -49,7 +40,7 @@ Table userpreference.likes {
   }
 }
 
-Table userpreference.comments {
+Table userpreference.comment {
   id bigserial [pk]
   subscriber_id bigint [not null]
   content_type varchar(50) [not null]

@@ -304,12 +304,10 @@ paths:
 
 
 # User Preference paths
-  /v1/favorites:
-    $ref: './paths/user-preference/favorites.yaml#/~1v1~1favorites'
-  /v1/favorites/ids:
-    $ref: './paths/user-preference/favorites.yaml#/~1v1~1favorites~1ids'
-  /v1/favorites/{contentId}:
-    $ref: './paths/user-preference/favorites.yaml#/~1v1~1favorites~1{contentId}'
-
-
-
+  # Favorite
+  /v1/favorite:
+    $ref: './paths/user-preference/favorite.yaml'
+  /v1/favorite/ids:
+    $ref: './paths/user-preference/favorite-ids.yaml'
+  /v1/favorite/{contentType}/{contentId}:
+    $ref: './paths/user-preference/favorite-content.yaml'

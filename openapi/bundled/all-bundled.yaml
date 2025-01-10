@@ -4247,6 +4247,9 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/profile'
+                  total:
+                    type: integer
+                    description: Total number of profiles
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -5499,7 +5502,7 @@ paths:
           description: Role not found
         '500':
           description: Internal server error
-  /v1/favorites:
+  /v1/favorite:
     post:
       tags:
         - User Preferences
@@ -5533,7 +5536,10 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/favorite'
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/favorite'
         '400':
           description: Invalid request
         '401':
@@ -5586,7 +5592,7 @@ paths:
                     description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
-  /v1/favorites/ids:
+  /v1/favorite/ids:
     post:
       tags:
         - User Preferences
@@ -5624,16 +5630,25 @@ paths:
               schema:
                 type: object
                 properties:
-                  favoriteIds:
-                    type: array
-                    items:
-                      type: integer
-                      format: int64
+                  data:
+                    type: object
+                    properties:
+                      favoriteIds:
+                        type: array
+                        items:
+                          type: integer
+                          format: int64
+                  error:
+                    type: boolean
+                    description: Whether the request was successful
+                  message:
+                    type: string
+                    description: Error message if the request was not successful
         '400':
           description: Invalid request
         '401':
           $ref: '#/components/responses/unauthorized'
-  /v1/favorites/{contentId}:
+  /v1/favorite/{contentType}/{contentId}:
     parameters:
       - name: contentId
         in: path
@@ -5641,6 +5656,16 @@ paths:
         schema:
           type: integer
           format: int64
+      - name: contentType
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+            - audio
+            - video
+            - episode
+            - show
     get:
       tags:
         - User Preferences
@@ -5648,17 +5673,6 @@ paths:
       description: Check if a specific content is in user's favorites
       security:
         - subscriberAuth: []
-      parameters:
-        - name: contentType
-          in: query
-          required: true
-          schema:
-            type: string
-            enum:
-              - audio
-              - video
-              - episode
-              - show
       responses:
         '200':
           description: Favorite status
@@ -5667,8 +5681,17 @@ paths:
               schema:
                 type: object
                 properties:
-                  isFavorite:
+                  data:
+                    type: object
+                    properties:
+                      isFavorite:
+                        type: boolean
+                  error:
                     type: boolean
+                    description: Whether the request was successful
+                  message:
+                    type: string
+                    description: Error message if the request was not successful
         '400':
           description: Invalid request
         '401':
@@ -5680,17 +5703,6 @@ paths:
       description: Remove content from user's favorites
       security:
         - subscriberAuth: []
-      parameters:
-        - name: contentType
-          in: query
-          required: true
-          schema:
-            type: string
-            enum:
-              - audio
-              - video
-              - episode
-              - show
       responses:
         '204':
           description: Content removed from favorites

@@ -1,0 +1,59 @@
+parameters:
+    - name: contentId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+    - name: contentType
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [audio, video, episode, show]
+get:
+  tags:
+    - User Preferences
+  summary: Check if content is favorited
+  description: Check if a specific content is in user's favorites
+  security:
+    - subscriberAuth: []
+  responses:
+    '200':
+      description: Favorite status
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: object
+                properties:
+                  isFavorite:
+                    type: boolean
+              error:
+                type: boolean 
+                description: Whether the request was successful
+              message:
+                type: string
+                description: Error message if the request was not successful
+    '400':
+      description: Invalid request
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+delete:
+  tags:
+    - User Preferences
+  summary: Remove from favorites
+  description: Remove content from user's favorites
+  security:
+    - subscriberAuth: []
+  responses:
+    '204':
+      description: Content removed from favorites
+    '400':
+      description: Invalid request
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '404':
+      description: Content not found in favorites

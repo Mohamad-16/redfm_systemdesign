@@ -1,0 +1,51 @@
+post:
+  tags:
+    - User Preferences
+  summary: Check favorite status for multiple content IDs
+  description: Batch check if content items are in user's favorites
+  security:
+    - subscriberAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - contentType
+            - contentIds
+          properties:
+            contentType:
+              type: string
+              enum: [audio, video, episode, show]
+            contentIds:
+              type: array
+              items:
+                type: integer
+                format: int64
+  responses:
+    '200':
+      description: List of favorited content IDs
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: object
+                properties:
+                  favoriteIds:
+                    type: array
+                    items:
+                      type: integer
+                      format: int64
+              error:
+                type: boolean 
+                description: Whether the request was successful
+              message:
+                type: string
+                description: Error message if the request was not successful
+    '400':
+      description: Invalid request
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
