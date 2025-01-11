@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: RedFM API
+  title: RedFM API Content
   description: |
     RedFM Radio Management System API Documentation
     A comprehensive media platform supporting radio stations, podcasts, and user engagement features.

@@ -1,0 +1,1495 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API Show",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/showsvc"
+    }
+  ],
+  "paths": {
+    "/v1/show": {
+      "get": {
+        "tags": [
+          "Show"
+        ],
+        "summary": "List shows",
+        "description": "Get a list of shows with optional filtering and live chat status",
+        "operationId": "listShows",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rjId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "featured",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "dayOfWeek",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "MONDAY",
+                "TUESDAY",
+                "WEDNESDAY",
+                "THURSDAY",
+                "FRIDAY",
+                "SATURDAY",
+                "SUNDAY"
+              ]
+            }
+          },
+          {
+            "name": "languageId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkLiveChat",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Whether to check and include live chat status for shows"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of shows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/show"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Show"
+        ],
+        "summary": "Create show",
+        "description": "Create a new show",
+        "operationId": "createShow",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/show"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Show created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/show"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    },
+    "/v1/show/{showId}": {
+      "parameters": [
+        {
+          "name": "showId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the show"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Show"
+        ],
+        "summary": "Get show details",
+        "description": "Get details of a specific show",
+        "operationId": "getShow",
+        "responses": {
+          "200": {
+            "description": "Show details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/show"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Show"
+        ],
+        "summary": "Update show",
+        "description": "Update show details",
+        "operationId": "updateShow",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/show"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Show updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/show"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Show"
+        ],
+        "summary": "Delete show",
+        "description": "Delete a show",
+        "operationId": "deleteShow",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Show deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/show/{showId}/live": {
+      "post": {
+        "summary": "Update show live status",
+        "description": "Update whether a show is live or not",
+        "operationId": "updateShowLiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Show"
+        ],
+        "parameters": [
+          {
+            "name": "showId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the show to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/live-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Show live status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/show"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/show/{showId}/status": {
+      "post": {
+        "summary": "Update show status",
+        "description": "Update the status of a show (Draft/Active)",
+        "operationId": "updateShowStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Show"
+        ],
+        "parameters": [
+          {
+            "name": "showId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the show to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-active-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Show status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/show"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/live-chat": {
+      "post": {
+        "tags": [
+          "Live Chat"
+        ],
+        "summary": "Create live chat",
+        "description": "Create a new live chat event",
+        "operationId": "createLiveChat",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/live-chat"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Live chat created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/live-chat"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Live Chat"
+        ],
+        "summary": "List live chats",
+        "description": "Get list of live chats with optional filtering",
+        "operationId": "listLiveChats",
+        "parameters": [
+          {
+            "name": "showId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Filter by associated show"
+            }
+          },
+          {
+            "name": "rjId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "description": "Filter by associated RJ"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Scheduled",
+                "Live",
+                "Completed",
+                "Cancelled"
+              ]
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of live chats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/live-chat"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    },
+    "/v1/live-chat/{liveChatId}": {
+      "get": {
+        "tags": [
+          "Live Chat"
+        ],
+        "summary": "Get live chat details",
+        "description": "Get details of a specific live chat",
+        "operationId": "getLiveChat",
+        "parameters": [
+          {
+            "name": "liveChatId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Live chat details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/live-chat"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Live Chat"
+        ],
+        "summary": "Update live chat",
+        "description": "Update an existing live chat",
+        "operationId": "updateLiveChat",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "liveChatId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "showId": {
+                    "type": "string"
+                  },
+                  "rjIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "endTime": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "meetingLink": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "groupTags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "stations": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "Scheduled",
+                      "Live",
+                      "Completed",
+                      "Cancelled"
+                    ]
+                  },
+                  "isActive": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Live chat updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/live-chat"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Live Chat"
+        ],
+        "summary": "Delete live chat",
+        "description": "Delete an existing live chat",
+        "operationId": "deleteLiveChat",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "liveChatId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Live chat deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/live-chat/{liveChatId}/status": {
+      "post": {
+        "summary": "Update live chat status",
+        "description": "Update the status of a live chat (Draft/Live/Cancelled)",
+        "operationId": "updateLiveChatStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Live Chat"
+        ],
+        "parameters": [
+          {
+            "name": "liveChatId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the live chat to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-live-cancelled-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Live chat status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/live-chat"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/live-chat/{liveChatId}/live": {
+      "post": {
+        "summary": "Update live chat live status",
+        "description": "Update whether a live chat is live or not",
+        "operationId": "updateLiveChatLiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Show"
+        ],
+        "parameters": [
+          {
+            "name": "liveChatId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the live chat to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/live-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Live chat live status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/live-chat"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PageNumber": {
+        "name": "pageNumber",
+        "in": "query",
+        "description": "Page number for pagination (1-based)",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      }
+    },
+    "schemas": {
+      "show-live-chat": {
+        "type": "object",
+        "description": "Live chat details for a show",
+        "properties": {
+          "meetingLink": {
+            "type": "string",
+            "format": "uri",
+            "description": "Zoom meeting link for the live chat"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start time of the live chat"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "End time of the live chat"
+          }
+        }
+      },
+      "show": {
+        "type": "object",
+        "description": "Radio show details",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the show"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the show",
+            "maxLength": 1000
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the show"
+          },
+          "timings": {
+            "type": "array",
+            "description": "Recurring show timings with days of week",
+            "items": {
+              "type": "object",
+              "properties": {
+                "days": {
+                  "type": "array",
+                  "description": "Days of week (1-Sunday to 7-Saturday)",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 7
+                  }
+                },
+                "startTime": {
+                  "type": "string",
+                  "format": "time",
+                  "description": "Start time in 24-hour format"
+                },
+                "endTime": {
+                  "type": "string",
+                  "format": "time",
+                  "description": "End time in 24-hour format"
+                }
+              }
+            }
+          },
+          "thumbnailImageDetails": {
+            "type": "array",
+            "description": "Array of thumbnail images for the show",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "rjDetails": {
+            "type": "array",
+            "description": "Array of RJs associated with the show",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "rjId": {
+                  "type": "string"
+                },
+                "rjName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "stationDetails": {
+            "type": "array",
+            "description": "Array of stations associated with the show",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "stationId": {
+                  "type": "string"
+                },
+                "stationName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "isStationWise": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the show is station-specific"
+          },
+          "stationWiseDetails": {
+            "type": "object",
+            "description": "Object of {  stationId: { title, description } }",
+            "example": {
+              "1": {
+                "title": "Morning Chennai",
+                "description": "Morning Chennai..."
+              },
+              "2": {
+                "title": "Morning Delhi",
+                "description": "Morning Delhi..."
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "default": "Draft",
+            "description": "Current status of the show"
+          },
+          "isLive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the show is visible to end users"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the show is marked as deleted"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "ID of user who created the show"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who created the show"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the show was created"
+          },
+          "updatedBy": {
+            "type": "string",
+            "description": "ID of user who last updated the show"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who last updated the show"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the show was last updated"
+          },
+          "deletedBy": {
+            "type": "string",
+            "description": "ID of user who deleted the show"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who deleted the show"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the show was deleted"
+          },
+          "hasActiveLiveChat": {
+            "type": "boolean",
+            "description": "Whether the show has an active live chat session (only included when checkLiveChat=true)"
+          },
+          "activeLiveChat": {
+            "$ref": "#/components/schemas/show-live-chat",
+            "description": "Details of the active live chat if any (only included when checkLiveChat=true and has active chat)"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "live-status": {
+        "type": "object",
+        "required": [
+          "isLive"
+        ],
+        "properties": {
+          "isLive": {
+            "type": "boolean",
+            "description": "Whether the item should be live or not"
+          }
+        }
+      },
+      "draft-active-status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "description": "New status value for the item"
+          }
+        }
+      },
+      "station-basic": {
+        "type": "object",
+        "description": "Basic station details",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "Unique identifier for this local reference"
+          },
+          "stationId": {
+            "type": "string",
+            "description": "ID of the station"
+          },
+          "stationName": {
+            "type": "string",
+            "description": "Name of the station"
+          }
+        }
+      },
+      "live-chat": {
+        "type": "object",
+        "description": "Live chat event details",
+        "required": [
+          "id",
+          "title",
+          "startTime",
+          "endTime",
+          "meetingLink"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the live chat"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the live chat"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the live chat"
+          },
+          "showId": {
+            "type": "string",
+            "description": "ID of the show"
+          },
+          "rjDetails": {
+            "type": "array",
+            "description": "Optional list of RJs participating in the live chat",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "ID of the RJ"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Name of the RJ"
+                }
+              }
+            }
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start time of the live chat"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "End time of the live chat"
+          },
+          "meetingLink": {
+            "type": "string",
+            "format": "uri",
+            "description": "Meeting link for the live chat"
+          },
+          "stationDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/station-basic"
+            },
+            "description": "List of station details where this live chat is available"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Scheduled",
+              "Live",
+              "Completed",
+              "Cancelled"
+            ],
+            "default": "Scheduled",
+            "description": "Current status of the live chat"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the live chat is active"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          }
+        }
+      },
+      "draft-live-cancelled-status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Live",
+              "Cancelled"
+            ],
+            "description": "New status value for the item"
+          }
+        }
+      }
+    },
+    "responses": {
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "internal-server-error": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "INTERNAL_SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}

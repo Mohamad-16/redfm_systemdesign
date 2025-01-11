@@ -1,0 +1,1333 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API Contest",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/contestsvc"
+    }
+  ],
+  "paths": {
+    "/v1/contest": {
+      "get": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "List contests",
+        "description": "Get a list of contests with optional filtering",
+        "operationId": "listContests",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Filter by station ID"
+            }
+          },
+          {
+            "name": "stateId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Filter by state ID"
+            }
+          },
+          {
+            "name": "cityId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Filter by city ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of contests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/contest"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Create a contest",
+        "description": "Create a new contest",
+        "operationId": "createContest",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Contest created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contest"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/contest/{contestId}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/contest-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Get contest details",
+        "description": "Get details of a specific contest",
+        "operationId": "getContest",
+        "responses": {
+          "200": {
+            "description": "Contest details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contest"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Update contest",
+        "description": "Update contest details",
+        "operationId": "updateContest",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contest updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contest"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Delete contest",
+        "description": "Delete a contest",
+        "operationId": "deleteContest",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Contest deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/contest/status": {
+      "get": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Get status of all contest phases",
+        "description": "Returns information about registration, voting, and completed contests",
+        "operationId": "getContestStatus",
+        "responses": {
+          "200": {
+            "description": "Contest status information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "registration": {
+                      "$ref": "#/components/schemas/contest"
+                    },
+                    "voting": {
+                      "$ref": "#/components/schemas/contest"
+                    },
+                    "completed": {
+                      "$ref": "#/components/schemas/contest"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/contest/{contestId}/participant": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/contest-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "List contest participants",
+        "description": "Get a list of participants for all contests with optional filtering",
+        "operationId": "listParticipants",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Pending",
+                "Shortlisted",
+                "Rejected",
+                "Winner"
+              ]
+            }
+          },
+          {
+            "name": "isWinner",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of participants",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/participant"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Submit contest participation",
+        "description": "Submit a new participation entry for a contest",
+        "operationId": "submitParticipation",
+        "security": [
+          {
+            "subscriberAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/participant"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Participation submitted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/participant"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "User has already participated in this contest",
+            "$ref": "#/components/responses/conflict"
+          }
+        }
+      }
+    },
+    "/v1/contest/{contestId}/participant/status": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/contest-id"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Update participant statuses",
+        "description": "Update status of multiple participants (Shortlisted/Rejected)",
+        "operationId": "updateParticipantStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "participants"
+                ],
+                "properties": {
+                  "participants": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "participantId",
+                        "status"
+                      ],
+                      "properties": {
+                        "participantId": {
+                          "type": "string",
+                          "description": "ID of the participant"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "Shortlisted",
+                            "Rejected"
+                          ],
+                          "description": "New status for the participant"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully updated participant statuses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Successfully updated status for 5 participants"
+                    },
+                    "shortlistedCount": {
+                      "type": "integer",
+                      "description": "Number of participants shortlisted"
+                    },
+                    "rejectedCount": {
+                      "type": "integer",
+                      "description": "Number of participants rejected"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "Contest must be in registration phase to update participant status"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/contest/{contestId}/winner": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/contest-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "List contest winners",
+        "description": "Get a list of winners for all contests with optional filtering",
+        "operationId": "listWinners",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of winners",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/winner"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/contest/{contestId}/vote": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/contest-id"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Contest"
+        ],
+        "summary": "Vote for a contest participant",
+        "description": "Allows subscribers to vote for a participant in a contest.\nRate limiting and voting rules apply based on contest configuration.\n",
+        "security": [
+          {
+            "subscriberAuth": []
+          }
+        ],
+        "operationId": "voteForContestParticipant",
+        "requestBody": {
+          "required": true,
+          "description": "Vote details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContestVote"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Vote successfully cast",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContestVoteResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "RATE_LIMIT_EXCEEDED",
+                        "DAILY_LIMIT_EXCEEDED",
+                        "TOTAL_LIMIT_EXCEEDED"
+                      ]
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "nextVoteAllowedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "error",
+                    "message",
+                    "nextVoteAllowedAt"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/contest/{contestId}/status": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/contest-id"
+        }
+      ],
+      "post": {
+        "summary": "Update contest status",
+        "description": "Update the status of a contest (Draft/Registration/Voting/Completed)",
+        "operationId": "updateContestStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Contest"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID of the contest to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/contest-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contest status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/contest"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PageNumber": {
+        "name": "pageNumber",
+        "in": "query",
+        "description": "Page number for pagination (1-based)",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      },
+      "contest-id": {
+        "name": "contestId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "ID of the contest 1"
+      }
+    },
+    "schemas": {
+      "audit-fields": {
+        "type": "object",
+        "description": "Common audit fields with timezone-aware timestamps",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deletion timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true,
+            "nullable": true
+          }
+        }
+      },
+      "contest": {
+        "type": "object",
+        "description": "Represents a contest",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/audit-fields"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique identifier for the contest"
+              },
+              "coverImageUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL to the contest cover image"
+              },
+              "title": {
+                "type": "string",
+                "description": "Title of the contest"
+              },
+              "description": {
+                "type": "string",
+                "description": "Detailed description of the contest"
+              },
+              "entryStartDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Start date and time of the contest (stored as timestamptz)"
+              },
+              "entryEndDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "End date and time of the contest (stored as timestamptz)"
+              },
+              "contestEndDate": {
+                "type": "string",
+                "format": "date-time",
+                "description": "End date and time of the contest (stored as timestamptz)"
+              },
+              "termsAndConditions": {
+                "type": "string",
+                "description": "Terms and conditions of the contest"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "Draft",
+                  "Registration",
+                  "Voting",
+                  "Completed"
+                ],
+                "description": "Current status of the contest"
+              },
+              "categoryDetail": {
+                "type": "object",
+                "properties": {
+                  "uid": {
+                    "type": "string"
+                  },
+                  "categoryId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "categoryName": {
+                    "type": "string"
+                  }
+                }
+              },
+              "isLive": {
+                "type": "boolean",
+                "description": "Indicates if the contest is currently live"
+              },
+              "stationDetails": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "uid": {
+                      "type": "string"
+                    },
+                    "stationId": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "stationName": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "description": "List of stations where this contest is available"
+              },
+              "createdBy": {
+                "type": "integer",
+                "format": "int64",
+                "description": "ID of user who created the contest"
+              },
+              "createdByName": {
+                "type": "string",
+                "description": "Name of user who created the contest"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Creation timestamp"
+              }
+            },
+            "required": [
+              "title",
+              "description",
+              "startDate",
+              "endDate",
+              "contestType",
+              "status"
+            ]
+          }
+        ]
+      },
+      "participant": {
+        "type": "object",
+        "description": "Represents a contest participant",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the participant entry"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Registered",
+              "Shortlisted",
+              "Rejected",
+              "Winner"
+            ],
+            "default": "Registered",
+            "description": "Current status of the participant"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "contactNumber": {
+            "type": "string"
+          },
+          "countryDetails": {
+            "type": "object",
+            "properties": {
+              "uid": {
+                "type": "string"
+              },
+              "countryId": {
+                "type": "string"
+              },
+              "countryName": {
+                "type": "string"
+              }
+            }
+          },
+          "stateDetails": {
+            "type": "object",
+            "properties": {
+              "uid": {
+                "type": "string"
+              },
+              "stateId": {
+                "type": "string"
+              },
+              "stateName": {
+                "type": "string"
+              }
+            }
+          },
+          "cityDetails": {
+            "type": "object",
+            "properties": {
+              "uid": {
+                "type": "string"
+              },
+              "cityId": {
+                "type": "string"
+              },
+              "cityName": {
+                "type": "string"
+              }
+            }
+          },
+          "categoryDetails": {
+            "type": "object",
+            "properties": {
+              "uid": {
+                "type": "string"
+              },
+              "categoryId": {
+                "type": "string"
+              },
+              "categoryName": {
+                "type": "string"
+              }
+            }
+          },
+          "submissionUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Link to the participant's submission (video, image)"
+          },
+          "submissionComment": {
+            "type": "string",
+            "description": "Comment about the submission"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": false
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "contactNumber",
+          "countryDetails",
+          "stateDetails",
+          "cityDetails",
+          "submissionUrl",
+          "submissionComment"
+        ]
+      },
+      "winner": {
+        "type": "object",
+        "description": "Represents a contest winner",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the winner entry"
+          },
+          "contestId": {
+            "type": "string",
+            "description": "ID of the contest 2"
+          },
+          "participantId": {
+            "type": "string",
+            "description": "ID of the winning participant"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the winning participant"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Winner's rank (1st, 2nd, 3rd, etc.)"
+          }
+        }
+      },
+      "ContestVote": {
+        "type": "object",
+        "description": "Schema for contest participant voting",
+        "properties": {
+          "participantId": {
+            "type": "string",
+            "description": "ID of the participant being voted for"
+          }
+        },
+        "required": [
+          "participantId"
+        ]
+      },
+      "ContestVoteResponse": {
+        "type": "object",
+        "description": "Response schema for contest voting",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Whether the vote was successfully cast"
+          },
+          "message": {
+            "type": "string",
+            "description": "Response message"
+          },
+          "voteCount": {
+            "type": "integer",
+            "description": "Current vote count for the participant"
+          }
+        },
+        "required": [
+          "success",
+          "message",
+          "voteCount"
+        ]
+      },
+      "contest-status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Registration",
+              "Voting",
+              "Completed"
+            ],
+            "description": "New status value for the item"
+          }
+        }
+      }
+    },
+    "responses": {
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "internal-server-error": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "INTERNAL_SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}

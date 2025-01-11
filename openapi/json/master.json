@@ -1,0 +1,2579 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API Master",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/mstrsvc"
+    }
+  ],
+  "paths": {
+    "/v1/master/genre": {
+      "get": {
+        "summary": "List genres",
+        "description": "Get a list of genres with optional filtering",
+        "operationId": "listGenres",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "description": "Filter by station Id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of genres",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/genre"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new genre",
+        "description": "Create a new genre with the provided details",
+        "operationId": "createGenre",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/genre"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Genre created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/genre"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/genre/{genreId}": {
+      "put": {
+        "summary": "Update a genre",
+        "description": "Update an existing genre with the provided details",
+        "operationId": "updateGenre",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "name": "genreId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the genre to update",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/genre"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Genre updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/genre"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/event-category": {
+      "get": {
+        "summary": "List event categories",
+        "description": "Get a list of event categories with optional filtering",
+        "operationId": "listEventCategories",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of event categories",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/event-category"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new event category",
+        "description": "Create a new event category with the provided details",
+        "operationId": "createEventCategory",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/event-category"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Event category created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/event-category"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/event-category/{eventCategoryId}": {
+      "put": {
+        "summary": "Update an event category",
+        "description": "Update an existing event category with the provided details",
+        "operationId": "updateEventCategory",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "name": "eventCategoryId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the event category to update",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/event-category"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Event category updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/event-category"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/talent-hunt-category": {
+      "get": {
+        "summary": "List talent hunt categories",
+        "description": "Get a list of talent hunt categories with optional filtering",
+        "operationId": "listTalentHuntCategories",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of talent hunt categories",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/talent-hunt-category"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new talent hunt category",
+        "description": "Create a new talent hunt category with the provided details",
+        "operationId": "createTalentHuntCategory",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/talent-hunt-category"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Talent hunt category created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/talent-hunt-category"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/talent-hunt-category/{talentHuntCategoryId}": {
+      "put": {
+        "summary": "Update a talent hunt category",
+        "description": "Update an existing talent hunt category with the provided details",
+        "operationId": "updateTalentHuntCategory",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "name": "talentHuntCategoryId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the talent hunt category to update",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/talent-hunt-category"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Talent hunt category updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/talent-hunt-category"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/banner-page": {
+      "get": {
+        "summary": "List banner pages",
+        "description": "Get a list of banner pages with optional filtering",
+        "operationId": "listBannerPages",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of banner pages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/banner-page"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/banner-page/{bannerPageId}": {
+      "parameters": [
+        {
+          "name": "bannerPageId",
+          "in": "path",
+          "required": true,
+          "description": "Name of the banner page",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get banner page by ID",
+        "description": "Get detailed information about a specific banner page",
+        "operationId": "getBannerPage",
+        "tags": [
+          "Master Data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Banner page details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/banner-page"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update banner page",
+        "description": "Update an existing banner page with new information",
+        "operationId": "updateBannerPage",
+        "tags": [
+          "Master Data"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/banner-page"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Banner page updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/banner-page"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete banner page",
+        "description": "Mark a banner page as deleted (soft delete)",
+        "operationId": "deleteBannerPage",
+        "tags": [
+          "Master Data"
+        ],
+        "responses": {
+          "204": {
+            "description": "Banner page deleted successfully"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/config": {
+      "get": {
+        "summary": "Get configuration",
+        "description": "Get system configuration",
+        "operationId": "getConfig",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "responses": {
+          "200": {
+            "description": "Configuration retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/config"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update configuration",
+        "description": "Update system configuration",
+        "operationId": "updateConfig",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Master Data"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/config"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Configuration updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/config"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/platform": {
+      "get": {
+        "summary": "List platforms",
+        "description": "Get a list of platforms with optional filtering",
+        "operationId": "listPlatforms",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "platformType",
+            "in": "query",
+            "description": "Filter by platform type (Social or Streaming)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Social",
+                "Streaming"
+              ]
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of platforms",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/platform"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/state": {
+      "get": {
+        "summary": "List states",
+        "description": "Get a list of states with optional filtering",
+        "operationId": "listStates",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "countryId",
+            "in": "query",
+            "description": "Filter by country ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of states",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/state"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/city": {
+      "get": {
+        "summary": "List cities",
+        "description": "Get a list of cities with optional filtering",
+        "operationId": "listCities",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "stateId",
+            "in": "query",
+            "description": "Filter by state ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "countryId",
+            "in": "query",
+            "description": "Filter by country ID",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of cities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/city"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/country": {
+      "get": {
+        "summary": "List countries",
+        "description": "Get a list of countries with optional filtering",
+        "operationId": "listCountries",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of countries",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/country"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/master/language": {
+      "get": {
+        "summary": "List languages",
+        "description": "Get a list of supported languages",
+        "operationId": "listLanguages",
+        "tags": [
+          "Master Data"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of languages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/language"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/banner": {
+      "get": {
+        "tags": [
+          "Banner"
+        ],
+        "summary": "List banners",
+        "description": "Get list of banners",
+        "operationId": "listBanners",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "bannerPage",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of banners",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/banner"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Banner"
+        ],
+        "summary": "Create banner",
+        "description": "Create a new banner",
+        "operationId": "createBanner",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/banner-create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Banner created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/banner"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/banner/{bannerId}": {
+      "put": {
+        "summary": "Update a banner",
+        "description": "Update an existing banner with the provided details",
+        "operationId": "updateBanner",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Banner"
+        ],
+        "parameters": [
+          {
+            "name": "bannerId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the banner to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/banner-update"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Banner updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/banner"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a banner",
+        "description": "Delete an existing banner",
+        "operationId": "deleteBanner",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Banner"
+        ],
+        "parameters": [
+          {
+            "name": "bannerId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the banner to delete",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Banner deleted successfully"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/banner/{bannerId}/live": {
+      "post": {
+        "summary": "Update banner live status",
+        "description": "Update whether a banner is live or not",
+        "operationId": "updateBannerLiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Banner"
+        ],
+        "parameters": [
+          {
+            "name": "bannerId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the banner to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/banner-live"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Banner live status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/banner"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/banner/{bannerId}/status": {
+      "post": {
+        "summary": "Update banner status",
+        "description": "Update the status of a banner (Draft/Active)",
+        "operationId": "updateBannerStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Banner"
+        ],
+        "parameters": [
+          {
+            "name": "bannerId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the banner to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-active-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Banner status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/banner"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PageNumber": {
+        "name": "pageNumber",
+        "in": "query",
+        "description": "Page number for pagination (1-based)",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      }
+    },
+    "schemas": {
+      "genre": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the genre"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the genre"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the genre is active or not"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "event-category": {
+        "type": "object",
+        "required": [
+          "name",
+          "code"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the event category"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the event category",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "code": {
+            "type": "string",
+            "description": "Unique code for the event category",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the event category",
+            "maxLength": 500
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the event category is active",
+            "default": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the event category was created"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the event category was last updated"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Timestamp when the event category was deleted (null if not deleted)"
+          }
+        }
+      },
+      "talent-hunt-category": {
+        "type": "object",
+        "required": [
+          "name",
+          "code"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the talent hunt category"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the talent hunt category",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "code": {
+            "type": "string",
+            "description": "Unique code for the talent hunt category",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the talent hunt category",
+            "maxLength": 500
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the talent hunt category is active",
+            "default": true
+          },
+          "rules": {
+            "type": "array",
+            "description": "List of rules for the talent hunt category",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "criteria": {
+            "type": "array",
+            "description": "List of criteria for the talent hunt category",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the talent hunt category was created"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the talent hunt category was last updated"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Timestamp when the talent hunt category was deleted (null if not deleted)"
+          }
+        }
+      },
+      "banner-page": {
+        "type": "object",
+        "description": "Banner page details",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the banner page"
+          },
+          "pageName": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Name of the banner page"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Flag indicating if the banner page is active"
+          }
+        },
+        "required": [
+          "id",
+          "pageName"
+        ]
+      },
+      "config": {
+        "type": "object",
+        "description": "Global configuration settings",
+        "properties": {
+          "defaultStationId": {
+            "type": "string",
+            "description": "Default station ID for the application"
+          },
+          "internationalDefaultStationId": {
+            "type": "string",
+            "description": "Default station ID for international users"
+          },
+          "metaDescription": {
+            "type": "string",
+            "description": "Default meta description for SEO"
+          },
+          "metaKeywords": {
+            "type": "string",
+            "description": "Default meta keywords for SEO"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          }
+        },
+        "required": [
+          "metaDescription",
+          "metaKeywords"
+        ]
+      },
+      "audit-fields": {
+        "type": "object",
+        "description": "Common audit fields with timezone-aware timestamps",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deletion timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true,
+            "nullable": true
+          }
+        }
+      },
+      "platform": {
+        "type": "object",
+        "description": "Platform details (including streaming platforms)",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/audit-fields"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique identifier for the platform"
+              },
+              "platformName": {
+                "type": "string",
+                "maxLength": 500,
+                "description": "Name of the platform"
+              },
+              "platformType": {
+                "type": "string",
+                "enum": [
+                  "Social",
+                  "Streaming"
+                ],
+                "description": "Type of platform"
+              },
+              "platformUrl": {
+                "type": "string",
+                "format": "uri",
+                "maxLength": 1000,
+                "description": "Base URL of the platform"
+              },
+              "iconUrl": {
+                "type": "string",
+                "format": "uri",
+                "maxLength": 1000,
+                "description": "URL for platform icon"
+              },
+              "isActive": {
+                "type": "boolean",
+                "description": "Indicates if the platform is active"
+              }
+            },
+            "required": [
+              "id",
+              "platformName",
+              "platformType"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "type": "object",
+        "description": "State details",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the state"
+          },
+          "stateName": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Name of the state"
+          },
+          "regionId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the region this state belongs to"
+          },
+          "countryId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the country this state belongs to"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deletedBy": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "stateName",
+          "regionId",
+          "countryId"
+        ]
+      },
+      "city": {
+        "type": "object",
+        "description": "City details",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the city"
+          },
+          "cityName": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Name of the city"
+          },
+          "stateId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the state this city belongs to"
+          },
+          "countryId": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the country this city belongs to"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the city is active"
+          }
+        },
+        "required": [
+          "cityName"
+        ]
+      },
+      "country": {
+        "type": "object",
+        "description": "Country details",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the country"
+          },
+          "countryCode": {
+            "type": "string",
+            "maxLength": 5,
+            "description": "Country code"
+          },
+          "countryName": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Name of the country"
+          },
+          "mobileNumberPrefix": {
+            "type": "string",
+            "maxLength": 5,
+            "description": "Mobile number prefix for the country"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deletedBy": {
+            "type": "string"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "countryCode",
+          "countryName"
+        ]
+      },
+      "language": {
+        "type": "object",
+        "description": "Language details",
+        "required": [
+          "code",
+          "languageName"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the language"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Language code"
+          },
+          "languageName": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Name of the language"
+          },
+          "nativeName": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Native name of the language"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the language is active"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the language is deleted"
+          },
+          "createdBy": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the user who created the language"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who created the language"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the language was created"
+          },
+          "updatedBy": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the user who last updated the language"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who last updated the language"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the language was last updated"
+          },
+          "deletedBy": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the user who deleted the language"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who deleted the language"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Timestamp when the language was deleted (null if not deleted)"
+          }
+        }
+      },
+      "banner": {
+        "type": "object",
+        "description": "Banner object",
+        "required": [
+          "id",
+          "title",
+          "imageUrl",
+          "bannerPageId",
+          "weightage",
+          "stationDetails"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the banner"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the banner"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the banner"
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the banner image"
+          },
+          "bannerPageName": {
+            "type": "string",
+            "description": "Name of the banner page where this banner appears"
+          },
+          "weightage": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Priority weightage of the banner (1-n). Higher weightage means higher priority."
+          },
+          "stationDetails": {
+            "type": "array",
+            "description": "List of stations where this banner appears",
+            "items": {
+              "type": "object",
+              "required": [
+                "uid",
+                "stationId"
+              ],
+              "properties": {
+                "uid": {
+                  "type": "string",
+                  "description": "Unique identifier for this station-banner mapping"
+                },
+                "stationId": {
+                  "type": "string",
+                  "description": "ID of the station"
+                },
+                "stationName": {
+                  "type": "string",
+                  "description": "Name of the station"
+                }
+              }
+            }
+          },
+          "redirectUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to redirect to when banner is clicked"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start date and time for banner display"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "End date and time for banner display"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "default": "Draft",
+            "description": "Status of the banner (Draft or Active)"
+          },
+          "isLive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the banner is currently live on the site"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "ID of the user who created the banner"
+          },
+          "createdByName": {
+            "type": "string",
+            "description": "Name of the user who created the banner"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          },
+          "updatedBy": {
+            "type": "string",
+            "description": "ID of the user who last updated the banner"
+          },
+          "updatedByName": {
+            "type": "string",
+            "description": "Name of the user who last updated the banner"
+          }
+        }
+      },
+      "banner-create": {
+        "type": "object",
+        "description": "Banner creation request",
+        "required": [
+          "title",
+          "imageUrl",
+          "bannerPageId",
+          "weightage",
+          "stationDetails"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the banner"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the banner"
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the banner image"
+          },
+          "bannerPageId": {
+            "type": "string",
+            "description": "ID of the banner page where this banner appears"
+          },
+          "weightage": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Priority weightage of the banner (1-n). Higher weightage means higher priority."
+          },
+          "stationDetails": {
+            "type": "array",
+            "description": "List of stations where this banner appears",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "stationId"
+              ],
+              "properties": {
+                "stationId": {
+                  "type": "string",
+                  "description": "ID of the station"
+                }
+              }
+            }
+          },
+          "redirectUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to redirect to when banner is clicked"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start date and time for banner display"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "End date and time for banner display"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "default": "Draft",
+            "description": "Status of the banner (Draft or Active)"
+          },
+          "isLive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the banner is currently live on the site"
+          }
+        }
+      },
+      "banner-update": {
+        "type": "object",
+        "description": "Banner update request",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the banner"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the banner"
+          },
+          "imageUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the banner image"
+          },
+          "bannerPageId": {
+            "type": "string",
+            "description": "ID of the banner page where this banner appears"
+          },
+          "weightage": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Priority weightage of the banner (1-n). Higher weightage means higher priority."
+          },
+          "stationDetails": {
+            "type": "array",
+            "description": "List of stations where this banner appears",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "stationId"
+              ],
+              "properties": {
+                "stationId": {
+                  "type": "string",
+                  "description": "ID of the station"
+                }
+              }
+            }
+          },
+          "redirectUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to redirect to when banner is clicked"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start date and time for banner display"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "End date and time for banner display"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "description": "Status of the banner (Draft or Active)"
+          },
+          "isLive": {
+            "type": "boolean",
+            "description": "Whether the banner is currently live on the site"
+          }
+        }
+      },
+      "banner-live": {
+        "type": "object",
+        "required": [
+          "isLive"
+        ],
+        "properties": {
+          "isLive": {
+            "type": "boolean",
+            "description": "Whether the banner should be live or not"
+          }
+        }
+      },
+      "draft-active-status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "description": "New status value for the item"
+          }
+        }
+      }
+    },
+    "responses": {
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "internal-server-error": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "INTERNAL_SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}

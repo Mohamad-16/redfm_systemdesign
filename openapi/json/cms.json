@@ -1,0 +1,1078 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API CMS",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/cmssvc"
+    }
+  ],
+  "paths": {
+    "/v1/cms/initialize": {
+      "post": {
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Initialize CMS user authentication flow",
+        "description": "First step of authentication process - determine the appropriate authentication flow.\nReturns the type of authentication flow to use without explicitly confirming email existence.\n",
+        "operationId": "initializeAuth",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cms-auth-initialize-request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authentication flow determined",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/cms-auth-initialize-response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request format"
+          },
+          "429": {
+            "description": "Too many requests"
+          }
+        }
+      }
+    },
+    "/v1/cms/verify-otp": {
+      "post": {
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Verify OTP for first-time login",
+        "description": "Second step for first-time login - verify OTP to get password set token",
+        "operationId": "verifyOTP",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cms-otp-verify-request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OTP verification successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/cms-otp-verify-response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid OTP or verification failed"
+          },
+          "429": {
+            "description": "Too many attempts"
+          }
+        }
+      }
+    },
+    "/v1/cms/set-password": {
+      "post": {
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Set password after OTP verification",
+        "description": "Final step for first-time login - set new password",
+        "operationId": "setPassword",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cms-set-password-request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password set successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/cms-login-response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or passwords don't match"
+          },
+          "401": {
+            "description": "Invalid token"
+          }
+        }
+      }
+    },
+    "/v1/cms/login": {
+      "post": {
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Regular password-based login",
+        "description": "Login with email and password for users who have already set their password",
+        "operationId": "login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cms-password-login-request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/cms-login-response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Invalid credentials"
+          }
+        }
+      }
+    },
+    "/v1/cms/validate-token": {
+      "post": {
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Validate CMS token",
+        "description": "Validate if the CMS user's JWT token is valid",
+        "operationId": "validateCmsToken",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token validation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "isValid": {
+                      "type": "boolean",
+                      "example": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/cms/register": {
+      "post": {
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Register new CMS user (Admin only)",
+        "description": "Create a new CMS user with OTP for first-time login.\nOnly admin can create new users.\nUsers will set their password after OTP verification.\n",
+        "operationId": "registerUser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cms-register-request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "User registered successfully. OTP has been set for first-time login."
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "example": "john.doe@example.com"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or email already exists"
+          },
+          "401": {
+            "description": "Unauthorized - Only admin can register users"
+          },
+          "403": {
+            "description": "Forbidden - Token is valid but user is not an admin"
+          }
+        }
+      }
+    },
+    "/v1/cms/change-password": {
+      "post": {
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Change password",
+        "description": "Change password for logged in CMS user",
+        "operationId": "changeCmsPassword",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "currentPassword",
+                  "newPassword"
+                ],
+                "properties": {
+                  "currentPassword": {
+                    "type": "string",
+                    "format": "password"
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password changed successfully"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    },
+    "/v1/cms/refresh-token": {
+      "post": {
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Refresh token",
+        "description": "Get a new access token using refresh token",
+        "operationId": "refreshCmsToken",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "refreshToken"
+                ],
+                "properties": {
+                  "refreshToken": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token refreshed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/cms-login-response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/cms/user/{userId}": {
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the user"
+        }
+      ],
+      "patch": {
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Update CMS user (Admin only)",
+        "description": "Update an existing CMS user.\nOnly admin can update users.\n",
+        "operationId": "updateUser",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/cms-update-user-request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "User updated successfully"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "example": "john.doe@example.com"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or email already exists"
+          },
+          "401": {
+            "description": "Unauthorized - Only admin can register users"
+          },
+          "403": {
+            "description": "Forbidden - Token is valid but user is not an admin"
+          }
+        }
+      }
+    },
+    "/v1/cms/user": {
+      "get": {
+        "tags": [
+          "CMS"
+        ],
+        "summary": "Get all CMS users",
+        "description": "Get all CMS users",
+        "operationId": "getCmsUsers",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "description": "Filter by station ID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of CMS users",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/cms-user-list"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "cms-auth-initialize-request": {
+        "type": "object",
+        "description": "Request to initialize CMS user authentication flow",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address of the CMS user"
+          }
+        }
+      },
+      "cms-auth-initialize-response": {
+        "type": "object",
+        "description": "Response indicating which authentication flow to use",
+        "required": [
+          "status",
+          "data"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "success"
+            ],
+            "description": "Status of the request"
+          },
+          "data": {
+            "type": "object",
+            "required": [
+              "authFlow",
+              "message"
+            ],
+            "properties": {
+              "authFlow": {
+                "type": "string",
+                "enum": [
+                  "OTP",
+                  "PASSWORD"
+                ],
+                "description": "Type of authentication flow to use:\n* OTP - User needs OTP verification\n* PASSWORD - User should use password login\n"
+              },
+              "message": {
+                "type": "string",
+                "description": "Generic message for the user"
+              }
+            }
+          }
+        }
+      },
+      "cms-otp-verify-request": {
+        "type": "object",
+        "description": "Request to verify OTP for first-time login",
+        "required": [
+          "email",
+          "otp"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address of the CMS user"
+          },
+          "otp": {
+            "type": "string",
+            "description": "One-time password provided by super admin",
+            "minLength": 6,
+            "maxLength": 6
+          }
+        }
+      },
+      "cms-otp-verify-response": {
+        "type": "object",
+        "description": "Response for OTP verification",
+        "properties": {
+          "valid": {
+            "type": "boolean",
+            "description": "Whether the OTP is valid"
+          },
+          "token": {
+            "type": "string",
+            "description": "Secure token for setting password, only provided if OTP is valid"
+          }
+        }
+      },
+      "cms-set-password-request": {
+        "type": "object",
+        "description": "Request to set password after OTP verification",
+        "required": [
+          "password"
+        ],
+        "properties": {
+          "password": {
+            "type": "string",
+            "format": "password",
+            "description": "New password for the user",
+            "minLength": 8
+          }
+        }
+      },
+      "cms-login-response": {
+        "type": "object",
+        "description": "CMS user login response",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "JWT token for authentication"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "User's unique identifier"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "description": "User's email address"
+              },
+              "name": {
+                "type": "string",
+                "description": "User's full name"
+              },
+              "isAdmin": {
+                "type": "boolean",
+                "description": "Whether the user is an admin"
+              },
+              "isSuperAdmin": {
+                "type": "boolean",
+                "description": "Whether the user is a super admin"
+              }
+            }
+          }
+        }
+      },
+      "cms-password-login-request": {
+        "type": "object",
+        "description": "Request for password-based login",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address of the CMS user"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "description": "User's password",
+            "minLength": 8
+          }
+        }
+      },
+      "cms-register-request": {
+        "type": "object",
+        "description": "Request to register a new CMS user by super admin",
+        "required": [
+          "email",
+          "firstName",
+          "lastName",
+          "otp",
+          "isAdmin"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address of the CMS user",
+            "example": "john.doe@example.com"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name of the CMS user",
+            "example": "John"
+          },
+          "otp": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 6,
+            "description": "One-time password for first-time login",
+            "example": "123456"
+          },
+          "isAdmin": {
+            "type": "boolean",
+            "description": "Whether the user should have admin privileges",
+            "example": false
+          }
+        }
+      },
+      "cms-update-user-request": {
+        "type": "object",
+        "description": "Request to update a CMS user by super admin",
+        "required": [
+          "email",
+          "firstName",
+          "lastName",
+          "otp",
+          "isAdmin"
+        ],
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "new Email address of the CMS user",
+            "example": "john.doe@example.com"
+          },
+          "firstName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "new First name of the CMS user",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "new Last name of the CMS user",
+            "example": "Doe"
+          },
+          "otp": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 6,
+            "description": "One-time password for first-time login",
+            "example": "123456"
+          },
+          "isAdmin": {
+            "type": "boolean",
+            "description": "Whether the user should have admin privileges",
+            "example": false
+          }
+        }
+      },
+      "station-basic": {
+        "type": "object",
+        "description": "Basic station details",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "Unique identifier for this local reference"
+          },
+          "stationId": {
+            "type": "string",
+            "description": "ID of the station"
+          },
+          "stationName": {
+            "type": "string",
+            "description": "Name of the station"
+          }
+        }
+      },
+      "cms-user-list": {
+        "description": "CMS user information",
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the CMS user"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email address of the CMS user"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the CMS user"
+          },
+          "isAdmin": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the user has admin privileges"
+          },
+          "isSuperAdmin": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the user has super admin privileges"
+          },
+          "stationDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/station-basic"
+            }
+          },
+          "role": {
+            "type": "string",
+            "description": "Role of the CMS user"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the CMS user was created"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the CMS user was last updated"
+          }
+        }
+      }
+    },
+    "responses": {
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "PageNumber": {
+        "name": "pageNumber",
+        "in": "query",
+        "description": "Page number for pagination (1-based)",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      },
+      "SortBy": {
+        "name": "sortBy",
+        "in": "query",
+        "description": "Field to sort by",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "SortOrder": {
+        "name": "sortOrder",
+        "in": "query",
+        "description": "Sort order (asc or desc)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "desc"
+        },
+        "required": false
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}

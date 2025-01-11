@@ -1,0 +1,1063 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API Poll",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/pollsvc"
+    }
+  ],
+  "paths": {
+    "/v1/poll": {
+      "get": {
+        "tags": [
+          "Poll"
+        ],
+        "summary": "List polls",
+        "description": "Get a list of polls with optional filtering",
+        "operationId": "listPolls",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "SCHEDULED",
+                "ACTIVE",
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            }
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "languageId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of polls",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/poll"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Poll"
+        ],
+        "summary": "Create poll",
+        "description": "Create a new poll",
+        "operationId": "createPoll",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/poll"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Poll created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/poll"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    },
+    "/v1/poll/{pollId}": {
+      "parameters": [
+        {
+          "name": "pollId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the poll"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Poll"
+        ],
+        "summary": "Get poll details",
+        "description": "Get details of a specific poll",
+        "operationId": "getPoll",
+        "responses": {
+          "200": {
+            "description": "Poll details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/poll"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Poll"
+        ],
+        "summary": "Update poll",
+        "description": "Update poll details",
+        "operationId": "updatePoll",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/poll"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Poll updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/poll"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Poll"
+        ],
+        "summary": "Delete poll",
+        "description": "Delete a poll",
+        "operationId": "deletePoll",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Poll deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/poll/vote": {
+      "get": {
+        "tags": [
+          "Poll"
+        ],
+        "summary": "List poll votes",
+        "description": "Get a list of votes for all polls with optional filtering",
+        "operationId": "listVotes",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "pollId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "optionId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isValid",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of votes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/vote"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Poll"
+        ],
+        "summary": "Submit vote",
+        "description": "Submit a vote for a poll option",
+        "operationId": "submitVote",
+        "security": [
+          {
+            "subscriberAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vote"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Vote submitted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vote"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "description": "Poll is not active or user has exceeded vote limit",
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "User has already voted for this poll",
+            "$ref": "#/components/responses/conflict"
+          }
+        }
+      }
+    },
+    "/v1/poll/{pollId}/live": {
+      "post": {
+        "summary": "Update poll live status",
+        "description": "Update whether a poll is live or not",
+        "operationId": "updatePollLiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Poll"
+        ],
+        "parameters": [
+          {
+            "name": "pollId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the poll to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/live-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Poll live status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/poll"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/poll/{pollId}/status": {
+      "post": {
+        "summary": "Update poll status",
+        "description": "Update the status of a poll (Draft/Active)",
+        "operationId": "updatePollStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Poll"
+        ],
+        "parameters": [
+          {
+            "name": "pollId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the poll to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-active-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Poll status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/poll"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/poll/{pollId}/results": {
+      "get": {
+        "summary": "get poll results",
+        "description": "get poll results",
+        "operationId": "getPollResults",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Poll"
+        ],
+        "parameters": [
+          {
+            "name": "pollId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the poll to get results",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Poll results retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/poll-results"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PageNumber": {
+        "name": "pageNumber",
+        "in": "query",
+        "description": "Page number for pagination (1-based)",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      }
+    },
+    "schemas": {
+      "poll": {
+        "type": "object",
+        "description": "Represents a poll",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the poll"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title or question of the poll"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional description or context for the poll"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier for the option"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "Text of the option"
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Optional image URL for the option"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "default": 0,
+                  "description": "Number of votes for this option",
+                  "readOnly": true
+                },
+                "percentage": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "default": 0,
+                  "description": "Percentage of votes for this option"
+                }
+              },
+              "required": [
+                "id",
+                "text"
+              ]
+            },
+            "minItems": 2,
+            "description": "List of poll options"
+          },
+          "startDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start date and time of the poll"
+          },
+          "endDateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "End date and time of the poll"
+          },
+          "stationDetails": {
+            "type": "array",
+            "description": "List of stations where this poll appears",
+            "items": {
+              "type": "object",
+              "required": [
+                "stationId"
+              ],
+              "properties": {
+                "stationId": {
+                  "type": "string",
+                  "description": "ID of the station"
+                }
+              }
+            }
+          },
+          "languageDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "languageId"
+              ],
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "languageId": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "languageName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "totalVotes": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Total number of votes cast",
+            "readOnly": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Scheduled",
+              "Active",
+              "Completed",
+              "Cancelled"
+            ],
+            "default": "Draft",
+            "description": "Current status of the poll"
+          },
+          "isLive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the poll is Live or not"
+          }
+        },
+        "required": [
+          "title",
+          "options",
+          "startDateTime",
+          "endDateTime"
+        ]
+      },
+      "vote": {
+        "type": "object",
+        "description": "Represents a poll vote",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the vote"
+          },
+          "pollId": {
+            "type": "string",
+            "description": "ID of the poll"
+          },
+          "userId": {
+            "type": "string",
+            "description": "ID of the voting user"
+          },
+          "optionId": {
+            "type": "string",
+            "description": "ID of the selected option"
+          },
+          "votedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the vote was cast"
+          },
+          "ipAddress": {
+            "type": "string",
+            "description": "IP address of the voter",
+            "readOnly": true
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "User agent of the voter's device",
+            "readOnly": true
+          },
+          "isValid": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the vote is valid (for fraud detection)"
+          }
+        },
+        "required": [
+          "pollId",
+          "userId",
+          "optionId",
+          "votedAt"
+        ]
+      },
+      "live-status": {
+        "type": "object",
+        "required": [
+          "isLive"
+        ],
+        "properties": {
+          "isLive": {
+            "type": "boolean",
+            "description": "Whether the item should be live or not"
+          }
+        }
+      },
+      "draft-active-status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "description": "New status value for the item"
+          }
+        }
+      },
+      "poll-results": {
+        "type": "object",
+        "description": "Represents a poll results",
+        "properties": {
+          "totalResponses": {
+            "type": "integer",
+            "description": "Total number of responses"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "optionId": {
+                  "type": "string",
+                  "description": "Unique identifier for the option"
+                },
+                "count": {
+                  "type": "integer",
+                  "description": "Number of votes for this option"
+                },
+                "percentage": {
+                  "type": "number",
+                  "description": "Percentage of votes for this option"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "internal-server-error": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "INTERNAL_SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}

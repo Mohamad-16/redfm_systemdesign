@@ -1,0 +1,1509 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API Event",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/eventsvc"
+    }
+  ],
+  "paths": {
+    "/v1/event": {
+      "get": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "List events",
+        "description": "Get a list of events with optional filtering",
+        "operationId": "listEvents",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "SCHEDULED",
+                "ACTIVE",
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            }
+          },
+          {
+            "name": "eventType",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CONCERT",
+                "MEET_AND_GREET",
+                "LIVE_SHOW",
+                "CHARITY",
+                "AWARD_CEREMONY",
+                "OTHER"
+              ]
+            }
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "showId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rjId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "countryId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stateId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cityId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of events",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/event"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "Create event",
+        "description": "Create a new event",
+        "operationId": "createEvent",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/event"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Event created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    },
+    "/v1/event/{eventId}": {
+      "parameters": [
+        {
+          "name": "eventId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the event"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "Get event details",
+        "description": "Get details of a specific event",
+        "operationId": "getEvent",
+        "responses": {
+          "200": {
+            "description": "Event details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "Update event",
+        "description": "Update event details",
+        "operationId": "updateEvent",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/event"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Event updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "Delete event",
+        "description": "Delete an event",
+        "operationId": "deleteEvent",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Event deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/event/registration": {
+      "get": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "List event registrations",
+        "description": "Get a list of registrations for all events with optional filtering",
+        "operationId": "listRegistrations",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "eventId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "REGISTERED",
+                "CONFIRMED",
+                "CANCELLED",
+                "ATTENDED"
+              ]
+            }
+          },
+          {
+            "name": "paymentStatus",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "COMPLETED",
+                "FAILED",
+                "REFUNDED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of registrations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/registration"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "Register for event",
+        "description": "Submit a new registration for an event",
+        "operationId": "registerForEvent",
+        "security": [
+          {
+            "subscriberAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/registration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Registration submitted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/registration"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "Event is full or user has already registered",
+            "$ref": "#/components/responses/conflict"
+          }
+        }
+      }
+    },
+    "/v1/event/flashback": {
+      "get": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "Get random flashback gallery items",
+        "description": "Retrieve N random flashback gallery items across all events.\nSupports filtering by media type, station, and date range.\n",
+        "operationId": "getRandomFlashbacks",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of random flashbacks to return",
+            "schema": {
+              "type": "integer",
+              "default": 5,
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "mediaType",
+            "in": "query",
+            "description": "Filter by media type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "photo",
+                "video"
+              ]
+            }
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "description": "Filter by station ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "description": "Get flashbacks from this date onwards",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "description": "Get flashbacks until this date",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved random flashbacks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/flashback-item"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/event/{eventId}/flashback": {
+      "get": {
+        "tags": [
+          "Event"
+        ],
+        "summary": "Get flashback gallery items",
+        "description": "Retrieves random flashback gallery items from historical linked events.\nFor example, if this is \"Southside Story 2025\", it will randomly select flashbacks \nfrom linked historical events (2024, 2023, 2022) that were specified in the linkedEvents array.\n\nThe endpoint will:\n1. Find all linked historical events\n2. Randomly select flashbacks from their galleries\n3. Return them ordered by date taken\n",
+        "operationId": "getEventFlashbacks",
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the reference event",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of random flashbacks to return",
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 50
+            }
+          },
+          {
+            "name": "mediaType",
+            "in": "query",
+            "description": "Filter by media type (optional)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "photo",
+                "video"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved flashbacks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "description": "Array of randomly selected flashbacks from historical linked events",
+                      "items": {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/flashback-item"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "eventName": {
+                                "type": "string",
+                                "description": "Name of the historical event this flashback is from"
+                              },
+                              "eventYear": {
+                                "type": "integer",
+                                "description": "Year when this historical event took place"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/event/{eventId}/live": {
+      "post": {
+        "summary": "Update event live status",
+        "description": "Update whether an event is live or not",
+        "operationId": "updateEventLiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Event"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the event to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/live-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Event live status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/event/{eventId}/status": {
+      "post": {
+        "summary": "Update event status",
+        "description": "Update the status of an event (Draft/Active)",
+        "operationId": "updateEventStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Event"
+        ],
+        "parameters": [
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the event to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-active-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Event status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PageNumber": {
+        "name": "pageNumber",
+        "in": "query",
+        "description": "Page number for pagination (1-based)",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      }
+    },
+    "schemas": {
+      "event": {
+        "type": "object",
+        "description": "Represents a radio station event",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the event"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Name of the event"
+          },
+          "desc": {
+            "type": "string",
+            "description": "Detailed description of the event"
+          },
+          "eventCategoryDetail": {
+            "type": "object",
+            "properties": {
+              "uid": {
+                "type": "string"
+              },
+              "categoryId": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "categoryName": {
+                "type": "string"
+              }
+            }
+          },
+          "languageDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "languageId",
+                "languageName"
+              ],
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "languageId": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "languageName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "contactNumber": {
+            "type": "string",
+            "maxLength": 20,
+            "pattern": "^\\+?[1-9]\\d{1,19}$",
+            "description": "Contact phone number for the event"
+          },
+          "contactEmail": {
+            "type": "string",
+            "maxLength": 500,
+            "format": "email",
+            "description": "Contact email for the event"
+          },
+          "maxParticipants": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Maximum number of participants allowed"
+          },
+          "registrationDeadline": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deadline for event registration"
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Start date of the event"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "description": "End date of the event"
+          },
+          "startTime": {
+            "type": "string",
+            "format": "time",
+            "pattern": "^([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$",
+            "description": "Start time of the event"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "time",
+            "pattern": "^([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$",
+            "description": "End time of the event"
+          },
+          "ageRestriction": {
+            "type": "string",
+            "maxLength": 20,
+            "description": "Age restriction for the event"
+          },
+          "venue": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "address": {
+                "type": "string"
+              },
+              "latitude": {
+                "type": "number",
+                "format": "float"
+              },
+              "longitude": {
+                "type": "number",
+                "format": "float"
+              }
+            }
+          },
+          "geoCoordinates": {
+            "type": "object",
+            "properties": {
+              "lat": {
+                "type": "number",
+                "format": "float"
+              },
+              "long": {
+                "type": "number",
+                "format": "float"
+              }
+            }
+          },
+          "addressLandmark": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Landmark near the event venue"
+          },
+          "bookingPrice": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "description": "Price for event booking"
+          },
+          "bookingUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to book event tickets"
+          },
+          "bookingButtonText": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Text to display on booking button"
+          },
+          "promotionText": {
+            "type": "string",
+            "maxLength": 30,
+            "description": "Promotional text for the event"
+          },
+          "artistProfileDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "artistProfileId",
+                "artistProfileName"
+              ],
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "artistProfileId": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "artistProfileName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "faqDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "faqQuestion",
+                "faqAnswer"
+              ],
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "faqQuestion": {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                "faqAnswer": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "flashbackGallery": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "url"
+              ],
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "seoKeywordsDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "keywordId": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "keywordName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "linkedEvents": {
+            "type": "array",
+            "description": "Array of previous event IDs that this event is linked to",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "default": "Draft",
+            "description": "Current status of the event"
+          },
+          "isLive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the event is live"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the event is deleted"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the user who created the event"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who created the event"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the event was created"
+          },
+          "updatedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the user who last updated the event"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who last updated the event"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the event was last updated"
+          },
+          "deletedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of the user who deleted the event"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who deleted the event"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the event was deleted"
+          }
+        }
+      },
+      "registration": {
+        "type": "object",
+        "description": "Represents an event registration",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the registration"
+          },
+          "eventId": {
+            "type": "string",
+            "description": "ID of the event"
+          },
+          "userId": {
+            "type": "string",
+            "description": "ID of the registered user"
+          },
+          "registrationDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time of registration"
+          },
+          "ticketNumber": {
+            "type": "string",
+            "description": "Unique ticket number for the registration"
+          },
+          "numberOfTickets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 1,
+            "description": "Number of tickets requested"
+          },
+          "totalAmount": {
+            "type": "number",
+            "format": "float",
+            "minimum": 0,
+            "description": "Total amount paid for the tickets"
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Completed",
+              "Failed",
+              "Refunded"
+            ],
+            "default": "Pending",
+            "description": "Status of the payment"
+          },
+          "paymentId": {
+            "type": "string",
+            "description": "ID of the payment transaction"
+          },
+          "attendeeDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "format": "email"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "age": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "name",
+                "email",
+                "phone"
+              ]
+            },
+            "description": "Details of all attendees"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Registered",
+              "Confirmed",
+              "Cancelled",
+              "Attended"
+            ],
+            "default": "Registered",
+            "description": "Status of the registration"
+          },
+          "qrCodeUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to the QR code for entry validation"
+          }
+        },
+        "required": [
+          "eventId",
+          "userId",
+          "registrationDate",
+          "numberOfTickets",
+          "attendeeDetails"
+        ]
+      },
+      "flashback-item": {
+        "type": "object",
+        "description": "Schema for a flashback gallery item",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the flashback media"
+          },
+          "eventId": {
+            "type": "string",
+            "description": "ID of the event this media belongs to"
+          },
+          "eventName": {
+            "type": "string",
+            "description": "Name of the event"
+          },
+          "mediaUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL to access the media"
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for media thumbnail"
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": [
+              "photo",
+              "video"
+            ],
+            "description": "Type of media"
+          },
+          "takenAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the photo/video was taken"
+          },
+          "eventDate": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the event took place"
+          }
+        },
+        "required": [
+          "id",
+          "eventId",
+          "eventName",
+          "mediaUrl",
+          "thumbnailUrl",
+          "mediaType",
+          "takenAt"
+        ]
+      },
+      "live-status": {
+        "type": "object",
+        "required": [
+          "isLive"
+        ],
+        "properties": {
+          "isLive": {
+            "type": "boolean",
+            "description": "Whether the item should be live or not"
+          }
+        }
+      },
+      "draft-active-status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "description": "New status value for the item"
+          }
+        }
+      }
+    },
+    "responses": {
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "internal-server-error": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "INTERNAL_SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}

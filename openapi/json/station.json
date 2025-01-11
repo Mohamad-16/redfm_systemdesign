@@ -1,0 +1,2085 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API Station",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/stationsvc"
+    }
+  ],
+  "paths": {
+    "/v1/station": {
+      "get": {
+        "tags": [
+          "Station"
+        ],
+        "summary": "List stations",
+        "description": "Get a list of radio stations",
+        "operationId": "getStations",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of stations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/station"
+                      }
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Station"
+        ],
+        "summary": "Create station",
+        "description": "Create a new radio station (admin only)",
+        "operationId": "createStation",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/station"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Station created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/station"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    },
+    "/v1/station/{stationId}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/station-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Station"
+        ],
+        "summary": "Get station by ID",
+        "description": "Get details of a specific station",
+        "operationId": "getStation",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Station details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/station"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Station"
+        ],
+        "summary": "Update station",
+        "description": "Update an existing station (admin only)",
+        "operationId": "updateStation",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/station"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Station updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/station"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Station"
+        ],
+        "summary": "Delete station",
+        "description": "Delete a station (admin only)",
+        "operationId": "deleteStation",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Station deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "boolean"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/station/{stationId}/active": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/station-id"
+        }
+      ],
+      "post": {
+        "summary": "Update station active status",
+        "description": "Update whether a station is active or not",
+        "operationId": "updateStationActiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Station"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/active-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Station active status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/station"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/station/nearest": {
+      "get": {
+        "tags": [
+          "Station"
+        ],
+        "summary": "Get nearest station",
+        "description": "Get nearest station",
+        "operationId": "getNearestStation",
+        "parameters": [
+          {
+            "name": "latitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "longitude",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nearest station",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/station"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/group/tag": {
+      "get": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "List group tags",
+        "description": "Get list of all group tags",
+        "operationId": "listGroupTags",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "includeInactive",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Whether to include inactive group tags"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of group tags",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/group-tag"
+                      }
+                    },
+                    "totalCount": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "Create group tag",
+        "description": "Create a new group tag (admin only)",
+        "operationId": "createGroupTag",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Name of the group tag"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Group tag created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/group-tag"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/group/tag/{groupTagId}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/group-tag-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "Get group tag details",
+        "description": "Get details of a specific group tag",
+        "operationId": "getGroupTag",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Group tag details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/group-tag"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "Update group tag",
+        "description": "Update group tag details (admin only)",
+        "operationId": "updateGroupTag",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 250,
+                    "description": "Name of the group tag"
+                  },
+                  "isActive": {
+                    "type": "boolean",
+                    "description": "Whether the group tag is active"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Group tag updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/group-tag"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "Delete group tag",
+        "description": "Delete a group tag (admin only)",
+        "operationId": "deleteGroupTag",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Group tag deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/group/tag/{groupTagId}/stations": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/group-tag-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "Get stations assigned to group tag",
+        "description": "Get stations assigned to a specific group tag",
+        "operationId": "getStationsAssignedToGroupTag",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stations assigned to group tag",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/station-basic"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Group tag not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "Assign stations to group tag",
+        "description": "Assign stations to a specific group tag",
+        "operationId": "assignStationsToGroupTag",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stationIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stations assigned successfully"
+          },
+          "400": {
+            "description": "Invalid station IDs"
+          },
+          "404": {
+            "description": "Group tag not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Group Tag"
+        ],
+        "summary": "Unassign stations from group tag",
+        "description": "Unassign stations from a specific group tag",
+        "operationId": "unassignStationsFromGroupTag",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "stationIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stations unassigned successfully"
+          },
+          "400": {
+            "description": "Invalid station IDs"
+          },
+          "404": {
+            "description": "Group tag not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
+    },
+    "/v1/user/stations": {
+      "get": {
+        "tags": [
+          "Station"
+        ],
+        "summary": "Get list of stations for a user with their roles",
+        "operationId": "getUserStations",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved user's stations with roles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStationResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/role": {
+      "get": {
+        "tags": [
+          "Roles"
+        ],
+        "summary": "List all roles",
+        "description": "Get a list of all available roles in the system",
+        "operationId": "listRoles",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of roles retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/role"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Roles"
+        ],
+        "summary": "Create a new role",
+        "description": "Create a new role with specified permissions",
+        "operationId": "createRole",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/role"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Role created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/role"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/role/{roleId}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/role-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Roles"
+        ],
+        "summary": "Get role by ID",
+        "description": "Get details of a specific role",
+        "operationId": "getRoleById",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Role details retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/role"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/role/assign": {
+      "post": {
+        "tags": [
+          "Roles"
+        ],
+        "summary": "Assign role to user",
+        "description": "Assign a role to a user for a specific station",
+        "operationId": "assignRole",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId",
+                  "stationId",
+                  "roleId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the user to assign the role to"
+                  },
+                  "stationId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the station"
+                  },
+                  "roleId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the role to assign"
+                  },
+                  "isActive": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Whether the role assignment is active"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Role successfully assigned"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "description": "User already has a role at this station"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/role/remove": {
+      "post": {
+        "tags": [
+          "Roles"
+        ],
+        "summary": "Remove role from user",
+        "description": "Remove a role assignment from a user at a specific station",
+        "operationId": "removeRole",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "userId",
+                  "stationId",
+                  "roleId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the user to remove the role from"
+                  },
+                  "stationId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the station"
+                  },
+                  "roleId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "ID of the role to remove"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Role successfully removed"
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/role/{roleId}/permission": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/role-id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Roles"
+        ],
+        "summary": "Get role permissions grouped by permission groups",
+        "description": "Returns all permissions for a role, organized by permission groups",
+        "operationId": "getRolePermissions",
+        "responses": {
+          "200": {
+            "description": "List of permission groups with their permissions and active status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/permission-group"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Role not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Roles"
+        ],
+        "summary": "Update role permissions",
+        "description": "Enable or disable permissions for a role",
+        "operationId": "updateRolePermissions",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "permissionId": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "isActive": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "permissionId",
+                        "isActive"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "permissions"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Role permissions updated successfully"
+          },
+          "404": {
+            "description": "Role not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "audit-fields": {
+        "type": "object",
+        "description": "Common audit fields with timezone-aware timestamps",
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deletion timestamp with timezone (stored as timestamptz in PostgreSQL)",
+            "readOnly": true,
+            "nullable": true
+          }
+        }
+      },
+      "station": {
+        "type": "object",
+        "description": "Radio station details",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/audit-fields"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique identifier for the station"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 500,
+                "description": "Name of the station"
+              },
+              "tagline": {
+                "type": "string",
+                "maxLength": 1000,
+                "description": "Tagline for the station"
+              },
+              "logoUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL for station logo"
+              },
+              "logoFooterUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL for station footer logo"
+              },
+              "thumbnailLogoUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "URL for station thumbnail logo"
+              },
+              "phoneNumber": {
+                "type": "string",
+                "maxLength": 30,
+                "description": "Primary phone number"
+              },
+              "whatsappNumber": {
+                "type": "string",
+                "maxLength": 30,
+                "description": "WhatsApp number"
+              },
+              "geoCoordinates": {
+                "type": "object",
+                "description": "Geographic coordinates",
+                "properties": {
+                  "lat": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "long": {
+                    "type": "number",
+                    "format": "double"
+                  }
+                }
+              },
+              "rjDetails": {
+                "type": "array",
+                "description": "Radio Jockey (RJ) profiles",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "uid": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "profileId": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "profileName": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "languageDetails": {
+                "type": "array",
+                "description": "Languages supported by the station",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "uid": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "languageId": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "languageName": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "showDetails": {
+                "type": "array",
+                "description": "Shows associated with the station",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "uid": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "showId": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "showName": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "countryDetail": {
+                "type": "object",
+                "description": "Station's country information",
+                "properties": {
+                  "uid": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "countryId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "countryName": {
+                    "type": "string"
+                  }
+                }
+              },
+              "stateDetail": {
+                "type": "object",
+                "description": "Station's state information",
+                "properties": {
+                  "uid": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "stateId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "stateName": {
+                    "type": "string"
+                  }
+                }
+              },
+              "cityDetail": {
+                "type": "object",
+                "description": "Station's city information",
+                "properties": {
+                  "uid": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "cityId": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "cityName": {
+                    "type": "string"
+                  }
+                }
+              },
+              "address": {
+                "type": "string",
+                "maxLength": 2000,
+                "description": "Station address"
+              },
+              "addressLandmark": {
+                "type": "string",
+                "maxLength": 1000,
+                "description": "Landmark near the station"
+              },
+              "pin": {
+                "type": "string",
+                "maxLength": 20,
+                "description": "PIN/ZIP code"
+              },
+              "socialMediaLink": {
+                "type": "array",
+                "description": "Social media platform links",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "uid": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "platformId": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "platformName": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              },
+              "seoDescription": {
+                "type": "string",
+                "description": "SEO description text"
+              },
+              "seoKeywords": {
+                "type": "string",
+                "description": "SEO keywords text"
+              },
+              "isActive": {
+                "type": "boolean",
+                "default": false,
+                "description": "Whether the station is active or not"
+              },
+              "isDeleted": {
+                "type": "boolean",
+                "default": false,
+                "description": "Whether the station is deleted"
+              },
+              "createdBy": {
+                "type": "integer",
+                "format": "int64",
+                "description": "ID of user who created the station"
+              },
+              "createdByName": {
+                "type": "string",
+                "maxLength": 500,
+                "description": "Name of user who created the station"
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Creation timestamp"
+              },
+              "updatedBy": {
+                "type": "integer",
+                "format": "int64",
+                "description": "ID of user who last updated the station"
+              },
+              "updatedByName": {
+                "type": "string",
+                "maxLength": 500,
+                "description": "Name of user who last updated the station"
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Last update timestamp"
+              },
+              "deletedBy": {
+                "type": "integer",
+                "format": "int64",
+                "description": "ID of user who deleted the station"
+              },
+              "deletedByName": {
+                "type": "string",
+                "maxLength": 500,
+                "description": "Name of user who deleted the station"
+              },
+              "deletedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Deletion timestamp"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        ]
+      },
+      "active-status": {
+        "type": "object",
+        "description": "Schema for updating active status",
+        "required": [
+          "isActive"
+        ],
+        "properties": {
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the item is active or not"
+          }
+        }
+      },
+      "group-tag": {
+        "type": "object",
+        "description": "Group tag details",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the group tag"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the group tag"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the group tag is active"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedBy": {
+            "type": "string"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deletedBy": {
+            "type": "string"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "station-basic": {
+        "type": "object",
+        "description": "Basic station details",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "Unique identifier for this local reference"
+          },
+          "stationId": {
+            "type": "string",
+            "description": "ID of the station"
+          },
+          "stationName": {
+            "type": "string",
+            "description": "Name of the station"
+          }
+        }
+      },
+      "UserStationResponse": {
+        "type": "object",
+        "properties": {
+          "stations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stationId": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "stationName": {
+                  "type": "string"
+                },
+                "roleId": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "roleName": {
+                  "type": "string"
+                },
+                "roleDescription": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "permission": {
+        "type": "object",
+        "description": "Permission details",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the permission"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Name of the permission"
+          },
+          "displayName": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Display name of the permission"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Description of the permission"
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the permission is active"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Whether the permission is deleted"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who created the permission"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who created the permission"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "updatedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who last updated the permission"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who last updated the permission"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          },
+          "deletedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who deleted the permission"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who deleted the permission"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deletion timestamp"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "displayName"
+        ]
+      },
+      "permission-group": {
+        "type": "object",
+        "description": "Group of permissions",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the permission group"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Name of the permission group"
+          },
+          "displayOrder": {
+            "type": "integer",
+            "description": "Order in which to display this group"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/permission"
+            }
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the permission group is active"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Whether the permission group is deleted"
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who created the permission group"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who created the permission group"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "updatedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who last updated the permission group"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who last updated the permission group"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          },
+          "deletedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who deleted the permission group"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who deleted the permission group"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deletion timestamp"
+          }
+        },
+        "required": [
+          "name",
+          "displayOrder"
+        ]
+      },
+      "role": {
+        "type": "object",
+        "description": "Role details",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unique identifier for the role"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Name of the role"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Description of the role"
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the role is active"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "description": "Whether the role is deleted"
+          },
+          "permissionGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/permission-group"
+            }
+          },
+          "createdBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who created the role"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who created the role"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation timestamp"
+          },
+          "updatedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who last updated the role"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who last updated the role"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Last update timestamp"
+          },
+          "deletedBy": {
+            "type": "integer",
+            "format": "int64",
+            "description": "ID of user who deleted the role"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of user who deleted the role"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Deletion timestamp"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    "responses": {
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "internal-server-error": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "INTERNAL_SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "station-id": {
+        "name": "stationId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "description": "ID of the station"
+      },
+      "group-tag-id": {
+        "name": "groupTagId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string"
+        },
+        "description": "ID of the group tag"
+      },
+      "role-id": {
+        "name": "roleId",
+        "in": "path",
+        "required": true,
+        "description": "ID of the role",
+        "schema": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}

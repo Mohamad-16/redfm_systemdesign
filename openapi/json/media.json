@@ -1,0 +1,1459 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RedFM API Media",
+    "description": "RedFM Radio Management System API Documentation\nA comprehensive media platform supporting radio stations, podcasts, and user engagement features.\n",
+    "version": "1.0.0",
+    "contact": {
+      "name": "RedFM Development Team",
+      "email": "dev@redfm.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://redfmapi.hakunamatatatech.io/mediasvc"
+    }
+  ],
+  "paths": {
+    "/v1/media": {
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "List media",
+        "description": "Get a list of media content with optional filtering",
+        "operationId": "listMedia",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          },
+          {
+            "name": "mediaType",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Audio",
+                "Video"
+              ]
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isEditorChoice",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "languageId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stationId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of media content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/media"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Create media",
+        "description": "Create new media content",
+        "operationId": "createMedia",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/media"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Media created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/media"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}": {
+      "parameters": [
+        {
+          "name": "mediaId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the media content"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Get media details",
+        "description": "Get details of specific media content",
+        "operationId": "getMedia",
+        "responses": {
+          "200": {
+            "description": "Media details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/media"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Update media",
+        "description": "Update media content details",
+        "operationId": "updateMedia",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/media"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Media updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/media"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Media"
+        ],
+        "summary": "Delete media",
+        "description": "Delete media content",
+        "operationId": "deleteMedia",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Media deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}/episodes": {
+      "parameters": [
+        {
+          "name": "mediaId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the media content"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Media Episode"
+        ],
+        "summary": "List episodes",
+        "description": "Get a list of episodes for a media content.\nIf currentEpisodeId is provided:\n- Returns next N episodes if current episode is not last\n- Returns last N episodes if current episode is last\n- N is determined by pageSize parameter\n",
+        "operationId": "listEpisodes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/PageNumber"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "$ref": "#/components/parameters/SortBy"
+          },
+          {
+            "$ref": "#/components/parameters/SortOrder"
+          },
+          {
+            "name": "currentEpisodeId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional. If provided, returns smart playlist based on current episode"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Draft",
+                "Active"
+              ]
+            },
+            "description": "Filter episodes by status"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of episodes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/episode"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "format": "int64",
+                      "description": "Total number of items"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Media Episode"
+        ],
+        "summary": "Create episode",
+        "description": "Create a new episode for media content",
+        "operationId": "createEpisode",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/episode"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Episode created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/episode"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}/episodes/{episodeId}": {
+      "parameters": [
+        {
+          "name": "mediaId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the media content"
+        },
+        {
+          "name": "episodeId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "ID of the episode"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Media Episode"
+        ],
+        "summary": "Get episode details",
+        "description": "Get details of a specific episode",
+        "operationId": "getEpisode",
+        "responses": {
+          "200": {
+            "description": "Episode details",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/episode"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Media Episode"
+        ],
+        "summary": "Update episode",
+        "description": "Update episode details",
+        "operationId": "updateEpisode",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/episode"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Episode updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/episode"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Media Episode"
+        ],
+        "summary": "Delete episode",
+        "description": "Delete an episode",
+        "operationId": "deleteEpisode",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Episode deleted successfully"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}/episodes/{episodeId}/live": {
+      "post": {
+        "summary": "Update media episode live status",
+        "description": "Update whether a media episode is live or not",
+        "operationId": "updateMediaEpisodeLiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Media Episode"
+        ],
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the media series",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the episode to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/live-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Media episode live status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/episode"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}/live": {
+      "post": {
+        "summary": "Update media live status",
+        "description": "Update whether a media item is live or not",
+        "operationId": "updateMediaLiveStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Media"
+        ],
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the media to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/live-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Media live status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/media"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}/status": {
+      "post": {
+        "summary": "Update media status",
+        "description": "Update the status of a media item (Draft/Active)",
+        "operationId": "updateMediaStatus",
+        "security": [
+          {
+            "cmsAuth": []
+          }
+        ],
+        "tags": [
+          "Media"
+        ],
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "description": "ID of the media to update",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/draft-active-status"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Media status updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/media"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/bad-request"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/not-found"
+          },
+          "500": {
+            "$ref": "#/components/responses/internal-server-error"
+          }
+        }
+      }
+    },
+    "/v1/media/{mediaId}/episodes/{episodeId}/navigation": {
+      "get": {
+        "tags": [
+          "Media Episode"
+        ],
+        "summary": "Get next/previous episode",
+        "description": "Get the next or previous episode in the sequence",
+        "operationId": "getAdjacentEpisode",
+        "parameters": [
+          {
+            "name": "mediaId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "episodeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "direction",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "next",
+                "previous"
+              ]
+            },
+            "description": "Whether to get next or previous episode"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/episode"
+                    }
+                  },
+                  "example": {
+                    "data": {
+                      "id": "2",
+                      "mediaId": "123",
+                      "title": "Episode 2: Deep Dive",
+                      "episodeNumber": 2,
+                      "sequenceNumber": 2,
+                      "duration": 1920,
+                      "audioUrl": "https://example.com/audio/ep2.mp3",
+                      "publishedAt": "2024-01-08T10:00:00Z",
+                      "isActive": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request parameters"
+          },
+          "404": {
+            "description": "Media, episode, or adjacent episode not found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "PageNumber": {
+        "name": "pageNumber",
+        "in": "query",
+        "description": "Page number for pagination (1-based)",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "required": false
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "description": "Number of items per page",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "required": false
+      },
+      "SortBy": {
+        "name": "sortBy",
+        "in": "query",
+        "description": "Field to sort by",
+        "schema": {
+          "type": "string"
+        },
+        "required": false
+      },
+      "SortOrder": {
+        "name": "sortOrder",
+        "in": "query",
+        "description": "Sort order (asc or desc)",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "desc"
+        },
+        "required": false
+      }
+    },
+    "schemas": {
+      "station-basic": {
+        "type": "object",
+        "description": "Basic station details",
+        "properties": {
+          "uid": {
+            "type": "string",
+            "description": "Unique identifier for this local reference"
+          },
+          "stationId": {
+            "type": "string",
+            "description": "ID of the station"
+          },
+          "stationName": {
+            "type": "string",
+            "description": "Name of the station"
+          }
+        }
+      },
+      "language": {
+        "type": "object",
+        "description": "Language details",
+        "required": [
+          "code",
+          "languageName"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Unique identifier for the language"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Language code"
+          },
+          "languageName": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Name of the language"
+          },
+          "nativeName": {
+            "type": "string",
+            "maxLength": 250,
+            "description": "Native name of the language"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the language is active"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the language is deleted"
+          },
+          "createdBy": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the user who created the language"
+          },
+          "createdByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who created the language"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the language was created"
+          },
+          "updatedBy": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the user who last updated the language"
+          },
+          "updatedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who last updated the language"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the language was last updated"
+          },
+          "deletedBy": {
+            "type": "string",
+            "format": "uuid",
+            "description": "ID of the user who deleted the language"
+          },
+          "deletedByName": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Name of the user who deleted the language"
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Timestamp when the language was deleted (null if not deleted)"
+          }
+        }
+      },
+      "media": {
+        "type": "object",
+        "description": "Media content details",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the media"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Title of the media content"
+          },
+          "mediaUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for the media content, main media URL if not a series"
+          },
+          "mediaType": {
+            "type": "string",
+            "enum": [
+              "Audio",
+              "Video"
+            ],
+            "description": "Type of media content"
+          },
+          "genreDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "genreId": {
+                  "type": "string"
+                },
+                "genreName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "stationDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/station-basic"
+            }
+          },
+          "languageDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/language"
+            }
+          },
+          "artistProfileDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "artistProfileId": {
+                  "type": "string"
+                },
+                "artistProfileName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "rjProfileDetails": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "artistProfileId": {
+                  "type": "string"
+                },
+                "artistProfileName": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the content was published"
+          },
+          "thumbnailUrls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "URL for media thumbnail"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Duration in seconds"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the media content"
+          },
+          "socialMediaLinks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "uid": {
+                  "type": "string"
+                },
+                "platformId": {
+                  "type": "string"
+                },
+                "platformName": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "seoKeywords": {
+            "type": "string",
+            "description": "Comma separated SEO keywords"
+          },
+          "isSeries": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the media is a series"
+          },
+          "isEditorChoice": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if this is an editor's choice"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "default": "Draft",
+            "description": "Current status of the media"
+          },
+          "isLive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the media is currently live"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the media is deleted"
+          }
+        },
+        "required": [
+          "title",
+          "mediaUrl",
+          "mediaType"
+        ]
+      },
+      "episode": {
+        "type": "object",
+        "description": "Episode details for a media series",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the episode"
+          },
+          "mediaId": {
+            "type": "string",
+            "description": "ID of the parent media series"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Title of the episode"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for the episode content"
+          },
+          "episodeNumber": {
+            "type": "integer",
+            "description": "Episode number in the series"
+          },
+          "sequenceNumber": {
+            "type": "integer",
+            "description": "Sequence number for playlist ordering"
+          },
+          "duration": {
+            "type": "integer",
+            "description": "Duration in seconds"
+          },
+          "publishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the episode was published"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the episode"
+          },
+          "thumbnailUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for episode thumbnail"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "default": "Draft",
+            "description": "Current status of the episode"
+          },
+          "isLive": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the episode is currently live"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "default": false,
+            "description": "Indicates if the episode is deleted"
+          }
+        },
+        "required": [
+          "title",
+          "url",
+          "episodeNumber",
+          "sequenceNumber"
+        ]
+      },
+      "live-status": {
+        "type": "object",
+        "required": [
+          "isLive"
+        ],
+        "properties": {
+          "isLive": {
+            "type": "boolean",
+            "description": "Whether the item should be live or not"
+          }
+        }
+      },
+      "draft-active-status": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Draft",
+              "Active"
+            ],
+            "description": "New status value for the item"
+          }
+        }
+      }
+    },
+    "responses": {
+      "unauthorized": {
+        "description": "Authentication information is missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "UNAUTHORIZED"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Authentication information is missing or invalid"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "bad-request": {
+        "description": "The request was invalid or malformed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "BAD_REQUEST"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request was invalid or malformed"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "forbidden": {
+        "description": "User does not have permission to access the resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "FORBIDDEN"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "You do not have permission to access this resource"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "not-found": {
+        "description": "The requested resource was not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "NOT_FOUND"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The requested resource was not found"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "internal-server-error": {
+        "description": "Internal Server Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "INTERNAL_SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "validation": {
+        "description": "The request failed validation",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "VALIDATION_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request failed validation"
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string",
+                        "example": "email"
+                      },
+                      "message": {
+                        "type": "string",
+                        "example": "Must be a valid email address"
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "code",
+                "message",
+                "errors"
+              ]
+            }
+          }
+        }
+      },
+      "conflict": {
+        "description": "The request conflicts with existing data",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "CONFLICT"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "The request conflicts with existing data"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      },
+      "server": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "SERVER_ERROR"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "An unexpected error occurred"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cmsAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for CMS user authentication"
+      },
+      "subscriberAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for subscriber authentication"
+      }
+    }
+  }
+}
