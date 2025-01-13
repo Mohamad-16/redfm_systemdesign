@@ -57,6 +57,7 @@ post /link
     ```json
     {
         "type": "station",
+        "action": "add", // add or remove
         "station": {
             "uid": 1,
             "stationId": 1,
@@ -80,6 +81,7 @@ post /link
     ```json
     {
         "type": "show",
+        "action": "add", // add or remove
         "show": {
             "uid": 1,
             "showId": 1,
@@ -102,5 +104,87 @@ post /link
     ```
 
 
+# Link Trigger API format
 
+```csharp
 
+public class StationService : IStationService
+{
+    private readonly InternalAPI _profileServiceAPI;
+    public StationService(
+// ...
+        IHttpClientFactory httpClientFactory,
+        IJwtService jwtService,
+// ...
+
+        )
+    {
+       // ...
+        _masterServiceAPI = new InternalAPI(
+            httpClientFactory.CreateClient(),
+            AppEnvironment.ServiceUrls.Master,
+            jwtService);
+        _profileServiceAPI = new InternalAPI(
+            httpClientFactory.CreateClient(),
+            AppEnvironment.ServiceUrls.Profile,
+            jwtService);
+       // ...
+
+    }
+
+// in create flow
+public async Task<Models.Station> CreateAsync(Models.Station station)
+    {
+        station.CreatedAt = DateTime.UtcNow;
+        station.IsDeleted = false;
+        var createdStation = await _stationRepository.CreateAsync(station);
+        await _profileServiceAPI.PostAsync<object>("v1/profile/link", new 
+        {
+            type = "station",
+            action = "add",
+            profiles = createdStation.RJDetails,
+            station = new 
+            {
+                stationId = createdStation.Id,
+                stationName = createdStation.Name
+            }
+        });
+        return createdStation;
+    }
+
+// In update flow
+    public async Task<Models.Station> UpdateAsync(Models.Station station)
+    {
+        var existingStation = await _stationRepository.GetByIdAsync(station.Id);
+        if (existingStation == null || existingStation.IsDeleted)
+            throw new KeyNotFoundException($"Station with ID {station.Id} not found");
+
+    var differences = JsonDifferenceFinder.FindDifferences(existingStation.RJDetails, station.RJDetails, "profileId");
+    await _profileServiceAPI.PostAsync<object>("v1/profile/link", new 
+    {
+        type = "station",
+        action = "add",
+        profiles = differences.Added,
+        station = new 
+        {
+            stationId = station.Id,
+            stationName = station.Name
+        }
+    });
+    await _profileServiceAPI.PostAsync<object>("v1/profile/link", new 
+    {
+        type = "station",
+        action = "remove",
+        profiles = differences.Removed,
+        station = new 
+        {
+            stationId = station.Id,
+            stationName = station.Name
+        }
+    });
+        station.UpdatedAt = DateTime.UtcNow;
+        return await _stationRepository.UpdateAsync(station);
+    }
+// ...
+}
+```
