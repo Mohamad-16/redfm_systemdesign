@@ -1388,7 +1388,8 @@ components:
       required:
         - id
         - title
-        - imageUrl
+        - mediaUrl
+        - mediaType
         - bannerPageId
         - weightage
         - stationDetails
