@@ -46,6 +46,7 @@ Table master.banner {
   title varchar(1000) [not null]
   description text
   media_url text [not null]
+  mobile_image_url text
   media_type varchar(500)
   banner_page_id bigint [ref: > master.banner_page.id]
   weightage int [not null, note: 'Priority weightage (1-n). Higher weightage means higher priority']

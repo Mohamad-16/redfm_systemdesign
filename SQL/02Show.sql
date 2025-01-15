@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-08T13:42:52.273Z
+-- Generated at: 2025-01-15T15:27:58.035Z
 
 CREATE SCHEMA "show";
 
@@ -13,6 +13,7 @@ CREATE TABLE "show"."show" (
   "rj_details" JSONB,
   "station_details" JSONB,
   "language_details" JSONB,
+  "genre_details" JSONB,
   "is_station_wise" boolean DEFAULT false,
   "station_wise_details" JSONB,
   "status" varchar(20) DEFAULT 'Draft',
@@ -47,7 +48,7 @@ CREATE TABLE "show"."live_chat" (
   "start_time" timestamptz NOT NULL,
   "end_time" timestamptz NOT NULL,
   "status" varchar(20) DEFAULT 'Draft',
-  "is_live" boolean DEFAULT true,
+  "is_live" boolean DEFAULT false,
   "station_details" JSONB,
   "rj_details" JSONB,
   "created_by" bigint,
