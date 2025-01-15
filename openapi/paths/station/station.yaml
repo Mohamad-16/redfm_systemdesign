@@ -4,6 +4,10 @@ get:
   summary: List stations
   description: Get a list of radio stations
   operationId: getStations
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - $ref: '../../components/parameters/index.yaml#/Search'
   security:
     - cmsAuth: []
   responses:

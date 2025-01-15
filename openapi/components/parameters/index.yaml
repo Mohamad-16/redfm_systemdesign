@@ -36,3 +36,10 @@ SortOrder:
     enum: [asc, desc]
     default: desc
   required: false
+Search:
+  name: search
+  in: query
+  description: Search term
+  schema:
+    type: string
+  required: false
