@@ -65,15 +65,7 @@ properties:
     type: array
     items:
       type: object
-      required: [languageId]
-      properties:
-        uid:
-          type: string
-        languageId:
-          type: integer
-          format: int64
-        languageName:
-          type: string
+      $ref: "../master/language-basic.yaml"
   totalVotes:
     type: integer
     minimum: 0

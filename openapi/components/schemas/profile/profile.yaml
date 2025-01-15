@@ -40,25 +40,11 @@ properties:
   languageDetails:
     type: array
     items:
-      type: object
-      properties:
-        uid:
-          type: string
-        languageId:
-          type: string
-        languageName:
-          type: string
+      $ref: "../master/language-basic.yaml"
   showDetails:
     type: array
     items:
-      type: object
-      properties:
-        uid:
-          type: string
-        showId:
-          type: string
-        showName:
-          type: string
+      $ref: "../show/show-basic.yaml"
   contactNumber:
     type: string
     maxLength: 20

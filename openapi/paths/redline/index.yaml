@@ -5,8 +5,9 @@ get:
   description: Retrieve a list of redlines with pagination support
   operationId: listRedlines
   parameters:
-    - $ref: '../../components/parameters/page-number.yaml'
-    - $ref: '../../components/parameters/page-size.yaml'
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - $ref: '../../components/parameters/index.yaml#/Search'
   responses:
     '200':
       description: Successfully retrieved redlines

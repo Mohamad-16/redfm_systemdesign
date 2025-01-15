@@ -22,27 +22,10 @@ create-request:
     pinCode:
       type: string
     stationDetail:
-      type: object
-      properties:
-        uid:
-          type: string
-        stationId:
-          type: integer
-          description: ID of the station
-        stationName:
-          type: string  
-          description: Name of the station
+      $ref: "../station/station-basic.yaml"
     rjDetail:
-      type: object
-      properties:
-        uid:
-          type: string
-        rjId:
-          type: integer
-          description: ID of the RJ
-        rjName:
-          type: string
-          description: Name of the RJ
+      $ref: "../profile/profile-basic.yaml"
+
     reason:
       type: string
     jobCategory:
@@ -96,14 +79,7 @@ request:
         stationName:
           type: string
     rjDetail:
-      type: object
-      properties:
-        uid:
-          type: string
-        rjId:
-          type: integer
-        rjName:
-          type: string
+      $ref: "../profile/profile-basic.yaml"
     reason:
       type: string
     jobCategory:

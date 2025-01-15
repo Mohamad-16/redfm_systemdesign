@@ -420,6 +420,13 @@ components:
           - desc
         default: desc
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
   securitySchemes:
     cmsAuth:
       type: http

@@ -9,14 +9,14 @@ post:
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/request.yaml#/create-request'
+          $ref: '../../components/schemas/request/request.yaml#/create-request'
   responses:
     '201':
       description: Request created successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/request.yaml#/request'
+            $ref: '../../components/schemas/request/request.yaml#/request'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '401':
@@ -31,6 +31,7 @@ get:
   parameters:
     - $ref: '../../components/parameters/index.yaml#/PageNumber'
     - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - $ref: '../../components/parameters/index.yaml#/Search'
     - name: requestType
       in: query
       description: Filter by request type
@@ -49,6 +50,6 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/request.yaml#/request-list'
+            $ref: '../../components/schemas/request/request.yaml#/request-list'
     '401':
       $ref: '../../components/responses/unauthorized.yaml'

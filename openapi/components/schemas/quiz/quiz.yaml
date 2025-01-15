@@ -101,11 +101,11 @@ properties:
     type: string
     description: ID of the show associated with this quiz (optional)
   countryDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/country-basic.yaml'
   stateDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/state-basic.yaml'
   cityDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/city-basic.yaml'
   totalParticipants:
     type: integer
     minimum: 0

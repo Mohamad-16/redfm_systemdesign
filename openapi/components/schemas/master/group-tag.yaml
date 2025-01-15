@@ -12,29 +12,5 @@ properties:
     type: boolean
     default: true
     description: Whether the group tag is active
-  createdBy:
-    type: string
-  createdByName:
-    type: string
-    maxLength: 500
-  createdAt:
-    type: string
-    format: date-time
-  updatedBy:
-    type: string
-  updatedByName:
-    type: string
-    maxLength: 500
-  updatedAt:
-    type: string
-    format: date-time
-  deletedBy:
-    type: string
-  deletedByName:
-    type: string
-    maxLength: 500
-  deletedAt:
-    type: string
-    format: date-time
 required:
   - name

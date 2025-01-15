@@ -6,13 +6,6 @@ post:
     - cmsAuth: []
   tags:
     - Contest
-  parameters:
-    - name: id
-      in: path
-      required: true
-      description: ID of the contest to update
-      schema:
-        type: string
   requestBody:
     required: true
     content:

@@ -1,0 +1,9 @@
+type: object
+description: Represents basic state information
+properties:
+  stateId:
+    type: integer
+    description: Unique identifier for the state
+  stateName:
+    type: string
+    description: Name of the state

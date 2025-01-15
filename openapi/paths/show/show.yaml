@@ -24,8 +24,9 @@ get:
     - name: dayOfWeek
       in: query
       schema:
-        type: string
-        enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
+        type: integer
+        enum: [1, 2, 3, 4, 5, 6, 7]
+        description: Day of the week (1-MONDAY, 2-TUESDAY, 3-WEDNESDAY, 4-THURSDAY, 5-FRIDAY, 6-SATURDAY, 7-SUNDAY)
     - name: languageId
       in: query
       schema:

@@ -23,13 +23,7 @@ properties:
     description: List of stations where this banner appears
     minItems: 1
     items:
-      type: object
-      required:
-        - stationId
-      properties:
-        stationId:
-          type: string
-          description: ID of the station
+      $ref: "../station/station-basic.yaml"
   redirectUrl:
     type: string
     format: uri

@@ -300,6 +300,7 @@ paths:
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/SortBy'
         - $ref: '#/components/parameters/SortOrder'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           schema:
@@ -516,9 +517,6 @@ components:
       type: object
       description: Basic station details
       properties:
-        uid:
-          type: string
-          description: Unique identifier for this local reference
         stationId:
           type: string
           description: ID of the station
@@ -729,6 +727,13 @@ components:
           - asc
           - desc
         default: desc
+      required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
       required: false
   securitySchemes:
     cmsAuth:

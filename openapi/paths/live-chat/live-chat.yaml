@@ -33,6 +33,9 @@ get:
   description: Get list of live chats with optional filtering
   operationId: listLiveChats
   parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - $ref: '../../components/parameters/index.yaml#/Search'
     - name: showId
       in: query
       schema:
@@ -62,19 +65,6 @@ get:
       in: query
       schema:
         type: boolean
-    - name: page
-      in: query
-      schema:
-        type: integer
-        minimum: 1
-        default: 1
-    - name: limit
-      in: query
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 10
   responses:
     '200':
       description: List of live chats

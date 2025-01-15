@@ -47,27 +47,22 @@ properties:
     type: array
     description: Array of RJs associated with the show
     items:
-      type: object
-      properties:
-        uid:
-          type: string
-        profileId:
-          type: integer
-          format: int64
-        profileName:
-          type: string
+      $ref: "../profile/profile-basic.yaml"
   stationDetails:
     type: array
     description: Array of stations associated with the show
     items:
-      type: object
-      properties:
-        uid:
-          type: string
-        stationId:
-          type: string
-        stationName:
-          type: string
+      $ref: "../station/station-basic.yaml"
+  languageDetails:
+    type: array
+    description: Array of languages associated with the show
+    items:
+      $ref: "../master/language-basic.yaml"
+  genreDetails:
+    type: array
+    description: Array of genres associated with the show
+    items:
+      $ref: "../master/genre-basic.yaml"
   isStationWise:
     type: boolean
     default: false

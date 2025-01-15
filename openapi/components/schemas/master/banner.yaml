@@ -65,41 +65,11 @@ properties:
       regionName:
         type: string
   countryDetails:
-    type: object
-    description: Country details for the banner
-    properties:
-      uid:
-        type: string
-        format: uuid
-      countryId:
-        type: string
-        format: uuid
-      countryName:
-        type: string
+    $ref: '../master/country-basic.yaml'
   stateDetails:
-    type: object
-    description: State details for the banner
-    properties:
-      uid:
-        type: string
-        format: uuid
-      stateId:
-        type: string
-        format: uuid
-      stateName:
-        type: string
+    $ref: '../master/state-basic.yaml'
   cityDetails:
-    type: object
-    description: City details for the banner
-    properties:
-      uid:
-        type: string
-        format: uuid
-      cityId:
-        type: string
-        format: uuid
-      cityName:
-        type: string
+    $ref: '../master/city-basic.yaml'
   seoKeywordsDetails:
     type: array
     description: SEO keywords for the banner

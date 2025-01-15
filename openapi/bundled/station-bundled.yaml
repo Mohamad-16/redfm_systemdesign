@@ -18,6 +18,10 @@ paths:
       summary: List stations
       description: Get a list of radio stations
       operationId: getStations
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
       security:
         - cmsAuth: []
       responses:
@@ -262,8 +266,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/group-tag'
-                  totalCount:
+                  total:
                     type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
         '500':
@@ -718,6 +724,56 @@ paths:
         '500':
           description: Internal server error
 components:
+  parameters:
+    PageNumber:
+      name: pageNumber
+      in: query
+      description: Page number for pagination (1-based)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+      required: false
+    PageSize:
+      name: pageSize
+      in: query
+      description: Number of items per page
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
+    station-id:
+      name: stationId
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+      description: ID of the station
+    group-tag-id:
+      name: groupTagId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID of the group tag
+    role-id:
+      name: roleId
+      in: path
+      required: true
+      description: ID of the role
+      schema:
+        type: integer
+        format: int64
   schemas:
     audit-fields:
       type: object
@@ -739,6 +795,89 @@ components:
           description: Deletion timestamp with timezone (stored as timestamptz in PostgreSQL)
           readOnly: true
           nullable: true
+    profile-basic:
+      type: object
+      description: Basic profile details
+      properties:
+        profileId:
+          type: string
+          description: ID of the profile
+        profileName:
+          type: string
+          description: Name of the profile
+    language-basic:
+      type: object
+      description: Basic language details
+      properties:
+        languageId:
+          type: string
+          description: ID of the language
+        languageName:
+          type: string
+          description: Name of the language
+    show-basic:
+      type: object
+      description: Basic show details
+      properties:
+        showId:
+          type: string
+          description: ID of the show
+        showName:
+          type: string
+          description: Name of the show
+        timing:
+          type: array
+          items:
+            type: object
+            properties:
+              startTime:
+                type: string
+                format: date-time
+              endTime:
+                type: string
+                format: date-time
+              days:
+                type: array
+                items:
+                  type: integer
+                  enum:
+                    - 1
+                    - 2
+                    - 3
+                    - 4
+                    - 5
+                    - 6
+                    - 7
+    country-basic:
+      type: object
+      description: Represents basic country information
+      properties:
+        countryId:
+          type: integer
+          description: Unique identifier for the country
+        countryName:
+          type: string
+          description: Name of the country
+    state-basic:
+      type: object
+      description: Represents basic state information
+      properties:
+        stateId:
+          type: integer
+          description: Unique identifier for the state
+        stateName:
+          type: string
+          description: Name of the state
+    city-basic:
+      type: object
+      description: Represents basic city information
+      properties:
+        cityId:
+          type: integer
+          description: Unique identifier for the city
+        cityName:
+          type: string
+          description: Name of the city
     station:
       type: object
       description: Radio station details
@@ -791,80 +930,23 @@ components:
               type: array
               description: Radio Jockey (RJ) profiles
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  profileId:
-                    type: integer
-                    format: int64
-                  profileName:
-                    type: string
+                $ref: '#/components/schemas/profile-basic'
             languageDetails:
               type: array
               description: Languages supported by the station
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  languageId:
-                    type: integer
-                    format: int64
-                  languageName:
-                    type: string
+                $ref: '#/components/schemas/language-basic'
             showDetails:
               type: array
               description: Shows associated with the station
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  showId:
-                    type: integer
-                    format: int64
-                  showName:
-                    type: string
+                $ref: '#/components/schemas/show-basic'
             countryDetail:
-              type: object
-              description: Station's country information
-              properties:
-                uid:
-                  type: string
-                  format: uuid
-                countryId:
-                  type: integer
-                  format: int64
-                countryName:
-                  type: string
+              $ref: '#/components/schemas/country-basic'
             stateDetail:
-              type: object
-              description: Station's state information
-              properties:
-                uid:
-                  type: string
-                  format: uuid
-                stateId:
-                  type: integer
-                  format: int64
-                stateName:
-                  type: string
+              $ref: '#/components/schemas/state-basic'
             cityDetail:
-              type: object
-              description: Station's city information
-              properties:
-                uid:
-                  type: string
-                  format: uuid
-                cityId:
-                  type: integer
-                  format: int64
-                cityName:
-                  type: string
+              $ref: '#/components/schemas/city-basic'
             address:
               type: string
               maxLength: 2000
@@ -971,39 +1053,12 @@ components:
           type: boolean
           default: true
           description: Whether the group tag is active
-        createdBy:
-          type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
-        updatedBy:
-          type: string
-        updatedByName:
-          type: string
-          maxLength: 500
-        updatedAt:
-          type: string
-          format: date-time
-        deletedBy:
-          type: string
-        deletedByName:
-          type: string
-          maxLength: 500
-        deletedAt:
-          type: string
-          format: date-time
       required:
         - name
     station-basic:
       type: object
       description: Basic station details
       properties:
-        uid:
-          type: string
-          description: Unique identifier for this local reference
         stationId:
           type: string
           description: ID of the station
@@ -1364,30 +1419,6 @@ components:
             required:
               - code
               - message
-  parameters:
-    station-id:
-      name: stationId
-      in: path
-      required: true
-      schema:
-        type: integer
-        format: int64
-      description: ID of the station
-    group-tag-id:
-      name: groupTagId
-      in: path
-      required: true
-      schema:
-        type: string
-      description: ID of the group tag
-    role-id:
-      name: roleId
-      in: path
-      required: true
-      description: ID of the role
-      schema:
-        type: integer
-        format: int64
   securitySchemes:
     cmsAuth:
       type: http

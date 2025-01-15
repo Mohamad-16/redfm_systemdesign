@@ -1,0 +1,9 @@
+type: object
+description: Basic language details
+properties:
+  languageId:
+    type: string
+    description: ID of the language
+  languageName:
+    type: string
+    description: Name of the language

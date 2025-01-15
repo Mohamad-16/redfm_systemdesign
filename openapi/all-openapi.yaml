@@ -91,10 +91,10 @@ paths:
     parameters:
       - $ref: './components/parameters/contest-id.yaml'
     $ref: './paths/contest/participant-status.yaml'
-  /v1/contest/{contestId}/winner:
-    parameters:
-      - $ref: './components/parameters/contest-id.yaml'
-    $ref: './paths/contest/winner.yaml'
+  # /v1/contest/{contestId}/winner:
+  #   parameters:
+  #     - $ref: './components/parameters/contest-id.yaml'
+  #   $ref: './paths/contest/winner.yaml'
   /v1/contest/{contestId}/vote:
     parameters:
       - $ref: './components/parameters/contest-id.yaml'

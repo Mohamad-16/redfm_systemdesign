@@ -23,15 +23,7 @@ properties:
     type: array
     description: Optional list of RJs participating in the live chat
     items:
-      type: object
-      properties:
-        profileId:
-          type: integer
-          format: int64
-          description: ID of the RJ
-        profileName:
-          type: string
-          description: Name of the RJ
+      $ref: "../profile/profile-basic.yaml"
   startTime:
     type: string
     format: date-time

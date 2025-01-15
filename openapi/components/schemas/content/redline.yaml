@@ -7,9 +7,9 @@ properties:
   title:
     type: string
     description: Title of the redline
-  subtitle:
+  category:
     type: string
-    description: Subtitle or brief description of the redline
+    description: Category of the redline
   contentBody:
     type: string
     description: Main content of the redline in HTML format
@@ -29,12 +29,14 @@ properties:
     description: List of tags associated with the redline
     items:
       type: string
+  stationDetails:
+    $ref: '../station/station-basic.yaml'
   countryDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/country-basic.yaml'
   stateDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/state-basic.yaml'
   cityDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/city-basic.yaml'
   seoKeywords:
     type: array
     description: List of SEO keywords for the redline
@@ -52,3 +54,9 @@ properties:
     type: boolean
     default: true
     description: Whether the redline is active
+
+  status:
+    type: string
+    enum: [Draft, Active]
+    default: Draft
+    description: Status of the redline (Draft or Active)

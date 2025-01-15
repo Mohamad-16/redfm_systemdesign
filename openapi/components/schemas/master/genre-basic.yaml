@@ -1,0 +1,9 @@
+type: object
+description: Represents basic genre information
+properties:
+  genreId:
+    type: integer
+    description: Unique identifier for the genre
+  genreName:
+    type: string
+    description: Name of the genre

@@ -1,0 +1,9 @@
+type: object
+description: Represents basic country information
+properties:
+  countryId:
+    type: integer
+    description: Unique identifier for the country
+  countryName:
+    type: string
+    description: Name of the country

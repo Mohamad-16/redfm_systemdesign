@@ -19,7 +19,7 @@ get:
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/request.yaml#/request'
+            $ref: '../../components/schemas/request/request.yaml#/request'
     '404':
       $ref: '../../components/responses/not-found.yaml'
 
@@ -34,14 +34,14 @@ patch:
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/request.yaml#/update-request-status'
+          $ref: '../../components/schemas/request/request.yaml#/update-request-status'
   responses:
     '200':
       description: Request status updated successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/request.yaml#/request'
+            $ref: '../../components/schemas/request/request.yaml#/request'
     '400':
       $ref: '../../components/responses/bad-request.yaml'
     '404':

@@ -20,25 +20,20 @@ properties:
     type: array
     items:
       $ref: '../station/station-basic.yaml'
+  showDetails:
+    type: array
+    items:
+      $ref: '../show/show-basic.yaml'
   languageDetails:
     type: array
     items:
-      type: object
-      properties:
-        uid:
-          type: string
-        languageId:
-          type: string
-        languageName:
-          type: string
+      $ref: "../master/language-basic.yaml"
   contactNumber:
     type: string
     maxLength: 20
-    description: Encrypted contact number
   emailAddress:
     type: string
     maxLength: 500
-    description: Encrypted email address
   bio:
     type: string
     description: Profile biography
@@ -86,5 +81,10 @@ properties:
           type: string
         url:
           type: string
+  status:
+    type: string
+    enum: [Draft, Active]
+    default: Draft
+    description: Status of the video (Draft or Active)
 required:
   - name

@@ -23,6 +23,7 @@ paths:
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/SortBy'
         - $ref: '#/components/parameters/SortOrder'
+        - $ref: '#/components/parameters/Search'
         - name: mediaType
           in: query
           schema:
@@ -188,6 +189,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - $ref: '#/components/parameters/SortBy'
         - $ref: '#/components/parameters/SortOrder'
         - name: currentEpisodeId
@@ -543,14 +545,18 @@ components:
           - desc
         default: desc
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
   schemas:
     station-basic:
       type: object
       description: Basic station details
       properties:
-        uid:
-          type: string
-          description: Unique identifier for this local reference
         stationId:
           type: string
           description: ID of the station
@@ -625,6 +631,16 @@ components:
           format: date-time
           nullable: true
           description: Timestamp when the language was deleted (null if not deleted)
+    profile-basic:
+      type: object
+      description: Basic profile details
+      properties:
+        profileId:
+          type: string
+          description: ID of the profile
+        profileName:
+          type: string
+          description: Name of the profile
     media:
       type: object
       description: Media content details
@@ -668,26 +684,11 @@ components:
         artistDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              profileId:
-                type: string
-              profileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
         rjDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              profileId:
-                type: integer
-                format: int64
-              profileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
         publishedAt:
           type: string
           format: date-time

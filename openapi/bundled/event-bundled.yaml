@@ -21,6 +21,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: status
           in: query
           schema:
@@ -202,6 +203,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: eventId
           in: query
           schema:
@@ -500,7 +502,44 @@ components:
         maximum: 100
         default: 20
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
   schemas:
+    language-basic:
+      type: object
+      description: Basic language details
+      properties:
+        languageId:
+          type: string
+          description: ID of the language
+        languageName:
+          type: string
+          description: Name of the language
+    profile-basic:
+      type: object
+      description: Basic profile details
+      properties:
+        profileId:
+          type: string
+          description: ID of the profile
+        profileName:
+          type: string
+          description: Name of the profile
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     event:
       type: object
       description: Represents a radio station event
@@ -511,6 +550,10 @@ components:
           type: integer
           format: int64
           description: Unique identifier for the event
+        imageUrl:
+          type: string
+          format: uri
+          description: URL of the event image
         name:
           type: string
           maxLength: 1000
@@ -531,18 +574,7 @@ components:
         languageDetails:
           type: array
           items:
-            type: object
-            required:
-              - languageId
-              - languageName
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: integer
-                format: int64
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         contactNumber:
           type: string
           maxLength: 20
@@ -584,18 +616,10 @@ components:
           maxLength: 20
           description: Age restriction for the event
         venue:
-          type: object
-          properties:
-            name:
-              type: string
-            address:
-              type: string
-            latitude:
-              type: number
-              format: float
-            longitude:
-              type: number
-              format: float
+          type: string
+          description: Venue of the event
+        livePerformance:
+          type: string
         geoCoordinates:
           type: object
           properties:
@@ -629,18 +653,13 @@ components:
         artistProfileDetails:
           type: array
           items:
-            type: object
-            required:
-              - artistProfileId
-              - artistProfileName
-            properties:
-              uid:
-                type: string
-              artistProfileId:
-                type: integer
-                format: int64
-              artistProfileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
+        stationDetails:
+          type: array
+          description: List of stations where this event appears
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/station-basic'
         faqDetails:
           type: array
           items:

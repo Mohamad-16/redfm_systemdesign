@@ -1,0 +1,32 @@
+type: object
+description: Basic show details
+properties:
+  showId:
+    type: string
+    description: ID of the show
+  showName:
+    type: string
+    description: Name of the show
+  timing:
+    type: array
+    items:
+      type: object
+      properties:
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        days:
+          type: array
+          items:
+            type: integer
+            enum:
+              - 1 # Monday
+              - 2 # Tuesday
+              - 3 # Wednesday
+              - 4 # Thursday
+              - 5 # Friday
+              - 6 # Saturday
+              - 7 # Sunday

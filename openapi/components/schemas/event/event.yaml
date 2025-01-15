@@ -7,6 +7,10 @@ properties:
     type: integer
     format: int64
     description: Unique identifier for the event
+  imageUrl:
+    type: string
+    format: uri
+    description: URL of the event image
   name:
     type: string
     maxLength: 1000
@@ -27,16 +31,7 @@ properties:
   languageDetails:
     type: array
     items:
-      type: object
-      required: [languageId, languageName]
-      properties:
-        uid:
-          type: string
-        languageId:
-          type: integer
-          format: int64
-        languageName:
-          type: string
+      $ref: "../master/language-basic.yaml"
   contactNumber:
     type: string
     maxLength: 20
@@ -78,18 +73,10 @@ properties:
     maxLength: 20
     description: Age restriction for the event
   venue:
-    type: object
-    properties:
-      name:
-        type: string
-      address:
-        type: string
-      latitude:
-        type: number
-        format: float
-      longitude:
-        type: number
-        format: float
+    type: string
+    description: Venue of the event
+  livePerformance:
+    type: string
   geoCoordinates:
     type: object
     properties:
@@ -123,16 +110,13 @@ properties:
   artistProfileDetails:
     type: array
     items:
-      type: object
-      required: [artistProfileId, artistProfileName]
-      properties:
-        uid:
-          type: string
-        artistProfileId:
-          type: integer
-          format: int64
-        artistProfileName:
-          type: string
+      $ref: "../profile/profile-basic.yaml"
+  stationDetails:
+    type: array
+    description: List of stations where this event appears
+    minItems: 1
+    items:
+      $ref: "../station/station-basic.yaml"
   faqDetails:
     type: array
     items:

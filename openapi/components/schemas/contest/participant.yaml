@@ -16,32 +16,11 @@ properties:
   contactNumber:
     type: string
   countryDetails:
-    type: object
-    properties:
-      uid:
-        type: string
-      countryId:
-        type: string
-      countryName:
-        type: string
+    $ref: '../master/country-basic.yaml'  
   stateDetails:
-    type: object
-    properties:
-      uid:
-        type: string
-      stateId:
-        type: string
-      stateName:
-        type: string
+    $ref: '../master/state-basic.yaml'
   cityDetails:
-    type: object
-    properties:
-      uid:
-        type: string  
-      cityId:
-        type: string
-      cityName:
-        type: string
+    $ref: '../master/city-basic.yaml'
   categoryDetails:
     type: object
     properties:

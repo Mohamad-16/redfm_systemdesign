@@ -21,6 +21,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           schema:
@@ -36,15 +37,16 @@ paths:
         - name: dayOfWeek
           in: query
           schema:
-            type: string
+            type: integer
             enum:
-              - MONDAY
-              - TUESDAY
-              - WEDNESDAY
-              - THURSDAY
-              - FRIDAY
-              - SATURDAY
-              - SUNDAY
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            description: Day of the week (1-MONDAY, 2-TUESDAY, 3-WEDNESDAY, 4-THURSDAY, 5-FRIDAY, 6-SATURDAY, 7-SUNDAY)
         - name: languageId
           in: query
           schema:
@@ -284,6 +286,9 @@ paths:
       description: Get list of live chats with optional filtering
       operationId: listLiveChats
       parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: showId
           in: query
           schema:
@@ -317,19 +322,6 @@ paths:
           in: query
           schema:
             type: boolean
-        - name: page
-          in: query
-          schema:
-            type: integer
-            minimum: 1
-            default: 1
-        - name: limit
-          in: query
-          schema:
-            type: integer
-            minimum: 1
-            maximum: 100
-            default: 10
       responses:
         '200':
           description: List of live chats
@@ -570,7 +562,54 @@ components:
         maximum: 100
         default: 20
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
   schemas:
+    profile-basic:
+      type: object
+      description: Basic profile details
+      properties:
+        profileId:
+          type: string
+          description: ID of the profile
+        profileName:
+          type: string
+          description: Name of the profile
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
+    language-basic:
+      type: object
+      description: Basic language details
+      properties:
+        languageId:
+          type: string
+          description: ID of the language
+        languageName:
+          type: string
+          description: Name of the language
+    genre-basic:
+      type: object
+      description: Represents basic genre information
+      properties:
+        genreId:
+          type: integer
+          description: Unique identifier for the genre
+        genreName:
+          type: string
+          description: Name of the genre
     show-live-chat:
       type: object
       description: Live chat details for a show
@@ -637,27 +676,22 @@ components:
           type: array
           description: Array of RJs associated with the show
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              profileId:
-                type: integer
-                format: int64
-              profileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
         stationDetails:
           type: array
           description: Array of stations associated with the show
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              stationId:
-                type: string
-              stationName:
-                type: string
+            $ref: '#/components/schemas/station-basic'
+        languageDetails:
+          type: array
+          description: Array of languages associated with the show
+          items:
+            $ref: '#/components/schemas/language-basic'
+        genreDetails:
+          type: array
+          description: Array of genres associated with the show
+          items:
+            $ref: '#/components/schemas/genre-basic'
         isStationWise:
           type: boolean
           default: false
@@ -747,19 +781,6 @@ components:
             - Draft
             - Active
           description: New status value for the item
-    station-basic:
-      type: object
-      description: Basic station details
-      properties:
-        uid:
-          type: string
-          description: Unique identifier for this local reference
-        stationId:
-          type: string
-          description: ID of the station
-        stationName:
-          type: string
-          description: Name of the station
     live-chat:
       type: object
       description: Live chat event details
@@ -786,15 +807,7 @@ components:
           type: array
           description: Optional list of RJs participating in the live chat
           items:
-            type: object
-            properties:
-              profileId:
-                type: integer
-                format: int64
-                description: ID of the RJ
-              profileName:
-                type: string
-                description: Name of the RJ
+            $ref: '#/components/schemas/profile-basic'
         startTime:
           type: string
           format: date-time

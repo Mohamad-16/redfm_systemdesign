@@ -27,11 +27,11 @@ properties:
     items:
       type: string
   countryDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/country-basic.yaml'
   stateDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/state-basic.yaml'
   cityDetails:
-    $ref: '../common/location-details.yaml'
+    $ref: '../master/city-basic.yaml'
   seoKeywords:
     type: array
     description: List of SEO keywords for the web story
@@ -46,6 +46,11 @@ properties:
     type: boolean
     default: true
     description: Whether the story is active
+  status:
+    type: string
+    enum: [Draft, Active]
+    default: Draft
+    description: Status of the web story (Draft or Active)
 required:
   - title
   - contentBody

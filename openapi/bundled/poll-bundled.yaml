@@ -21,6 +21,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: status
           in: query
           schema:
@@ -370,7 +371,24 @@ components:
         maximum: 100
         default: 20
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
   schemas:
+    language-basic:
+      type: object
+      description: Basic language details
+      properties:
+        languageId:
+          type: string
+          description: ID of the language
+        languageName:
+          type: string
+          description: Name of the language
     poll:
       type: object
       description: Represents a poll
@@ -439,16 +457,7 @@ components:
           type: array
           items:
             type: object
-            required:
-              - languageId
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: integer
-                format: int64
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         totalVotes:
           type: integer
           minimum: 0

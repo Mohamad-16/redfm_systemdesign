@@ -35,10 +35,10 @@ allOf:
       status:
         type: string
         enum:
-          - Draft
           - Registration
           - Voting
           - Completed
+          - Closed
         description: Current status of the contest
       categoryDetail:
         type: object
@@ -56,15 +56,7 @@ allOf:
       stationDetails:
         type: array
         items:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: integer
-              format: int64
-            stationName:
-              type: string
+          $ref: "../station/station-basic.yaml"
         description: List of stations where this contest is available
       createdBy:
         type: integer

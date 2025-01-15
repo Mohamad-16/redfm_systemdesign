@@ -326,6 +326,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: requestType
           in: query
           description: Filter by request type
@@ -597,6 +598,16 @@ components:
           type: string
           format: date-time
           description: When the subscriber was last updated
+    profile-basic:
+      type: object
+      description: Basic profile details
+      properties:
+        profileId:
+          type: string
+          description: ID of the profile
+        profileName:
+          type: string
+          description: Name of the profile
     request:
       type: object
       properties:
@@ -632,14 +643,7 @@ components:
             stationName:
               type: string
         rjDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            rjId:
-              type: integer
-            rjName:
-              type: string
+          $ref: '#/components/schemas/profile-basic'
         reason:
           type: string
         jobCategory:
@@ -685,6 +689,16 @@ components:
           type: integer
           format: int64
           description: Total number of items
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     create-request:
       type: object
       required:
@@ -713,27 +727,9 @@ components:
         pinCode:
           type: string
         stationDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: integer
-              description: ID of the station
-            stationName:
-              type: string
-              description: Name of the station
+          $ref: '#/components/schemas/station-basic'
         rjDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            rjId:
-              type: integer
-              description: ID of the RJ
-            rjName:
-              type: string
-              description: Name of the RJ
+          $ref: '#/components/schemas/profile-basic'
         reason:
           type: string
         jobCategory:
@@ -917,6 +913,13 @@ components:
         minimum: 1
         maximum: 100
         default: 20
+      required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
       required: false
   securitySchemes:
     cmsAuth:

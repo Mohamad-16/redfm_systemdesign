@@ -21,6 +21,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           schema:
@@ -187,6 +188,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: userId
           in: query
           schema:
@@ -322,36 +324,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/contest/{contestId}/winner:
-    parameters:
-      - $ref: '#/components/parameters/contest-id'
-    get:
-      tags:
-        - Contest
-      summary: List contest winners
-      description: Get a list of winners for all contests with optional filtering
-      operationId: listWinners
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-      responses:
-        '200':
-          description: List of winners
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/winner'
-                  total:
-                    type: integer
-                    format: int64
-                    description: Total number of items
-        '401':
-          $ref: '#/components/responses/unauthorized'
   /v1/contest/{contestId}/vote:
     parameters:
       - $ref: '#/components/parameters/contest-id'
@@ -422,13 +394,6 @@ paths:
         - cmsAuth: []
       tags:
         - Contest
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: ID of the contest to update
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -473,6 +438,13 @@ components:
         maximum: 100
         default: 20
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
     contest-id:
       name: contestId
       in: path
@@ -501,6 +473,16 @@ components:
           description: Deletion timestamp with timezone (stored as timestamptz in PostgreSQL)
           readOnly: true
           nullable: true
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     contest:
       type: object
       description: Represents a contest
@@ -539,10 +521,10 @@ components:
             status:
               type: string
               enum:
-                - Draft
                 - Registration
                 - Voting
                 - Completed
+                - Closed
               description: Current status of the contest
             categoryDetail:
               type: object
@@ -560,15 +542,7 @@ components:
             stationDetails:
               type: array
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                  stationId:
-                    type: integer
-                    format: int64
-                  stationName:
-                    type: string
+                $ref: '#/components/schemas/station-basic'
               description: List of stations where this contest is available
             createdBy:
               type: integer
@@ -588,6 +562,36 @@ components:
             - endDate
             - contestType
             - status
+    country-basic:
+      type: object
+      description: Represents basic country information
+      properties:
+        countryId:
+          type: integer
+          description: Unique identifier for the country
+        countryName:
+          type: string
+          description: Name of the country
+    state-basic:
+      type: object
+      description: Represents basic state information
+      properties:
+        stateId:
+          type: integer
+          description: Unique identifier for the state
+        stateName:
+          type: string
+          description: Name of the state
+    city-basic:
+      type: object
+      description: Represents basic city information
+      properties:
+        cityId:
+          type: integer
+          description: Unique identifier for the city
+        cityName:
+          type: string
+          description: Name of the city
     participant:
       type: object
       description: Represents a contest participant
@@ -611,32 +615,11 @@ components:
         contactNumber:
           type: string
         countryDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            countryId:
-              type: string
-            countryName:
-              type: string
+          $ref: '#/components/schemas/country-basic'
         stateDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            stateId:
-              type: string
-            stateName:
-              type: string
+          $ref: '#/components/schemas/state-basic'
         cityDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            cityId:
-              type: string
-            cityName:
-              type: string
+          $ref: '#/components/schemas/city-basic'
         categoryDetails:
           type: object
           properties:
@@ -671,26 +654,6 @@ components:
         - cityDetails
         - submissionUrl
         - submissionComment
-    winner:
-      type: object
-      description: Represents a contest winner
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the winner entry
-        contestId:
-          type: string
-          description: ID of the contest 2
-        participantId:
-          type: string
-          description: ID of the winning participant
-        name:
-          type: string
-          description: Name of the winning participant
-        rank:
-          type: integer
-          minimum: 1
-          description: Winner's rank (1st, 2nd, 3rd, etc.)
     ContestVote:
       type: object
       description: Schema for contest participant voting

@@ -17,10 +17,14 @@ properties:
   description:
     type: string
     description: Description of the banner
-  imageUrl:
+  mediaUrl:
     type: string
     format: uri
-    description: URL of the banner image
+    description: URL of the banner image or video
+  mediaType:
+    type: string
+    description: Type of the media (image or video)
+    enum: [Image, Video]
   bannerPageName:
     type: string
     description: Name of the banner page where this banner appears
@@ -32,20 +36,11 @@ properties:
     type: array
     description: List of stations where this banner appears
     items:
-      type: object
-      required:
-        - uid
-        - stationId
-      properties:
-        uid:
-          type: string
-          description: Unique identifier for this station-banner mapping
-        stationId:
-          type: string
-          description: ID of the station
-        stationName:
-          type: string
-          description: Name of the station
+      $ref: "../station/station-basic.yaml"
+  mobileImageUrl:
+    type: string
+    format: uri
+    description: URL of the mobile image for the banner
   redirectUrl:
     type: string
     format: uri

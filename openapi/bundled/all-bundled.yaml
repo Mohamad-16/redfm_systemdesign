@@ -300,6 +300,7 @@ paths:
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/SortBy'
         - $ref: '#/components/parameters/SortOrder'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           schema:
@@ -334,8 +335,9 @@ paths:
       description: Retrieve a list of redlines with pagination support
       operationId: listRedlines
       parameters:
-        - $ref: '#/components/parameters/page-number'
-        - $ref: '#/components/parameters/page-size'
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
       responses:
         '200':
           description: Successfully retrieved redlines
@@ -742,6 +744,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           schema:
@@ -908,6 +911,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: userId
           in: query
           schema:
@@ -1043,36 +1047,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/contest/{contestId}/winner:
-    parameters:
-      - $ref: '#/components/parameters/contest-id'
-    get:
-      tags:
-        - Contest
-      summary: List contest winners
-      description: Get a list of winners for all contests with optional filtering
-      operationId: listWinners
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-      responses:
-        '200':
-          description: List of winners
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/winner'
-                  total:
-                    type: integer
-                    format: int64
-                    description: Total number of items
-        '401':
-          $ref: '#/components/responses/unauthorized'
   /v1/contest/{contestId}/vote:
     parameters:
       - $ref: '#/components/parameters/contest-id'
@@ -1143,13 +1117,6 @@ paths:
         - cmsAuth: []
       tags:
         - Contest
-      parameters:
-        - name: id
-          in: path
-          required: true
-          description: ID of the contest to update
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -1488,6 +1455,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: requestType
           in: query
           description: Filter by request type
@@ -1573,6 +1541,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: status
           in: query
           schema:
@@ -1754,6 +1723,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: eventId
           in: query
           schema:
@@ -2238,6 +2208,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: isActive
           in: query
           description: Filter by active status
@@ -2347,6 +2318,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: isActive
           in: query
           description: Filter by active status
@@ -2451,6 +2423,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: isActive
           in: query
           description: Filter by active status
@@ -2555,6 +2528,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: isActive
           in: query
           description: Filter by active status
@@ -2724,6 +2698,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: platformType
           in: query
           description: Filter by platform type (Social or Streaming)
@@ -2771,6 +2746,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: countryId
           in: query
           description: Filter by country ID
@@ -2816,6 +2792,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: stateId
           in: query
           description: Filter by state ID
@@ -2867,6 +2844,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: isActive
           in: query
           description: Filter by active status
@@ -2906,6 +2884,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: isActive
           in: query
           description: Filter by active status
@@ -2941,6 +2920,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: bannerPage
           in: query
           schema:
@@ -3163,6 +3143,7 @@ paths:
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/SortBy'
         - $ref: '#/components/parameters/SortOrder'
+        - $ref: '#/components/parameters/Search'
         - name: mediaType
           in: query
           schema:
@@ -3328,6 +3309,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - $ref: '#/components/parameters/SortBy'
         - $ref: '#/components/parameters/SortOrder'
         - name: currentEpisodeId
@@ -3654,6 +3636,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: status
           in: query
           schema:
@@ -3992,6 +3975,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           description: Filter by station ID
@@ -4268,6 +4252,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           schema:
@@ -4283,15 +4268,16 @@ paths:
         - name: dayOfWeek
           in: query
           schema:
-            type: string
+            type: integer
             enum:
-              - MONDAY
-              - TUESDAY
-              - WEDNESDAY
-              - THURSDAY
-              - FRIDAY
-              - SATURDAY
-              - SUNDAY
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+            description: Day of the week (1-MONDAY, 2-TUESDAY, 3-WEDNESDAY, 4-THURSDAY, 5-FRIDAY, 6-SATURDAY, 7-SUNDAY)
         - name: languageId
           in: query
           schema:
@@ -4531,6 +4517,9 @@ paths:
       description: Get list of live chats with optional filtering
       operationId: listLiveChats
       parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: showId
           in: query
           schema:
@@ -4564,19 +4553,6 @@ paths:
           in: query
           schema:
             type: boolean
-        - name: page
-          in: query
-          schema:
-            type: integer
-            minimum: 1
-            default: 1
-        - name: limit
-          in: query
-          schema:
-            type: integer
-            minimum: 1
-            maximum: 100
-            default: 10
       responses:
         '200':
           description: List of live chats
@@ -4803,6 +4779,10 @@ paths:
       summary: List stations
       description: Get a list of radio stations
       operationId: getStations
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
       security:
         - cmsAuth: []
       responses:
@@ -5047,8 +5027,10 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/group-tag'
-                  totalCount:
+                  total:
                     type: integer
+                    format: int64
+                    description: Total number of items
         '401':
           $ref: '#/components/responses/unauthorized'
         '500':
@@ -5902,9 +5884,6 @@ components:
       type: object
       description: Basic station details
       properties:
-        uid:
-          type: string
-          description: Unique identifier for this local reference
         stationId:
           type: string
           description: ID of the station
@@ -5953,19 +5932,36 @@ components:
           type: string
           format: date-time
           description: When the CMS user was last updated
-    location-details:
+    country-basic:
       type: object
-      description: Represents basic location information
+      description: Represents basic country information
       properties:
-        uid:
+        countryId:
+          type: integer
+          description: Unique identifier for the country
+        countryName:
           type: string
-          description: Unique identifier for the location
-        name:
+          description: Name of the country
+    state-basic:
+      type: object
+      description: Represents basic state information
+      properties:
+        stateId:
+          type: integer
+          description: Unique identifier for the state
+        stateName:
           type: string
-          description: Name of the location
-      required:
-        - uid
-        - name
+          description: Name of the state
+    city-basic:
+      type: object
+      description: Represents basic city information
+      properties:
+        cityId:
+          type: integer
+          description: Unique identifier for the city
+        cityName:
+          type: string
+          description: Name of the city
     redline:
       type: object
       description: Represents a redline content type
@@ -5976,9 +5972,9 @@ components:
         title:
           type: string
           description: Title of the redline
-        subtitle:
+        category:
           type: string
-          description: Subtitle or brief description of the redline
+          description: Category of the redline
         contentBody:
           type: string
           description: Main content of the redline in HTML format
@@ -5998,12 +5994,14 @@ components:
           description: List of tags associated with the redline
           items:
             type: string
+        stationDetails:
+          $ref: '#/components/schemas/station-basic'
         countryDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/country-basic'
         stateDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/state-basic'
         cityDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/city-basic'
         seoKeywords:
           type: array
           description: List of SEO keywords for the redline
@@ -6021,6 +6019,13 @@ components:
           type: boolean
           default: true
           description: Whether the redline is active
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the redline (Draft or Active)
     live-status:
       type: object
       required:
@@ -6070,11 +6075,11 @@ components:
           items:
             type: string
         countryDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/country-basic'
         stateDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/state-basic'
         cityDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/city-basic'
         seoKeywords:
           type: array
           description: List of SEO keywords for the web story
@@ -6089,6 +6094,13 @@ components:
           type: boolean
           default: true
           description: Whether the story is active
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the web story (Draft or Active)
       required:
         - title
         - contentBody
@@ -6151,10 +6163,10 @@ components:
             status:
               type: string
               enum:
-                - Draft
                 - Registration
                 - Voting
                 - Completed
+                - Closed
               description: Current status of the contest
             categoryDetail:
               type: object
@@ -6172,15 +6184,7 @@ components:
             stationDetails:
               type: array
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                  stationId:
-                    type: integer
-                    format: int64
-                  stationName:
-                    type: string
+                $ref: '#/components/schemas/station-basic'
               description: List of stations where this contest is available
             createdBy:
               type: integer
@@ -6223,32 +6227,11 @@ components:
         contactNumber:
           type: string
         countryDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            countryId:
-              type: string
-            countryName:
-              type: string
+          $ref: '#/components/schemas/country-basic'
         stateDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            stateId:
-              type: string
-            stateName:
-              type: string
+          $ref: '#/components/schemas/state-basic'
         cityDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            cityId:
-              type: string
-            cityName:
-              type: string
+          $ref: '#/components/schemas/city-basic'
         categoryDetails:
           type: object
           properties:
@@ -6283,26 +6266,6 @@ components:
         - cityDetails
         - submissionUrl
         - submissionComment
-    winner:
-      type: object
-      description: Represents a contest winner
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the winner entry
-        contestId:
-          type: string
-          description: ID of the contest 2
-        participantId:
-          type: string
-          description: ID of the winning participant
-        name:
-          type: string
-          description: Name of the winning participant
-        rank:
-          type: integer
-          minimum: 1
-          description: Winner's rank (1st, 2nd, 3rd, etc.)
     ContestVote:
       type: object
       description: Schema for contest participant voting
@@ -6536,6 +6499,16 @@ components:
           type: string
           format: date-time
           description: When the subscriber was last updated
+    profile-basic:
+      type: object
+      description: Basic profile details
+      properties:
+        profileId:
+          type: string
+          description: ID of the profile
+        profileName:
+          type: string
+          description: Name of the profile
     request:
       type: object
       properties:
@@ -6571,14 +6544,7 @@ components:
             stationName:
               type: string
         rjDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            rjId:
-              type: integer
-            rjName:
-              type: string
+          $ref: '#/components/schemas/profile-basic'
         reason:
           type: string
         jobCategory:
@@ -6652,27 +6618,9 @@ components:
         pinCode:
           type: string
         stationDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: integer
-              description: ID of the station
-            stationName:
-              type: string
-              description: Name of the station
+          $ref: '#/components/schemas/station-basic'
         rjDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            rjId:
-              type: integer
-              description: ID of the RJ
-            rjName:
-              type: string
-              description: Name of the RJ
+          $ref: '#/components/schemas/profile-basic'
         reason:
           type: string
         jobCategory:
@@ -6696,6 +6644,16 @@ components:
             - Pending
             - In Progress
             - Completed
+    language-basic:
+      type: object
+      description: Basic language details
+      properties:
+        languageId:
+          type: string
+          description: ID of the language
+        languageName:
+          type: string
+          description: Name of the language
     event:
       type: object
       description: Represents a radio station event
@@ -6706,6 +6664,10 @@ components:
           type: integer
           format: int64
           description: Unique identifier for the event
+        imageUrl:
+          type: string
+          format: uri
+          description: URL of the event image
         name:
           type: string
           maxLength: 1000
@@ -6726,18 +6688,7 @@ components:
         languageDetails:
           type: array
           items:
-            type: object
-            required:
-              - languageId
-              - languageName
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: integer
-                format: int64
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         contactNumber:
           type: string
           maxLength: 20
@@ -6779,18 +6730,10 @@ components:
           maxLength: 20
           description: Age restriction for the event
         venue:
-          type: object
-          properties:
-            name:
-              type: string
-            address:
-              type: string
-            latitude:
-              type: number
-              format: float
-            longitude:
-              type: number
-              format: float
+          type: string
+          description: Venue of the event
+        livePerformance:
+          type: string
         geoCoordinates:
           type: object
           properties:
@@ -6824,18 +6767,13 @@ components:
         artistProfileDetails:
           type: array
           items:
-            type: object
-            required:
-              - artistProfileId
-              - artistProfileName
-            properties:
-              uid:
-                type: string
-              artistProfileId:
-                type: integer
-                format: int64
-              artistProfileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
+        stationDetails:
+          type: array
+          description: List of stations where this event appears
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/station-basic'
         faqDetails:
           type: array
           items:
@@ -7569,10 +7507,16 @@ components:
         description:
           type: string
           description: Description of the banner
-        imageUrl:
+        mediaUrl:
           type: string
           format: uri
-          description: URL of the banner image
+          description: URL of the banner image or video
+        mediaType:
+          type: string
+          description: Type of the media (image or video)
+          enum:
+            - Image
+            - Video
         bannerPageName:
           type: string
           description: Name of the banner page where this banner appears
@@ -7584,20 +7528,11 @@ components:
           type: array
           description: List of stations where this banner appears
           items:
-            type: object
-            required:
-              - uid
-              - stationId
-            properties:
-              uid:
-                type: string
-                description: Unique identifier for this station-banner mapping
-              stationId:
-                type: string
-                description: ID of the station
-              stationName:
-                type: string
-                description: Name of the station
+            $ref: '#/components/schemas/station-basic'
+        mobileImageUrl:
+          type: string
+          format: uri
+          description: URL of the mobile image for the banner
         redirectUrl:
           type: string
           format: uri
@@ -7646,7 +7581,7 @@ components:
       description: Banner creation request
       required:
         - title
-        - imageUrl
+        - mediaUrl
         - bannerPageId
         - weightage
         - stationDetails
@@ -7657,10 +7592,20 @@ components:
         description:
           type: string
           description: Description of the banner
-        imageUrl:
+        mediaUrl:
           type: string
           format: uri
-          description: URL of the banner image
+          description: URL of the banner image or video
+        mediaType:
+          type: string
+          description: Type of the media (image or video)
+          enum:
+            - Image
+            - Video
+        mobileImageUrl:
+          type: string
+          format: uri
+          description: URL of the mobile banner image
         bannerPageId:
           type: string
           description: ID of the banner page where this banner appears
@@ -7673,13 +7618,7 @@ components:
           description: List of stations where this banner appears
           minItems: 1
           items:
-            type: object
-            required:
-              - stationId
-            properties:
-              stationId:
-                type: string
-                description: ID of the station
+            $ref: '#/components/schemas/station-basic'
         redirectUrl:
           type: string
           format: uri
@@ -7729,13 +7668,7 @@ components:
           description: List of stations where this banner appears
           minItems: 1
           items:
-            type: object
-            required:
-              - stationId
-            properties:
-              stationId:
-                type: string
-                description: ID of the station
+            $ref: '#/components/schemas/station-basic'
         redirectUrl:
           type: string
           format: uri
@@ -7808,26 +7741,11 @@ components:
         artistDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              profileId:
-                type: string
-              profileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
         rjDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              profileId:
-                type: integer
-                format: int64
-              profileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
         publishedAt:
           type: string
           format: date-time
@@ -8014,16 +7932,7 @@ components:
           type: array
           items:
             type: object
-            required:
-              - languageId
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: integer
-                format: int64
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         totalVotes:
           type: integer
           minimum: 0
@@ -8107,6 +8016,39 @@ components:
               percentage:
                 type: number
                 description: Percentage of votes for this option
+    show-basic:
+      type: object
+      description: Basic show details
+      properties:
+        showId:
+          type: string
+          description: ID of the show
+        showName:
+          type: string
+          description: Name of the show
+        timing:
+          type: array
+          items:
+            type: object
+            properties:
+              startTime:
+                type: string
+                format: date-time
+              endTime:
+                type: string
+                format: date-time
+              days:
+                type: array
+                items:
+                  type: integer
+                  enum:
+                    - 1
+                    - 2
+                    - 3
+                    - 4
+                    - 5
+                    - 6
+                    - 7
     profile:
       type: object
       description: Profile details
@@ -8152,25 +8094,11 @@ components:
         languageDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: string
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         showDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              showId:
-                type: string
-              showName:
-                type: string
+            $ref: '#/components/schemas/show-basic'
         contactNumber:
           type: string
           maxLength: 20
@@ -8297,25 +8225,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/station-basic'
+        showDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/show-basic'
         languageDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: string
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         contactNumber:
           type: string
           maxLength: 20
-          description: Encrypted contact number
         emailAddress:
           type: string
           maxLength: 500
-          description: Encrypted email address
         bio:
           type: string
           description: Profile biography
@@ -8363,8 +8286,25 @@ components:
                 type: string
               url:
                 type: string
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the video (Draft or Active)
       required:
         - name
+    genre-basic:
+      type: object
+      description: Represents basic genre information
+      properties:
+        genreId:
+          type: integer
+          description: Unique identifier for the genre
+        genreName:
+          type: string
+          description: Name of the genre
     show-live-chat:
       type: object
       description: Live chat details for a show
@@ -8431,27 +8371,22 @@ components:
           type: array
           description: Array of RJs associated with the show
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              profileId:
-                type: integer
-                format: int64
-              profileName:
-                type: string
+            $ref: '#/components/schemas/profile-basic'
         stationDetails:
           type: array
           description: Array of stations associated with the show
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              stationId:
-                type: string
-              stationName:
-                type: string
+            $ref: '#/components/schemas/station-basic'
+        languageDetails:
+          type: array
+          description: Array of languages associated with the show
+          items:
+            $ref: '#/components/schemas/language-basic'
+        genreDetails:
+          type: array
+          description: Array of genres associated with the show
+          items:
+            $ref: '#/components/schemas/genre-basic'
         isStationWise:
           type: boolean
           default: false
@@ -8548,15 +8483,7 @@ components:
           type: array
           description: Optional list of RJs participating in the live chat
           items:
-            type: object
-            properties:
-              profileId:
-                type: integer
-                format: int64
-                description: ID of the RJ
-              profileName:
-                type: string
-                description: Name of the RJ
+            $ref: '#/components/schemas/profile-basic'
         startTime:
           type: string
           format: date-time
@@ -8659,80 +8586,23 @@ components:
               type: array
               description: Radio Jockey (RJ) profiles
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  profileId:
-                    type: integer
-                    format: int64
-                  profileName:
-                    type: string
+                $ref: '#/components/schemas/profile-basic'
             languageDetails:
               type: array
               description: Languages supported by the station
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  languageId:
-                    type: integer
-                    format: int64
-                  languageName:
-                    type: string
+                $ref: '#/components/schemas/language-basic'
             showDetails:
               type: array
               description: Shows associated with the station
               items:
-                type: object
-                properties:
-                  uid:
-                    type: string
-                    format: uuid
-                  showId:
-                    type: integer
-                    format: int64
-                  showName:
-                    type: string
+                $ref: '#/components/schemas/show-basic'
             countryDetail:
-              type: object
-              description: Station's country information
-              properties:
-                uid:
-                  type: string
-                  format: uuid
-                countryId:
-                  type: integer
-                  format: int64
-                countryName:
-                  type: string
+              $ref: '#/components/schemas/country-basic'
             stateDetail:
-              type: object
-              description: Station's state information
-              properties:
-                uid:
-                  type: string
-                  format: uuid
-                stateId:
-                  type: integer
-                  format: int64
-                stateName:
-                  type: string
+              $ref: '#/components/schemas/state-basic'
             cityDetail:
-              type: object
-              description: Station's city information
-              properties:
-                uid:
-                  type: string
-                  format: uuid
-                cityId:
-                  type: integer
-                  format: int64
-                cityName:
-                  type: string
+              $ref: '#/components/schemas/city-basic'
             address:
               type: string
               maxLength: 2000
@@ -8839,30 +8709,6 @@ components:
           type: boolean
           default: true
           description: Whether the group tag is active
-        createdBy:
-          type: string
-        createdByName:
-          type: string
-          maxLength: 500
-        createdAt:
-          type: string
-          format: date-time
-        updatedBy:
-          type: string
-        updatedByName:
-          type: string
-          maxLength: 500
-        updatedAt:
-          type: string
-          format: date-time
-        deletedBy:
-          type: string
-        deletedByName:
-          type: string
-          maxLength: 500
-        deletedAt:
-          type: string
-          format: date-time
       required:
         - name
     UserStationResponse:
@@ -9291,25 +9137,13 @@ components:
           - desc
         default: desc
       required: false
-    page-number:
-      name: page
+    Search:
+      name: search
       in: query
-      description: Page number for pagination
-      required: false
+      description: Search term
       schema:
-        type: integer
-        minimum: 1
-        default: 1
-    page-size:
-      name: size
-      in: query
-      description: Number of items per page
+        type: string
       required: false
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 10
     redline-id:
       name: redlineId
       in: path

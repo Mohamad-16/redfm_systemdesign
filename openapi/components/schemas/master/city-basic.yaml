@@ -1,0 +1,9 @@
+type: object
+description: Represents basic city information
+properties:
+  cityId:
+    type: integer
+    description: Unique identifier for the city
+  cityName:
+    type: string
+    description: Name of the city

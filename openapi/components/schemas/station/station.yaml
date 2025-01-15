@@ -49,80 +49,23 @@ allOf:
         type: array
         description: Radio Jockey (RJ) profiles
         items:
-          type: object
-          properties:
-            uid:
-              type: string
-              format: uuid
-            profileId:
-              type: integer
-              format: int64
-            profileName:
-              type: string
+          $ref: "../profile/profile-basic.yaml"
       languageDetails:
         type: array
         description: Languages supported by the station
         items:
-          type: object
-          properties:
-            uid:
-              type: string
-              format: uuid
-            languageId:
-              type: integer
-              format: int64
-            languageName:
-              type: string
+          $ref: "../master/language-basic.yaml"
       showDetails:
         type: array
         description: Shows associated with the station
         items:
-          type: object
-          properties:
-            uid:
-              type: string
-              format: uuid
-            showId:
-              type: integer
-              format: int64
-            showName:
-              type: string
+          $ref: "../show/show-basic.yaml"
       countryDetail:
-        type: object
-        description: Station's country information
-        properties:
-          uid:
-            type: string
-            format: uuid
-          countryId:
-            type: integer
-            format: int64
-          countryName:
-            type: string
+        $ref: "../master/country-basic.yaml"
       stateDetail:
-        type: object
-        description: Station's state information
-        properties:
-          uid:
-            type: string
-            format: uuid
-          stateId:
-            type: integer
-            format: int64
-          stateName:
-            type: string
+        $ref: "../master/state-basic.yaml"
       cityDetail:
-        type: object
-        description: Station's city information
-        properties:
-          uid:
-            type: string
-            format: uuid
-          cityId:
-            type: integer
-            format: int64
-          cityName:
-            type: string
+        $ref: "../master/city-basic.yaml"
       address:
         type: string
         maxLength: 2000

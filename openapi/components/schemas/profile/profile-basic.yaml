@@ -1,0 +1,9 @@
+type: object
+description: Basic profile details
+properties:
+  profileId:
+    type: string
+    description: ID of the profile
+  profileName:
+    type: string
+    description: Name of the profile

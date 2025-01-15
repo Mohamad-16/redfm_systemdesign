@@ -19,8 +19,9 @@ paths:
       description: Retrieve a list of redlines with pagination support
       operationId: listRedlines
       parameters:
-        - $ref: '#/components/parameters/page-number'
-        - $ref: '#/components/parameters/page-size'
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
       responses:
         '200':
           description: Successfully retrieved redlines
@@ -419,32 +420,6 @@ paths:
           $ref: '#/components/responses/internal-server-error'
 components:
   parameters:
-    page-number:
-      name: page
-      in: query
-      description: Page number for pagination
-      required: false
-      schema:
-        type: integer
-        minimum: 1
-        default: 1
-    page-size:
-      name: size
-      in: query
-      description: Number of items per page
-      required: false
-      schema:
-        type: integer
-        minimum: 1
-        maximum: 100
-        default: 10
-    redline-id:
-      name: redlineId
-      in: path
-      required: true
-      description: ID of the redline to update
-      schema:
-        type: string
     PageNumber:
       name: pageNumber
       in: query
@@ -464,6 +439,20 @@ components:
         maximum: 100
         default: 20
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
+    redline-id:
+      name: redlineId
+      in: path
+      required: true
+      description: ID of the redline to update
+      schema:
+        type: string
     web-story-id:
       name: webstoryId
       in: path
@@ -472,19 +461,46 @@ components:
       schema:
         type: string
   schemas:
-    location-details:
+    station-basic:
       type: object
-      description: Represents basic location information
+      description: Basic station details
       properties:
-        uid:
+        stationId:
           type: string
-          description: Unique identifier for the location
-        name:
+          description: ID of the station
+        stationName:
           type: string
-          description: Name of the location
-      required:
-        - uid
-        - name
+          description: Name of the station
+    country-basic:
+      type: object
+      description: Represents basic country information
+      properties:
+        countryId:
+          type: integer
+          description: Unique identifier for the country
+        countryName:
+          type: string
+          description: Name of the country
+    state-basic:
+      type: object
+      description: Represents basic state information
+      properties:
+        stateId:
+          type: integer
+          description: Unique identifier for the state
+        stateName:
+          type: string
+          description: Name of the state
+    city-basic:
+      type: object
+      description: Represents basic city information
+      properties:
+        cityId:
+          type: integer
+          description: Unique identifier for the city
+        cityName:
+          type: string
+          description: Name of the city
     redline:
       type: object
       description: Represents a redline content type
@@ -495,9 +511,9 @@ components:
         title:
           type: string
           description: Title of the redline
-        subtitle:
+        category:
           type: string
-          description: Subtitle or brief description of the redline
+          description: Category of the redline
         contentBody:
           type: string
           description: Main content of the redline in HTML format
@@ -517,12 +533,14 @@ components:
           description: List of tags associated with the redline
           items:
             type: string
+        stationDetails:
+          $ref: '#/components/schemas/station-basic'
         countryDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/country-basic'
         stateDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/state-basic'
         cityDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/city-basic'
         seoKeywords:
           type: array
           description: List of SEO keywords for the redline
@@ -540,6 +558,13 @@ components:
           type: boolean
           default: true
           description: Whether the redline is active
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the redline (Draft or Active)
     live-status:
       type: object
       required:
@@ -589,11 +614,11 @@ components:
           items:
             type: string
         countryDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/country-basic'
         stateDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/state-basic'
         cityDetails:
-          $ref: '#/components/schemas/location-details'
+          $ref: '#/components/schemas/city-basic'
         seoKeywords:
           type: array
           description: List of SEO keywords for the web story
@@ -608,6 +633,13 @@ components:
           type: boolean
           default: true
           description: Whether the story is active
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the web story (Draft or Active)
       required:
         - title
         - contentBody

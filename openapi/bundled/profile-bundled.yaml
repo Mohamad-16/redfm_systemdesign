@@ -21,6 +21,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
         - name: stationId
           in: query
           description: Filter by station ID
@@ -308,7 +309,57 @@ components:
         maximum: 100
         default: 20
       required: false
+    Search:
+      name: search
+      in: query
+      description: Search term
+      schema:
+        type: string
+      required: false
   schemas:
+    language-basic:
+      type: object
+      description: Basic language details
+      properties:
+        languageId:
+          type: string
+          description: ID of the language
+        languageName:
+          type: string
+          description: Name of the language
+    show-basic:
+      type: object
+      description: Basic show details
+      properties:
+        showId:
+          type: string
+          description: ID of the show
+        showName:
+          type: string
+          description: Name of the show
+        timing:
+          type: array
+          items:
+            type: object
+            properties:
+              startTime:
+                type: string
+                format: date-time
+              endTime:
+                type: string
+                format: date-time
+              days:
+                type: array
+                items:
+                  type: integer
+                  enum:
+                    - 1
+                    - 2
+                    - 3
+                    - 4
+                    - 5
+                    - 6
+                    - 7
     profile:
       type: object
       description: Profile details
@@ -354,25 +405,11 @@ components:
         languageDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: string
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         showDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              showId:
-                type: string
-              showName:
-                type: string
+            $ref: '#/components/schemas/show-basic'
         contactNumber:
           type: string
           maxLength: 20
@@ -478,9 +515,6 @@ components:
       type: object
       description: Basic station details
       properties:
-        uid:
-          type: string
-          description: Unique identifier for this local reference
         stationId:
           type: string
           description: ID of the station
@@ -512,25 +546,20 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/station-basic'
+        showDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/show-basic'
         languageDetails:
           type: array
           items:
-            type: object
-            properties:
-              uid:
-                type: string
-              languageId:
-                type: string
-              languageName:
-                type: string
+            $ref: '#/components/schemas/language-basic'
         contactNumber:
           type: string
           maxLength: 20
-          description: Encrypted contact number
         emailAddress:
           type: string
           maxLength: 500
-          description: Encrypted email address
         bio:
           type: string
           description: Profile biography
@@ -578,6 +607,13 @@ components:
                 type: string
               url:
                 type: string
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          default: Draft
+          description: Status of the video (Draft or Active)
       required:
         - name
     live-status:

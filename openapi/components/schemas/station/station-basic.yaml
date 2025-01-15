@@ -1,9 +1,6 @@
 type: object
 description: Basic station details
 properties:
-  uid:
-    type: string
-    description: Unique identifier for this local reference
   stationId:
     type: string
     description: ID of the station

@@ -2,7 +2,7 @@ type: object
 description: Banner creation request
 required:
   - title
-  - imageUrl
+  - mediaUrl
   - bannerPageId
   - weightage
   - stationDetails
@@ -13,10 +13,18 @@ properties:
   description:
     type: string
     description: Description of the banner
-  imageUrl:
+  mediaUrl:
     type: string
     format: uri
-    description: URL of the banner image
+    description: URL of the banner image or video
+  mediaType:
+    type: string
+    description: Type of the media (image or video)
+    enum: [Image, Video]
+  mobileImageUrl:
+    type: string
+    format: uri
+    description: URL of the mobile banner image
   bannerPageId:
     type: string
     description: ID of the banner page where this banner appears
@@ -29,13 +37,7 @@ properties:
     description: List of stations where this banner appears
     minItems: 1
     items:
-      type: object
-      required:
-        - stationId
-      properties:
-        stationId:
-          type: string
-          description: ID of the station
+      $ref: "../station/station-basic.yaml"
   redirectUrl:
     type: string
     format: uri
