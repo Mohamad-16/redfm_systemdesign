@@ -30,6 +30,14 @@ Table customer.subscriber {
   // is_subscription_active boolean [default:false]
   // subscription_expiry_date timestamptz
   // subscription_details JSONB // Obj of { uid, subscription_id, subscription_name, subscription_description, subscription_price, subscription_duration, subscription_start_date, subscription_end_date }
+
+}
+Table customer.session {
+  id bigserial [pk, increment]
+  subscriber_id bigint [ref: > customer.subscriber.id]
+  refresh_token varchar(500) [not null]
+  expires_at timestamptz [not null]
+  created_at timestamptz [default: `now()`]
 }
 
 Table customer.customer_audit {
