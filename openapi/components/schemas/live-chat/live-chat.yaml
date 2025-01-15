@@ -25,10 +25,11 @@ properties:
     items:
       type: object
       properties:
-        id:
-          type: string
+        profileId:
+          type: integer
+          format: int64
           description: ID of the RJ
-        name:
+        profileName:
           type: string
           description: Name of the RJ
   startTime:

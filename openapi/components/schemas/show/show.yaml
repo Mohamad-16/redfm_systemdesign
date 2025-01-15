@@ -51,9 +51,10 @@ properties:
       properties:
         uid:
           type: string
-        rjId:
-          type: string
-        rjName:
+        profileId:
+          type: integer
+          format: int64
+        profileName:
           type: string
   stationDetails:
     type: array

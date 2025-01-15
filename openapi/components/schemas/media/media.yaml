@@ -35,27 +35,28 @@ properties:
     type: array
     items:
       $ref: '../master/language.yaml'
-  artistProfileDetails:
+  artistDetails:
     type: array
     items:
       type: object
       properties:
         uid:
           type: string
-        artistProfileId:
+        profileId:
           type: string
-        artistProfileName:
+        profileName:
           type: string
-  rjProfileDetails:
+  rjDetails:
     type: array
     items:
       type: object
       properties:
         uid:
           type: string
-        artistProfileId:
-          type: string
-        artistProfileName:
+        profileId:
+          type: integer
+          format: int64
+        profileName:
           type: string
   publishedAt:
     type: string

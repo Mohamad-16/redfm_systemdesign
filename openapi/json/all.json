@@ -11876,7 +11876,7 @@
               "$ref": "#/components/schemas/language"
             }
           },
-          "artistProfileDetails": {
+          "artistDetails": {
             "type": "array",
             "items": {
               "type": "object",
@@ -11884,16 +11884,16 @@
                 "uid": {
                   "type": "string"
                 },
-                "artistProfileId": {
+                "profileId": {
                   "type": "string"
                 },
-                "artistProfileName": {
+                "profileName": {
                   "type": "string"
                 }
               }
             }
           },
-          "rjProfileDetails": {
+          "rjDetails": {
             "type": "array",
             "items": {
               "type": "object",
@@ -11901,10 +11901,11 @@
                 "uid": {
                   "type": "string"
                 },
-                "artistProfileId": {
-                  "type": "string"
+                "profileId": {
+                  "type": "integer",
+                  "format": "int64"
                 },
-                "artistProfileName": {
+                "profileName": {
                   "type": "string"
                 }
               }
@@ -12751,10 +12752,11 @@
                 "uid": {
                   "type": "string"
                 },
-                "rjId": {
-                  "type": "string"
+                "profileId": {
+                  "type": "integer",
+                  "format": "int64"
                 },
-                "rjName": {
+                "profileName": {
                   "type": "string"
                 }
               }
@@ -12904,11 +12906,12 @@
             "items": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
+                "profileId": {
+                  "type": "integer",
+                  "format": "int64",
                   "description": "ID of the RJ"
                 },
-                "name": {
+                "profileName": {
                   "type": "string",
                   "description": "Name of the RJ"
                 }
