@@ -1,237 +1,247 @@
 -- Master data for India locations
-
 -- Country
-INSERT INTO master.country (country_code, country_name, mobile_number_prefix, is_active)
-VALUES ('IN', 'India', '+91', true);
+INSERT INTO
+    master.country (
+        country_code,
+        country_name,
+        mobile_number_prefix,
+        is_active
+    )
+VALUES
+    ('IN', 'India', '+91', true);
 
 -- States and Union Territories
-INSERT INTO master.state (state_name, country_id, is_active) 
-VALUES 
--- States
-('Andhra Pradesh', 1, true),
-('Arunachal Pradesh', 1, true),
-('Assam', 1, true),
-('Bihar', 1, true),
-('Chhattisgarh', 1, true),
-('Goa', 1, true),
-('Gujarat', 1, true),
-('Haryana', 1, true),
-('Himachal Pradesh', 1, true),
-('Jharkhand', 1, true),
-('Karnataka', 1, true),
-('Kerala', 1, true),
-('Madhya Pradesh', 1, true),
-('Maharashtra', 1, true),
-('Manipur', 1, true),
-('Meghalaya', 1, true),
-('Mizoram', 1, true),
-('Nagaland', 1, true),
-('Odisha', 1, true),
-('Punjab', 1, true),
-('Rajasthan', 1, true),
-('Sikkim', 1, true),
-('Tamil Nadu', 1, true),
-('Telangana', 1, true),
-('Tripura', 1, true),
-('Uttar Pradesh', 1, true),
-('Uttarakhand', 1, true),
-('West Bengal', 1, true),
--- Union Territories
-('Andaman and Nicobar Islands', 1, true),
-('Chandigarh', 1, true),
-('Dadra and Nagar Haveli and Daman and Diu', 1, true),
-('Delhi', 1, true),
-('Jammu and Kashmir', 1, true),
-('Ladakh', 1, true),
-('Lakshadweep', 1, true),
-('Puducherry', 1, true);
+INSERT INTO
+    master.state (state_name, country_id, is_active)
+VALUES
+    -- States
+    ('Andhra Pradesh', 1, true),
+    ('Arunachal Pradesh', 1, true),
+    ('Assam', 1, true),
+    ('Bihar', 1, true),
+    ('Chhattisgarh', 1, true),
+    ('Goa', 1, true),
+    ('Gujarat', 1, true),
+    ('Haryana', 1, true),
+    ('Himachal Pradesh', 1, true),
+    ('Jharkhand', 1, true),
+    ('Karnataka', 1, true),
+    ('Kerala', 1, true),
+    ('Madhya Pradesh', 1, true),
+    ('Maharashtra', 1, true),
+    ('Manipur', 1, true),
+    ('Meghalaya', 1, true),
+    ('Mizoram', 1, true),
+    ('Nagaland', 1, true),
+    ('Odisha', 1, true),
+    ('Punjab', 1, true),
+    ('Rajasthan', 1, true),
+    ('Sikkim', 1, true),
+    ('Tamil Nadu', 1, true),
+    ('Telangana', 1, true),
+    ('Tripura', 1, true),
+    ('Uttar Pradesh', 1, true),
+    ('Uttarakhand', 1, true),
+    ('West Bengal', 1, true),
+    -- Union Territories
+    ('Andaman and Nicobar Islands', 1, true),
+    ('Chandigarh', 1, true),
+    (
+        'Dadra and Nagar Haveli and Daman and Diu',
+        1,
+        true
+    ),
+    ('Delhi', 1, true),
+    ('Jammu and Kashmir', 1, true),
+    ('Ladakh', 1, true),
+    ('Lakshadweep', 1, true),
+    ('Puducherry', 1, true);
 
 -- Major Cities for each State/UT
-INSERT INTO master.city (city_name, state_id, country_id, is_active)
-VALUES 
--- Andhra Pradesh
-('Visakhapatnam', 1, 1, true),
-('Vijayawada', 1, 1, true),
-('Guntur', 1, 1, true),
-('Tirupati', 1, 1, true),
+INSERT INTO
+    master.city (city_name, state_id, country_id, is_active)
+VALUES
+    -- Andhra Pradesh
+    ('Visakhapatnam', 1, 1, true),
+    ('Vijayawada', 1, 1, true),
+    ('Guntur', 1, 1, true),
+    ('Tirupati', 1, 1, true),
+    -- Arunachal Pradesh
+    ('Itanagar', 2, 1, true),
+    ('Naharlagun', 2, 1, true),
+    ('Pasighat', 2, 1, true),
+    -- Assam
+    ('Guwahati', 3, 1, true),
+    ('Silchar', 3, 1, true),
+    ('Dibrugarh', 3, 1, true),
+    -- Bihar
+    ('Patna', 4, 1, true),
+    ('Gaya', 4, 1, true),
+    ('Bhagalpur', 4, 1, true),
+    -- Chhattisgarh
+    ('Raipur', 5, 1, true),
+    ('Bhilai', 5, 1, true),
+    ('Bilaspur', 5, 1, true),
+    -- Goa
+    ('Panaji', 6, 1, true),
+    ('Margao', 6, 1, true),
+    ('Vasco da Gama', 6, 1, true),
+    -- Gujarat
+    ('Ahmedabad', 7, 1, true),
+    ('Surat', 7, 1, true),
+    ('Vadodara', 7, 1, true),
+    ('Rajkot', 7, 1, true),
+    -- Haryana
+    ('Gurugram', 8, 1, true),
+    ('Faridabad', 8, 1, true),
+    ('Panipat', 8, 1, true),
+    -- Himachal Pradesh
+    ('Shimla', 9, 1, true),
+    ('Manali', 9, 1, true),
+    ('Dharamshala', 9, 1, true),
+    -- Jharkhand
+    ('Ranchi', 10, 1, true),
+    ('Jamshedpur', 10, 1, true),
+    ('Dhanbad', 10, 1, true),
+    -- Karnataka
+    ('Bengaluru', 11, 1, true),
+    ('Mysuru', 11, 1, true),
+    ('Hubli-Dharwad', 11, 1, true),
+    ('Mangaluru', 11, 1, true),
+    -- Kerala
+    ('Thiruvananthapuram', 12, 1, true),
+    ('Kochi', 12, 1, true),
+    ('Kozhikode', 12, 1, true),
+    -- Madhya Pradesh
+    ('Bhopal', 13, 1, true),
+    ('Indore', 13, 1, true),
+    ('Jabalpur', 13, 1, true),
+    ('Gwalior', 13, 1, true),
+    -- Maharashtra
+    ('Mumbai', 14, 1, true),
+    ('Pune', 14, 1, true),
+    ('Nagpur', 14, 1, true),
+    ('Nashik', 14, 1, true),
+    -- Manipur
+    ('Imphal', 15, 1, true),
+    ('Thoubal', 15, 1, true),
+    ('Bishnupur', 15, 1, true),
+    -- Meghalaya
+    ('Shillong', 16, 1, true),
+    ('Tura', 16, 1, true),
+    ('Jowai', 16, 1, true),
+    -- Mizoram
+    ('Aizawl', 17, 1, true),
+    ('Lunglei', 17, 1, true),
+    ('Champhai', 17, 1, true),
+    -- Nagaland
+    ('Kohima', 18, 1, true),
+    ('Dimapur', 18, 1, true),
+    ('Mokokchung', 18, 1, true),
+    -- Odisha
+    ('Bhubaneswar', 19, 1, true),
+    ('Cuttack', 19, 1, true),
+    ('Rourkela', 19, 1, true),
+    -- Punjab
+    ('Chandigarh', 20, 1, true),
+    ('Ludhiana', 20, 1, true),
+    ('Amritsar', 20, 1, true),
+    ('Jalandhar', 20, 1, true),
+    -- Rajasthan
+    ('Jaipur', 21, 1, true),
+    ('Jodhpur', 21, 1, true),
+    ('Udaipur', 21, 1, true),
+    ('Kota', 21, 1, true),
+    -- Sikkim
+    ('Gangtok', 22, 1, true),
+    ('Namchi', 22, 1, true),
+    ('Gyalshing', 22, 1, true),
+    -- Tamil Nadu
+    ('Chennai', 23, 1, true),
+    ('Coimbatore', 23, 1, true),
+    ('Madurai', 23, 1, true),
+    ('Salem', 23, 1, true),
+    -- Telangana
+    ('Hyderabad', 24, 1, true),
+    ('Warangal', 24, 1, true),
+    ('Nizamabad', 24, 1, true),
+    -- Tripura
+    ('Agartala', 25, 1, true),
+    ('Udaipur', 25, 1, true),
+    ('Dharmanagar', 25, 1, true),
+    -- Uttar Pradesh
+    ('Lucknow', 26, 1, true),
+    ('Kanpur', 26, 1, true),
+    ('Varanasi', 26, 1, true),
+    ('Agra', 26, 1, true),
+    ('Noida', 26, 1, true),
+    -- Uttarakhand
+    ('Dehradun', 27, 1, true),
+    ('Haridwar', 27, 1, true),
+    ('Rishikesh', 27, 1, true),
+    -- West Bengal
+    ('Kolkata', 28, 1, true),
+    ('Howrah', 28, 1, true),
+    ('Durgapur', 28, 1, true),
+    ('Siliguri', 28, 1, true),
+    -- Andaman and Nicobar Islands
+    ('Port Blair', 29, 1, true),
+    ('Havelock Island', 29, 1, true),
+    -- Chandigarh
+    ('Chandigarh', 30, 1, true),
+    -- Dadra and Nagar Haveli and Daman and Diu
+    ('Daman', 31, 1, true),
+    ('Silvassa', 31, 1, true),
+    ('Diu', 31, 1, true),
+    -- Delhi
+    ('New Delhi', 32, 1, true),
+    ('North Delhi', 32, 1, true),
+    ('South Delhi', 32, 1, true),
+    ('East Delhi', 32, 1, true),
+    -- Jammu and Kashmir
+    ('Srinagar', 33, 1, true),
+    ('Jammu', 33, 1, true),
+    ('Anantnag', 33, 1, true),
+    -- Ladakh
+    ('Leh', 34, 1, true),
+    ('Kargil', 34, 1, true),
+    -- Lakshadweep
+    ('Kavaratti', 35, 1, true),
+    ('Agatti', 35, 1, true),
+    -- Puducherry
+    ('Puducherry', 36, 1, true),
+    ('Karaikal', 36, 1, true),
+    ('Mahe', 36, 1, true);
 
--- Arunachal Pradesh
-('Itanagar', 2, 1, true),
-('Naharlagun', 2, 1, true),
-('Pasighat', 2, 1, true),
-
--- Assam
-('Guwahati', 3, 1, true),
-('Silchar', 3, 1, true),
-('Dibrugarh', 3, 1, true),
-
--- Bihar
-('Patna', 4, 1, true),
-('Gaya', 4, 1, true),
-('Bhagalpur', 4, 1, true),
-
--- Chhattisgarh
-('Raipur', 5, 1, true),
-('Bhilai', 5, 1, true),
-('Bilaspur', 5, 1, true),
-
--- Goa
-('Panaji', 6, 1, true),
-('Margao', 6, 1, true),
-('Vasco da Gama', 6, 1, true),
-
--- Gujarat
-('Ahmedabad', 7, 1, true),
-('Surat', 7, 1, true),
-('Vadodara', 7, 1, true),
-('Rajkot', 7, 1, true),
-
--- Haryana
-('Gurugram', 8, 1, true),
-('Faridabad', 8, 1, true),
-('Panipat', 8, 1, true),
-
--- Himachal Pradesh
-('Shimla', 9, 1, true),
-('Manali', 9, 1, true),
-('Dharamshala', 9, 1, true),
-
--- Jharkhand
-('Ranchi', 10, 1, true),
-('Jamshedpur', 10, 1, true),
-('Dhanbad', 10, 1, true),
-
--- Karnataka
-('Bengaluru', 11, 1, true),
-('Mysuru', 11, 1, true),
-('Hubli-Dharwad', 11, 1, true),
-('Mangaluru', 11, 1, true),
-
--- Kerala
-('Thiruvananthapuram', 12, 1, true),    
-('Kochi', 12, 1, true),
-('Kozhikode', 12, 1, true),
-
--- Madhya Pradesh
-('Bhopal', 13, 1, true),
-('Indore', 13, 1, true),
-('Jabalpur', 13, 1, true),
-('Gwalior', 13, 1, true),
-
--- Maharashtra
-('Mumbai', 14, 1, true),
-('Pune', 14, 1, true),
-('Nagpur', 14, 1, true),
-('Nashik', 14, 1, true),
-
--- Manipur
-('Imphal', 15, 1, true),
-('Thoubal', 15, 1, true),
-('Bishnupur', 15, 1, true),
-
--- Meghalaya
-('Shillong', 16, 1, true),
-('Tura', 16, 1, true),
-('Jowai', 16, 1, true),
-
--- Mizoram
-('Aizawl', 17, 1, true),
-('Lunglei', 17, 1, true),
-('Champhai', 17, 1, true),
-
--- Nagaland
-('Kohima', 18, 1, true),
-('Dimapur', 18, 1, true),
-('Mokokchung', 18, 1, true),
-
--- Odisha
-('Bhubaneswar', 19, 1, true),
-('Cuttack', 19, 1, true),
-('Rourkela', 19, 1, true),
-
--- Punjab
-('Chandigarh', 20, 1, true),
-('Ludhiana', 20, 1, true),
-('Amritsar', 20, 1, true),
-('Jalandhar', 20, 1, true),
-
--- Rajasthan
-('Jaipur', 21, 1, true),
-('Jodhpur', 21, 1, true),
-('Udaipur', 21, 1, true),
-('Kota', 21, 1, true),
-
--- Sikkim
-('Gangtok', 22, 1, true),
-('Namchi', 22, 1, true),
-('Gyalshing', 22, 1, true),
-
--- Tamil Nadu
-('Chennai', 23, 1, true),
-('Coimbatore', 23, 1, true),
-('Madurai', 23, 1, true),
-('Salem', 23, 1, true),
-
--- Telangana
-('Hyderabad', 24, 1, true),
-('Warangal', 24, 1, true),
-('Nizamabad', 24, 1, true),
-
--- Tripura
-('Agartala', 25, 1, true),
-('Udaipur', 25, 1, true),
-('Dharmanagar', 25, 1, true),
-
--- Uttar Pradesh
-('Lucknow', 26, 1, true),
-('Kanpur', 26, 1, true),
-('Varanasi', 26, 1, true),
-('Agra', 26, 1, true),
-('Noida', 26, 1, true),
-
--- Uttarakhand
-('Dehradun', 27, 1, true),
-('Haridwar', 27, 1, true),
-('Rishikesh', 27, 1, true),
-
--- West Bengal
-('Kolkata', 28, 1, true),
-('Howrah', 28, 1, true),
-('Durgapur', 28, 1, true),
-('Siliguri', 28, 1, true),
-
--- Andaman and Nicobar Islands
-('Port Blair', 29, 1, true),
-('Havelock Island', 29, 1, true),
-
--- Chandigarh
-('Chandigarh', 30, 1, true),
-
--- Dadra and Nagar Haveli and Daman and Diu
-('Daman', 31, 1, true),
-('Silvassa', 31, 1, true),
-('Diu', 31, 1, true),
-
--- Delhi
-('New Delhi', 32, 1, true),
-('North Delhi', 32, 1, true),
-('South Delhi', 32, 1, true),
-('East Delhi', 32, 1, true),
-
--- Jammu and Kashmir
-('Srinagar', 33, 1, true),
-('Jammu', 33, 1, true),
-('Anantnag', 33, 1, true),
-
--- Ladakh
-('Leh', 34, 1, true),
-('Kargil', 34, 1, true),
-
--- Lakshadweep
-('Kavaratti', 35, 1, true),
-('Agatti', 35, 1, true),
-
--- Puducherry
-('Puducherry', 36, 1, true),
-('Karaikal', 36, 1, true),
-('Mahe', 36, 1, true);
+-- Languages
+-- Indian official languages
+INSERT INTO
+    master.language (
+        language_name,
+        language_code,
+        native_name,
+        is_active
+    )
+VALUES
+    ('Hindi', 'hi', 'हिन्दी', true),
+    ('English', 'en', 'English', true),
+    ('Tamil', 'ta', 'தமிழ்', true),
+    ('Bengali', 'bn', 'বাংলা', true),
+    ('Telugu', 'te', 'తెలుగు', true),
+    ('Marathi', 'mr', 'मराठी', true),
+    ('Gujarati', 'gu', 'ગુજરાતી', true),
+    ('Malayalam', 'ml', 'മലയാളം', true),
+    ('Kannada', 'kn', 'ಕನ್ನಡ', true),
+    ('Odia', 'or', 'ଓଡ଼ିଆ', true),
+    ('Punjabi', 'pa', 'ਪੰਜਾਬੀ', true),
+    ('Assamese', 'as', 'অসমীয়া', true),
+    ('Maithili', 'mai', 'मैथिली', true),
+    ('Urdu', 'ur', 'اردو', true),
+    ('Santhali', 'sat', 'ᱥᱟᱱᱛᱟᱲᱤ', true),
+    ('Kashmiri', 'ks', 'कॉशुर', true),
+    ('Dogri', 'doi', 'डोगरी', true),
+    ('Manipuri', 'mni', 'মণিপুরী', true),
+    ('Nepali', 'ne', 'नेपाली', true),
+    ('Sanskrit', 'sa', 'संस्कृत', true),
+    ('Konkani', 'gom', 'गोमेली', true),
+    ('Sindhi', 'sd', 'سنڌي', true);
