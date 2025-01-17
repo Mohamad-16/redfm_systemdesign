@@ -4,6 +4,13 @@ get:
   summary: Get status of all contest phases
   description: Returns information about registration, voting, and completed contests
   operationId: getContestStatus
+  parameters:
+    - name: stationId
+      in: query
+      schema:
+        type: integer
+        format: int64
+        description: Filter by station ID
   responses:
     '200':
       description: Contest status information

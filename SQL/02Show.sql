@@ -44,7 +44,7 @@ CREATE TABLE "show"."live_chat" (
   "title" varchar(1000) NOT NULL,
   "description" text,
   "show_id" bigint,
-  "zoom_meeting_link" text NOT NULL,
+  "meeting_link" text NOT NULL,
   "start_time" timestamptz NOT NULL,
   "end_time" timestamptz NOT NULL,
   "status" varchar(20) DEFAULT 'Draft',

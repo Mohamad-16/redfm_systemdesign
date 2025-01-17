@@ -38,7 +38,7 @@ Table show.live_chat {
   title varchar(1000) [not null]
   description text
   show_id bigint [ref: > show.show.id, note: 'Optional reference to associated show']
-  zoom_meeting_link text [not null]
+  meeting_link text [not null]
   start_time timestamptz [not null]
   end_time timestamptz [not null]
   status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Live", "Cancelled"'] // Draft, Live, Cancelled
