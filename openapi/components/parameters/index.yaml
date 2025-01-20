@@ -43,3 +43,11 @@ Search:
   schema:
     type: string
   required: false
+
+IsAll:
+  name: isAll
+  in: query
+  description: Whether to return all items
+  schema:
+    type: boolean
+  required: false

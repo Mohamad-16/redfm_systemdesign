@@ -22,6 +22,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
       security:
         - cmsAuth: []
       responses:
@@ -751,6 +752,13 @@ components:
       schema:
         type: string
       required: false
+    IsAll:
+      name: isAll
+      in: query
+      description: Whether to return all items
+      schema:
+        type: boolean
+      required: false
     station-id:
       name: stationId
       in: path
@@ -878,6 +886,17 @@ components:
         cityName:
           type: string
           description: Name of the city
+    group-tag-basic:
+      type: object
+      description: Group tag details
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Unique identifier for the group tag
+        name:
+          type: string
+          description: Name of the group tag
     station:
       type: object
       description: Radio station details
@@ -976,6 +995,11 @@ components:
                   url:
                     type: string
                     format: uri
+            groupTags:
+              type: array
+              description: Group tags associated with the station
+              items:
+                $ref: '#/components/schemas/group-tag-basic'
             seoDescription:
               type: string
               description: SEO description text

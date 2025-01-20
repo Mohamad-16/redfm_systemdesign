@@ -22,6 +22,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: isActive
           in: query
           description: Filter by active status
@@ -132,6 +133,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: isActive
           in: query
           description: Filter by active status
@@ -237,6 +239,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: isActive
           in: query
           description: Filter by active status
@@ -560,6 +563,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: countryId
           in: query
           description: Filter by country ID
@@ -606,6 +610,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: stateId
           in: query
           description: Filter by state ID
@@ -658,6 +663,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: isActive
           in: query
           description: Filter by active status
@@ -698,6 +704,7 @@ paths:
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
         - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: isActive
           in: query
           description: Filter by active status
@@ -971,6 +978,13 @@ components:
       description: Search term
       schema:
         type: string
+      required: false
+    IsAll:
+      name: isAll
+      in: query
+      description: Whether to return all items
+      schema:
+        type: boolean
       required: false
   schemas:
     genre:

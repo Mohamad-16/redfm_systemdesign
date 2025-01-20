@@ -95,6 +95,11 @@ allOf:
             url:
               type: string
               format: uri
+      groupTags:
+        type: array
+        description: Group tags associated with the station
+        items:
+          $ref: "../master/group-tag-basic.yaml"
       seoDescription:
         type: string
         description: SEO description text
