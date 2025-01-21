@@ -22,8 +22,8 @@ paths:
     $ref: './paths/event/index.yaml#/~1v1~1event'
   /v1/event/{eventId}:
     $ref: './paths/event/index.yaml#/~1v1~1event~1{eventId}'
-  /v1/event/registration:
-    $ref: './paths/event/index.yaml#/~1v1~1event~1registration'
+  # /v1/event/registration:
+  #   $ref: './paths/event/index.yaml#/~1v1~1event~1registration'
   /v1/event/flashback:
     $ref: './paths/event/index.yaml#/~1v1~1event~1flashback'
   /v1/event/{eventId}/flashback:

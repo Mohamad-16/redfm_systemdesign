@@ -131,7 +131,6 @@ Table station.station_group_tag_map {
   station_id bigint [ref: > station.station.id]
   group_tag_id bigint [ref: > station.group_tag.id]
   is_active boolean [default:true]
-  is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)
   created_at timestamptz [default: `now()`]

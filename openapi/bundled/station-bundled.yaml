@@ -249,6 +249,10 @@ paths:
       security:
         - cmsAuth: []
       parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
         - name: includeInactive
           in: query
           schema:
@@ -479,33 +483,17 @@ paths:
           description: Group tag not found
         '500':
           description: Internal server error
-  /v1/user/stations:
-    get:
-      tags:
-        - Station
-      summary: Get list of stations for a user with their roles
-      operationId: getUserStations
-      security:
-        - cmsAuth: []
-      responses:
-        '200':
-          description: Successfully retrieved user's stations with roles
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/UserStationResponse'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
   /v1/role:
     get:
       tags:
         - Roles
       summary: List all roles
       description: Get a list of all available roles in the system
+      parameters:
+        - $ref: '#/components/parameters/PageNumber'
+        - $ref: '#/components/parameters/PageSize'
+        - $ref: '#/components/parameters/Search'
+        - $ref: '#/components/parameters/IsAll'
       operationId: listRoles
       security:
         - cmsAuth: []
@@ -515,9 +503,14 @@ paths:
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/role'
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/role'
+                  total:
+                    type: integer
         '401':
           $ref: '#/components/responses/unauthorized'
         '500':
@@ -1089,26 +1082,6 @@ components:
         stationName:
           type: string
           description: Name of the station
-    UserStationResponse:
-      type: object
-      properties:
-        stations:
-          type: array
-          items:
-            type: object
-            properties:
-              stationId:
-                type: integer
-                format: int64
-              stationName:
-                type: string
-              roleId:
-                type: integer
-                format: int64
-              roleName:
-                type: string
-              roleDescription:
-                type: string
     permission:
       type: object
       description: Permission details

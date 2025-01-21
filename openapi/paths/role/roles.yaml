@@ -3,6 +3,11 @@ get:
     - Roles
   summary: List all roles
   description: Get a list of all available roles in the system
+  parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - $ref: '../../components/parameters/index.yaml#/Search'
+    - $ref: '../../components/parameters/index.yaml#/IsAll'
   operationId: listRoles
   security:
     - cmsAuth: []
@@ -12,9 +17,14 @@ get:
       content:
         application/json:
           schema:
-            type: array
-            items:
-              $ref: '../../components/schemas/role/role.yaml'
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/role/role.yaml'
+              total:
+                type: integer
     '401':
       $ref: '../../components/responses/unauthorized.yaml'
     '500':

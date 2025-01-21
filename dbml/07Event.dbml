@@ -16,7 +16,7 @@ Table event.event {
   end_time time
   age_restriction varchar(20)
   live_performance varchar(50)
-  venue JSONB // obj of { name, address, latitude, longitude }
+  venue text // obj of { name, address, latitude, longitude }
   geo_coordinates JSONB // obj of { lat, long}
   address_landmark varchar(1000)
   booking_price decimal

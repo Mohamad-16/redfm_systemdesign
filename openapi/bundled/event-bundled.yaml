@@ -193,91 +193,6 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/event/registration:
-    get:
-      tags:
-        - Event
-      summary: List event registrations
-      description: Get a list of registrations for all events with optional filtering
-      operationId: listRegistrations
-      parameters:
-        - $ref: '#/components/parameters/PageNumber'
-        - $ref: '#/components/parameters/PageSize'
-        - $ref: '#/components/parameters/Search'
-        - name: eventId
-          in: query
-          schema:
-            type: string
-        - name: userId
-          in: query
-          schema:
-            type: string
-        - name: status
-          in: query
-          schema:
-            type: string
-            enum:
-              - REGISTERED
-              - CONFIRMED
-              - CANCELLED
-              - ATTENDED
-        - name: paymentStatus
-          in: query
-          schema:
-            type: string
-            enum:
-              - PENDING
-              - COMPLETED
-              - FAILED
-              - REFUNDED
-      responses:
-        '200':
-          description: List of registrations
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/registration'
-                  total:
-                    type: integer
-                    format: int64
-                    description: Total number of items
-        '401':
-          $ref: '#/components/responses/unauthorized'
-    post:
-      tags:
-        - Event
-      summary: Register for event
-      description: Submit a new registration for an event
-      operationId: registerForEvent
-      security:
-        - subscriberAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/registration'
-      responses:
-        '201':
-          description: Registration submitted successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/registration'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '409':
-          description: Event is full or user has already registered
-          $ref: '#/components/responses/conflict'
   /v1/event/flashback:
     get:
       tags:
@@ -756,88 +671,6 @@ components:
           type: string
           format: date-time
           description: Timestamp when the event was deleted
-    registration:
-      type: object
-      description: Represents an event registration
-      properties:
-        id:
-          type: string
-          description: Unique identifier for the registration
-        eventId:
-          type: string
-          description: ID of the event
-        userId:
-          type: string
-          description: ID of the registered user
-        registrationDate:
-          type: string
-          format: date-time
-          description: Date and time of registration
-        ticketNumber:
-          type: string
-          description: Unique ticket number for the registration
-        numberOfTickets:
-          type: integer
-          minimum: 1
-          maximum: 10
-          default: 1
-          description: Number of tickets requested
-        totalAmount:
-          type: number
-          format: float
-          minimum: 0
-          description: Total amount paid for the tickets
-        paymentStatus:
-          type: string
-          enum:
-            - Pending
-            - Completed
-            - Failed
-            - Refunded
-          default: Pending
-          description: Status of the payment
-        paymentId:
-          type: string
-          description: ID of the payment transaction
-        attendeeDetails:
-          type: array
-          items:
-            type: object
-            properties:
-              name:
-                type: string
-              email:
-                type: string
-                format: email
-              phone:
-                type: string
-              age:
-                type: integer
-                minimum: 0
-            required:
-              - name
-              - email
-              - phone
-          description: Details of all attendees
-        status:
-          type: string
-          enum:
-            - Registered
-            - Confirmed
-            - Cancelled
-            - Attended
-          default: Registered
-          description: Status of the registration
-        qrCodeUrl:
-          type: string
-          format: uri
-          description: URL to the QR code for entry validation
-      required:
-        - eventId
-        - userId
-        - registrationDate
-        - numberOfTickets
-        - attendeeDetails
     flashback-item:
       type: object
       description: Schema for a flashback gallery item
@@ -965,22 +798,6 @@ components:
             required:
               - code
               - message
-    conflict:
-      description: The request conflicts with existing data
-      content:
-        application/json:
-          schema:
-            type: object
-            properties:
-              code:
-                type: string
-                example: CONFLICT
-              message:
-                type: string
-                example: The request conflicts with existing data
-            required:
-              - code
-              - message
     internal-server-error:
       description: Internal Server Error
       content:
@@ -1025,6 +842,22 @@ components:
               - code
               - message
               - errors
+    conflict:
+      description: The request conflicts with existing data
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code:
+                type: string
+                example: CONFLICT
+              message:
+                type: string
+                example: The request conflicts with existing data
+            required:
+              - code
+              - message
     server:
       description: Internal server error
       content:

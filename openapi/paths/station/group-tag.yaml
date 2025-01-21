@@ -7,6 +7,10 @@ get:
   security:
     - cmsAuth: []
   parameters:
+    - $ref: '../../components/parameters/index.yaml#/PageNumber'
+    - $ref: '../../components/parameters/index.yaml#/PageSize'
+    - $ref: '../../components/parameters/index.yaml#/Search'
+    - $ref: '../../components/parameters/index.yaml#/IsAll'
     - name: includeInactive
       in: query
       schema:

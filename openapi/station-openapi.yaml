@@ -40,8 +40,8 @@ paths:
     parameters:
       - $ref: './components/parameters/group-tag-id.yaml'
     $ref: './paths/station/group-tag-stations.yaml'
-  /v1/user/stations:
-    $ref: './paths/station/user-stations.yaml'
+  # /v1/user/stations:
+  #   $ref: './paths/station/user-stations.yaml'
   /v1/role:
     $ref: './paths/role/roles.yaml'
   /v1/role/{roleId}:

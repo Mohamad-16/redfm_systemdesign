@@ -30,13 +30,11 @@ properties:
     items:
       type: string
   stationDetails:
-    $ref: '../station/station-basic.yaml'
-  countryDetails:
-    $ref: '../master/country-basic.yaml'
-  stateDetails:
-    $ref: '../master/state-basic.yaml'
-  cityDetails:
-    $ref: '../master/city-basic.yaml'
+    type: array
+    description: List of station details
+    items:
+      $ref: '../station/station-basic.yaml'
+ 
   seoKeywords:
     type: array
     description: List of SEO keywords for the redline
