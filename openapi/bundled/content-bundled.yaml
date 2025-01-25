@@ -517,9 +517,6 @@ components:
           items:
             type: string
             maxLength: 1000
-        readTimeMinutes:
-          type: integer
-          description: Estimated reading time in minutes
         isFeatured:
           type: boolean
           default: false
