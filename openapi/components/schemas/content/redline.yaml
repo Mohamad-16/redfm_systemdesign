@@ -7,16 +7,19 @@ properties:
   title:
     type: string
     description: Title of the redline
+  description:
+    type: string
+    description: Description of the redline
   category:
     type: string
     description: Category of the redline
   contentBody:
     type: string
     description: Main content of the redline in HTML format
-  coverImageUrl:
+  thumbnailUrl:
     type: string
     format: uri
-    description: URL to the cover image
+    description: URL to the thumbnail image
   authorName:
     type: string
     description: Name of the author
@@ -33,8 +36,7 @@ properties:
     type: array
     description: List of station details
     items:
-      $ref: '../station/station-basic.yaml'
- 
+      $ref: "../station/station-basic.yaml"
   seoKeywords:
     type: array
     description: List of SEO keywords for the redline

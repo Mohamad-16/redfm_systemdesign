@@ -15,9 +15,12 @@ properties:
     type: string
     maxLength: 1000
     description: Name of the event
-  desc:
+  description:
     type: string
-    description: Detailed description of the event
+    description: Short text description of the event 
+  contentBody:
+    type: string
+    description: Content body of the event in HTML format
   eventCategoryDetail:
     type: object
     properties:

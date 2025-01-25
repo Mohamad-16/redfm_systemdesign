@@ -404,6 +404,16 @@ paths:
           $ref: '#/components/responses/not-found'
 components:
   schemas:
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     subscriber-signup-request:
       type: object
       required:
@@ -423,8 +433,7 @@ components:
           format: password
           description: Password for the subscriber account
         stationDetail:
-          type: object
-          description: Object of { uid, station_id, station_name }
+          $ref: '#/components/schemas/station-basic'
         geoCoordinates:
           type: object
           description: Object of { lat, long }
@@ -432,24 +441,21 @@ components:
       type: object
       description: Subscriber login response
       properties:
+        refreshToken:
+          type: string
+          description: Refresh token for authentication
         token:
           type: string
-          description: JWT token for authentication
-        subscriber:
-          type: object
-          properties:
-            id:
-              type: string
-              description: Subscriber's unique identifier
-            name:
-              type: string
-              description: Subscriber's full name
-            isActive:
-              type: boolean
-              description: Whether the subscriber account is active
-      required:
-        - token
-        - subscriber
+          description: JWT token for authentication public int? Id { get; set; }
+        name:
+          type: string
+          description: Subscriber's full name
+        email:
+          type: string
+          description: Subscriber's email address
+        id:
+          type: string
+          description: Subscriber's unique identifier
     subscriber-login-request:
       type: object
       description: Subscriber login request
@@ -549,8 +555,7 @@ components:
           type: string
           description: Full name of the subscriber
         stationDetail:
-          type: object
-          description: Object of { uid, station_id, station_name }
+          $ref: '#/components/schemas/station-basic'
         geoCoordinates:
           type: object
           description: Object of { lat, long }
@@ -634,14 +639,7 @@ components:
         pinCode:
           type: string
         stationDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: integer
-            stationName:
-              type: string
+          $ref: '#/components/schemas/station-basic'
         rjDetail:
           $ref: '#/components/schemas/profile-basic'
         reason:
@@ -689,16 +687,6 @@ components:
           type: integer
           format: int64
           description: Total number of items
-    station-basic:
-      type: object
-      description: Basic station details
-      properties:
-        stationId:
-          type: string
-          description: ID of the station
-        stationName:
-          type: string
-          description: Name of the station
     create-request:
       type: object
       required:

@@ -41,29 +41,10 @@ properties:
     format: date-time
     description: End date and time for banner display
   stationDetails:
-    type: object
+    type: array
     description: Station details for the banner
-    properties:
-      uid:
-        type: string
-        format: uuid
-      stationId:
-        type: string
-        format: uuid
-      stationName:
-        type: string
-  regionDetails:
-    type: object
-    description: Region details for the banner
-    properties:
-      uid:
-        type: string
-        format: uuid
-      regionId:
-        type: string
-        format: uuid
-      regionName:
-        type: string
+    items:
+      $ref: '../station/station-basic.yaml'
   countryDetails:
     $ref: '../master/country-basic.yaml'
   stateDetails:

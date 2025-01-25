@@ -10,7 +10,7 @@ parameters:
       required: true
       schema:
         type: string
-        enum: [audio, video, episode, show]
+        enum: [Audio, Video, Episode, Show]
 get:
   tags:
     - User Preferences

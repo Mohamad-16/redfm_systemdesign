@@ -18,11 +18,11 @@ get:
     - N is determined by pageSize parameter
   operationId: listEpisodes
   parameters:
-    - $ref: '../../components/parameters/index.yaml#/PageNumber'
-    - $ref: '../../components/parameters/index.yaml#/PageSize'
-    - $ref: '../../components/parameters/index.yaml#/Search'
-    - $ref: '../../components/parameters/index.yaml#/SortBy'
-    - $ref: '../../components/parameters/index.yaml#/SortOrder'
+    - $ref: "../../components/parameters/index.yaml#/PageNumber"
+    - $ref: "../../components/parameters/index.yaml#/PageSize"
+    - $ref: "../../components/parameters/index.yaml#/Search"
+    - $ref: "../../components/parameters/index.yaml#/SortBy"
+    - $ref: "../../components/parameters/index.yaml#/SortOrder"
     - name: currentEpisodeId
       in: query
       schema:
@@ -35,7 +35,7 @@ get:
         enum: [Draft, Active]
       description: Filter episodes by status
   responses:
-    '200':
+    "200":
       description: List of episodes
       content:
         application/json:
@@ -45,22 +45,22 @@ get:
               data:
                 type: array
                 items:
-                  $ref: '../../components/schemas/media/episode.yaml'
+                  $ref: "../../components/schemas/media/episode.yaml"
               total:
                 type: integer
                 format: int64
                 description: Total number of items
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '404':
-      $ref: '../../components/responses/not-found.yaml'
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+    "404":
+      $ref: "../../components/responses/not-found.yaml"
 
 post:
   tags:
-    - Media Episode
-  summary: Create episode
-  description: Create a new episode for media content 
-  operationId: createEpisode
+    - Media Episodes
+  summary: Create episodes
+  description: Create a new episodes for media content
+  operationId: createEpisodes
   security:
     - cmsAuth: []
   requestBody:
@@ -68,19 +68,70 @@ post:
     content:
       application/json:
         schema:
-          $ref: '../../components/schemas/media/episode.yaml'
+          type: array
+          items:
+            $ref: "../../components/schemas/media/episode.yaml"
   responses:
-    '201':
+    "201":
       description: Episode created successfully
       content:
         application/json:
           schema:
-            $ref: '../../components/schemas/media/episode.yaml'
-    '400':
-      $ref: '../../components/responses/bad-request.yaml'
-    '401':
-      $ref: '../../components/responses/unauthorized.yaml'
-    '403':
-      $ref: '../../components/responses/forbidden.yaml'
-    '404':
-      $ref: '../../components/responses/not-found.yaml'
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: "../../components/schemas/media/episode.yaml"
+              error:
+                type: boolean
+              message:
+                type: string
+    "400":
+      $ref: "../../components/responses/bad-request.yaml"
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+    "403":
+      $ref: "../../components/responses/forbidden.yaml"
+    "404":
+      $ref: "../../components/responses/not-found.yaml"
+put:
+  tags:
+    - Media Episodes
+  summary: Update episodes
+  description: Update episodes for media content
+  operationId: updateEpisodes
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            $ref: "../../components/schemas/media/episode.yaml"
+  responses:
+    "201":
+      description: Episode created successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: array
+                items:
+                  $ref: "../../components/schemas/media/episode.yaml"
+              error:
+                type: boolean
+              message:
+                type: string
+    "400":
+      $ref: "../../components/responses/bad-request.yaml"
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+    "403":
+      $ref: "../../components/responses/forbidden.yaml"
+    "404":
+      $ref: "../../components/responses/not-found.yaml"

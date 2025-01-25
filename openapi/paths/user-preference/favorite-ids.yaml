@@ -17,7 +17,7 @@ post:
           properties:
             contentType:
               type: string
-              enum: [audio, video, episode, show]
+              enum: [Audio, Video, Episode, Show]
             contentIds:
               type: array
               items:

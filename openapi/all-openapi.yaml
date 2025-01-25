@@ -39,6 +39,8 @@ paths:
     $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user~1{userId}'
   /v1/cms/user:
     $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user'
+  /v1/cms/user/me:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user~1me'
   
 
 # Content paths
@@ -199,23 +201,24 @@ paths:
 
  # Media paths
   /v1/media:
-    $ref: './paths/media/index.yaml#/~1v1~1media'
+    $ref: "./paths/media/media.yaml"
   /v1/media/{mediaId}:
-    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}'
-  /v1/media/{mediaId}/episodes:
-    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}~1episodes'
-  /v1/media/{mediaId}/episodes/{episodeId}:
-    $ref: './paths/media/index.yaml#/~1v1~1media~1{mediaId}~1episodes~1{episodeId}'
-  /v1/media/{mediaId}/episodes/{episodeId}/live:
-    $ref: './paths/media/media-episode-id-live.yaml'
+    $ref: "./paths/media/media-id.yaml"
   /v1/media/{mediaId}/live:
-    $ref: './paths/media/media-id-live.yaml'
+    $ref: "./paths/media/media-id-live.yaml"
   /v1/media/{mediaId}/status:
-    $ref: './paths/media/media-id-status.yaml'
+    $ref: "./paths/media/media-id-status.yaml"
   # Media Episode Navigation paths
+  /v1/media/{mediaId}/episodes:
+    $ref: "./paths/media/episodes.yaml"
+  /v1/media/{mediaId}/episode/{episodeId}:
+    $ref: "./paths/media/episode-id.yaml"
+  /v1/media/{mediaId}/episode:
+    $ref: "./paths/media/episode.yaml"
+  /v1/media/{mediaId}/episodes/{episodeId}/live:
+    $ref: "./paths/media/media-episode-id-live.yaml"
   /v1/media/{mediaId}/episodes/{episodeId}/navigation:
-    $ref: './paths/media/episode-navigation.yaml'
-
+    $ref: "./paths/media/episode-navigation.yaml"
 
 
 # Poll paths

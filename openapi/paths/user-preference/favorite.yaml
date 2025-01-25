@@ -18,7 +18,7 @@ post:
           properties:
             contentType:
               type: string
-              enum: [audio, video, episode, show]
+              enum: [Audio, Video, Episode, Show]
             contentId:
               type: integer
               format: int64
@@ -51,7 +51,7 @@ get:
       description: Filter by content type
       schema:
         type: string
-        enum: [audio, video, episode, show]
+        enum: [Audio, Video, Episode, Show]
     - name: pageNumber
       in: query
       schema:

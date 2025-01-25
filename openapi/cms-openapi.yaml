@@ -39,3 +39,5 @@ paths:
     $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user~1{userId}'
   /v1/cms/user:
     $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user'
+  /v1/cms/user/me:
+    $ref: './paths/cms/auth.yaml#/~1v1~1cms~1user~1me'

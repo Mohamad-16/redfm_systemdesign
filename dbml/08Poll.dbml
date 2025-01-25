@@ -3,14 +3,14 @@
 Table poll.poll {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
-  description text
-  question_text varchar(1000) [not null]
+  description text 
+  question_text varchar(1000) 
   thumbnail_image_url text
-  poll_start_date timestamptz [not null,default: `now()`]
-  poll_end_date timestamptz [not null]
+  poll_start_date timestamptz [default: `now()`]
+  poll_end_date timestamptz 
   station_details JSONB // Obj of { stationId, stationName }
   language_details JSONB // Obj of { languageId, languageName }
-  options JSONB // Array of { optionId, optionText }
+  options JSONB [not null] // Array of { optionId, optionText }
   topic_type_details JSONB // Obj of { topicTypeId, topicTypeName }
   topic_url text
   status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"

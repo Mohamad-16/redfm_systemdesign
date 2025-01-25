@@ -11,7 +11,7 @@ properties:
     description: ID of the subscriber
   contentType:
     type: string
-    enum: [audio, video, episode, show]
+    enum: [Audio, Video, Episode, Show]
     description: Type of the content
   contentId:
     type: integer

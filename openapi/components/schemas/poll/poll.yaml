@@ -7,6 +7,10 @@ properties:
   title:
     type: string
     description: Title or question of the poll
+  thumbnailImageUrl:
+    type: string
+    format: uri
+    description: URL for the poll thumbnail image
   description:
     type: string
     description: Additional description or context for the poll
@@ -21,10 +25,6 @@ properties:
         text:
           type: string
           description: Text of the option
-        imageUrl:
-          type: string
-          format: uri
-          description: Optional image URL for the option
         count:
           type: integer
           minimum: 0
@@ -54,13 +54,7 @@ properties:
     type: array
     description: List of stations where this poll appears
     items:
-      type: object
-      required:
-        - stationId
-      properties:
-        stationId:
-          type: string
-          description: ID of the station
+      $ref: "../station/station-basic.yaml"
   languageDetails:
     type: array
     items:

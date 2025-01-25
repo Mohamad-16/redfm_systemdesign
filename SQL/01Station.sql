@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T12:32:39.845Z
+-- Generated at: 2025-01-25T12:24:02.193Z
 
 CREATE SCHEMA "station";
 
@@ -136,7 +136,6 @@ CREATE TABLE "station"."station_group_tag_map" (
   "station_id" bigint,
   "group_tag_id" bigint,
   "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
   "created_at" timestamptz DEFAULT (now())

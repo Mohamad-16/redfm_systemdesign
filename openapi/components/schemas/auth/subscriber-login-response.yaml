@@ -1,21 +1,19 @@
 type: object
 description: Subscriber login response
 properties:
+  refreshToken:
+    type: string
+    description: Refresh token for authentication
   token:
     type: string
     description: JWT token for authentication
-  subscriber:
-    type: object
-    properties:
-      id:
-        type: string
-        description: Subscriber's unique identifier
-      name:
-        type: string
-        description: Subscriber's full name
-      isActive:
-        type: boolean
-        description: Whether the subscriber account is active
-required:
-  - token
-  - subscriber
+      public int? Id { get; set; }
+  name:
+    type: string
+    description: Subscriber's full name
+  email:
+    type: string
+    description: Subscriber's email address
+  id:
+    type: string
+    description: Subscriber's unique identifier

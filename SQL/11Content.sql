@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-24T05:34:17.780Z
+-- Generated at: 2025-01-25T12:24:47.500Z
 
 CREATE SCHEMA "content";
 
@@ -9,6 +9,7 @@ CREATE TABLE "content"."redline" (
   "thumbnail_url" text,
   "title" varchar(1000) NOT NULL,
   "description" text,
+  "content_body" text,
   "category" varchar(1000),
   "station_details" JSONB,
   "published_at" timestamptz,

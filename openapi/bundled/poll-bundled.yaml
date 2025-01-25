@@ -379,6 +379,16 @@ components:
         type: string
       required: false
   schemas:
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     language-basic:
       type: object
       description: Basic language details
@@ -399,6 +409,10 @@ components:
         title:
           type: string
           description: Title or question of the poll
+        thumbnailImageUrl:
+          type: string
+          format: uri
+          description: URL for the poll thumbnail image
         description:
           type: string
           description: Additional description or context for the poll
@@ -413,10 +427,6 @@ components:
               text:
                 type: string
                 description: Text of the option
-              imageUrl:
-                type: string
-                format: uri
-                description: Optional image URL for the option
               count:
                 type: integer
                 minimum: 0
@@ -446,13 +456,7 @@ components:
           type: array
           description: List of stations where this poll appears
           items:
-            type: object
-            required:
-              - stationId
-            properties:
-              stationId:
-                type: string
-                description: ID of the station
+            $ref: '#/components/schemas/station-basic'
         languageDetails:
           type: array
           items:

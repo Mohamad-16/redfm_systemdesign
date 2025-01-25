@@ -471,36 +471,6 @@ components:
         stationName:
           type: string
           description: Name of the station
-    country-basic:
-      type: object
-      description: Represents basic country information
-      properties:
-        countryId:
-          type: integer
-          description: Unique identifier for the country
-        countryName:
-          type: string
-          description: Name of the country
-    state-basic:
-      type: object
-      description: Represents basic state information
-      properties:
-        stateId:
-          type: integer
-          description: Unique identifier for the state
-        stateName:
-          type: string
-          description: Name of the state
-    city-basic:
-      type: object
-      description: Represents basic city information
-      properties:
-        cityId:
-          type: integer
-          description: Unique identifier for the city
-        cityName:
-          type: string
-          description: Name of the city
     redline:
       type: object
       description: Represents a redline content type
@@ -511,16 +481,19 @@ components:
         title:
           type: string
           description: Title of the redline
+        description:
+          type: string
+          description: Description of the redline
         category:
           type: string
           description: Category of the redline
         contentBody:
           type: string
           description: Main content of the redline in HTML format
-        coverImageUrl:
+        thumbnailUrl:
           type: string
           format: uri
-          description: URL to the cover image
+          description: URL to the thumbnail image
         authorName:
           type: string
           description: Name of the author
@@ -534,13 +507,10 @@ components:
           items:
             type: string
         stationDetails:
-          $ref: '#/components/schemas/station-basic'
-        countryDetails:
-          $ref: '#/components/schemas/country-basic'
-        stateDetails:
-          $ref: '#/components/schemas/state-basic'
-        cityDetails:
-          $ref: '#/components/schemas/city-basic'
+          type: array
+          description: List of station details
+          items:
+            $ref: '#/components/schemas/station-basic'
         seoKeywords:
           type: array
           description: List of SEO keywords for the redline
@@ -584,6 +554,36 @@ components:
             - Draft
             - Active
           description: New status value for the item
+    country-basic:
+      type: object
+      description: Represents basic country information
+      properties:
+        countryId:
+          type: integer
+          description: Unique identifier for the country
+        countryName:
+          type: string
+          description: Name of the country
+    state-basic:
+      type: object
+      description: Represents basic state information
+      properties:
+        stateId:
+          type: integer
+          description: Unique identifier for the state
+        stateName:
+          type: string
+          description: Name of the state
+    city-basic:
+      type: object
+      description: Represents basic city information
+      properties:
+        cityId:
+          type: integer
+          description: Unique identifier for the city
+        cityName:
+          type: string
+          description: Name of the city
     web-story:
       type: object
       description: Represents a web story content type

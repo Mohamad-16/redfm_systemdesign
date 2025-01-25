@@ -32,10 +32,10 @@ paths:
                 contentType:
                   type: string
                   enum:
-                    - audio
-                    - video
-                    - episode
-                    - show
+                    - Audio
+                    - Video
+                    - Episode
+                    - Show
                 contentId:
                   type: integer
                   format: int64
@@ -69,10 +69,10 @@ paths:
           schema:
             type: string
             enum:
-              - audio
-              - video
-              - episode
-              - show
+              - Audio
+              - Video
+              - Episode
+              - Show
         - name: pageNumber
           in: query
           schema:
@@ -122,10 +122,10 @@ paths:
                 contentType:
                   type: string
                   enum:
-                    - audio
-                    - video
-                    - episode
-                    - show
+                    - Audio
+                    - Video
+                    - Episode
+                    - Show
                 contentIds:
                   type: array
                   items:
@@ -171,10 +171,10 @@ paths:
         schema:
           type: string
           enum:
-            - audio
-            - video
-            - episode
-            - show
+            - Audio
+            - Video
+            - Episode
+            - Show
     get:
       tags:
         - User Preferences
@@ -238,10 +238,10 @@ components:
         contentType:
           type: string
           enum:
-            - audio
-            - video
-            - episode
-            - show
+            - Audio
+            - Video
+            - Episode
+            - Show
           description: Type of the content
         contentId:
           type: integer

@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-13T15:59:30.511Z
+-- Generated at: 2025-01-25T12:24:11.415Z
 
 CREATE SCHEMA "customer";
 
@@ -34,7 +34,6 @@ CREATE TABLE "customer"."subscriber" (
 CREATE TABLE "customer"."session" (
   "id" BIGSERIAL PRIMARY KEY,
   "subscriber_id" bigint,
-  "session_token" varchar(500) NOT NULL,
   "refresh_token" varchar(500) NOT NULL,
   "expires_at" timestamptz NOT NULL,
   "created_at" timestamptz DEFAULT (now())
@@ -83,6 +82,6 @@ COMMENT ON COLUMN "customer"."request_submissions"."request_type" IS 'enum: lets
 
 COMMENT ON COLUMN "customer"."request_submissions"."status" IS 'enum: Pending, In Progress, Completed';
 
-ALTER TABLE "customer"."request_submissions" ADD FOREIGN KEY ("subscriber_id") REFERENCES "customer"."subscriber" ("id");
-
 ALTER TABLE "customer"."session" ADD FOREIGN KEY ("subscriber_id") REFERENCES "customer"."subscriber" ("id");
+
+ALTER TABLE "customer"."request_submissions" ADD FOREIGN KEY ("subscriber_id") REFERENCES "customer"."subscriber" ("id") ON DELETE SET NULL ON UPDATE NO ACTION;

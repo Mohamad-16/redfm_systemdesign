@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-04T15:47:56.562Z
+-- Generated at: 2025-01-25T12:24:33.996Z
 
 CREATE SCHEMA "poll";
 
@@ -8,13 +8,13 @@ CREATE TABLE "poll"."poll" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
   "description" text,
-  "question_text" varchar(1000) NOT NULL,
+  "question_text" varchar(1000),
   "thumbnail_image_url" text,
-  "poll_start_date" timestamptz NOT NULL DEFAULT (now()),
-  "poll_end_date" timestamptz NOT NULL,
+  "poll_start_date" timestamptz DEFAULT (now()),
+  "poll_end_date" timestamptz,
   "station_details" JSONB,
   "language_details" JSONB,
-  "options" JSONB,
+  "options" JSONB NOT NULL,
   "topic_type_details" JSONB,
   "topic_url" text,
   "status" varchar(20) DEFAULT 'Draft',

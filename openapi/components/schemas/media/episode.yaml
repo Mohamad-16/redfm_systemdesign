@@ -11,7 +11,7 @@ properties:
     type: string
     maxLength: 1000
     description: Title of the episode
-  url:
+  episodeUrl:
     type: string
     format: uri
     description: URL for the episode content
@@ -42,6 +42,10 @@ properties:
       - Active
     default: Draft
     description: Current status of the episode
+  isFavorite:
+    type: boolean
+    default: false
+    description: Indicates if the Episode is a favorite only if a subscriber is logged in (Read Only)
   isLive:
     type: boolean
     default: false
@@ -49,7 +53,7 @@ properties:
   isDeleted:
     type: boolean
     default: false
-    description: Indicates if the episode is deleted
+    description: Indicates if the episode is deleted 
 required:
   - title
   - url

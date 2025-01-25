@@ -70,14 +70,7 @@ request:
     pinCode:
       type: string
     stationDetail:
-      type: object
-      properties:
-        uid:
-          type: string
-        stationId:
-          type: integer
-        stationName:
-          type: string
+      $ref: "../station/station-basic.yaml"
     rjDetail:
       $ref: "../profile/profile-basic.yaml"
     reason:

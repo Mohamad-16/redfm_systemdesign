@@ -327,6 +327,29 @@ paths:
           $ref: '#/components/responses/unauthorized'
         '403':
           $ref: '#/components/responses/forbidden'
+  /v1/cms/user/me:
+    get:
+      tags:
+        - CMS
+      summary: Get current CMS user
+      description: Get current CMS user
+      operationId: getCmsUserMe
+      security:
+        - cmsAuth: []
+      responses:
+        '200':
+          description: User details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/cms-user'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
   /v1/redline:
     get:
       tags:
@@ -2916,6 +2939,38 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/banner/{bannerId}:
+    get:
+      summary: Get a banner by ID
+      description: Get a banner by ID
+      operationId: getBannerById
+      security:
+        - cmsAuth: []
+      tags:
+        - Banner
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to get
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Banner retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
     put:
       summary: Update a banner
       description: Update an existing banner with the provided details
@@ -3216,6 +3271,84 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/live:
+    post:
+      summary: Update media live status
+      description: Update whether a media item is live or not
+      operationId: updateMediaLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Media
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          description: ID of the media to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Media live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/media/{mediaId}/status:
+    post:
+      summary: Update media status
+      description: Update the status of a media item (Draft/Active)
+      operationId: updateMediaStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Media
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          description: ID of the media to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Media status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/media/{mediaId}/episodes:
     parameters:
       - name: mediaId
@@ -3276,10 +3409,10 @@ paths:
           $ref: '#/components/responses/not-found'
     post:
       tags:
-        - Media Episode
-      summary: Create episode
-      description: Create a new episode for media content
-      operationId: createEpisode
+        - Media Episodes
+      summary: Create episodes
+      description: Create a new episodes for media content
+      operationId: createEpisodes
       security:
         - cmsAuth: []
       requestBody:
@@ -3287,14 +3420,25 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/episode'
+              type: array
+              items:
+                $ref: '#/components/schemas/episode'
       responses:
         '201':
           description: Episode created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/episode'
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/episode'
+                  error:
+                    type: boolean
+                  message:
+                    type: string
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -3303,7 +3447,47 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/media/{mediaId}/episodes/{episodeId}:
+    put:
+      tags:
+        - Media Episodes
+      summary: Update episodes
+      description: Update episodes for media content
+      operationId: updateEpisodes
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/episode'
+      responses:
+        '201':
+          description: Episode created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/episode'
+                  error:
+                    type: boolean
+                  message:
+                    type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/episode/{episodeId}:
     parameters:
       - name: mediaId
         in: path
@@ -3380,6 +3564,43 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/episode:
+    parameters:
+      - name: mediaId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the media content
+    post:
+      tags:
+        - Media Episode
+      summary: Create episode
+      description: Create a new episode for media content
+      operationId: createEpisode
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/episode'
+      responses:
+        '201':
+          description: Episode created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/episode'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
   /v1/media/{mediaId}/episodes/{episodeId}/live:
     post:
       summary: Update media episode live status
@@ -3415,84 +3636,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/episode'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/media/{mediaId}/live:
-    post:
-      summary: Update media live status
-      description: Update whether a media item is live or not
-      operationId: updateMediaLiveStatus
-      security:
-        - cmsAuth: []
-      tags:
-        - Media
-      parameters:
-        - name: mediaId
-          in: path
-          required: true
-          description: ID of the media to update
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/live-status'
-      responses:
-        '200':
-          description: Media live status updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/media'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/media/{mediaId}/status:
-    post:
-      summary: Update media status
-      description: Update the status of a media item (Draft/Active)
-      operationId: updateMediaStatus
-      security:
-        - cmsAuth: []
-      tags:
-        - Media
-      parameters:
-        - name: mediaId
-          in: path
-          required: true
-          description: ID of the media to update
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/draft-active-status'
-      responses:
-        '200':
-          description: Media status updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/media'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -5428,10 +5571,10 @@ paths:
                 contentType:
                   type: string
                   enum:
-                    - audio
-                    - video
-                    - episode
-                    - show
+                    - Audio
+                    - Video
+                    - Episode
+                    - Show
                 contentId:
                   type: integer
                   format: int64
@@ -5465,10 +5608,10 @@ paths:
           schema:
             type: string
             enum:
-              - audio
-              - video
-              - episode
-              - show
+              - Audio
+              - Video
+              - Episode
+              - Show
         - name: pageNumber
           in: query
           schema:
@@ -5518,10 +5661,10 @@ paths:
                 contentType:
                   type: string
                   enum:
-                    - audio
-                    - video
-                    - episode
-                    - show
+                    - Audio
+                    - Video
+                    - Episode
+                    - Show
                 contentIds:
                   type: array
                   items:
@@ -5567,10 +5710,10 @@ paths:
         schema:
           type: string
           enum:
-            - audio
-            - video
-            - episode
-            - show
+            - Audio
+            - Video
+            - Episode
+            - Show
     get:
       tags:
         - User Preferences
@@ -5855,36 +5998,41 @@ components:
           type: string
           format: date-time
           description: When the CMS user was last updated
-    country-basic:
+    cms-user:
+      description: CMS user information
       type: object
-      description: Represents basic country information
+      required:
+        - id
+        - email
+        - name
       properties:
-        countryId:
+        id:
           type: integer
-          description: Unique identifier for the country
-        countryName:
+          format: int64
+          description: Unique identifier for the CMS user
+        email:
           type: string
-          description: Name of the country
-    state-basic:
-      type: object
-      description: Represents basic state information
-      properties:
-        stateId:
-          type: integer
-          description: Unique identifier for the state
-        stateName:
+          format: email
+          description: Email address of the CMS user
+        name:
           type: string
-          description: Name of the state
-    city-basic:
-      type: object
-      description: Represents basic city information
-      properties:
-        cityId:
-          type: integer
-          description: Unique identifier for the city
-        cityName:
+          description: Name of the CMS user
+        isAdmin:
+          type: boolean
+          default: false
+          description: Whether the user has admin privileges
+        isSuperAdmin:
+          type: boolean
+          default: false
+          description: Whether the user has super admin privileges
+        createdAt:
           type: string
-          description: Name of the city
+          format: date-time
+          description: When the CMS user was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: When the CMS user was last updated
     redline:
       type: object
       description: Represents a redline content type
@@ -5895,16 +6043,19 @@ components:
         title:
           type: string
           description: Title of the redline
+        description:
+          type: string
+          description: Description of the redline
         category:
           type: string
           description: Category of the redline
         contentBody:
           type: string
           description: Main content of the redline in HTML format
-        coverImageUrl:
+        thumbnailUrl:
           type: string
           format: uri
-          description: URL to the cover image
+          description: URL to the thumbnail image
         authorName:
           type: string
           description: Name of the author
@@ -5918,13 +6069,10 @@ components:
           items:
             type: string
         stationDetails:
-          $ref: '#/components/schemas/station-basic'
-        countryDetails:
-          $ref: '#/components/schemas/country-basic'
-        stateDetails:
-          $ref: '#/components/schemas/state-basic'
-        cityDetails:
-          $ref: '#/components/schemas/city-basic'
+          type: array
+          description: List of station details
+          items:
+            $ref: '#/components/schemas/station-basic'
         seoKeywords:
           type: array
           description: List of SEO keywords for the redline
@@ -5968,6 +6116,36 @@ components:
             - Draft
             - Active
           description: New status value for the item
+    country-basic:
+      type: object
+      description: Represents basic country information
+      properties:
+        countryId:
+          type: integer
+          description: Unique identifier for the country
+        countryName:
+          type: string
+          description: Name of the country
+    state-basic:
+      type: object
+      description: Represents basic state information
+      properties:
+        stateId:
+          type: integer
+          description: Unique identifier for the state
+        stateName:
+          type: string
+          description: Name of the state
+    city-basic:
+      type: object
+      description: Represents basic city information
+      properties:
+        cityId:
+          type: integer
+          description: Unique identifier for the city
+        cityName:
+          type: string
+          description: Name of the city
     web-story:
       type: object
       description: Represents a web story content type
@@ -6247,8 +6425,7 @@ components:
           format: password
           description: Password for the subscriber account
         stationDetail:
-          type: object
-          description: Object of { uid, station_id, station_name }
+          $ref: '#/components/schemas/station-basic'
         geoCoordinates:
           type: object
           description: Object of { lat, long }
@@ -6256,24 +6433,21 @@ components:
       type: object
       description: Subscriber login response
       properties:
+        refreshToken:
+          type: string
+          description: Refresh token for authentication
         token:
           type: string
-          description: JWT token for authentication
-        subscriber:
-          type: object
-          properties:
-            id:
-              type: string
-              description: Subscriber's unique identifier
-            name:
-              type: string
-              description: Subscriber's full name
-            isActive:
-              type: boolean
-              description: Whether the subscriber account is active
-      required:
-        - token
-        - subscriber
+          description: JWT token for authentication public int? Id { get; set; }
+        name:
+          type: string
+          description: Subscriber's full name
+        email:
+          type: string
+          description: Subscriber's email address
+        id:
+          type: string
+          description: Subscriber's unique identifier
     subscriber-login-request:
       type: object
       description: Subscriber login request
@@ -6373,8 +6547,7 @@ components:
           type: string
           description: Full name of the subscriber
         stationDetail:
-          type: object
-          description: Object of { uid, station_id, station_name }
+          $ref: '#/components/schemas/station-basic'
         geoCoordinates:
           type: object
           description: Object of { lat, long }
@@ -6458,14 +6631,7 @@ components:
         pinCode:
           type: string
         stationDetail:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: integer
-            stationName:
-              type: string
+          $ref: '#/components/schemas/station-basic'
         rjDetail:
           $ref: '#/components/schemas/profile-basic'
         reason:
@@ -6595,9 +6761,12 @@ components:
           type: string
           maxLength: 1000
           description: Name of the event
-        desc:
+        description:
           type: string
-          description: Detailed description of the event
+          description: Short text description of the event
+        contentBody:
+          type: string
+          description: Content body of the event in HTML format
         eventCategoryDetail:
           type: object
           properties:
@@ -7579,7 +7748,7 @@ components:
         languageDetails:
           type: array
           items:
-            $ref: '#/components/schemas/language'
+            $ref: '#/components/schemas/language-basic'
         artistDetails:
           type: array
           items:
@@ -7644,6 +7813,14 @@ components:
           type: boolean
           default: false
           description: Indicates if the media is deleted
+        isFavorite:
+          type: boolean
+          default: false
+          description: Indicates if the media is a favorite only if a subscriber is logged in(Read Only)
+        hasUnpublishedEpisodes:
+          type: boolean
+          default: false
+          description: Indicates if the media has unpublished episodes (Read Only)
       required:
         - title
         - mediaUrl
@@ -7662,7 +7839,7 @@ components:
           type: string
           maxLength: 1000
           description: Title of the episode
-        url:
+        episodeUrl:
           type: string
           format: uri
           description: URL for the episode content
@@ -7693,6 +7870,10 @@ components:
             - Active
           default: Draft
           description: Current status of the episode
+        isFavorite:
+          type: boolean
+          default: false
+          description: Indicates if the Episode is a favorite only if a subscriber is logged in (Read Only)
         isLive:
           type: boolean
           default: false
@@ -7716,6 +7897,10 @@ components:
         title:
           type: string
           description: Title or question of the poll
+        thumbnailImageUrl:
+          type: string
+          format: uri
+          description: URL for the poll thumbnail image
         description:
           type: string
           description: Additional description or context for the poll
@@ -7730,10 +7915,6 @@ components:
               text:
                 type: string
                 description: Text of the option
-              imageUrl:
-                type: string
-                format: uri
-                description: Optional image URL for the option
               count:
                 type: integer
                 minimum: 0
@@ -7763,13 +7944,7 @@ components:
           type: array
           description: List of stations where this poll appears
           items:
-            type: object
-            required:
-              - stationId
-            properties:
-              stationId:
-                type: string
-                description: ID of the station
+            $ref: '#/components/schemas/station-basic'
         languageDetails:
           type: array
           items:
@@ -7916,23 +8091,9 @@ components:
           maxLength: 500
           description: Name of the profile
         stationDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: string
-            stationName:
-              type: string
-        regionDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            regionId:
-              type: string
-            regionName:
-              type: string
+          type: array
+          items:
+            $ref: '#/components/schemas/station-basic'
         languageDetails:
           type: array
           items:
@@ -8214,6 +8375,12 @@ components:
           description: Array of RJs associated with the show
           items:
             $ref: '#/components/schemas/profile-basic'
+        metaDescription:
+          type: string
+          description: Meta description for the show
+        metaKeywords:
+          type: string
+          description: Meta keywords for the show
         stationDetails:
           type: array
           description: Array of stations associated with the show
@@ -8234,15 +8401,16 @@ components:
           default: false
           description: Whether the show is station-specific
         stationWiseDetails:
-          type: object
-          description: 'Object of {  stationId: { title, description } }'
-          example:
-            '1':
-              title: Morning Chennai
-              description: Morning Chennai...
-            '2':
-              title: Morning Delhi
-              description: Morning Delhi...
+          type: array
+          items:
+            type: object
+            properties:
+              stationId:
+                type: string
+              title:
+                type: string
+              description:
+                type: string
         status:
           type: string
           enum:
@@ -8258,39 +8426,6 @@ components:
           type: boolean
           default: false
           description: Whether the show is marked as deleted
-        createdBy:
-          type: string
-          description: ID of user who created the show
-        createdByName:
-          type: string
-          maxLength: 500
-          description: Name of user who created the show
-        createdAt:
-          type: string
-          format: date-time
-          description: When the show was created
-        updatedBy:
-          type: string
-          description: ID of user who last updated the show
-        updatedByName:
-          type: string
-          maxLength: 500
-          description: Name of user who last updated the show
-        updatedAt:
-          type: string
-          format: date-time
-          description: When the show was last updated
-        deletedBy:
-          type: string
-          description: ID of user who deleted the show
-        deletedByName:
-          type: string
-          maxLength: 500
-          description: Name of user who deleted the show
-        deletedAt:
-          type: string
-          format: date-time
-          description: When the show was deleted
         hasActiveLiveChat:
           type: boolean
           description: Whether the show has an active live chat session (only included when checkLiveChat=true)
@@ -8777,10 +8912,10 @@ components:
         contentType:
           type: string
           enum:
-            - audio
-            - video
-            - episode
-            - show
+            - Audio
+            - Video
+            - Episode
+            - Show
           description: Type of the content
         contentId:
           type: integer

@@ -12,6 +12,8 @@ Table show.show {
   station_wise_details JSONB  [ note: 'Object of {  stationId: { title, description } }']
   status varchar(20) [default: 'Draft', note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_live boolean [default:false] // Controls whether show is visible to end users
+  meta_keywords text
+  meta_description text
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)

@@ -317,6 +317,16 @@ components:
         type: string
       required: false
   schemas:
+    station-basic:
+      type: object
+      description: Basic station details
+      properties:
+        stationId:
+          type: string
+          description: ID of the station
+        stationName:
+          type: string
+          description: Name of the station
     language-basic:
       type: object
       description: Basic language details
@@ -385,23 +395,9 @@ components:
           maxLength: 500
           description: Name of the profile
         stationDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            stationId:
-              type: string
-            stationName:
-              type: string
-        regionDetails:
-          type: object
-          properties:
-            uid:
-              type: string
-            regionId:
-              type: string
-            regionName:
-              type: string
+          type: array
+          items:
+            $ref: '#/components/schemas/station-basic'
         languageDetails:
           type: array
           items:
@@ -511,16 +507,6 @@ components:
             deletedAt:
               type: string
               format: date-time
-    station-basic:
-      type: object
-      description: Basic station details
-      properties:
-        stationId:
-          type: string
-          description: ID of the station
-        stationName:
-          type: string
-          description: Name of the station
     profile-request:
       type: object
       description: Profile creation/update request

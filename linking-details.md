@@ -3,15 +3,16 @@
 - [X] profile service
   - [X] station_details
   - [X] show_details
-- [ ] show service
-  - [ ] station_details
-- [ ] station service
-  - [ ] show_details
-- [ ] event service
-  - [ ] station_details
-  - [ ] artist_profile_details
-- [ ] poll service
-  - [ ] station_details
+- [X] show service
+  - [X] station_details
+- [X] station service
+  - [X] show_details
+- [X] event service
+  - [X] station_details
+  - [X] artist_profile_details
+Not required
+- [X] poll service
+  - [X] station_details
 - [ ] media service
   - [ ] station_details
 - [ ] content service
@@ -25,18 +26,18 @@
 # Link Trigger API Status
 - Station service
   - [X] rj_details
-  - [ ] show_details
+  - [X] show_details
 - Show service
-  - [ ] rj_details
-  - [ ] station_details
-- Master service
-  - [ ] station_details
+  - [X] rj_details
+  - [ ] station_details (not required)
+
 - Profile service
-  - [ ] station_details
-  - [ ] show_details
-- Event service
-  - [ ] station_details
-  - [ ] artist_profile_details
+  - [ ] station_details (not required)
+  - [X] show_details
+
+
+
+not required
 - Poll service
   - [ ] station_details
 - Media service
@@ -48,7 +49,11 @@
     - [ ] station_details
 - Contest service
   - [ ] station_details
-
+- Event service
+  - [ ] station_details
+  - [ ] artist_profile_details
+- Master service
+  - [ ] station_details
 
 # Link API sample format
 ## profile service

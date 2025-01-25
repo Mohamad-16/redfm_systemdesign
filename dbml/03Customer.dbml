@@ -51,7 +51,7 @@ Table customer.customer_audit {
 
 Table customer.request_submissions {
   id bigserial [pk, increment]
-  subscriber_id bigint [ref: > customer.subscriber.id]
+  subscriber_id bigint 
   request_type varchar(50) [not null, note: 'enum: lets_collab, studio_visit, careers, contact_us']
   name varchar(500) [not null]
   email varchar(500)
@@ -76,3 +76,5 @@ Table customer.request_submissions {
   deleted_by bigint
   deleted_at timestamptz
 }
+
+Ref: customer.request_submissions.subscriber_id > customer.subscriber.id [delete: set null, update: no action]

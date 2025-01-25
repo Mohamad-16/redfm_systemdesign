@@ -1,0 +1,36 @@
+parameters:
+  - name: mediaId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: ID of the media content
+post:
+  tags:
+    - Media Episode
+  summary: Create episode
+  description: Create a new episode for media content
+  operationId: createEpisode
+  security:
+    - cmsAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/media/episode.yaml"
+  responses:
+    "201":
+      description: Episode created successfully
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/media/episode.yaml"
+    "400":
+      $ref: "../../components/responses/bad-request.yaml"
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+    "403":
+      $ref: "../../components/responses/forbidden.yaml"
+    "404":
+      $ref: "../../components/responses/not-found.yaml"

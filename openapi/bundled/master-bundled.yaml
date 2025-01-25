@@ -807,6 +807,38 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
   /v1/banner/{bannerId}:
+    get:
+      summary: Get a banner by ID
+      description: Get a banner by ID
+      operationId: getBannerById
+      security:
+        - cmsAuth: []
+      tags:
+        - Banner
+      parameters:
+        - name: bannerId
+          in: path
+          required: true
+          description: ID of the banner to get
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Banner retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/banner'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
     put:
       summary: Update a banner
       description: Update an existing banner with the provided details

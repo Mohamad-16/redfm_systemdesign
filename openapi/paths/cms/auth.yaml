@@ -323,4 +323,27 @@
         $ref: "../../components/responses/unauthorized.yaml"
       "403":
         $ref: "../../components/responses/forbidden.yaml"
-      
+
+/v1/cms/user/me:
+  get:
+    tags:
+      - CMS
+    summary: Get current CMS user
+    description: Get current CMS user
+    operationId: getCmsUserMe
+    security:
+      - cmsAuth: []
+    responses:
+      "200":
+        description: User details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: "../../components/schemas/auth/cms-user.yaml"
+      "401":
+        $ref: "../../components/responses/unauthorized.yaml"
+      "403":
+        $ref: "../../components/responses/forbidden.yaml"

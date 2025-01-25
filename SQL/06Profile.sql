@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T12:32:49.390Z
+-- Generated at: 2025-01-25T12:24:24.930Z
 
 CREATE SCHEMA "profile";
 

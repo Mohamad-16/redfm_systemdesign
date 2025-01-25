@@ -167,6 +167,84 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/live:
+    post:
+      summary: Update media live status
+      description: Update whether a media item is live or not
+      operationId: updateMediaLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Media
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          description: ID of the media to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Media live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/media/{mediaId}/status:
+    post:
+      summary: Update media status
+      description: Update the status of a media item (Draft/Active)
+      operationId: updateMediaStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Media
+      parameters:
+        - name: mediaId
+          in: path
+          required: true
+          description: ID of the media to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/draft-active-status'
+      responses:
+        '200':
+          description: Media status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/media'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/media/{mediaId}/episodes:
     parameters:
       - name: mediaId
@@ -227,10 +305,10 @@ paths:
           $ref: '#/components/responses/not-found'
     post:
       tags:
-        - Media Episode
-      summary: Create episode
-      description: Create a new episode for media content
-      operationId: createEpisode
+        - Media Episodes
+      summary: Create episodes
+      description: Create a new episodes for media content
+      operationId: createEpisodes
       security:
         - cmsAuth: []
       requestBody:
@@ -238,14 +316,25 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/episode'
+              type: array
+              items:
+                $ref: '#/components/schemas/episode'
       responses:
         '201':
           description: Episode created successfully
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/episode'
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/episode'
+                  error:
+                    type: boolean
+                  message:
+                    type: string
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -254,7 +343,47 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
-  /v1/media/{mediaId}/episodes/{episodeId}:
+    put:
+      tags:
+        - Media Episodes
+      summary: Update episodes
+      description: Update episodes for media content
+      operationId: updateEpisodes
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/episode'
+      responses:
+        '201':
+          description: Episode created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/episode'
+                  error:
+                    type: boolean
+                  message:
+                    type: string
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/episode/{episodeId}:
     parameters:
       - name: mediaId
         in: path
@@ -331,6 +460,43 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/not-found'
+  /v1/media/{mediaId}/episode:
+    parameters:
+      - name: mediaId
+        in: path
+        required: true
+        schema:
+          type: string
+        description: ID of the media content
+    post:
+      tags:
+        - Media Episode
+      summary: Create episode
+      description: Create a new episode for media content
+      operationId: createEpisode
+      security:
+        - cmsAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/episode'
+      responses:
+        '201':
+          description: Episode created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/episode'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
   /v1/media/{mediaId}/episodes/{episodeId}/live:
     post:
       summary: Update media episode live status
@@ -366,84 +532,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/episode'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/media/{mediaId}/live:
-    post:
-      summary: Update media live status
-      description: Update whether a media item is live or not
-      operationId: updateMediaLiveStatus
-      security:
-        - cmsAuth: []
-      tags:
-        - Media
-      parameters:
-        - name: mediaId
-          in: path
-          required: true
-          description: ID of the media to update
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/live-status'
-      responses:
-        '200':
-          description: Media live status updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/media'
-        '400':
-          $ref: '#/components/responses/bad-request'
-        '401':
-          $ref: '#/components/responses/unauthorized'
-        '403':
-          $ref: '#/components/responses/forbidden'
-        '404':
-          $ref: '#/components/responses/not-found'
-        '500':
-          $ref: '#/components/responses/internal-server-error'
-  /v1/media/{mediaId}/status:
-    post:
-      summary: Update media status
-      description: Update the status of a media item (Draft/Active)
-      operationId: updateMediaStatus
-      security:
-        - cmsAuth: []
-      tags:
-        - Media
-      parameters:
-        - name: mediaId
-          in: path
-          required: true
-          description: ID of the media to update
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/draft-active-status'
-      responses:
-        '200':
-          description: Media status updated successfully
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/media'
         '400':
           $ref: '#/components/responses/bad-request'
         '401':
@@ -563,74 +651,16 @@ components:
         stationName:
           type: string
           description: Name of the station
-    language:
+    language-basic:
       type: object
-      description: Language details
-      required:
-        - code
-        - languageName
+      description: Basic language details
       properties:
-        id:
+        languageId:
           type: string
-          format: uuid
-          description: Unique identifier for the language
-        code:
-          type: string
-          maxLength: 250
-          description: Language code
+          description: ID of the language
         languageName:
           type: string
-          maxLength: 250
           description: Name of the language
-        nativeName:
-          type: string
-          maxLength: 250
-          description: Native name of the language
-        isActive:
-          type: boolean
-          default: true
-          description: Whether the language is active
-        isDeleted:
-          type: boolean
-          default: false
-          description: Whether the language is deleted
-        createdBy:
-          type: string
-          format: uuid
-          description: ID of the user who created the language
-        createdByName:
-          type: string
-          maxLength: 500
-          description: Name of the user who created the language
-        createdAt:
-          type: string
-          format: date-time
-          description: Timestamp when the language was created
-        updatedBy:
-          type: string
-          format: uuid
-          description: ID of the user who last updated the language
-        updatedByName:
-          type: string
-          maxLength: 500
-          description: Name of the user who last updated the language
-        updatedAt:
-          type: string
-          format: date-time
-          description: Timestamp when the language was last updated
-        deletedBy:
-          type: string
-          format: uuid
-          description: ID of the user who deleted the language
-        deletedByName:
-          type: string
-          maxLength: 500
-          description: Name of the user who deleted the language
-        deletedAt:
-          type: string
-          format: date-time
-          nullable: true
-          description: Timestamp when the language was deleted (null if not deleted)
     profile-basic:
       type: object
       description: Basic profile details
@@ -680,7 +710,7 @@ components:
         languageDetails:
           type: array
           items:
-            $ref: '#/components/schemas/language'
+            $ref: '#/components/schemas/language-basic'
         artistDetails:
           type: array
           items:
@@ -745,10 +775,37 @@ components:
           type: boolean
           default: false
           description: Indicates if the media is deleted
+        isFavorite:
+          type: boolean
+          default: false
+          description: Indicates if the media is a favorite only if a subscriber is logged in(Read Only)
+        hasUnpublishedEpisodes:
+          type: boolean
+          default: false
+          description: Indicates if the media has unpublished episodes (Read Only)
       required:
         - title
         - mediaUrl
         - mediaType
+    live-status:
+      type: object
+      required:
+        - isLive
+      properties:
+        isLive:
+          type: boolean
+          description: Whether the item should be live or not
+    draft-active-status:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - Draft
+            - Active
+          description: New status value for the item
     episode:
       type: object
       description: Episode details for a media series
@@ -763,7 +820,7 @@ components:
           type: string
           maxLength: 1000
           description: Title of the episode
-        url:
+        episodeUrl:
           type: string
           format: uri
           description: URL for the episode content
@@ -794,6 +851,10 @@ components:
             - Active
           default: Draft
           description: Current status of the episode
+        isFavorite:
+          type: boolean
+          default: false
+          description: Indicates if the Episode is a favorite only if a subscriber is logged in (Read Only)
         isLive:
           type: boolean
           default: false
@@ -807,25 +868,6 @@ components:
         - url
         - episodeNumber
         - sequenceNumber
-    live-status:
-      type: object
-      required:
-        - isLive
-      properties:
-        isLive:
-          type: boolean
-          description: Whether the item should be live or not
-    draft-active-status:
-      type: object
-      required:
-        - status
-      properties:
-        status:
-          type: string
-          enum:
-            - Draft
-            - Active
-          description: New status value for the item
   responses:
     unauthorized:
       description: Authentication information is missing or invalid

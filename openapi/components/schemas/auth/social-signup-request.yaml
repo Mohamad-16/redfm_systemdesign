@@ -25,8 +25,7 @@ properties:
     type: string
     description: Full name of the subscriber
   stationDetail:
-    type: object
-    description: Object of { uid, station_id, station_name }
+    $ref: "../station/station-basic.yaml"
   geoCoordinates:
     type: object
     description: Object of { lat, long }

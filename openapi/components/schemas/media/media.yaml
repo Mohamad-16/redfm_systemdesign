@@ -30,11 +30,11 @@ properties:
   stationDetails:
     type: array
     items:
-      $ref: '../station/station-basic.yaml'
+      $ref: "../station/station-basic.yaml"
   languageDetails:
     type: array
     items:
-      $ref: '../master/language.yaml'
+      $ref: "../master/language-basic.yaml"
   artistDetails:
     type: array
     items:
@@ -97,6 +97,14 @@ properties:
     type: boolean
     default: false
     description: Indicates if the media is deleted
+  isFavorite:
+    type: boolean
+    default: false
+    description: Indicates if the media is a favorite only if a subscriber is logged in(Read Only)
+  hasUnpublishedEpisodes:
+    type: boolean
+    default: false
+    description: Indicates if the media has unpublished episodes (Read Only)
 required:
   - title
   - mediaUrl
