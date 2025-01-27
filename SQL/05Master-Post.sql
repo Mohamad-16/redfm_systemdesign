@@ -260,3 +260,71 @@ Insert into master.platform (platform_name,platform_type,platform_url,icon_url,i
 Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('JioSaavn','Streaming','https://www.jiosaavn.com','https://www.jiosaavn.com/favicon.ico',true);
 Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Wynk','Streaming','https://www.wynk.com','https://www.wynk.com/favicon.ico',true);
 Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Apple Podcasts','Streaming','https://www.apple.com/podcasts','https://www.apple.com/favicon.ico',true);
+
+-- Events category
+-- -- Music Festivals
+-- -- Cultural Events
+-- -- Literary Events
+-- -- Food and Drink Festivals
+-- -- Sports and Fitness Events
+-- -- Virtual Events
+
+Insert into master.event_category (category_name,category_description,is_active,created_by,created_by_name) values ('Music Festivals','Music Festivals',true,1,'Super Admin');
+Insert into master.event_category (category_name,category_description,is_active,created_by,created_by_name) values ('Cultural Events','Cultural Events',true,1,'Super Admin');
+Insert into master.event_category (category_name,category_description,is_active,created_by,created_by_name) values ('Literary Events','Literary Events',true,1,'Super Admin');
+Insert into master.event_category (category_name,category_description,is_active,created_by,created_by_name) values ('Food and Drink Festivals','Food and Drink Festivals',true,1,'Super Admin');
+Insert into master.event_category (category_name,category_description,is_active,created_by,created_by_name) values ('Sports and Fitness Events','Sports and Fitness Events',true,1,'Super Admin');
+Insert into master.event_category (category_name,category_description,is_active,created_by,created_by_name) values ('Virtual Events','Virtual Events',true,1,'Super Admin');
+
+-- Talent Hunt category
+-- -- Singing
+-- -- Dancing
+-- -- Stand-up Comedy
+-- -- Spoken Word
+-- -- Unique Talents
+-- -- Instrumental Music
+-- -- Acting
+-- -- Art and Craft
+
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Singing','Singing',true,1,'Super Admin');
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Dancing','Dancing',true,1,'Super Admin');
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Stand-up Comedy','Stand-up Comedy',true,1,'Super Admin');
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Spoken Word','Spoken Word',true,1,'Super Admin');
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Unique Talents','Unique Talents',true,1,'Super Admin');
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Instrumental Music','Instrumental Music',true,1,'Super Admin');
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Acting','Acting',true,1,'Super Admin');
+Insert into master.talent_hunt_category (category_name,category_description,is_active,created_by,created_by_name) values ('Art and Craft','Art and Craft',true,1,'Super Admin');
+
+-- Banner Pages
+INSERT INTO master.banner_page (page_name,is_active) VALUES
+	 ('Audio',true),
+	 ('Video',true),
+	 ('Event',true),
+	 ('Talent Hunt',true),
+	 ('Redlines',true),
+	 ('Home',true);
+
+
+
+-- Genre
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Comedy','Comedy',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Action','Action',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Murder Mysteries','Murder Mysteries',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Drama','Drama',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Crime Stories','Crime Stories',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Sports','Sports',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Spirituality','Spirituality',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Horror','Horror',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Self-Improvement','Self-Improvement',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Music','Music',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Love Stories','Love Stories',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Lifestyle','Lifestyle',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Gaming','Gaming',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Regional Stories','Regional Stories',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Humor','Humor',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Pranks','Pranks',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Celebrity Interviews','Celebrity Interviews',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Event Promotions','Event Promotions',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Movie Reviews','Movie Reviews',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Behind-the-Scenes Content','Behind-the-Scenes Content',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Adventure Shows','Adventure Shows',true,1,'Super Admin');
