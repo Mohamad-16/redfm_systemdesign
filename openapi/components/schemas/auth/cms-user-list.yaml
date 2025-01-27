@@ -31,6 +31,10 @@ properties:
   role:
     type: string
     description: Role of the CMS user
+  roleId:
+    type: integer
+    format: int64
+    description: Role ID of the CMS user
   createdAt:
     type: string
     format: date-time

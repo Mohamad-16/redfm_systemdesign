@@ -245,3 +245,18 @@ VALUES
     ('Sanskrit', 'sa', 'संस्कृत', true),
     ('Konkani', 'gom', 'गोमेली', true),
     ('Sindhi', 'sd', 'سنڌي', true);
+
+
+-- Platforms
+-- -- Social Media
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Facebook','Social','https://www.facebook.com','https://www.facebook.com/favicon.ico',true);
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('X','Social','https://www.x.com','https://www.x.com/favicon.ico',true);
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Instagram','Social','https://www.instagram.com','https://www.instagram.com/favicon.ico',true);
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Youtube','Social','https://www.youtube.com','https://www.youtube.com/favicon.ico',true);
+
+-- -- Streaming
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Spotify','Streaming','https://www.spotify.com','https://www.spotify.com/favicon.ico',true);
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Gaana','Streaming','https://www.gaana.com','https://www.gaana.com/favicon.ico',true);
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('JioSaavn','Streaming','https://www.jiosaavn.com','https://www.jiosaavn.com/favicon.ico',true);
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Wynk','Streaming','https://www.wynk.com','https://www.wynk.com/favicon.ico',true);
+Insert into master.platform (platform_name,platform_type,platform_url,icon_url,is_active) values ('Apple Podcasts','Streaming','https://www.apple.com/podcasts','https://www.apple.com/favicon.ico',true);

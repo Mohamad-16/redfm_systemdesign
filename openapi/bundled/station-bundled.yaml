@@ -1066,6 +1066,10 @@ components:
         name:
           type: string
           description: Name of the group tag
+        stationCount:
+          type: integer
+          format: int64
+          description: Number of stations in the group tag
         isActive:
           type: boolean
           default: true

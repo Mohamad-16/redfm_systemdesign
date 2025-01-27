@@ -5990,6 +5990,10 @@ components:
         role:
           type: string
           description: Role of the CMS user
+        roleId:
+          type: integer
+          format: int64
+          description: Role ID of the CMS user
         createdAt:
           type: string
           format: date-time
@@ -6025,6 +6029,18 @@ components:
           type: boolean
           default: false
           description: Whether the user has super admin privileges
+        stationDetails:
+          type: array
+          description: List of stations the user is associated with (Read Only) use assign role api to assign role & station to user
+          items:
+            $ref: '#/components/schemas/station-basic'
+        role:
+          type: string
+          description: Role of the CMS user (Read Only)
+        roleId:
+          type: integer
+          format: int64
+          description: Role ID of the CMS user (Read Only)
         createdAt:
           type: string
           format: date-time
@@ -8695,6 +8711,10 @@ components:
         name:
           type: string
           description: Name of the group tag
+        stationCount:
+          type: integer
+          format: int64
+          description: Number of stations in the group tag
         isActive:
           type: boolean
           default: true

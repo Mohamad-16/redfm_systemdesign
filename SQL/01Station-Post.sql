@@ -16,6 +16,7 @@ INSERT INTO station.permission_group (group_name, display_order) VALUES
 ('RedLines', 8),-- RedLines - view,add, publish
 ('Shows', 9),-- Shows - view,add, publish
 ('Live Chat', 10),-- Live Chat - view,add, publish
+
 ('Contact Us', 11),-- Contact Us - view
 ('Career', 12),-- Career - view
 ('Let''s Collab', 13),-- Let''s Collab - view
