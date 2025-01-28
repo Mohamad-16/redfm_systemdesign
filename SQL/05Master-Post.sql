@@ -330,3 +330,6 @@ insert into master.genre (name,description,is_active,created_by,created_by_name)
 insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Adventure Shows','Adventure Shows',true,1,'Super Admin');
 insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Inspiring Content','Inspiring Content',true,1,'Super Admin');
 insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Movies & OTT','Movies & OTT',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('News','News',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Information','Information',true,1,'Super Admin');
+insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Entertainment','Entertainment',true,1,'Super Admin');
