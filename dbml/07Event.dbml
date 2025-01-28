@@ -10,8 +10,8 @@ Table event.event {
   max_participants int
   description text
   registration_deadline timestamptz
-  start_date date
-  end_date date
+  start_date timestamptz
+  end_date timestamptz
   start_time time
   end_time time
   age_restriction varchar(20)

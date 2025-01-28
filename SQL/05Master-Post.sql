@@ -333,3 +333,132 @@ insert into master.genre (name,description,is_active,created_by,created_by_name)
 insert into master.genre (name,description,is_active,created_by,created_by_name) values ('News','News',true,1,'Super Admin');
 insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Information','Information',true,1,'Super Admin');
 insert into master.genre (name,description,is_active,created_by,created_by_name) values ('Entertainment','Entertainment',true,1,'Super Admin');
+
+
+
+-- CREATE TABLE "master"."genre_ranking" (
+--   "id" BIGSERIAL PRIMARY KEY,
+--   "genre_id" bigint,
+--   "station_id" bigint,
+--   "subscriber_id" bigint,
+--   "rank" int NOT NULL,
+--   "is_active" boolean DEFAULT true,
+--   "is_deleted" boolean DEFAULT false,
+--   "created_by" bigint,
+--   "created_by_name" varchar(500),
+--   "created_at" timestamptz DEFAULT (now()),
+--   "updated_by" bigint,
+--   "updated_by_name" varchar(500),
+--   "updated_at" timestamptz
+-- );
+
+-- Station id 1 
+-- stationId, genreId, genreName
+-- 1   1	Comedy
+-- 1   11	Love Stories
+-- 1   2	Action
+-- 1   4	Drama
+-- 1   3	Murder Mysteries
+-- 1   5	Crime Stories
+-- 1   15	Humor
+-- 1   16	Pranks
+-- 1   6	Sports
+-- 1   7	Spirituality
+-- 1   8	Horror
+-- 1   9	Self-Improvement
+-- 1   10	Music
+-- 1   12	Lifestyle
+-- 1   13	Gaming
+-- 1   14	Regional Stories
+-- 1   17	Celebrity Interviews
+-- 1   18	Event Promotions
+-- 1   19	Movie Reviews
+-- 1   20	Behind-the-Scenes Content
+-- 1   21	Adventure Shows
+-- 1   22	Inspiring Content
+-- 1   23	Movies & OTT
+-- 1   24	News
+-- 1   25	Information
+-- 1   26	Entertainment
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (1,1,null,1,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (11,1,null,2,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (2,1,null,3,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (4,1,null,4,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (3,1,null,5,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (5,1,null,6,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (15,1,null,7,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (16,1,null,8,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (6,1,null,9,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (7,1,null,10,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (8,1,null,11,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (9,1,null,12,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (10,1,null,13,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (12,1,null,14,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (13,1,null,15,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (14,1,null,16,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (17,1,null,17,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (18,1,null,18,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (19,1,null,19,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (20,1,null,20,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (21,1,null,21,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (22,1,null,22,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (23,1,null,23,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (24,1,null,24,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (25,1,null,25,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (26,1,null,26,true,1,'Super Admin');
+
+-- Station id 2 
+-- stationId, genreId, genreName
+-- 2   3	Murder Mysteries
+-- 2   5	Crime Stories
+-- 2   2	Action
+-- 2   4	Drama
+-- 2   1	Comedy
+-- 2   15	Humor
+-- 2   16	Pranks
+-- 2   11	Love Stories
+-- 2   6	Sports
+-- 2   7	Spirituality
+-- 2   8	Horror
+-- 2   9	Self-Improvement
+-- 2   10	Music
+-- 2   12	Lifestyle
+-- 2   13	Gaming
+-- 2   14	Regional Stories
+-- 2   17	Celebrity Interviews
+-- 2   18	Event Promotions
+-- 2   19	Movie Reviews
+-- 2   20	Behind-the-Scenes Content
+-- 2   21	Adventure Shows
+-- 2   22	Inspiring Content
+-- 2   23	Movies & OTT
+-- 2   24	News
+-- 2   25	Information
+-- 2   26	Entertainment
+
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (3,2,null,1,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (5,2,null,2,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (2,2,null,3,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (4,2,null,4,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (1,2,null,5,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (15,2,null,6,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (16,2,null,7,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (11,2,null,8,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (6,2,null,9,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (7,2,null,10,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (8,2,null,11,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (9,2,null,12,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (10,2,null,13,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (12,2,null,14,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (13,2,null,15,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (14,2,null,16,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (17,2,null,17,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (18,2,null,18,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (19,2,null,19,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (20,2,null,20,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (21,2,null,21,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (22,2,null,22,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (23,2,null,23,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (24,2,null,24,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (25,2,null,25,true,1,'Super Admin');
+insert into master.genre_ranking (genre_id,station_id,subscriber_id,rank,is_active,created_by,created_by_name) values (26,2,null,26,true,1,'Super Admin');
