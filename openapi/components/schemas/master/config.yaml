@@ -13,6 +13,15 @@ properties:
   metaKeywords:
     type: string
     description: Default meta keywords for SEO
+  googleAnalyticsId:
+    type: string
+    description: Google Analytics ID
+  googleTagManagerScript:
+    type: string
+    description: Google Tag Manager Script
+  copyrightText:
+    type: string
+    description: Copyright text
   updatedAt:
     type: string
     format: date-time

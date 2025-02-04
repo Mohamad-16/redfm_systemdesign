@@ -1,0 +1,18 @@
+get:
+  tags:
+    - Contest
+  summary: Get contest participant
+  description: Get a contest participant
+  operationId: getParticipant
+  responses:
+    '200':
+      description: Detail of a participant
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                $ref: '../../components/schemas/contest/participant.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'

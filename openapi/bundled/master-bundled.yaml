@@ -504,6 +504,35 @@ paths:
           $ref: '#/components/responses/forbidden'
         '500':
           $ref: '#/components/responses/internal-server-error'
+    patch:
+      summary: Update configuration
+      description: Update system configuration
+      operationId: updateConfig
+      security:
+        - cmsAuth: []
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/config'
+      responses:
+        '200':
+          description: Configuration updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/config'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/master/platform:
     get:
       summary: List platforms
@@ -1165,6 +1194,15 @@ components:
         metaKeywords:
           type: string
           description: Default meta keywords for SEO
+        googleAnalyticsId:
+          type: string
+          description: Google Analytics ID
+        googleTagManagerScript:
+          type: string
+          description: Google Tag Manager Script
+        copyrightText:
+          type: string
+          description: Copyright text
         updatedAt:
           type: string
           format: date-time

@@ -261,6 +261,28 @@ paths:
         '409':
           description: User has already participated in this contest
           $ref: '#/components/responses/conflict'
+  /v1/contest/{contestId}/participant/{participantId}:
+    parameters:
+      - $ref: '#/components/parameters/contest-id'
+      - $ref: '#/components/parameters/participant-id'
+    get:
+      tags:
+        - Contest
+      summary: Get contest participant
+      description: Get a contest participant
+      operationId: getParticipant
+      responses:
+        '200':
+          description: Detail of a participant
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/participant'
+        '401':
+          $ref: '#/components/responses/unauthorized'
   /v1/contest/{contestId}/participant/status:
     parameters:
       - $ref: '#/components/parameters/contest-id'
@@ -459,6 +481,13 @@ components:
       schema:
         type: string
       description: ID of the contest 1
+    participant-id:
+      name: participantId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID of the participant
   schemas:
     audit-fields:
       type: object
@@ -643,6 +672,9 @@ components:
         submissionComment:
           type: string
           description: Comment about the submission
+        voteCount:
+          type: integer
+          default: 0
         isActive:
           type: boolean
           default: false
@@ -654,9 +686,7 @@ components:
           format: date-time
       required:
         - name
-        - email
         - contactNumber
-        - countryDetails
         - stateDetails
         - cityDetails
         - submissionUrl

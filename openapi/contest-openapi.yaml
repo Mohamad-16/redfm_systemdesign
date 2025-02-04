@@ -30,6 +30,11 @@ paths:
     parameters:
       - $ref: './components/parameters/contest-id.yaml'
     $ref: './paths/contest/participant.yaml'
+  /v1/contest/{contestId}/participant/{participantId}:
+    parameters:
+      - $ref: './components/parameters/contest-id.yaml'
+      - $ref: './components/parameters/participant-id.yaml'
+    $ref: './paths/contest/participant-id.yaml'
   /v1/contest/{contestId}/participant/status:
     parameters:
       - $ref: './components/parameters/contest-id.yaml'

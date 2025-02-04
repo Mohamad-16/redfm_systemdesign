@@ -5,6 +5,7 @@
   - [X] show_details
 - [X] show service
   - [X] station_details
+  - [X] profile_details
 - [X] station service
   - [X] show_details
 - [X] event service

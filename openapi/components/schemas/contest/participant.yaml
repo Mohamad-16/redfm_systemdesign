@@ -37,6 +37,9 @@ properties:
   submissionComment:
     type: string
     description: Comment about the submission
+  voteCount:
+    type: integer
+    default: 0
   isActive:
     type: boolean
     default: false
@@ -48,9 +51,7 @@ properties:
     format: date-time
 required:
   - name
-  - email
   - contactNumber
-  - countryDetails
   - stateDetails
   - cityDetails
   - submissionUrl

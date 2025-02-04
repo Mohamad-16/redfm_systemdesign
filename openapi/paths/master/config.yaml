@@ -49,3 +49,33 @@ put:
       $ref: '../../components/responses/forbidden.yaml'
     '500':
       $ref: '../../components/responses/internal-server-error.yaml'
+
+patch:
+  summary: Update configuration
+  description: Update system configuration
+  operationId: updateConfig
+  security:
+    - cmsAuth: []  
+  tags:
+    - Master Data
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../../components/schemas/master/config.yaml'
+  responses:
+    '200':
+      description: Configuration updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/master/config.yaml'
+    '400':
+      $ref: '../../components/responses/bad-request.yaml'
+    '401':
+      $ref: '../../components/responses/unauthorized.yaml'
+    '403':
+      $ref: '../../components/responses/forbidden.yaml'
+    '500':
+      $ref: '../../components/responses/internal-server-error.yaml'

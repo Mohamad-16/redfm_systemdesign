@@ -1007,6 +1007,28 @@ paths:
         '409':
           description: User has already participated in this contest
           $ref: '#/components/responses/conflict'
+  /v1/contest/{contestId}/participant/{participantId}:
+    parameters:
+      - $ref: '#/components/parameters/contest-id'
+      - $ref: '#/components/parameters/participant-id'
+    get:
+      tags:
+        - Contest
+      summary: Get contest participant
+      description: Get a contest participant
+      operationId: getParticipant
+      responses:
+        '200':
+          description: Detail of a participant
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/participant'
+        '401':
+          $ref: '#/components/responses/unauthorized'
   /v1/contest/{contestId}/participant/status:
     parameters:
       - $ref: '#/components/parameters/contest-id'
@@ -2608,6 +2630,35 @@ paths:
         '500':
           $ref: '#/components/responses/internal-server-error'
     put:
+      summary: Update configuration
+      description: Update system configuration
+      operationId: updateConfig
+      security:
+        - cmsAuth: []
+      tags:
+        - Master Data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/config'
+      responses:
+        '200':
+          description: Configuration updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/config'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    patch:
       summary: Update configuration
       description: Update system configuration
       operationId: updateConfig
@@ -6362,6 +6413,9 @@ components:
         submissionComment:
           type: string
           description: Comment about the submission
+        voteCount:
+          type: integer
+          default: 0
         isActive:
           type: boolean
           default: false
@@ -6373,9 +6427,7 @@ components:
           format: date-time
       required:
         - name
-        - email
         - contactNumber
-        - countryDetails
         - stateDetails
         - cityDetails
         - submissionUrl
@@ -7277,6 +7329,15 @@ components:
         metaKeywords:
           type: string
           description: Default meta keywords for SEO
+        googleAnalyticsId:
+          type: string
+          description: Google Analytics ID
+        googleTagManagerScript:
+          type: string
+          description: Google Tag Manager Script
+        copyrightText:
+          type: string
+          description: Copyright text
         updatedAt:
           type: string
           format: date-time
@@ -9155,6 +9216,13 @@ components:
       schema:
         type: string
       description: ID of the contest 1
+    participant-id:
+      name: participantId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID of the participant
     IsAll:
       name: isAll
       in: query
