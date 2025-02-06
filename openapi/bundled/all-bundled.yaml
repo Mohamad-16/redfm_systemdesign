@@ -1266,6 +1266,38 @@ paths:
                     example: true
         '401':
           $ref: '#/components/responses/unauthorized'
+  /v1/subscriber/change-password:
+    post:
+      tags:
+        - Subscriber
+      security:
+        - subscriberAuth: []
+      summary: Change subscriber password
+      description: Change the subscriber's password
+      operationId: changeSubscriberPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/change-password-request'
+      responses:
+        '200':
+          description: Password changed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Password changed successfully
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/social-login:
     post:
       tags:
@@ -6530,6 +6562,16 @@ components:
       required:
         - email
         - password
+    change-password-request:
+      type: object
+      required:
+        - oldPassword
+        - newPassword
+      properties:
+        oldPassword:
+          type: string
+        newPassword:
+          type: string
     social-login-request:
       type: object
       description: Social login request

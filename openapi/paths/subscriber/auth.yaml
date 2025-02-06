@@ -131,3 +131,36 @@
         $ref: "../../components/responses/forbidden.yaml"
       "500":
         $ref: "../../components/responses/internal-server-error.yaml"
+
+/v1/subscriber/change-password:
+  post:
+    tags:
+      - Subscriber
+    security:
+      - subscriberAuth: []
+    summary: Change subscriber password
+    description: Change the subscriber's password
+    operationId: changeSubscriberPassword
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/auth/change-password-request.yaml"
+    responses:
+      "200":
+        description: Password changed successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  example: "Password changed successfully"
+      "400":
+        $ref: "../../components/responses/bad-request.yaml"
+      "401":
+        $ref: "../../components/responses/unauthorized.yaml"
+      "500":
+        $ref: "../../components/responses/internal-server-error.yaml"

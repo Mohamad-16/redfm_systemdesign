@@ -119,6 +119,8 @@ paths:
     $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1login'
   /v1/subscriber/verify:
     $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1verify'
+  /v1/subscriber/change-password:
+    $ref: './paths/subscriber/auth.yaml#/~1v1~1subscriber~1change-password'
   /v1/subscriber/social-login:
     $ref: './paths/subscriber/social.yaml#/~1v1~1subscriber~1social-login'
   /v1/subscriber/social-signup:
