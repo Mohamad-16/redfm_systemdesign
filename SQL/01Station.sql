@@ -1,12 +1,13 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-25T12:24:02.193Z
+-- Generated at: 2025-02-06T08:13:15.049Z
 
 CREATE SCHEMA "station";
 
 CREATE TABLE "station"."station" (
   "id" BIGSERIAL PRIMARY KEY,
   "name" varchar(500),
+  "frequency" varchar(10),
   "tagline" varchar(1000),
   "logo_url" text,
   "logo_footer_url" text,

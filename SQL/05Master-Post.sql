@@ -12,50 +12,46 @@ VALUES
 
 -- States and Union Territories
 INSERT INTO
-    master.state (state_name, country_id, is_active)
+    master.state (id,state_name, country_id, is_active)
 VALUES
     -- States
-    ('Andhra Pradesh', 1, true),
-    ('Arunachal Pradesh', 1, true),
-    ('Assam', 1, true),
-    ('Bihar', 1, true),
-    ('Chhattisgarh', 1, true),
-    ('Goa', 1, true),
-    ('Gujarat', 1, true),
-    ('Haryana', 1, true),
-    ('Himachal Pradesh', 1, true),
-    ('Jharkhand', 1, true),
-    ('Karnataka', 1, true),
-    ('Kerala', 1, true),
-    ('Madhya Pradesh', 1, true),
-    ('Maharashtra', 1, true),
-    ('Manipur', 1, true),
-    ('Meghalaya', 1, true),
-    ('Mizoram', 1, true),
-    ('Nagaland', 1, true),
-    ('Odisha', 1, true),
-    ('Punjab', 1, true),
-    ('Rajasthan', 1, true),
-    ('Sikkim', 1, true),
-    ('Tamil Nadu', 1, true),
-    ('Telangana', 1, true),
-    ('Tripura', 1, true),
-    ('Uttar Pradesh', 1, true),
-    ('Uttarakhand', 1, true),
-    ('West Bengal', 1, true),
+    (1,'Andhra Pradesh', 1, true),
+    (2,'Arunachal Pradesh', 1, true),
+    (3,'Assam', 1, true),
+    (4,'Bihar', 1, true),
+    (5,'Chhattisgarh', 1, true),
+    (6,'Goa', 1, true),
+    (7,'Gujarat', 1, true),
+    (8,'Haryana', 1, true),
+    (9,'Himachal Pradesh', 1, true),
+    (10,'Jharkhand', 1, true),
+    (11,'Karnataka', 1, true),
+    (12,'Kerala', 1, true),
+    (13,'Madhya Pradesh', 1, true),
+    (14,'Maharashtra', 1, true),
+    (15,'Manipur', 1, true),
+    (16,'Meghalaya', 1, true),
+    (17,'Mizoram', 1, true),
+    (18,'Nagaland', 1, true),
+    (19,'Odisha', 1, true),
+    (20,'Punjab', 1, true),
+    (21,'Rajasthan', 1, true),
+    (22,'Sikkim', 1, true),
+    (23,'Tamil Nadu', 1, true),
+    (24,'Telangana', 1, true),
+    (25,'Tripura', 1, true),
+    (26,'Uttar Pradesh', 1, true),
+    (27,'Uttarakhand', 1, true),
+    (28,'West Bengal', 1, true),
     -- Union Territories
-    ('Andaman and Nicobar Islands', 1, true),
-    ('Chandigarh', 1, true),
-    (
-        'Dadra and Nagar Haveli and Daman and Diu',
-        1,
-        true
-    ),
-    ('Delhi', 1, true),
-    ('Jammu and Kashmir', 1, true),
-    ('Ladakh', 1, true),
-    ('Lakshadweep', 1, true),
-    ('Puducherry', 1, true);
+    (29,'Andaman and Nicobar Islands', 1, true),
+    (30,'Chandigarh', 1, true),
+    (31,'Dadra and Nagar Haveli and Daman and Diu', 1, true),
+    (32,'Delhi', 1, true),
+    (33,'Jammu and Kashmir', 1, true),
+    (34,'Ladakh', 1, true),
+    (35,'Lakshadweep', 1, true),
+    (36,'Puducherry', 1, true);
 
 -- Major Cities for each State/UT
 INSERT INTO
@@ -66,6 +62,8 @@ VALUES
     ('Vijayawada', 1, 1, true),
     ('Guntur', 1, 1, true),
     ('Tirupati', 1, 1, true),
+    ('Rajamundry', 1, 1, true),
+    ('Nellore', 1, 1, true),
     -- Arunachal Pradesh
     ('Itanagar', 2, 1, true),
     ('Naharlagun', 2, 1, true),
@@ -112,6 +110,8 @@ VALUES
     ('Thiruvananthapuram', 12, 1, true),
     ('Kochi', 12, 1, true),
     ('Kozhikode', 12, 1, true),
+    ('Thrissur', 12, 1, true),
+    ('Kannur', 12, 1, true),
     -- Madhya Pradesh
     ('Bhopal', 13, 1, true),
     ('Indore', 13, 1, true),
@@ -122,6 +122,9 @@ VALUES
     ('Pune', 14, 1, true),
     ('Nagpur', 14, 1, true),
     ('Nashik', 14, 1, true),
+    ('Aurangabad', 14, 1, true),
+    ('Dhule', 14, 1, true),
+    ('Nanded', 14, 1, true),
     -- Manipur
     ('Imphal', 15, 1, true),
     ('Thoubal', 15, 1, true),
@@ -170,6 +173,7 @@ VALUES
     ('Udaipur', 25, 1, true),
     ('Dharmanagar', 25, 1, true),
     -- Uttar Pradesh
+    ('Prayagraj (Allahabad)', 26, 1, true),
     ('Lucknow', 26, 1, true),
     ('Kanpur', 26, 1, true),
     ('Varanasi', 26, 1, true),
@@ -184,6 +188,7 @@ VALUES
     ('Howrah', 28, 1, true),
     ('Durgapur', 28, 1, true),
     ('Siliguri', 28, 1, true),
+    ('Asansol', 28, 1, true),
     -- Andaman and Nicobar Islands
     ('Port Blair', 29, 1, true),
     ('Havelock Island', 29, 1, true),

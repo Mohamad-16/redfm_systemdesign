@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-15T15:28:03.845Z
+-- Generated at: 2025-02-06T06:03:44.340Z
 
 CREATE SCHEMA "master";
 
@@ -98,6 +98,9 @@ CREATE TABLE "master"."config" (
   "international_default_station_id" bigint,
   "meta_description" text NOT NULL,
   "meta_keywords" text NOT NULL,
+  "google_analytics_id" text,
+  "google_tag_manager_script" text,
+  "copyright_text" text,
   "updated_at" timestamptz
 );
 

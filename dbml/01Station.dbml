@@ -1,6 +1,7 @@
 Table station.station {
   id bigserial [pk, increment]
   name varchar(500)
+  frequency varchar(100)
   tagline varchar(1000)
   logo_url text
   logo_footer_url text

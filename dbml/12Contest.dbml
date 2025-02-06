@@ -9,6 +9,7 @@ Table contest.talent_hunt {
   contest_end_date timestamptz 
   station_details JSONB // Array of { uid, station_id, station_name }
   cover_image_url text
+  mobile_cover_image_url text
   status varchar(20) [default: 'Draft',note : 'For specifying "Draft", "Registration", "Voting", "Completed"'] // For specifying "Draft", "Registration", "Voting", "Completed"
   is_active boolean [default:false]
   is_deleted boolean [default:false]
@@ -34,7 +35,7 @@ Table contest.participant {
   city_details JSONB // Obj of { uid, city_id, city_name }
   submission_url text // Link to the participant's submission (video, image)
   submission_comment text
-  status varchar(20) [default: 'Pending', note: 'For specifying "Pending", "Shortlisted", "Rejected","Winner'] // For specifying "Pending", "Shortlisted", "Rejected"
+  status varchar(20) [default: 'Registered', note: 'For specifying "Registered", "Shortlisted", "Rejected","Winner'] // For specifying "Registered", "Shortlisted", "Rejected"
   vote_count bigint
   is_active boolean [default:false]
   is_deleted boolean [default:false]

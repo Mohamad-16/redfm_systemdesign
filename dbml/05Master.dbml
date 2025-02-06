@@ -96,6 +96,9 @@ Table master.config {
   international_default_station_id bigint 
   meta_description text [not null]
   meta_keywords text [not null]
+  google_analytics_id text
+  google_tag_manager_script text
+  copyright_text text
   updated_at timestamptz
 }
 
@@ -128,3 +131,5 @@ Table master.genre_ranking {
   updated_by_name varchar(500)
   updated_at timestamptz
 }
+
+// Table master.page

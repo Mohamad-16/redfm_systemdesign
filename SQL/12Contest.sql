@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-05T14:34:45.885Z
+-- Generated at: 2025-02-06T06:03:53.996Z
 
 CREATE SCHEMA "contest";
 
@@ -15,6 +15,7 @@ CREATE TABLE "contest"."talent_hunt" (
   "contest_end_date" timestamptz,
   "station_details" JSONB,
   "cover_image_url" text,
+  "mobile_cover_image_url" text,
   "status" varchar(20) DEFAULT 'Draft',
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
@@ -40,7 +41,7 @@ CREATE TABLE "contest"."participant" (
   "city_details" JSONB,
   "submission_url" text,
   "submission_comment" text,
-  "status" varchar(20) DEFAULT 'Pending',
+  "status" varchar(20) DEFAULT 'Registered',
   "vote_count" bigint,
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,
@@ -51,6 +52,6 @@ CREATE TABLE "contest"."participant" (
 
 COMMENT ON COLUMN "contest"."talent_hunt"."status" IS 'For specifying "Draft", "Registration", "Voting", "Completed"';
 
-COMMENT ON COLUMN "contest"."participant"."status" IS 'For specifying "Pending", "Shortlisted", "Rejected","Winner';
+COMMENT ON COLUMN "contest"."participant"."status" IS 'For specifying "Registered", "Shortlisted", "Rejected","Winner';
 
 ALTER TABLE "contest"."participant" ADD FOREIGN KEY ("talent_hunt_id") REFERENCES "contest"."talent_hunt" ("id");
