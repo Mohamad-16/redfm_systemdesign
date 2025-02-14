@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-25T12:24:11.415Z
+-- Generated at: 2025-02-14T09:15:58.305Z
 
 CREATE SCHEMA "customer";
 
@@ -11,9 +11,9 @@ CREATE TABLE "customer"."subscriber" (
   "password_hash" varchar(500),
   "sso_provider" varchar(100),
   "sso_user_id" varchar(500),
-  "sso_access_token" varchar(500),
-  "sso_id_token" varchar(500),
-  "sso_refresh_token" varchar(500),
+  "sso_access_token" varchar,
+  "sso_id_token" varchar,
+  "sso_refresh_token" varchar,
   "last_login_device" text,
   "last_login_at" timestamptz,
   "last_login_ip" varchar(100),

@@ -5,9 +5,9 @@ Table customer.subscriber {
   password_hash varchar(500) // Hashed password bycrypt (optional if SSO is used)
   sso_provider varchar(100) [note: 'SSO provider name (e.g., Google, Facebook,X(Twitter))'] 
   sso_user_id varchar(500) // User ID from the SSO provider
-  sso_access_token varchar(500) // Access token from the SSO provider
-  sso_id_token varchar(500) // ID token from the SSO provider
-  sso_refresh_token varchar(500) // Refresh token from the SSO provider
+  sso_access_token varchar() // Access token from the SSO provider
+  sso_id_token varchar() // ID token from the SSO provider
+  sso_refresh_token varchar() // Refresh token from the SSO provider
   last_login_device text
   last_login_at timestamptz
   last_login_ip varchar(100)

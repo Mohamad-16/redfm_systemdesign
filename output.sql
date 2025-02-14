@@ -1,3 +1,18 @@
+
+DROP SCHEMA IF EXISTS cms CASCADE;
+DROP SCHEMA IF EXISTS station CASCADE;
+DROP SCHEMA IF EXISTS content CASCADE;
+DROP SCHEMA IF EXISTS profile CASCADE;
+DROP SCHEMA IF EXISTS contest CASCADE;
+DROP SCHEMA IF EXISTS userpreference CASCADE;
+DROP SCHEMA IF EXISTS customer CASCADE;
+DROP SCHEMA IF EXISTS media CASCADE;
+DROP SCHEMA IF EXISTS event CASCADE;
+DROP SCHEMA IF EXISTS poll CASCADE;
+DROP SCHEMA IF EXISTS show CASCADE;
+DROP SCHEMA IF EXISTS master CASCADE;
+DROP SCHEMA IF EXISTS file CASCADE;
+
 /* SQL/01Station.sql */
 
 BEGIN;
@@ -416,7 +431,7 @@ BEGIN;
 
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-25T12:24:11.415Z
+-- Generated at: 2025-02-14T09:15:58.305Z
 
 CREATE SCHEMA "customer";
 
@@ -427,9 +442,9 @@ CREATE TABLE "customer"."subscriber" (
   "password_hash" varchar(500),
   "sso_provider" varchar(100),
   "sso_user_id" varchar(500),
-  "sso_access_token" varchar(500),
-  "sso_id_token" varchar(500),
-  "sso_refresh_token" varchar(500),
+  "sso_access_token" varchar,
+  "sso_id_token" varchar,
+  "sso_refresh_token" varchar,
   "last_login_device" text,
   "last_login_at" timestamptz,
   "last_login_ip" varchar(100),
@@ -1414,85 +1429,6 @@ CREATE INDEX ON "poll"."poll_response" ("user_id", "created_at");
 COMMENT ON COLUMN "poll"."poll"."status" IS 'For specifying "Draft", "Active"';
 
 ALTER TABLE "poll"."poll_response" ADD FOREIGN KEY ("poll_id") REFERENCES "poll"."poll" ("id");
-
-
-COMMIT;
-
-/* SQL/09Engagement.sql */
-
-BEGIN;
-
--- SQL dump generated using DBML (dbml.dbdiagram.io)
--- Database: PostgreSQL
--- Generated at: 2024-12-23T05:40:36.199Z
-
-CREATE TABLE "engagement" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "engagement_type" varchar(100),
-  "engagement_title" varchar(1000),
-  "engagement_desc" text,
-  "engagement_content" text,
-  "engagement_image_url" text,
-  "engagement_video_url" text,
-  "engagement_url" text,
-  "engagement_current_like_count" int,
-  "engagement_current_comment_count" int,
-  "engagement_current_share_count" int,
-  "country_details" JSONB,
-  "state_details" JSONB,
-  "city_details" JSONB,
-  "is_active" boolean DEFAULT false,
-  "is_deleted" boolean DEFAULT false,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "created_at" timestamptz DEFAULT (now()),
-  "updated_by" bigint,
-  "updated_by_name" varchar(500),
-  "updated_at" timestamptz,
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" timestamptz
-);
-
-CREATE TABLE "engagement_like" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "engagement_id" bigint,
-  "user_id" bigint,
-  "user_name" varchar(500),
-  "like_date" timestamptz DEFAULT (now())
-);
-
-CREATE TABLE "engagement_comment" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "engagement_id" bigint,
-  "user_id" bigint,
-  "user_name" varchar(500),
-  "parent_comment_id" bigint,
-  "comment_text" text NOT NULL,
-  "comment_date" timestamptz DEFAULT (now()),
-  "is_active" boolean DEFAULT true,
-  "is_deleted" boolean DEFAULT false,
-  "created_by" bigint,
-  "created_by_name" varchar(500),
-  "deleted_by" bigint,
-  "deleted_by_name" varchar(500),
-  "deleted_at" timestamptz
-);
-
-CREATE TABLE "engagement_share" (
-  "id" BIGSERIAL PRIMARY KEY,
-  "engagement_id" bigint,
-  "user_id" bigint,
-  "user_name" varchar(500),
-  "share_date" timestamptz DEFAULT (now()),
-  "shared_to" varchar(500)
-);
-
-ALTER TABLE "engagement_like" ADD FOREIGN KEY ("engagement_id") REFERENCES "engagement" ("id");
-
-ALTER TABLE "engagement_comment" ADD FOREIGN KEY ("engagement_id") REFERENCES "engagement" ("id");
-
-ALTER TABLE "engagement_share" ADD FOREIGN KEY ("engagement_id") REFERENCES "engagement" ("id");
 
 
 COMMIT;
