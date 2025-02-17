@@ -10,6 +10,7 @@ Table media.media {
   rj_profile_details JSONB // Array of { uid, artist_profile_id, artist_profile_name }
   published_at timestamptz // When the content was published
   thumbnail_urls text[] // Optional, if you want to store a thumbnail image for the media
+  is_explicit_content boolean [default:false]
   duration int // Duration in seconds
   description text
   social_media_links JSONB // Array of { uid, platform_id, platform_name, url }
@@ -28,6 +29,13 @@ Table media.media {
   deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at timestamptz
+  indexes {
+    (is_explicit_content) [name: 'idx_explicit_content']
+    (status) [name: 'idx_status']
+    (is_live) [name: 'idx_is_live']
+    (is_deleted) [name: 'idx_is_deleted']
+    (is_editor_choice) [name: 'idx_is_editor_choice']
+  }
 }
 
 Table media.media_audit {

@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-04T15:45:38.221Z
+-- Generated at: 2025-02-17T07:17:10.487Z
 
 CREATE SCHEMA "media";
 
@@ -16,6 +16,7 @@ CREATE TABLE "media"."media" (
   "rj_profile_details" JSONB,
   "published_at" timestamptz,
   "thumbnail_urls" text[],
+  "is_explicit_content" boolean DEFAULT false,
   "duration" int,
   "description" text,
   "social_media_links" JSONB,
@@ -78,6 +79,16 @@ CREATE TABLE "media"."episode_audit" (
   "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
+
+CREATE INDEX "idx_explicit_content" ON "media"."media" ("is_explicit_content");
+
+CREATE INDEX "idx_status" ON "media"."media" ("status");
+
+CREATE INDEX "idx_is_live" ON "media"."media" ("is_live");
+
+CREATE INDEX "idx_is_deleted" ON "media"."media" ("is_deleted");
+
+CREATE INDEX "idx_is_editor_choice" ON "media"."media" ("is_editor_choice");
 
 CREATE INDEX "idx_episodes_media_sequence" ON "media"."episode" ("media_id", "sequence_number");
 

@@ -316,7 +316,8 @@ SELECT r.id, p.id
 FROM station.role r
 CROSS JOIN station.permission p
 WHERE r.role_name = 'Publisher'
-AND p.permission_id LIKE '%.publish';
+AND (p.permission_id LIKE '%.publish' or p.permission_id LIKE '%.add' or p.permission_id LIKE '%.view');
+
 
 -- Insert default role permissions for Creator (add permissions)
 INSERT INTO station.role_permission (role_id, permission_id)
@@ -324,7 +325,17 @@ SELECT r.id, p.id
 FROM station.role r
 CROSS JOIN station.permission p
 WHERE r.role_name = 'Creator'
-AND p.permission_id LIKE '%.add';
+AND (p.permission_id LIKE '%.add' or p.permission_id LIKE '%.view');   
+
+
+-- Insert default role permissions for Analyst (view permissions)
+INSERT INTO station.role_permission (role_id, permission_id)
+SELECT r.id, p.id
+FROM station.role r
+CROSS JOIN station.permission p
+WHERE r.role_name = 'Analyst'
+AND p.permission_id LIKE '%.view';
+
 
 COMMIT;
 
@@ -1439,7 +1450,7 @@ BEGIN;
 
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-04T15:45:38.221Z
+-- Generated at: 2025-02-17T07:17:10.487Z
 
 CREATE SCHEMA "media";
 
@@ -1455,6 +1466,7 @@ CREATE TABLE "media"."media" (
   "rj_profile_details" JSONB,
   "published_at" timestamptz,
   "thumbnail_urls" text[],
+  "is_explicit_content" boolean DEFAULT false,
   "duration" int,
   "description" text,
   "social_media_links" JSONB,
@@ -1517,6 +1529,16 @@ CREATE TABLE "media"."episode_audit" (
   "updated_at" timestamptz DEFAULT (now()),
   "changes" JSONB
 );
+
+CREATE INDEX "idx_explicit_content" ON "media"."media" ("is_explicit_content");
+
+CREATE INDEX "idx_status" ON "media"."media" ("status");
+
+CREATE INDEX "idx_is_live" ON "media"."media" ("is_live");
+
+CREATE INDEX "idx_is_deleted" ON "media"."media" ("is_deleted");
+
+CREATE INDEX "idx_is_editor_choice" ON "media"."media" ("is_editor_choice");
 
 CREATE INDEX "idx_episodes_media_sequence" ON "media"."episode" ("media_id", "sequence_number");
 

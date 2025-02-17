@@ -126,7 +126,8 @@ SELECT r.id, p.id
 FROM station.role r
 CROSS JOIN station.permission p
 WHERE r.role_name = 'Publisher'
-AND p.permission_id LIKE '%.publish';
+AND (p.permission_id LIKE '%.publish' or p.permission_id LIKE '%.add' or p.permission_id LIKE '%.view');
+
 
 -- Insert default role permissions for Creator (add permissions)
 INSERT INTO station.role_permission (role_id, permission_id)
@@ -134,4 +135,13 @@ SELECT r.id, p.id
 FROM station.role r
 CROSS JOIN station.permission p
 WHERE r.role_name = 'Creator'
-AND p.permission_id LIKE '%.add';
+AND (p.permission_id LIKE '%.add' or p.permission_id LIKE '%.view');   
+
+
+-- Insert default role permissions for Analyst (view permissions)
+INSERT INTO station.role_permission (role_id, permission_id)
+SELECT r.id, p.id
+FROM station.role r
+CROSS JOIN station.permission p
+WHERE r.role_name = 'Analyst'
+AND p.permission_id LIKE '%.view';
