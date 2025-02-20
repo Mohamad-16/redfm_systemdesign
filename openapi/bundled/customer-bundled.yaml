@@ -378,6 +378,11 @@ paths:
               - Pending
               - In Progress
               - Completed
+        - name: stationId
+          in: query
+          description: Filter by stationId
+          schema:
+            type: string
       responses:
         '200':
           description: List of requests retrieved successfully

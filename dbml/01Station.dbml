@@ -109,6 +109,9 @@ Table station.role_permission {
   role_id bigint [ref: > station.role.id]
   permission_id bigint [ref: > station.permission.id]
   is_active boolean [default:true]
+  indexes {
+    (role_id, permission_id) [unique]
+  }
 }
 
 Table station.group_tag {

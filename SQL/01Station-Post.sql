@@ -20,7 +20,8 @@ INSERT INTO station.permission_group (group_name, display_order) VALUES
 ('Contact Us', 11),-- Contact Us - view
 ('Career', 12),-- Career - view
 ('Let''s Collab', 13),-- Let''s Collab - view
-('Studio Visit', 14);-- Studio Visit - view;
+('Studio Visit', 14),-- Studio Visit - view
+('Subscriber', 15);-- Subscriber - view
 
 -- Insert permissions
 INSERT INTO station.permission (group_id, permission_id, display_name, description, display_order) VALUES
@@ -119,6 +120,10 @@ INSERT INTO station.permission (group_id, permission_id, display_name, descripti
 -- Studio Visit permissions
 ((SELECT id FROM station.permission_group WHERE group_name = 'Studio Visit'), 
  'studio_visit.view', 'View Studio Visit', 'Can view studio visit content', 0);
+
+ -- Subscriber permissions
+((SELECT id FROM station.permission_group WHERE group_name = 'Subscriber'), 
+ 'subscriber.view', 'View Subscriber', 'Can view subscriber List', 0);
 
 -- Insert default role permissions for Publisher (publish permissions)
 INSERT INTO station.role_permission (role_id, permission_id)
