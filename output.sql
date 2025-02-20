@@ -319,7 +319,7 @@ INSERT INTO station.permission (group_id, permission_id, display_name, descripti
 
 -- Studio Visit permissions
 ((SELECT id FROM station.permission_group WHERE group_name = 'Studio Visit'), 
- 'studio_visit.view', 'View Studio Visit', 'Can view studio visit content', 0);
+ 'studio_visit.view', 'View Studio Visit', 'Can view studio visit content', 0),
 
  -- Subscriber permissions
 ((SELECT id FROM station.permission_group WHERE group_name = 'Subscriber'), 
