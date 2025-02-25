@@ -59,7 +59,7 @@ Table media.episode {
   description text
   thumbnail_url text // Optional, if you want to store a thumbnail image for the episode
   status varchar(20) [default: 'Active' , note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
-  is_live boolean [default:false]
+  is_live boolean [default:true]
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)

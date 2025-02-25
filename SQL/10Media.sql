@@ -58,7 +58,7 @@ CREATE TABLE "media"."episode" (
   "description" text,
   "thumbnail_url" text,
   "status" varchar(20) DEFAULT 'Active',
-  "is_live" boolean DEFAULT false,
+  "is_live" boolean DEFAULT true,
   "is_deleted" boolean DEFAULT false,
   "created_by" bigint,
   "created_by_name" varchar(500),
