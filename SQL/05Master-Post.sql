@@ -306,7 +306,7 @@ INSERT INTO master.banner_page (page_name,is_active) VALUES
 	 ('Video',true),
 	 ('Event',true),
 	 ('Talent Hunt',true),
-	 ('Redlines',true),
+	 ('Red Lines',true),
 	 ('Home',true);
 
 
