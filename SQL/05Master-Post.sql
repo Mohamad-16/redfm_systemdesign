@@ -249,8 +249,10 @@ VALUES
     ('Nepali', 'ne', 'नेपाली', true),
     ('Sanskrit', 'sa', 'संस्कृत', true),
     ('Konkani', 'gom', 'गोमेली', true),
-    ('Sindhi', 'sd', 'سنڌي', true);
-
+    ('Sindhi', 'sd', 'سنڌي', true),
+    ('Haryanvi', 'bgc', 'हरियाणवी'),
+    ('Kanpuri', 'knp', 'कानपुरी'),
+    ('Haryavani', 'bgc', 'हरियाणवी');
 
 -- Platforms
 -- -- Social Media
