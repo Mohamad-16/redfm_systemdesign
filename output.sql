@@ -621,7 +621,7 @@ BEGIN;
 
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-02-06T06:03:44.340Z
+-- Generated at: 2025-03-06T07:41:02.740Z
 
 CREATE SCHEMA "master";
 
@@ -669,7 +669,8 @@ CREATE TABLE "master"."banner" (
   "id" BIGSERIAL PRIMARY KEY,
   "title" varchar(1000) NOT NULL,
   "description" text,
-  "media_url" text NOT NULL,
+  "image_url" text NOT NULL,
+  "video_url" text NOT NULL,
   "mobile_image_url" text,
   "media_type" varchar(500),
   "banner_page_id" bigint,
@@ -1031,8 +1032,10 @@ VALUES
     ('Nepali', 'ne', 'नेपाली', true),
     ('Sanskrit', 'sa', 'संस्कृत', true),
     ('Konkani', 'gom', 'गोमेली', true),
-    ('Sindhi', 'sd', 'سنڌي', true);
-
+    ('Sindhi', 'sd', 'سنڌي', true),
+    ('Haryanvi', 'bgc', 'हरियाणवी'),
+    ('Kanpuri', 'knp', 'कानपुरी'),
+    ('Haryavani', 'bgc', 'हरियाणवी');
 
 -- Platforms
 -- -- Social Media
@@ -1088,7 +1091,7 @@ INSERT INTO master.banner_page (page_name,is_active) VALUES
 	 ('Video',true),
 	 ('Event',true),
 	 ('Talent Hunt',true),
-	 ('Redlines',true),
+	 ('Red Lines',true),
 	 ('Home',true);
 
 

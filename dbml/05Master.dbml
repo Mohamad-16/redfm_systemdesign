@@ -45,7 +45,8 @@ Table master.banner {
   id bigserial [pk, increment]
   title varchar(1000) [not null]
   description text
-  media_url text [not null]
+  image_url text [not null]
+  video_url text [not null]
   mobile_image_url text
   media_type varchar(500)
   banner_page_id bigint [ref: > master.banner_page.id]
