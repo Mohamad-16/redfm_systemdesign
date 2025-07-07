@@ -226,7 +226,8 @@ VALUES
     (25, 'Haryavani', 'bgc', 'हरियाणवी', true),
     (26, 'Khasi', 'kh', 'खासी', true),
     (27, 'Ladaki', 'lbj', 'लद्दाखी', true),
-    (28, 'Mizo', 'lus', 'मिज़ो', true);
+    (28, 'Mizo', 'lus', 'मिज़ो', true),
+    (29, 'Marwari', 'mwr', 'मराठी', true);
 
 -- Platforms
 -- -- Social Media

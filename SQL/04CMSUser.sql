@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-25T04:50:00.173Z
+-- Generated at: 2025-07-01T14:11:30.847Z
 
 CREATE SCHEMA "cms";
 

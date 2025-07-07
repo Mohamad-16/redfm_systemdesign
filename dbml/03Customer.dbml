@@ -55,6 +55,7 @@ Table customer.request_submissions {
   request_type varchar(50) [not null, note: 'enum: lets_collab, studio_visit, careers, contact_us']
   name varchar(500) [not null]
   email varchar(500)
+  date_of_birth text
   contact_number varchar(50) [not null]
   city varchar(100)
   state varchar(100)
@@ -63,6 +64,7 @@ Table customer.request_submissions {
   rj_detail JSONB  // Array of { uid, rj_id, rj_name }
   reason text
   job_category varchar(100)
+  department varchar(100)
   work_experience varchar(100)
   brief_profile text
   file_url text

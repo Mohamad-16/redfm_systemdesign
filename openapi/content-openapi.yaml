@@ -7,46 +7,55 @@ info:
   version: 1.0.0
   contact:
     name: RedFM Development Team
-    email: dev@redfm.com 
+    email: dev@redfm.com
 
 servers:
   - url: https://redfmapi.hakunamatatatech.io/contentsvc
 
-
 # Reference to components
 components:
-  $ref: './components/index.yaml'
+  $ref: "./components/index.yaml"
 
 # Reference to paths
 paths:
-# Content paths
+  # Content paths
   /v1/redline:
-    $ref: './paths/redline/index.yaml'
+    $ref: "./paths/redline/index.yaml"
   /v1/redline/{redlineId}:
     parameters:
-      - $ref: './components/parameters/redline-id.yaml'
-    $ref: './paths/redline/id.yaml'
+      - $ref: "./components/parameters/redline-id.yaml"
+    $ref: "./paths/redline/id.yaml"
   /v1/redline/{redlineId}/live:
     parameters:
-      - $ref: './components/parameters/redline-id.yaml'
-    $ref: './paths/redline/redline-id-live.yaml'
+      - $ref: "./components/parameters/redline-id.yaml"
+    $ref: "./paths/redline/redline-id-live.yaml"
   /v1/redline/{redlineId}/status:
     parameters:
-      - $ref: './components/parameters/redline-id.yaml'
-    $ref: './paths/redline/redline-id-status.yaml'
+      - $ref: "./components/parameters/redline-id.yaml"
+    $ref: "./paths/redline/redline-id-status.yaml"
   /v1/web-story:
-    $ref: './paths/web-story/index.yaml'
-  
+    $ref: "./paths/web-story/index.yaml"
+
   /v1/web-story/{webstoryId}/live:
     parameters:
-      - $ref: './components/parameters/web-story-id.yaml'
-    $ref: './paths/web-story/webstory-id-live.yaml'
+      - $ref: "./components/parameters/web-story-id.yaml"
+    $ref: "./paths/web-story/webstory-id-live.yaml"
   /v1/web-story/{webstoryId}:
     parameters:
-      - $ref: './components/parameters/web-story-id.yaml'
-    $ref: './paths/web-story/id.yaml'
+      - $ref: "./components/parameters/web-story-id.yaml"
+    $ref: "./paths/web-story/id.yaml"
   /v1/web-story/{webstoryId}/status:
     parameters:
-      - $ref: './components/parameters/web-story-id.yaml'
-    $ref: './paths/web-story/webstory-id-status.yaml'
+      - $ref: "./components/parameters/web-story-id.yaml"
+    $ref: "./paths/web-story/webstory-id-status.yaml"
 
+  /v1/instagram:
+    $ref: "./paths/instagram/instagram.yaml"
+  /v1/instagram/{instagramId}:
+    parameters:
+      - $ref: "./components/parameters/instagram-id.yaml"
+    $ref: "./paths/instagram/instagram-id.yaml"
+  /v1/instagram/{instagramId}/live:
+    parameters:
+      - $ref: "./components/parameters/instagram-id.yaml"
+    $ref: "./paths/instagram/instagram-id-live.yaml"

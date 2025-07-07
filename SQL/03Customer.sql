@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-02-14T09:15:58.305Z
+-- Generated at: 2025-07-01T14:11:26.563Z
 
 CREATE SCHEMA "customer";
 
@@ -54,6 +54,7 @@ CREATE TABLE "customer"."request_submissions" (
   "request_type" varchar(50) NOT NULL,
   "name" varchar(500) NOT NULL,
   "email" varchar(500),
+  "date_of_birth" text,
   "contact_number" varchar(50) NOT NULL,
   "city" varchar(100),
   "state" varchar(100),

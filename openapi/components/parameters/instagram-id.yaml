@@ -1,0 +1,6 @@
+name: instagramId
+in: path
+required: true
+schema:
+  type: string
+description: ID of the Instagram post

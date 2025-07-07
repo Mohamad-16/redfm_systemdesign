@@ -1192,6 +1192,161 @@ paths:
           $ref: '#/components/responses/not-found'
         '500':
           $ref: '#/components/responses/internal-server-error'
+  /v1/instagram:
+    get:
+      summary: Get all Instagram posts
+      description: Get all Instagram posts
+      operationId: getInstagramPosts
+      tags:
+        - Instagram
+      responses:
+        '200':
+          description: Instagram posts retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/instagram-post'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    post:
+      summary: Create an Instagram post
+      description: Create an Instagram post
+      operationId: createInstagramPost
+      tags:
+        - Instagram
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/instagram-post'
+      responses:
+        '200':
+          description: Instagram post created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/instagram-post'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          '403':
+            $ref: ../../components/responses/forbidden.yaml
+          '500':
+            $ref: ../../components/responses/internal-server-error.yaml
+          $ref: '#/components/responses/unauthorized'
+  /v1/instagram/{instagramId}:
+    parameters:
+      - $ref: '#/components/parameters/instagram-id'
+    get:
+      summary: Get an Instagram post by ID
+      description: Get an Instagram post by ID
+      operationId: getInstagramPostById
+      tags:
+        - Instagram
+      parameters:
+        - name: instagramId
+          in: path
+          required: true
+          description: ID of the Instagram post to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Instagram post retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/instagram-post'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+    put:
+      summary: Update an Instagram post by ID
+      description: Update an Instagram post by ID
+      operationId: updateInstagramPostById
+      tags:
+        - Instagram
+      parameters:
+        - name: instagramId
+          in: path
+          required: true
+          description: ID of the Instagram post to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/instagram-post'
+      responses:
+        '200':
+          description: Instagram post updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/instagram-post'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
+  /v1/instagram/{instagramId}/live:
+    parameters:
+      - $ref: '#/components/parameters/instagram-id'
+    post:
+      summary: Update live status of an Instagram post
+      description: Update whether an Instagram post is live or not
+      operationId: updateInstagramPostLiveStatus
+      security:
+        - cmsAuth: []
+      tags:
+        - Instagram
+      parameters:
+        - name: instagramId
+          in: path
+          required: true
+          description: ID of the Instagram post to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/live-status'
+      responses:
+        '200':
+          description: Instagram post live status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/instagram-post'
+        '400':
+          $ref: '#/components/responses/bad-request'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/not-found'
+        '500':
+          $ref: '#/components/responses/internal-server-error'
   /v1/subscriber/signup:
     post:
       tags:
@@ -6508,6 +6663,45 @@ components:
             - Voting
             - Completed
           description: New status value for the item
+    instagram-post:
+      type: object
+      description: Represents an Instagram content type
+      properties:
+        id:
+          type: string
+          description: Unique identifier for the Instagram post
+        title:
+          type: string
+          description: Title of the Instagram post
+        postUrl:
+          type: string
+          format: uri
+          description: URL to the Instagram post
+        stationDetails:
+          type: array
+          description: List of station details
+          items:
+            $ref: '#/components/schemas/station-basic'
+        weight:
+          type: integer
+          description: Weight of the Instagram post
+          default: 0
+        createdAt:
+          type: string
+          format: date-time
+          description: Date and time when the Instagram post was created
+        updatedAt:
+          type: string
+          format: date-time
+          description: Date and time when the Instagram post was last updated
+        isLive:
+          type: boolean
+          description: Whether the Instagram post is live
+          default: false
+        isDeleted:
+          type: boolean
+          description: Whether the Instagram post is deleted
+          default: false
     subscriber-signup-request:
       type: object
       required:
@@ -6732,6 +6926,9 @@ components:
             - contact_us
         name:
           type: string
+        dateOfBirth:
+          type: string
+          format: date
         email:
           type: string
         contactNumber:
@@ -6754,10 +6951,8 @@ components:
           type: string
         briefProfile:
           type: string
-        mediaFileName:
+        fileUrl:
           type: string
-        mediaFileSize:
-          type: integer
         status:
           type: string
           enum:
@@ -6830,10 +7025,8 @@ components:
           type: string
         briefProfile:
           type: string
-        mediaFileName:
+        fileUrl:
           type: string
-        mediaFileSize:
-          type: integer
     update-request-status:
       type: object
       required:
@@ -8681,6 +8874,10 @@ components:
               type: string
               maxLength: 30
               description: WhatsApp number
+            whatsappChannelUrl:
+              type: string
+              format: uri
+              description: WhatsApp channel URL
             geoCoordinates:
               type: object
               description: Geographic coordinates
@@ -9270,6 +9467,13 @@ components:
       schema:
         type: string
       description: ID of the participant
+    instagram-id:
+      name: instagramId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID of the Instagram post
     IsAll:
       name: isAll
       in: query

@@ -17,11 +17,13 @@ INSERT INTO station.permission_group (group_name, display_order) VALUES
 ('Shows', 9),-- Shows - view,add, publish
 ('Live Chat', 10),-- Live Chat - view,add, publish
 
-('Contact Us', 11),-- Contact Us - view
-('Career', 12),-- Career - view
-('Let''s Collab', 13),-- Let''s Collab - view
-('Studio Visit', 14),-- Studio Visit - view
+('Request - Contact Us', 11),-- Contact Us - view
+('Request - Career', 12),-- Career - view
+('Request - Let''s Collab', 13),-- Let''s Collab - view
+('Request - Studio Visit', 14),-- Studio Visit - view
 ('Subscriber', 15);-- Subscriber - view
+
+('Instagram', 16),-- Instagram - view,add, publish
 
 -- Insert permissions
 INSERT INTO station.permission (group_id, permission_id, display_name, description, display_order) VALUES
@@ -104,6 +106,14 @@ INSERT INTO station.permission (group_id, permission_id, display_name, descripti
  'live_chat.add', 'Add/Edit Live Chats', 'Can add new live chats and edit existing ones', 1),
 ((SELECT id FROM station.permission_group WHERE group_name = 'Live Chat'), 
  'live_chat.publish', 'Publish Live Chats', 'Can publish or unpublish live chats', 2),
+
+-- Instagram permissions
+((SELECT id FROM station.permission_group WHERE group_name = 'Instagram'), 
+ 'instagram.view', 'View Instagram', 'Can view instagram content', 0),
+((SELECT id FROM station.permission_group WHERE group_name = 'Instagram'), 
+ 'instagram.add', 'Add/Edit Instagram', 'Can add new instagram content and edit existing ones', 1),
+((SELECT id FROM station.permission_group WHERE group_name = 'Instagram'), 
+ 'instagram.publish', 'Publish Instagram', 'Can publish or unpublish instagram content', 2),
 
 -- Contact Us permissions
 ((SELECT id FROM station.permission_group WHERE group_name = 'Contact Us'), 

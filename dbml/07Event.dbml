@@ -26,8 +26,10 @@ Table event.event {
   artist_profile_details JSONB // Array of { uid, artist_profile_id, artist_profile_name }
   faq_details JSONB // Array of { uid, faq_question, faq_answer }
   flashback_gallery JSONB // Array of { uid, url }
-  seo_keywords_details JSONB // Array of { uid, keyword_id, keyword_name }
   linked_events JSONB [note: 'Array of previous event IDs that this event is linked to']
+  meta_title text
+  meta_description text
+  meta_keywords text
   status varchar(20) [default: 'Draft', note: 'For specifying "Draft", "Active"'] // Draft, Active
   is_live boolean [default:false]
   is_deleted boolean [default:false]

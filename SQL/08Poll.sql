@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-25T12:24:33.996Z
+-- Generated at: 2025-07-01T14:11:52.562Z
 
 CREATE SCHEMA "poll";
 

@@ -10,7 +10,10 @@ Table contest.talent_hunt {
   station_details JSONB // Array of { uid, station_id, station_name }
   cover_image_url text
   mobile_cover_image_url text
-  status varchar(20) [default: 'Draft',note : 'For specifying "Draft", "Registration", "Voting", "Completed"'] // For specifying "Draft", "Registration", "Voting", "Completed"
+  meta_title text
+  meta_description text
+  meta_keywords text
+  status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Registration", "Voting", "Completed"'] // For specifying "Draft", "Registration", "Voting", "Completed"
   is_active boolean [default:false]
   is_deleted boolean [default:false]
   created_by bigint

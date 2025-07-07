@@ -675,6 +675,9 @@ components:
             - contact_us
         name:
           type: string
+        dateOfBirth:
+          type: string
+          format: date
         email:
           type: string
         contactNumber:
@@ -697,10 +700,8 @@ components:
           type: string
         briefProfile:
           type: string
-        mediaFileName:
+        fileUrl:
           type: string
-        mediaFileSize:
-          type: integer
         status:
           type: string
           enum:
@@ -773,10 +774,8 @@ components:
           type: string
         briefProfile:
           type: string
-        mediaFileName:
+        fileUrl:
           type: string
-        mediaFileSize:
-          type: integer
     update-request-status:
       type: object
       required:

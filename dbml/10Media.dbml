@@ -14,9 +14,11 @@ Table media.media {
   duration int // Duration in seconds
   description text
   social_media_links JSONB // Array of { uid, platform_id, platform_name, url }
-  seo_keywords text // comma separated keywords
   is_series boolean [default:false] // Indicates if the media is a series
   is_editor_choice boolean [default:false]
+  meta_title text
+  meta_description text
+  meta_keywords text
   status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_live boolean [default:false]
   is_deleted boolean [default:false]

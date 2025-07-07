@@ -1,0 +1,38 @@
+type: object
+description: Represents an Instagram content type
+properties:
+  id:
+    type: string
+    description: Unique identifier for the Instagram post
+  title:
+    type: string
+    description: Title of the Instagram post
+  postUrl:
+    type: string
+    format: uri
+    description: URL to the Instagram post
+  stationDetails:
+    type: array
+    description: List of station details
+    items:
+      $ref: "../station/station-basic.yaml"
+  weight:
+    type: integer
+    description: Weight of the Instagram post
+    default: 0
+  createdAt:
+    type: string
+    format: date-time
+    description: Date and time when the Instagram post was created
+  updatedAt:
+    type: string
+    format: date-time
+    description: Date and time when the Instagram post was last updated
+  isLive:
+    type: boolean
+    description: Whether the Instagram post is live
+    default: false
+  isDeleted:
+    type: boolean
+    description: Whether the Instagram post is deleted
+    default: false

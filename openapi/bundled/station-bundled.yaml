@@ -928,6 +928,10 @@ components:
               type: string
               maxLength: 30
               description: WhatsApp number
+            whatsappChannelUrl:
+              type: string
+              format: uri
+              description: WhatsApp channel URL
             geoCoordinates:
               type: object
               description: Geographic coordinates

@@ -16,6 +16,9 @@ Table profile.profile {
   videos JSONB // Array of { uid, url }
   status varchar(20) [default: 'Draft',note: 'For specifying "Draft", "Active"']// For specifying "Draft", "Active"
   is_live boolean [default:false]
+  meta_title text
+  meta_description text
+  meta_keywords text
   is_deleted boolean [default:false]
   created_by bigint
   created_by_name varchar(500)

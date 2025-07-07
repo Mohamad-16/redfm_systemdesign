@@ -34,10 +34,8 @@ create-request:
       type: string
     briefProfile:
       type: string
-    mediaFileName:
+    fileUrl:
       type: string
-    mediaFileSize:
-      type: integer
 
 update-request-status:
   type: object
@@ -59,6 +57,9 @@ request:
       enum: [lets_collab, studio_visit, careers, contact_us]
     name:
       type: string
+    dateOfBirth:
+      type: string
+      format: date
     email:
       type: string
     contactNumber:
@@ -81,10 +82,8 @@ request:
       type: string
     briefProfile:
       type: string
-    mediaFileName:
+    fileUrl:
       type: string
-    mediaFileSize:
-      type: integer
     status:
       type: string
       enum: [Pending, In Progress, Completed]

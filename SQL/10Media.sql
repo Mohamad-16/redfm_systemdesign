@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-02-17T07:17:10.487Z
+-- Generated at: 2025-07-01T14:12:03.737Z
 
 CREATE SCHEMA "media";
 
@@ -20,9 +20,11 @@ CREATE TABLE "media"."media" (
   "duration" int,
   "description" text,
   "social_media_links" JSONB,
-  "seo_keywords" text,
   "is_series" boolean DEFAULT false,
   "is_editor_choice" boolean DEFAULT false,
+  "meta_title" text,
+  "meta_description" text,
+  "meta_keywords" text,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,

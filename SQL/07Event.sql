@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-01-20T14:03:54.296Z
+-- Generated at: 2025-07-01T14:11:46.644Z
 
 CREATE SCHEMA "event";
 
@@ -32,8 +32,10 @@ CREATE TABLE "event"."event" (
   "artist_profile_details" JSONB,
   "faq_details" JSONB,
   "flashback_gallery" JSONB,
-  "seo_keywords_details" JSONB,
   "linked_events" JSONB,
+  "meta_title" text,
+  "meta_description" text,
+  "meta_keywords" text,
   "status" varchar(20) DEFAULT 'Draft',
   "is_live" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,

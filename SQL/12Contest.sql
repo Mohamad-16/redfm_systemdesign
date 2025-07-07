@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-02-06T06:03:53.996Z
+-- Generated at: 2025-07-01T14:12:12.392Z
 
 CREATE SCHEMA "contest";
 
@@ -16,6 +16,9 @@ CREATE TABLE "contest"."talent_hunt" (
   "station_details" JSONB,
   "cover_image_url" text,
   "mobile_cover_image_url" text,
+  "meta_title" text,
+  "meta_description" text,
+  "meta_keywords" text,
   "status" varchar(20) DEFAULT 'Draft',
   "is_active" boolean DEFAULT false,
   "is_deleted" boolean DEFAULT false,

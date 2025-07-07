@@ -8,6 +8,9 @@ Table content.redline {
   station_details JSONB // Obj of { uid, station_id, station_name }
   published_at timestamptz // When the content was published
   redirect_url text
+  meta_title text
+  meta_description text
+  meta_keywords text
   status varchar(20) [default: 'Draft', note: 'For specifying "Draft", "Active"'] // For specifying "Draft", "Active"
   is_featured boolean [default:false]
   is_live boolean [default:false]
@@ -43,4 +46,23 @@ Table content.web_story {
   deleted_by bigint
   deleted_by_name varchar(500)
   deleted_at timestamptz
+}
+
+// db schema to maintain instagram post link with stations
+Table content.instagram_post {
+  id bigserial [pk]
+  title varchar(1000) [not null]
+  post_url varchar [not null]
+  station_details jsonb
+  weight int [not null, default: 0]
+  created_at timestamp [not null, default: `now()`]
+  updated_at timestamp [not null, default: `now()`]
+  is_live boolean [not null, default: false]
+  is_deleted boolean [not null, default: false]
+  created_by bigint
+  created_by_name varchar(500)
+  updated_by bigint
+  updated_by_name varchar(500)
+  deleted_by bigint
+  deleted_by_name varchar(500)
 }

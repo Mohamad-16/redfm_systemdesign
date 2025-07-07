@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2024-12-23T05:40:36.199Z
+-- Generated at: 2025-07-01T14:11:58.341Z
 
 CREATE TABLE "engagement" (
   "id" BIGSERIAL PRIMARY KEY,

@@ -1,0 +1,48 @@
+get:
+  summary: Get all Instagram posts
+  description: Get all Instagram posts
+  operationId: getInstagramPosts
+  tags:
+    - Instagram
+  responses:
+    "200":
+      description: Instagram posts retrieved successfully
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/content/instagram-post.yaml"
+    "400":
+      $ref: "../../components/responses/bad-request.yaml"
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+    "403":
+      $ref: "../../components/responses/forbidden.yaml"
+    "500":
+      $ref: "../../components/responses/internal-server-error.yaml"
+post:
+  summary: Create an Instagram post
+  description: Create an Instagram post
+  operationId: createInstagramPost
+  tags:
+    - Instagram
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/content/instagram-post.yaml"
+  responses:
+    "200":
+      description: Instagram post created successfully
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/content/instagram-post.yaml"
+    "400":
+      $ref: "../../components/responses/bad-request.yaml"
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+      "403":
+        $ref: "../../components/responses/forbidden.yaml"
+      "500":
+        $ref: "../../components/responses/internal-server-error.yaml"

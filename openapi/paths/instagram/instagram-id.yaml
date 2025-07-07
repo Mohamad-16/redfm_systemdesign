@@ -1,0 +1,62 @@
+get:
+  summary: Get an Instagram post by ID
+  description: Get an Instagram post by ID
+  operationId: getInstagramPostById
+  tags:
+    - Instagram
+  parameters:
+    - name: instagramId
+      in: path
+      required: true
+      description: ID of the Instagram post to retrieve
+      schema:
+        type: string
+  responses:
+    "200":
+      description: Instagram post retrieved successfully
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/content/instagram-post.yaml"
+    "400":
+      $ref: "../../components/responses/bad-request.yaml"
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+    "403":
+      $ref: "../../components/responses/forbidden.yaml"
+    "500":
+      $ref: "../../components/responses/internal-server-error.yaml"
+put:
+  summary: Update an Instagram post by ID
+  description: Update an Instagram post by ID
+  operationId: updateInstagramPostById
+  tags:
+    - Instagram
+  parameters:
+    - name: instagramId
+      in: path
+      required: true
+      description: ID of the Instagram post to update
+      schema:
+        type: string
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/content/instagram-post.yaml"
+  responses:
+    "200":
+      description: Instagram post updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: "../../components/schemas/content/instagram-post.yaml"
+    "400":
+      $ref: "../../components/responses/bad-request.yaml"
+    "401":
+      $ref: "../../components/responses/unauthorized.yaml"
+    "403":
+      $ref: "../../components/responses/forbidden.yaml"
+    "500":
+      $ref: "../../components/responses/internal-server-error.yaml"

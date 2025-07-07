@@ -1,6 +1,6 @@
 -- SQL dump generated using DBML (dbml.dbdiagram.io)
 -- Database: PostgreSQL
--- Generated at: 2025-03-06T07:41:02.740Z
+-- Generated at: 2025-07-01T14:11:35.426Z
 
 CREATE SCHEMA "master";
 
@@ -52,7 +52,6 @@ CREATE TABLE "master"."banner" (
   "video_url" text NOT NULL,
   "mobile_image_url" text,
   "media_type" varchar(500),
-  "banner_page_id" bigint,
   "weightage" int NOT NULL,
   "station_details" JSONB NOT NULL,
   "redirect_url" text,
@@ -70,6 +69,15 @@ CREATE TABLE "master"."banner_page" (
   "id" BIGSERIAL PRIMARY KEY,
   "page_name" varchar(1000) NOT NULL,
   "is_active" boolean DEFAULT true
+);
+
+CREATE TABLE "master"."banner_page_mapping" (
+  "id" BIGSERIAL PRIMARY KEY,
+  "banner_id" bigint,
+  "banner_page_id" bigint,
+  "created_by" bigint,
+  "created_by_name" varchar(500),
+  "created_at" timestamptz DEFAULT (now())
 );
 
 CREATE TABLE "master"."event_category" (
@@ -95,14 +103,23 @@ CREATE TABLE "master"."talent_hunt_category" (
 );
 
 CREATE TABLE "master"."config" (
+  "id" varchar(500) PRIMARY KEY,
   "default_station_id" bigint,
   "international_default_station_id" bigint,
-  "meta_description" text NOT NULL,
-  "meta_keywords" text NOT NULL,
-  "google_analytics_id" text,
-  "google_tag_manager_script" text,
   "copyright_text" text,
-  "updated_at" timestamptz
+  "updated_at" timestamptz,
+  "audio_meta_title" text,
+  "audio_meta_description" text,
+  "audio_meta_keywords" text,
+  "video_meta_title" text,
+  "video_meta_description" text,
+  "video_meta_keywords" text,
+  "event_meta_title" text,
+  "event_meta_description" text,
+  "event_meta_keywords" text,
+  "redline_meta_title" text,
+  "redline_meta_description" text,
+  "redline_meta_keywords" text
 );
 
 CREATE TABLE "master"."genre" (
@@ -137,6 +154,8 @@ CREATE TABLE "master"."genre_ranking" (
 
 CREATE INDEX ON "master"."country" ("country_code");
 
+CREATE UNIQUE INDEX ON "master"."banner_page_mapping" ("banner_id", "banner_page_id");
+
 COMMENT ON COLUMN "master"."banner"."weightage" IS 'Priority weightage (1-n). Higher weightage means higher priority';
 
 COMMENT ON COLUMN "master"."banner"."station_details" IS 'Array of { uid, station_id, station_name }';
@@ -149,6 +168,8 @@ ALTER TABLE "master"."city" ADD FOREIGN KEY ("state_id") REFERENCES "master"."st
 
 ALTER TABLE "master"."city" ADD FOREIGN KEY ("country_id") REFERENCES "master"."country" ("id");
 
-ALTER TABLE "master"."banner" ADD FOREIGN KEY ("banner_page_id") REFERENCES "master"."banner_page" ("id");
+ALTER TABLE "master"."banner_page_mapping" ADD FOREIGN KEY ("banner_id") REFERENCES "master"."banner" ("id");
+
+ALTER TABLE "master"."banner_page_mapping" ADD FOREIGN KEY ("banner_page_id") REFERENCES "master"."banner_page" ("id");
 
 ALTER TABLE "master"."genre_ranking" ADD FOREIGN KEY ("genre_id") REFERENCES "master"."genre" ("id");

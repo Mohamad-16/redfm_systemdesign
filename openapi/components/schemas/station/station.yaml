@@ -1,7 +1,7 @@
 type: object
 description: Radio station details
 allOf:
-  - $ref: '../common/audit-fields.yaml'
+  - $ref: "../common/audit-fields.yaml"
   - type: object
     properties:
       id:
@@ -35,6 +35,10 @@ allOf:
         type: string
         maxLength: 30
         description: WhatsApp number
+      whatsappChannelUrl:
+        type: string
+        format: uri
+        description: WhatsApp channel URL
       geoCoordinates:
         type: object
         description: Geographic coordinates
