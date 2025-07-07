@@ -72,6 +72,7 @@ ALTER TABLE master.config
 ADD COLUMN id varchar(500);
 
 delete from master.config where id is null;
+ALTER TABLE master.config add constraint pk_config primary key (id);
 insert into master.config (
     "id",
     "default_station_id",
@@ -96,20 +97,20 @@ values (
     1,
     'Copyright @ 2025 All Rights Reserved',
      now(),
-    'Audio Meta Title',
-    'Audio Meta Description',
-    'Audio Meta Keywords',
-    'Video Meta Title',
-    'Video Meta Description',
-    'Video Meta Keywords',
-    'Event Meta Title',
-    'Event Meta Description',
-    'Event Meta Keywords',
-    'Redline Meta Title',
-    'Redline Meta Description',
-    'Redline Meta Keywords');
+    'Audio',
+    '',
+    '',
+    'Video',
+    '',
+    '',
+    'Event',
+    '',
+    '',
+    'Redline',
+    '',
+    '');
 
-ALTER TABLE master.config add constraint pk_config primary key (id);
+
 
 
 
