@@ -9,4 +9,4 @@ SET image_url = CASE WHEN media_type = 'Image' THEN media_url ELSE NULL END,
     video_url = CASE WHEN media_type = 'Video' THEN media_url ELSE NULL END;
 
 -- Optionally, you can drop the media_url column if it's no longer needed
--- ALTER TABLE master.banner DROP COLUMN media_url;
+-- ALTER TABLE master.banner ALTER COLUMN media_url DROP NOT NULL;
